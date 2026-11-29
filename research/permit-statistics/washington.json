@@ -1,0 +1,83 @@
+{
+  "updated": "2026-11-28",
+  "study": "Davapprove Washington Housing Authorization Monitor",
+  "years": [
+    2024,
+    2025
+  ],
+  "focus_fips": [
+    "53035",
+    "53033",
+    "53057"
+  ],
+  "files": [
+    {
+      "id": "census-county-2024",
+      "publisher": "U.S. Census Bureau",
+      "title": "Building Permits Survey: County annual file 2024",
+      "year": 2024,
+      "level": "County",
+      "url": "https://www2.census.gov/econ/bps/County/co2024a.txt",
+      "snapshot": "research/permit-statistics/sources/co2024a.txt",
+      "sha256": "a64c2dd19be96c469763c10d637575a584ef16a6878f451bba80c847bcafc8c6",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "census-state-2024",
+      "publisher": "U.S. Census Bureau",
+      "title": "Building Permits Survey: State annual file 2024",
+      "year": 2024,
+      "level": "State",
+      "url": "https://www2.census.gov/econ/bps/State/st2024a.txt",
+      "snapshot": "research/permit-statistics/sources/st2024a.txt",
+      "sha256": "8dd34fb3bc362a0d6c1e6832161432dd833aff9be49ebebc128335635c59e7d0",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "census-county-2025",
+      "publisher": "U.S. Census Bureau",
+      "title": "Building Permits Survey: County annual file 2025",
+      "year": 2025,
+      "level": "County",
+      "url": "https://www2.census.gov/econ/bps/County/co2025a.txt",
+      "snapshot": "research/permit-statistics/sources/co2025a.txt",
+      "sha256": "5d523b1ff172c886ee7f2bc770c82c8c5470b5aaaec5f63441a18c621c80b30e",
+      "checked": "2026-11-28"
+    },
+    {
+      "id": "census-state-2025",
+      "publisher": "U.S. Census Bureau",
+      "title": "Building Permits Survey: State annual file 2025",
+      "year": 2025,
+      "level": "State",
+      "url": "https://www2.census.gov/econ/bps/State/st2025a.txt",
+      "snapshot": "research/permit-statistics/sources/st2025a.txt",
+      "sha256": "eab29258ada8389b9f469c566eb6eb074cf128aa94c471e89f818a20a4d83afb",
+      "checked": "2026-11-28"
+    }
+  ],
+  "methodology_url": "https://www.census.gov/construction/bps/methodology.html",
+  "layout_url": "https://www.census.gov/construction/bps/sample/cntyasc.pdf",
+  "state_layout_url": "https://www.census.gov/construction/bps/sample/stateasc.pdf",
+  "definitions_url": "https://www.census.gov/construction/bps/faqs/class_faq.html",
+  "release_url": "https://www.census.gov/construction/bps/index.html",
+  "release_date_2025": "2026-05-14",
+  "projection": {
+    "publisher": "Washington State Department of Commerce",
+    "published": "2023-03-02",
+    "checked": "2026-11-28",
+    "url": "https://www.commerce.wa.gov/washington-state-will-need-more-than-1-million-homes-in-next-20-years/",
+    "homes_needed_millions": 1.1,
+    "horizon_year": 2044,
+    "emergency_housing_units": 91360
+  },
+  "limitations": [
+    "Counts are housing units authorized for new privately owned residential construction, not numbers of permit documents, completed homes, applications or permit decisions.",
+    "County totals cover permit-issuing places across the county, including cities; they are not totals for county government alone.",
+    "Estimates include imputation for nonreporting places. Reported-only values are also provided; the difference is not a count of failed applications or a statistical error bar.",
+    "Publicly owned housing, manufactured homes, nonresidential work and renovations/conversions are outside this series. It is not an ADU-specific count.",
+    "Annual comparisons use the same downloaded vintage of final annual files; revisions and local reporting changes can affect comparisons. Small counties can have volatile percentage changes.",
+    "Housing authorization volume does not measure permit speed, buildable land, profitability or readiness of Davapprove services in a county.",
+    "Commerce housing-need projections are a separate, older planning measure. Do not subtract this single year of authorizations from projected need or treat permits as completions."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "updated": "2026-11-20",
+  "edition": 2026,
+  "study": "Davapprove Permit Reporting Mix",
+  "period": "2025-01-01/2025-12-31",
+  "jurisdiction": "Kitsap County reporting authority; not all incorporated cities or all permit types",
+  "source": {
+    "publisher": "Kitsap County Department of Community Development",
+    "title": "2025 Annual Performance Reporting",
+    "url": "https://kitsap.gov/dcd/Documents/2025%20Annual%20Performance%20Reporting.pdf",
+    "locator": "Page 1, Summary Report Table",
+    "checked": "2026-11-20",
+    "snapshot": "research/permit-statistics/kitsap-2025-source.pdf",
+    "verification": "Downloaded from the original publisher and visually transcribed from the rendered table. Counts reconcile. Time columns withheld because labels appear inconsistent."
+  },
+  "rows": [
+    {"id":"preliminary-subdivision", "type":"Preliminary subdivision", "decisions":13, "exceeded":13},
+    {"id":"final-subdivision", "type":"Final subdivision", "decisions":4, "exceeded":2},
+    {"id":"binding-site-plan", "type":"Binding site plan", "decisions":1, "exceeded":1},
+    {"id":"multifamily-housing", "type":"Multifamily housing permit", "decisions":20, "exceeded":18},
+    {"id":"construction-permit", "type":"Construction permit", "decisions":8, "exceeded":7}
+  ],
+  "reported_totals": {"decisions":46, "exceeded":41},
+  "context_sources": [
+    {"id":"kitsap-directory", "publisher":"Kitsap County DCD", "url":"https://kitsap.gov/dcd/Pages/DeptStats.aspx", "checked":"2026-11-20", "observation":"County directory links annual reports, activity dashboards and queue tools; these represent different measures."},
+    {"id":"king-dashboard", "publisher":"King County", "url":"https://kingcounty.gov/en/dept/local-services/certificates-permits-licenses/permits/permits-inspections-codes-buildings-land-use/permit-forms-application-materials/reports/permit-times-dashboard", "checked":"2026-11-20", "observation":"Landing page defines submission-to-decision duration. Embedded dashboard values were not extracted."},
+    {"id":"bremerton-revisions", "publisher":"City of Bremerton", "url":"https://www.bremertonwa.gov/310/Permit-Statistics", "checked":"2026-11-20", "observation":"City says its 2024 and 2025 reports were updated during 2026 to correct software reporting errors and align reporting practices."}
+  ],
+  "limitations": [
+    "One purposively selected county report, not a random sample of Washington projects. The decision count is not a count of homes, applicants or new applications.",
+    "This is a descriptive reanalysis of public aggregate counts, not proprietary permit records or an independently audited agency dataset. Novelty of the calculation elsewhere has not been established.",
+    "The report combines legacy and newer-process projects. It does not establish current waiting times, causes of delay, or what Davapprove could save.",
+    "The source's construction-permit category must not be relabeled as single-family building permits or ADUs. No parcel, owner or applicant records were collected."
+  ]
+}

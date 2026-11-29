@@ -1,0 +1,79 @@
+fips,county,year,units,one_unit,two_units,three_four_units,five_plus_units,reported_units,source_id
+53001,Adams,2024,85,33,4,0,48,85,census-county-2024
+53003,Asotin,2024,101,29,0,0,72,99,census-county-2024
+53005,Benton,2024,1515,1058,42,39,376,1515,census-county-2024
+53007,Chelan,2024,762,332,10,43,377,762,census-county-2024
+53009,Clallam,2024,166,142,20,4,0,166,census-county-2024
+53011,Clark,2024,3594,2201,12,20,1361,2335,census-county-2024
+53013,Columbia,2024,7,7,0,0,0,7,census-county-2024
+53015,Cowlitz,2024,353,297,4,12,40,353,census-county-2024
+53017,Douglas,2024,230,226,4,0,0,230,census-county-2024
+53019,Ferry,2024,20,20,0,0,0,20,census-county-2024
+53021,Franklin,2024,974,446,8,3,517,553,census-county-2024
+53023,Garfield,2024,7,7,0,0,0,7,census-county-2024
+53025,Grant,2024,552,463,54,0,35,348,census-county-2024
+53027,Grays Harbor,2024,288,251,10,15,12,287,census-county-2024
+53029,Island,2024,402,297,4,47,54,355,census-county-2024
+53031,Jefferson,2024,147,147,0,0,0,147,census-county-2024
+53033,King,2024,10564,2352,754,339,7119,10093,census-county-2024
+53035,Kitsap,2024,1294,976,8,8,302,1294,census-county-2024
+53037,Kittitas,2024,434,399,12,0,23,425,census-county-2024
+53039,Klickitat,2024,79,77,2,0,0,79,census-county-2024
+53041,Lewis,2024,265,196,14,11,44,265,census-county-2024
+53043,Lincoln,2024,47,47,0,0,0,47,census-county-2024
+53045,Mason,2024,299,299,0,0,0,299,census-county-2024
+53047,Okanogan,2024,246,218,10,0,18,136,census-county-2024
+53049,Pacific,2024,94,92,2,0,0,94,census-county-2024
+53051,Pend Oreille,2024,55,55,0,0,0,55,census-county-2024
+53053,Pierce,2024,3207,1731,108,99,1269,3205,census-county-2024
+53055,San Juan,2024,100,88,12,0,0,100,census-county-2024
+53057,Skagit,2024,547,265,0,23,259,393,census-county-2024
+53059,Skamania,2024,35,33,2,0,0,35,census-county-2024
+53061,Snohomish,2024,4149,2406,68,15,1660,4061,census-county-2024
+53063,Spokane,2024,3626,1621,126,87,1792,3626,census-county-2024
+53065,Stevens,2024,335,261,2,0,72,335,census-county-2024
+53067,Thurston,2024,1222,672,32,10,508,1155,census-county-2024
+53069,Wahkiakum,2024,23,18,2,3,0,23,census-county-2024
+53071,Walla Walla,2024,205,143,12,0,50,198,census-county-2024
+53073,Whatcom,2024,1190,773,56,34,327,1070,census-county-2024
+53075,Whitman,2024,44,40,4,0,0,41,census-county-2024
+53077,Yakima,2024,515,418,40,34,23,507,census-county-2024
+53001,Adams,2025,33,31,2,0,0,33,census-county-2025
+53003,Asotin,2025,37,33,4,0,0,37,census-county-2025
+53005,Benton,2025,1663,1012,44,11,596,1650,census-county-2025
+53007,Chelan,2025,783,305,14,11,453,783,census-county-2025
+53009,Clallam,2025,293,255,20,18,0,293,census-county-2025
+53011,Clark,2025,3250,2190,30,16,1014,2085,census-county-2025
+53013,Columbia,2025,5,5,0,0,0,5,census-county-2025
+53015,Cowlitz,2025,308,298,10,0,0,308,census-county-2025
+53017,Douglas,2025,303,225,10,0,68,295,census-county-2025
+53019,Ferry,2025,19,17,2,0,0,19,census-county-2025
+53021,Franklin,2025,768,369,4,14,381,99,census-county-2025
+53023,Garfield,2025,0,0,0,0,0,0,census-county-2025
+53025,Grant,2025,431,374,44,8,5,216,census-county-2025
+53027,Grays Harbor,2025,224,201,6,17,0,223,census-county-2025
+53029,Island,2025,209,181,2,20,6,209,census-county-2025
+53031,Jefferson,2025,218,199,16,3,0,218,census-county-2025
+53033,King,2025,8505,2510,714,179,5102,7890,census-county-2025
+53035,Kitsap,2025,1780,631,8,13,1128,1780,census-county-2025
+53037,Kittitas,2025,288,240,0,0,48,278,census-county-2025
+53039,Klickitat,2025,102,96,6,0,0,102,census-county-2025
+53041,Lewis,2025,431,373,6,52,0,431,census-county-2025
+53043,Lincoln,2025,67,59,0,0,8,67,census-county-2025
+53045,Mason,2025,204,200,4,0,0,204,census-county-2025
+53047,Okanogan,2025,229,205,24,0,0,115,census-county-2025
+53049,Pacific,2025,64,64,0,0,0,64,census-county-2025
+53051,Pend Oreille,2025,58,58,0,0,0,58,census-county-2025
+53053,Pierce,2025,3782,1717,118,182,1765,3658,census-county-2025
+53055,San Juan,2025,81,81,0,0,0,81,census-county-2025
+53057,Skagit,2025,373,168,12,7,186,219,census-county-2025
+53059,Skamania,2025,55,55,0,0,0,55,census-county-2025
+53061,Snohomish,2025,3372,1909,54,77,1332,3289,census-county-2025
+53063,Spokane,2025,2976,1375,80,96,1425,1915,census-county-2025
+53065,Stevens,2025,196,196,0,0,0,196,census-county-2025
+53067,Thurston,2025,1669,743,12,6,908,1419,census-county-2025
+53069,Wahkiakum,2025,21,13,8,0,0,21,census-county-2025
+53071,Walla Walla,2025,163,161,2,0,0,155,census-county-2025
+53073,Whatcom,2025,1214,607,64,47,496,1122,census-county-2025
+53075,Whitman,2025,26,22,4,0,0,26,census-county-2025
+53077,Yakima,2025,713,602,18,13,80,713,census-county-2025
