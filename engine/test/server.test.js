@@ -170,7 +170,8 @@ test('hosted report API and the API hostname MCP alias require a beta session', 
   assert.equal((await post(base, '/api/v1/reports', report, confirmed)).status, 401);
   const fresh = await post(base, '/api/v1/engine/report', { ...estimateBody, snapshot: 'caller-supplied' }, confirmed);
   assert.equal(fresh.status, 200);
-  assert.deepEqual(await fresh.json(), { assessment: estimateBody });
+  const { county, parcel, project } = estimateBody;
+  assert.deepEqual(await fresh.json(), { assessment: { county, parcel, project } });
 });
 
 test('public MCP writes supported and county-only unsupported events without a token', async t => {
