@@ -99,6 +99,12 @@ function regionOutputs() {
     for (const p of Object.values(region.profiles)) {
       if (!full.agencies[p.agency]) throw new Error('Missing profile agency '+p.id);
       for (const id of p.citations) if (!full.citations[id]) throw new Error('Missing citation '+id);
+      for (const check of p.checks || []) {
+        if (!check.id || !check.title || !check.why || !['required','likely','possible','unknown'].includes(check.level) || !['documented','workflow','confirm'].includes(check.basis)) throw new Error('Invalid local check '+p.id);
+        if (!['structure','home','new_home','adu','addition','development','critical','flood','shoreline'].includes(check.trigger)) throw new Error('Invalid local check trigger '+check.id);
+        if (!check.citations?.length || check.citations.some(id=>!full.citations[id])) throw new Error('Missing local check citation '+check.id);
+        for (const cost of check.costs || []) if (!full.fees[cost.fee]) throw new Error('Missing local check fee '+check.id);
+      }
       for (const row of p.fees) {
         if (!full.fees[row.fee]) throw new Error('Missing fee '+row.fee);
         if (!['structure','home','new_home','sewer_home','adu','addition','other_structure','new_structure','development','critical','wetland','geohazard','flood','shoreline'].includes(row.trigger.replace(/^conditional_/,''))) throw new Error('Unknown fee trigger '+row.trigger);

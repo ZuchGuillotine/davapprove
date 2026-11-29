@@ -13,7 +13,10 @@ const fixtures = [
  ['wa-pierce','0221083155','Gig Harbor'], ['wa-pierce','4001880100','Lakewood'],
  ['wa-pierce','9009660010','University Place'], ['wa-pierce','5640001601','Bonney Lake'],
  ['wa-pierce','0420072130','Fife'], ['wa-pierce','7985000770','Sumner'],
- ['wa-pierce','0418166026',null]
+ ['wa-pierce','0418166026',null],
+ ['wa-snohomish','00644968301801','Everett'], ['wa-snohomish','00576200600100','Marysville'],
+ ['wa-snohomish','00501900200101','Lynnwood'], ['wa-snohomish','27060100301900','Monroe'],
+ ['wa-snohomish','31051100103500','Arlington']
 ];
 (async()=>{
  for (const [id,key,expected] of fixtures.filter(f=>!process.argv[2]||f[0]===process.argv[2])) {
@@ -21,7 +24,7 @@ const fixtures = [
   const parcel = await pack.parcelById(key); assert(parcel,key);
   const response = await Arc.query(config.city.url,{geometry:{points:parcel.interior_points},geometryType:'esriGeometryMultipoint',outFields:config.city.fields.join(','),returnGeometry:false},{timeoutMs:8000});
   assert(!response.exceeded,'truncated boundary lookup');
-  const names = response.features.map(f=>f.attributes).filter(a=>!config.city.uninc_field||Number(a[config.city.uninc_field])!==1).map(a=>a.NAME);
+  const names = response.features.map(f=>f.attributes).filter(a=>!config.city.uninc_field||Number(a[config.city.uninc_field])!==1).map(a=>a[config.city.name_field||'NAME']);
   if(expected)assert.deepEqual(names.map(n=>n.toLowerCase()),[expected.toLowerCase()]);else assert.equal(names.length,0);
   console.log('PASS',id,key,expected||'unincorporated',Date.now()-start+'ms');
  }

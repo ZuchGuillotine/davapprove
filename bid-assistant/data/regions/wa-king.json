@@ -345,6 +345,75 @@
       "reviewed_on": "2026-11-15",
       "review_due": "2027-01-01",
       "reference_url": "https://ecode360.com/49766332"
+    },
+    "Bothell": {
+      "id": "wa-snohomish-bothell-profile",
+      "name": "Bothell",
+      "agency": "wa-snohomish-bothell",
+      "citations": [
+        "wa-snohomish-bothell-source",
+        "wa-snohomish-bothell-shoreline"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-bothell-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-bothell-planning-home",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-snohomish-bothell-planning-addition",
+          "trigger": "addition"
+        },
+        {
+          "fee": "wa-snohomish-bothell-site-home",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-snohomish-bothell-site-addition",
+          "trigger": "addition"
+        },
+        {
+          "fee": "wa-snohomish-bothell-energy-home",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-snohomish-bothell-energy-addition",
+          "trigger": "addition"
+        },
+        {
+          "fee": "wa-snohomish-bothell-fire",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-bothell-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-snohomish-bothell-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "bothell-shoreline",
+          "title": "Bothell shoreline and critical-area amendments",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-bothell-shoreline"
+          ],
+          "why": "Ecology approved the city\u2019s shoreline amendment in May 2026 to align critical-area, floodplain and wetland provisions. Check the current city rules and parcel zone; the same Bothell city schedule applies on either side of the King/Snohomish county boundary.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF"
     }
   },
   "electrical_cities": [

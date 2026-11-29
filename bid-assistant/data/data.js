@@ -36,11 +36,16 @@
     "id": "wa-pierce",
     "name": "Pierce County, WA",
     "available": true
+   },
+   {
+    "id": "wa-snohomish",
+    "name": "Snohomish County, WA",
+    "available": true
    }
   ],
   "agency_routing_checked": "2026-11-14",
   "municipal_fees_checked": "2026-11-14",
-  "shared_revision": "03e0c58eb7814652"
+  "shared_revision": "520a78e2f58c71e1"
  },
  "citations": {
   "kcc-19.100.110": {

@@ -1,5 +1,9 @@
 # Bid Assistant
 
+## Snohomish coverage — November 28, 2026
+
+The new Snohomish pack routes all incorporated municipalities separately from unincorporated county parcels. County and selected city fee calculations, local zoning/ordinance follow-ups, tribal and dike/drainage checks preserve the lightweight bid flow and provisional map. Bothell shares its city records across King and Snohomish. Unverified fees remain explicit quote gaps. See [sources, limitations and verification](SNOHOMISH_SOURCES.md). Prepared in an isolated checkout; live deployment is not implied.
+
 
 ## November 23, 2026: hosted private beta
 

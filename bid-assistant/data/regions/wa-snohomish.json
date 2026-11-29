@@ -1,0 +1,1013 @@
+{
+  "id": "wa-snohomish",
+  "county": "Snohomish",
+  "center": [
+    47.95,
+    -122.1
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-11-28",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-snohomish-profile",
+      "name": "County",
+      "agency": "wa-snohomish",
+      "citations": [
+        "wa-snohomish-county-source",
+        "wa-snohomish-county-fee-code",
+        "wa-snohomish-agriculture",
+        "wa-snohomish-forest"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-county-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-snohomish-county-building-adu",
+          "trigger": "adu"
+        },
+        {
+          "fee": "wa-snohomish-county-building-addition",
+          "trigger": "addition"
+        },
+        {
+          "fee": "wa-snohomish-county-building-other_structure",
+          "trigger": "other_structure"
+        },
+        {
+          "fee": "wa-snohomish-county-base",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-county-site",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-snohomish-county-site-addition",
+          "trigger": "addition"
+        },
+        {
+          "fee": "wa-snohomish-county-driveway",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-snohomish-county-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-snohomish-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "agriculture",
+          "title": "Designated farmland adjacency can change the house location",
+          "trigger": "home",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-agriculture"
+          ],
+          "why": "New dwellings within designated farmland have a 50-foot setback; parcels adjoining designated farmland have a 100-foot setback, subject to the section\u2019s site-constraint and recorded-alternative provisions. Confirm designation and shared boundaries; agricultural notification polygons are not construction buffers.",
+          "costs": []
+        },
+        {
+          "id": "forest",
+          "title": "Forest-resource land siting restrictions",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-forest"
+          ],
+          "why": "County forest-resource rules can restrict new structures within Local Forest lands or adjacent to Commercial Forest lands. Verify land designation, boundary and applicable exception before placing the house. Notification proximity does not establish the building setback.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.snohomishcountywa.gov/DocumentCenter/View/48736/18---Fees-Residential-Building-Permits-PDF"
+    },
+    "Everett": {
+      "id": "wa-snohomish-everett-profile",
+      "name": "Everett",
+      "agency": "wa-snohomish-everett",
+      "citations": [
+        "wa-snohomish-everett-source",
+        "wa-snohomish-everett-zoning"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-everett-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-everett-planning",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-everett-flood",
+          "trigger": "conditional_flood"
+        },
+        {
+          "fee": "wa-snohomish-everett-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "everett-zoning",
+          "title": "Everett adopted zoning and neighborhood standards",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-everett-zoning"
+          ],
+          "why": "Use current Title 19 and the city zoning map, including constrained residential and neighborhood design standards. The adopted update changed zones; an older zoning map or county zone label does not establish current density, setbacks, height or allowed use.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.everettwa.gov/DocumentCenter/View/187/Residential-building-permit-fees-PDF?bidId="
+    },
+    "Marysville": {
+      "id": "wa-snohomish-marysville-profile",
+      "name": "Marysville",
+      "agency": "wa-snohomish-marysville",
+      "citations": [
+        "wa-snohomish-marysville-source",
+        "wa-snohomish-marysville-zoning"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-marysville-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-marysville-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "marysville-zoning",
+          "title": "Marysville middle-housing exceptions and emergency access",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-marysville-zoning"
+          ],
+          "why": "Check current residential zone, critical-area/buffer exclusions, urban separators and emergency-access limitations before assuming middle-housing capacity. Some NR4.5 eligibility depends on adequate secondary emergency access. Existing plat conditions and the selected approval route need confirmation.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/49264475"
+    },
+    "Lynnwood": {
+      "id": "wa-snohomish-lynnwood-profile",
+      "name": "Lynnwood",
+      "agency": "wa-snohomish-lynnwood",
+      "citations": [
+        "wa-snohomish-lynnwood-source",
+        "wa-snohomish-lynnwood-tech",
+        "wa-snohomish-lynnwood-zoning"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-lynnwood-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-lynnwood-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "lynnwood-zoning",
+          "title": "Lynnwood Unified Development Code and director clarifications",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-lynnwood-zoning"
+          ],
+          "why": "Use adopted Title 8 and published administrator clarifications for neighborhood units, ADUs and design standards. Check the city\u2019s current critical-area rules and tree/landscape requirements; prior zoning titles and county zoning are not substitutes.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://lynnwood.municipal.codes/LMC/3.104.160"
+    },
+    "Edmonds": {
+      "id": "wa-snohomish-edmonds-profile",
+      "name": "Edmonds",
+      "agency": "wa-snohomish-edmonds",
+      "citations": [
+        "wa-snohomish-edmonds-source",
+        "wa-snohomish-edmonds-geology"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-edmonds-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-edmonds-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "edmonds-geology",
+          "title": "Edmonds landslide-hazard, tree and design screening",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-edmonds-geology"
+          ],
+          "why": "Confirm whether the parcel is in the designated North Edmonds Earth Subsidence and Landslide Hazard Area; special geotechnical peer review and deposits may apply. Also confirm current tree-retention/removal and design review requirements. City-linked guide adoption and actual site applicability remain unresolved.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_16494932/File/Services/Permits%20Development/General%20Permit%20Assistance/Development%20Fees/2026%20Clean%20Copy%20v2%20for%20council%20PLANNING%20AND%20DEVELOPMENT%20FEE%20GUIDE%2010.15.25%20TC.pdf"
+    },
+    "Lake Stevens": {
+      "id": "wa-snohomish-lake-stevens-profile",
+      "name": "Lake Stevens",
+      "agency": "wa-snohomish-lake-stevens",
+      "citations": [
+        "wa-snohomish-lake-stevens-source",
+        "wa-snohomish-lake-stevens-critical"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-lake-stevens-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-lake-stevens-site",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-snohomish-lake-stevens-shoreline",
+          "trigger": "conditional_shoreline"
+        },
+        {
+          "fee": "wa-snohomish-lake-stevens-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "lake-stevens-critical",
+          "title": "Lake Stevens critical-area and shoreline siting",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-lake-stevens-critical"
+          ],
+          "why": "Verify critical-area buffers and additional building setbacks; shoreline critical areas use the applicable shoreline program provisions. County inventory geometry does not determine the city setback or buildable envelope.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.lakestevenswa.gov/DocumentCenter/View/15979/2026-02-Fee-Resolution-Updated-3-10-26"
+    },
+    "Mukilteo": {
+      "id": "wa-snohomish-mukilteo-profile",
+      "name": "Mukilteo",
+      "agency": "wa-snohomish-mukilteo",
+      "citations": [
+        "wa-snohomish-mukilteo-source",
+        "wa-snohomish-mukilteo-critical"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-mukilteo-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-mukilteo-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "mukilteo-critical",
+          "title": "Mukilteo critical-area update and valuation adjustment",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-mukilteo-critical"
+          ],
+          "why": "Check the adopted critical-area update, bluff/slope investigation and shoreline rules against current city code. The fee schedule separately adjusts Good Construction valuation; the entered bid valuation may differ from city-assessed valuation.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mukilteowa.gov/DocumentCenter/View/1396/2026-Master-Fee-Schedule-PDF"
+    },
+    "Mill Creek": {
+      "id": "wa-snohomish-mill-creek-profile",
+      "name": "Mill Creek",
+      "agency": "wa-snohomish-mill-creek",
+      "citations": [
+        "wa-snohomish-mill-creek-source",
+        "wa-snohomish-mill-creek-design-check"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-mill-creek-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-mill-creek-design",
+          "trigger": "conditional_structure"
+        },
+        {
+          "fee": "wa-snohomish-mill-creek-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "mill-creek-design-check",
+          "title": "Mill Creek design review and actual-cost deposits",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-mill-creek-design-check"
+          ],
+          "why": "Determine whether Design Review Board or critical-area alteration review applies. Published deposits are initial payments against hourly/consultant work, not a maximum total. Engineering review and inspection use a separate construction-cost basis.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://millcreekwa.gov/sites/default/files/2026-03/city-wide-master-fee-schedule-2026.pdf"
+    },
+    "Mountlake Terrace": {
+      "id": "wa-snohomish-mountlake-terrace-profile",
+      "name": "Mountlake Terrace",
+      "agency": "wa-snohomish-mountlake-terrace",
+      "citations": [
+        "wa-snohomish-mountlake-terrace-source",
+        "wa-snohomish-mountlake-terrace-zoning"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-mountlake-terrace-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-mountlake-terrace-electrical",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-snohomish-mountlake-terrace-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "mountlake-terrace-zoning",
+          "title": "Mountlake Terrace updated regulatory zoning map",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-mountlake-terrace-zoning"
+          ],
+          "why": "The city adopted an updated zoning map in 2026. Verify the regulatory zone, middle-housing standards and any manufactured-home-park or mixed-use limitations; a comprehensive-plan designation is not itself permission to build.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofmlt.com/DocumentCenter/View/24360/Building-Electrical-and-Fire-Permit-Fees",
+      "electrical_priced_for_home": true
+    },
+    "Arlington": {
+      "id": "wa-snohomish-arlington-profile",
+      "name": "Arlington",
+      "agency": "wa-snohomish-arlington",
+      "citations": [
+        "wa-snohomish-arlington-source",
+        "wa-snohomish-arlington-sprinklers"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-arlington-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-arlington-processing",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-arlington-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-snohomish-arlington-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "arlington-sprinklers",
+          "title": "Arlington residential fire-sprinkler requirement",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "documented",
+          "citations": [
+            "wa-snohomish-arlington-sprinklers"
+          ],
+          "why": "The adopted checklist requires sprinklers in new one- and two-family dwellings, with stated exceptions including manufactured/mobile homes. Additions and ADUs have separate triggers and separation exceptions. Confirm access, fire flow, dwelling type and the applicable exception before scoping design and water service.",
+          "costs": [
+            {
+              "fee": "wa-snohomish-arlington-sprinkler",
+              "unpriced": true
+            }
+          ]
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.arlingtonwa.gov/DocumentCenter/View/15252/Resolution-No-2026-007-Fee-Resolution"
+    },
+    "Monroe": {
+      "id": "wa-snohomish-monroe-profile",
+      "name": "Monroe",
+      "agency": "wa-snohomish-monroe",
+      "citations": [
+        "wa-snohomish-monroe-source",
+        "wa-snohomish-monroe-waiver"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-monroe-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-monroe-site",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-snohomish-monroe-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "monroe-waiver",
+          "title": "Monroe downtown permit waiver has expired",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-monroe-waiver"
+          ],
+          "why": "The published downtown permit-fee waiver ended August 2, 2026. Do not carry that discount into a new bid. Downtown design/site-plan review and separate fire-district requirements still need project-specific confirmation.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://monroewa.gov/DocumentCenter/View/18428/Schedule-A-General-Development-Fees---Effective-07-01-2026-PDF"
+    },
+    "Snohomish": {
+      "id": "wa-snohomish-snohomish-profile",
+      "name": "Snohomish",
+      "agency": "wa-snohomish-snohomish",
+      "citations": [
+        "wa-snohomish-snohomish-source",
+        "wa-snohomish-snohomish-historic"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-snohomish-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-snohomish-traffic",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-snohomish-snohomish-park",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-snohomish-snohomish-school",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-snohomish-snohomish-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "snohomish-historic",
+          "title": "Snohomish city design review and Historic District",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-snohomish-historic"
+          ],
+          "why": "New construction and exterior/site alterations may require design review. Historic District and public-agency projects are reviewed by the Design Review Board with a recommendation to the Planning Director. Check the district boundary and applicable residential design standards before fixing design fees or massing.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.snohomishwa.gov/DocumentCenter/View/4182"
+    },
+    "Stanwood": {
+      "id": "wa-snohomish-stanwood-profile",
+      "name": "Stanwood",
+      "agency": "wa-snohomish-stanwood",
+      "citations": [
+        "wa-snohomish-stanwood-source",
+        "wa-snohomish-stanwood-design"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-stanwood-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-stanwood-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "stanwood-design",
+          "title": "Stanwood architectural and floodplain constraints",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-stanwood-design"
+          ],
+          "why": "City checklists include zone-specific architectural standards. Verify current zoning, design review, floodplain elevation and mapped dike/drainage district involvement; the county zone and a clear wetland map do not establish a buildable site.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.stanwoodwa.org/DocumentCenter/View/1713/-Community-Development-Fee-Schedule-PDF?bidId="
+    },
+    "Bothell": {
+      "id": "wa-snohomish-bothell-profile",
+      "name": "Bothell",
+      "agency": "wa-snohomish-bothell",
+      "citations": [
+        "wa-snohomish-bothell-source",
+        "wa-snohomish-bothell-shoreline"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-bothell-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-bothell-planning-home",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-snohomish-bothell-planning-addition",
+          "trigger": "addition"
+        },
+        {
+          "fee": "wa-snohomish-bothell-site-home",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-snohomish-bothell-site-addition",
+          "trigger": "addition"
+        },
+        {
+          "fee": "wa-snohomish-bothell-energy-home",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-snohomish-bothell-energy-addition",
+          "trigger": "addition"
+        },
+        {
+          "fee": "wa-snohomish-bothell-fire",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-bothell-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-snohomish-bothell-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "bothell-shoreline",
+          "title": "Bothell shoreline and critical-area amendments",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-bothell-shoreline"
+          ],
+          "why": "Ecology approved the city\u2019s shoreline amendment in May 2026 to align critical-area, floodplain and wetland provisions. Check the current city rules and parcel zone; the same Bothell city schedule applies on either side of the King/Snohomish county boundary.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF"
+    },
+    "Brier": {
+      "id": "wa-snohomish-brier-profile",
+      "name": "Brier",
+      "agency": "wa-snohomish-brier",
+      "citations": [
+        "wa-snohomish-city-directory",
+        "wa-snohomish-gis"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-brier-quote",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+    },
+    "Darrington": {
+      "id": "wa-snohomish-darrington-profile",
+      "name": "Darrington",
+      "agency": "wa-snohomish-darrington",
+      "citations": [
+        "wa-snohomish-city-directory",
+        "wa-snohomish-gis"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-darrington-quote",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+    },
+    "Gold Bar": {
+      "id": "wa-snohomish-gold-bar-profile",
+      "name": "Gold Bar",
+      "agency": "wa-snohomish-gold-bar",
+      "citations": [
+        "wa-snohomish-city-directory",
+        "wa-snohomish-gis"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-gold-bar-quote",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+    },
+    "Granite Falls": {
+      "id": "wa-snohomish-granite-falls-profile",
+      "name": "Granite Falls",
+      "agency": "wa-snohomish-granite-falls",
+      "citations": [
+        "wa-snohomish-city-directory",
+        "wa-snohomish-gis"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-granite-falls-quote",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+    },
+    "Index": {
+      "id": "wa-snohomish-index-profile",
+      "name": "Index",
+      "agency": "wa-snohomish-index",
+      "citations": [
+        "wa-snohomish-city-directory",
+        "wa-snohomish-gis"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-index-quote",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+    },
+    "Sultan": {
+      "id": "wa-snohomish-sultan-profile",
+      "name": "Sultan",
+      "agency": "wa-snohomish-sultan",
+      "citations": [
+        "wa-snohomish-city-directory",
+        "wa-snohomish-gis"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-sultan-quote",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+    },
+    "Woodway": {
+      "id": "wa-snohomish-woodway-profile",
+      "name": "Woodway",
+      "agency": "wa-snohomish-woodway",
+      "citations": [
+        "wa-snohomish-city-directory",
+        "wa-snohomish-gis"
+      ],
+      "fees": [
+        {
+          "fee": "wa-snohomish-woodway-quote",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
+      "reviewed_on": "2026-11-28",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+    }
+  },
+  "electrical_cities": [
+    "Everett",
+    "Lynnwood",
+    "Marysville",
+    "Mountlake Terrace"
+  ],
+  "health_agency": "wa-snohomish-health",
+  "fallback_fee": "wa-snohomish-unpriced-local",
+  "coverage_note": "Early bid screening only. Inventory footprints are displayed, but municipal zoning, wetland ratings, geological setbacks, shoreline and agricultural/forest-resource buffers are not confirmed. Gray map cells are unresolved, not a surveyed buildable envelope. No permit document ingestion or permit reuse decisions are performed.",
+  "critical_area_note": "County critical-area review requires applicable code and site-specific delineation/studies; city parcels use city rules. Agricultural and forest-resource designations may independently restrict siting.",
+  "search_distance_note": "Query distances are screening extents, not regulatory buffer widths.",
+  "parcel": {
+    "url": "https://gis.snoco.org/host/rest/services/Hosted/CADASTRAL__parcels/FeatureServer/0",
+    "key": "parcel_id",
+    "address": [
+      "situsline1"
+    ],
+    "fields": [
+      "parcel_id",
+      "situsline1"
+    ]
+  },
+  "city": {
+    "url": "https://gis.snoco.org/host/rest/services/Hosted/DISTRICTS__cities/FeatureServer/0",
+    "fields": [
+      "name"
+    ],
+    "name_field": "name"
+  },
+  "zoning": {
+    "code_field": "zone_cd",
+    "name_field": "label",
+    "county_only": true
+  },
+  "layers": [
+    {
+      "id": "zoning",
+      "label": "Zoning inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/PLANNING__zoning/FeatureServer/0",
+      "fields": [
+        "zone_cd",
+        "label"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer."
+    },
+    {
+      "id": "wetland",
+      "label": "Wetland inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/ENVIRONMENTAL__wetlands/FeatureServer/0",
+      "fields": [
+        "type",
+        "cowardin_c"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer.",
+      "search_ft": 400
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/HYDROGRAPHY__streams/FeatureServer/0",
+      "fields": [
+        "name",
+        "llid"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Geohazard inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/TOPOGRAPHY__LANDSLIDE__county_lha_model/FeatureServer/0",
+      "fields": [
+        "dissolve"
+      ],
+      "kind": "attributes",
+      "group": "critical",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer."
+    },
+    {
+      "id": "smp",
+      "label": "Smp inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/ENVIRONMENTAL__SMP_shorelinedesignation/FeatureServer/0",
+      "fields": [
+        "label"
+      ],
+      "kind": "features",
+      "group": "jurisdiction",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer."
+    },
+    {
+      "id": "agriculture_notice",
+      "label": "Agriculture Notice inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/PLANNING__flu_agriculture_notice/FeatureServer/0",
+      "fields": [
+        "label",
+        "farmlands",
+        "flu_desig"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer."
+    },
+    {
+      "id": "uga",
+      "label": "Uga inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/PLANNING__flu_urbangrowth/FeatureServer/0",
+      "fields": [
+        "uga_name"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer."
+    },
+    {
+      "id": "dike",
+      "label": "Dike inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/DISTRICTS__dike_districts/FeatureServer/0",
+      "fields": [
+        "number",
+        "name"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer."
+    },
+    {
+      "id": "drainage",
+      "label": "Drainage inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/DISTRICTS__drainage_districts/FeatureServer/0",
+      "fields": [
+        "number",
+        "name"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer."
+    },
+    {
+      "id": "reservation",
+      "label": "Reservation inventory",
+      "url": "https://gis.snoco.org/host/rest/services/Hosted/TRIBAL__tulalip_reservation/FeatureServer/0",
+      "fields": [
+        "name"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Snohomish County GIS",
+      "caveat": "Inventory only; city rules and site conditions require confirmation. Query extent is not a legal buffer."
+    }
+  ],
+  "routing": {
+    "checked": "2026-11-28",
+    "jurisdiction": "Snohomish independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "tulalip",
+        "citation": "wa-snohomish-tulalip-source",
+        "reason": "Starting contact only; confirm project-specific authority and affected treaty resources."
+      },
+      {
+        "agency": "stillaguamish",
+        "citation": "wa-snohomish-stillaguamish-source",
+        "reason": "Starting contact only; confirm project-specific authority and affected treaty resources."
+      },
+      {
+        "agency": "sauk-suiattle",
+        "citation": "wa-snohomish-sauk-source",
+        "reason": "Starting contact for project-specific jurisdiction, treaty resources and cultural-resource review."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "tulalip",
+        "pattern": "tulalip"
+      },
+      {
+        "agency": "stillaguamish",
+        "pattern": "stillaguamish"
+      },
+      {
+        "agency": "sauk-suiattle",
+        "pattern": "sauk|suiattle"
+      }
+    ],
+    "tribal_contact_limit": "Tulalip, Stillaguamish and Sauk-Suiattle are starting contacts, not an exhaustive affected-Tribe list or a claim that each must approve every project. The lead agency and Tribes must establish affected governments and off-reservation treaty interests."
+  },
+  "examples": [
+    {
+      "parcel_key": "00644968301801",
+      "label": "Everett civic site",
+      "type": "new_sfr"
+    }
+  ]
+}

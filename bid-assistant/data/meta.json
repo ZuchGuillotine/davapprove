@@ -30,6 +30,11 @@
       "id": "wa-pierce",
       "name": "Pierce County, WA",
       "available": true
+    },
+    {
+      "id": "wa-snohomish",
+      "name": "Snohomish County, WA",
+      "available": true
     }
   ],
   "agency_routing_checked": "2026-11-14",

@@ -52,7 +52,7 @@
    // Reuse the established neutral fact shape for shared state/federal layers. Replace all
    // county-specific interpretations before rules can see them.
    var f=Base.deriveFacts(s),c=s.layers.city,attrs=(c&&c.features||[]).map(function(x){return x.attrs;}),names=[];
-   attrs.forEach(function(a){if(config.city.uninc_field&&Number(a[config.city.uninc_field])===1)return;var n=String(a.NAME||'').trim();n=Object.keys(config.profiles).find(function(k){return k.toLowerCase()===n.toLowerCase();})||n;if(names.indexOf(n)<0)names.push(n);});
+   attrs.forEach(function(a){if(config.city.uninc_field&&Number(a[config.city.uninc_field])===1)return;var n=String(a[config.city.name_field||'NAME']||'').trim();n=Object.keys(config.profiles).find(function(k){return k.toLowerCase()===n.toLowerCase();})||n;if(names.indexOf(n)<0)names.push(n);});
    var unknown=!c||c.status==='unknown'||c.truncated||names.length>1||names.indexOf('')>=0;
    // King's layer includes unincorporated polygons. No response cannot establish county authority.
    if(config.city.uninc_field&&(!attrs.length||attrs.some(function(a){return a.UNINC==null||(Number(a.UNINC)===1&&a.NAME!==config.county+' County');})))unknown=true;
@@ -60,8 +60,9 @@
    f.jurisdiction.reservation=null;f.jurisdiction.tribal_zoning=false;f.jurisdiction.uga=null;
    f.jurisdiction.military=false;f.jurisdiction.fire_district=null;f.jurisdiction.water_district=null;
    var z=(s.layers.zoning&&s.layers.zoning.features||[]).map(function(x){return x.attrs;});
-   f.parcel.zone_code=z.map(function(a){return a.CURRZONE||a.ZONING_CODE||a.LUD_ZONING||a.ZONING;}).filter(Boolean).join(' / ')||null;
-   f.parcel.zone_name=z.map(function(a){return a.ZONING_LABEL;}).filter(Boolean).join(' / ')||null;
+   f.parcel.zone_code=z.map(function(a){return config.zoning?a[config.zoning.code_field]:a.CURRZONE||a.ZONING_CODE||a.LUD_ZONING||a.ZONING;}).filter(Boolean).join(' / ')||null;
+   f.parcel.zone_name=z.map(function(a){return config.zoning?a[config.zoning.name_field]:a.ZONING_LABEL;}).filter(Boolean).join(' / ')||null;
+   if(config.zoning&&config.zoning.county_only&&(unknown||f.jurisdiction.city)){f.parcel.zone_code=null;f.parcel.zone_name=null;}
    f.parcel.situs=s.parcel.situs||null;f.parcel.vacant=null;f.parcel.dwellings=null;f.parcel.improvements=null;
    var military=s.layers.military;
    f.jurisdiction.military=!!(military&&military.features.some(function(x){return x.on_parcel;}))||z.some(function(a){return /military/i.test(String(a.ZONING_LABEL||''));});
@@ -74,6 +75,23 @@
    var g=s.layers.geohazard;f.geohazard.status=g?g.status:'unknown';f.geohazard.high=!!(g&&g.features.some(function(x){return x.on_parcel;}));f.geohazard.classes=f.geohazard.high?['Potential landslide']:[];
    f.permits={status:'unknown',items:[],error:'Permit history is outside this lightweight regional screening.'};
    f.regional={id:config.id,unconfirmed_buffers:true,districts:['dike','drainage'].reduce(function(out,k){var l=s.layers[k];if(l&&l.features.length)out.push(k);return out;},[])};
+   if(config.id==='wa-snohomish'){
+    var reservation=s.layers.reservation,smp=s.layers.smp,ag=s.layers.agriculture_notice,uga=s.layers.uga;
+    var reservations=(reservation&&reservation.features||[]).map(function(x){return x.attrs.name;}).filter(Boolean);
+    reservations.forEach(function(n){if(f.jurisdiction.tribal_names.indexOf(n)<0)f.jurisdiction.tribal_names.push(n);});
+    if(reservations.length)f.jurisdiction.reservation={name:reservations.join(' / '),tribe:'tulalip'};
+    // A missing reservation probe must not silently select ordinary county or city rates.
+    if(!reservation||reservation.status==='unknown'||reservation.truncated)f.jurisdiction.status='unknown';
+    f.jurisdiction.uga=(uga&&uga.features||[]).map(function(x){return x.attrs.uga_name;}).filter(Boolean).join(' / ')||null;
+    f.regional.agriculture_notice=!!(ag&&ag.features.length);
+    f.regional.agriculture_status=ag&&!ag.truncated?ag.status:'unknown';
+    f.regional.district_status=['dike','drainage'].some(function(k){var l=s.layers[k];return !l||l.status==='unknown'||l.truncated;})?'unknown':'checked';
+    f.regional.districts=['dike','drainage'].reduce(function(out,k){var l=s.layers[k];return out.concat((l&&l.features||[]).map(function(x){return k+': '+(x.attrs.name||x.attrs.number||'mapped district');}));},[]);
+    f.shoreline.designations=(smp&&smp.features||[]).filter(function(x){return x.on_parcel;}).map(function(x){return x.attrs.label;}).filter(Boolean);
+    f.shoreline.in_jurisdiction=f.shoreline.designations.length>0;
+    f.shoreline.upland_designations=f.shoreline.designations.filter(function(x){return !/aquatic/i.test(x);});
+    f.shoreline.status=!f.jurisdiction.city&&smp&&!smp.truncated?smp.status:'unknown';
+   }
    if(config.id==='wa-pierce'){
     var volcanic=s.layers.volcanic,electric=s.layers.electric,smp=s.layers.smp;
     f.regional.volcanic=!!(volcanic&&volcanic.features.some(function(x){return x.on_parcel;}));

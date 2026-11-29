@@ -430,7 +430,10 @@
  },
  {
   "id": "sauk-suiattle",
-  "region": "wa-skagit",
+  "region": [
+   "wa-skagit",
+   "wa-snohomish"
+  ],
   "name": "Sauk-Suiattle Indian Tribe",
   "tier": "tribal",
   "url": "https://wsdot.wa.gov/about/contacts/tribal-contacts",
@@ -438,7 +441,10 @@
  },
  {
   "id": "stillaguamish",
-  "region": "wa-skagit",
+  "region": [
+   "wa-skagit",
+   "wa-snohomish"
+  ],
   "name": "Stillaguamish Tribe",
   "tier": "tribal",
   "url": "https://wsdot.wa.gov/about/contacts/tribal-contacts",
@@ -534,5 +540,162 @@
   "name": "Nisqually Indian Tribe",
   "tier": "tribal",
   "url": "https://www.nisqually-nsn.gov/tribal-services/building/permitting"
+ },
+ {
+  "id": "wa-snohomish",
+  "region": "wa-snohomish",
+  "name": "Snohomish County permitting",
+  "tier": "local",
+  "url": "https://www.snohomishcountywa.gov/DocumentCenter/View/48736/18---Fees-Residential-Building-Permits-PDF"
+ },
+ {
+  "id": "wa-snohomish-everett",
+  "region": "wa-snohomish",
+  "name": "Everett permitting",
+  "tier": "local",
+  "url": "https://www.everettwa.gov/DocumentCenter/View/187/Residential-building-permit-fees-PDF?bidId="
+ },
+ {
+  "id": "wa-snohomish-marysville",
+  "region": "wa-snohomish",
+  "name": "Marysville permitting",
+  "tier": "local",
+  "url": "https://ecode360.com/49264475"
+ },
+ {
+  "id": "wa-snohomish-lynnwood",
+  "region": "wa-snohomish",
+  "name": "Lynnwood permitting",
+  "tier": "local",
+  "url": "https://lynnwood.municipal.codes/LMC/3.104.160"
+ },
+ {
+  "id": "wa-snohomish-edmonds",
+  "region": "wa-snohomish",
+  "name": "Edmonds permitting",
+  "tier": "local",
+  "url": "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_16494932/File/Services/Permits%20Development/General%20Permit%20Assistance/Development%20Fees/2026%20Clean%20Copy%20v2%20for%20council%20PLANNING%20AND%20DEVELOPMENT%20FEE%20GUIDE%2010.15.25%20TC.pdf"
+ },
+ {
+  "id": "wa-snohomish-lake-stevens",
+  "region": "wa-snohomish",
+  "name": "Lake Stevens permitting",
+  "tier": "local",
+  "url": "https://www.lakestevenswa.gov/DocumentCenter/View/15979/2026-02-Fee-Resolution-Updated-3-10-26"
+ },
+ {
+  "id": "wa-snohomish-mukilteo",
+  "region": "wa-snohomish",
+  "name": "Mukilteo permitting",
+  "tier": "local",
+  "url": "https://mukilteowa.gov/DocumentCenter/View/1396/2026-Master-Fee-Schedule-PDF"
+ },
+ {
+  "id": "wa-snohomish-mill-creek",
+  "region": "wa-snohomish",
+  "name": "Mill Creek permitting",
+  "tier": "local",
+  "url": "https://millcreekwa.gov/sites/default/files/2026-03/city-wide-master-fee-schedule-2026.pdf"
+ },
+ {
+  "id": "wa-snohomish-mountlake-terrace",
+  "region": "wa-snohomish",
+  "name": "Mountlake Terrace permitting",
+  "tier": "local",
+  "url": "https://www.cityofmlt.com/DocumentCenter/View/24360/Building-Electrical-and-Fire-Permit-Fees"
+ },
+ {
+  "id": "wa-snohomish-arlington",
+  "region": "wa-snohomish",
+  "name": "Arlington permitting",
+  "tier": "local",
+  "url": "https://www.arlingtonwa.gov/DocumentCenter/View/15252/Resolution-No-2026-007-Fee-Resolution"
+ },
+ {
+  "id": "wa-snohomish-monroe",
+  "region": "wa-snohomish",
+  "name": "Monroe permitting",
+  "tier": "local",
+  "url": "https://monroewa.gov/DocumentCenter/View/18428/Schedule-A-General-Development-Fees---Effective-07-01-2026-PDF"
+ },
+ {
+  "id": "wa-snohomish-snohomish",
+  "region": "wa-snohomish",
+  "name": "Snohomish permitting",
+  "tier": "local",
+  "url": "https://www.snohomishwa.gov/DocumentCenter/View/4182"
+ },
+ {
+  "id": "wa-snohomish-stanwood",
+  "region": "wa-snohomish",
+  "name": "Stanwood permitting",
+  "tier": "local",
+  "url": "https://www.stanwoodwa.org/DocumentCenter/View/1713/-Community-Development-Fee-Schedule-PDF?bidId="
+ },
+ {
+  "id": "wa-snohomish-bothell",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "name": "Bothell permitting",
+  "tier": "local",
+  "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF"
+ },
+ {
+  "id": "wa-snohomish-health",
+  "region": "wa-snohomish",
+  "name": "Snohomish County Health Department",
+  "tier": "local",
+  "url": "https://www.snohd.org/270/Permits-Fees"
+ },
+ {
+  "id": "wa-snohomish-brier",
+  "region": "wa-snohomish",
+  "name": "Brier permitting",
+  "tier": "local",
+  "url": "https://www.snohomishcountywa.gov/381/Cities"
+ },
+ {
+  "id": "wa-snohomish-darrington",
+  "region": "wa-snohomish",
+  "name": "Darrington permitting",
+  "tier": "local",
+  "url": "https://www.snohomishcountywa.gov/381/Cities"
+ },
+ {
+  "id": "wa-snohomish-gold-bar",
+  "region": "wa-snohomish",
+  "name": "Gold Bar permitting",
+  "tier": "local",
+  "url": "https://www.snohomishcountywa.gov/381/Cities"
+ },
+ {
+  "id": "wa-snohomish-granite-falls",
+  "region": "wa-snohomish",
+  "name": "Granite Falls permitting",
+  "tier": "local",
+  "url": "https://www.snohomishcountywa.gov/381/Cities"
+ },
+ {
+  "id": "wa-snohomish-index",
+  "region": "wa-snohomish",
+  "name": "Index permitting",
+  "tier": "local",
+  "url": "https://www.snohomishcountywa.gov/381/Cities"
+ },
+ {
+  "id": "wa-snohomish-sultan",
+  "region": "wa-snohomish",
+  "name": "Sultan permitting",
+  "tier": "local",
+  "url": "https://www.snohomishcountywa.gov/381/Cities"
+ },
+ {
+  "id": "wa-snohomish-woodway",
+  "region": "wa-snohomish",
+  "name": "Woodway permitting",
+  "tier": "local",
+  "url": "https://www.snohomishcountywa.gov/381/Cities"
  }
 ]
