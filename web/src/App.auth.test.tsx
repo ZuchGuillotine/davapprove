@@ -2,6 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
+import { fakeEstimator } from "./estimate/test-fixtures";
 
 const mocks = vi.hoisted(() => ({
   onChange: null as null | ((event: string, session: any) => void),
@@ -58,10 +59,16 @@ async function event(name: string, value: any = session) {
 }
 it("opens the homeowner estimate and sign-in without a session", async () => {
   window.history.replaceState(null, "", "/homeowner");
-  render(<App />);
-  expect(await screen.findByRole("combobox", { name: "Where is the property?" })).toBeInTheDocument();
-  await userEvent.click(screen.getByRole("button", { name: /^Sign in$/ }));
-  expect(screen.getByRole("dialog", { name: "Sign in or create an account" })).toBeInTheDocument();
+  const { counties, projectTypes, scopeItems } = fakeEstimator();
+  const lookup = vi.spyOn(globalThis, "fetch").mockResolvedValue(Response.json({ counties, projectTypes, scopeItems }));
+  try {
+    render(<App />);
+    expect(await screen.findByRole("combobox", { name: "Where is the property?" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /^Sign in$/ }));
+    expect(screen.getByRole("dialog", { name: "Sign in or create an account" })).toBeInTheDocument();
+  } finally {
+    lookup.mockRestore();
+  }
 });
 it("restores a real session, lets existing link users set a password, and clears access on sign-out", async () => {
   const user = userEvent.setup();
