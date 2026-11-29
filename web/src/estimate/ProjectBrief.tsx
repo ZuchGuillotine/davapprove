@@ -93,6 +93,7 @@ export function briefFromProject(estimator: Estimator, project: Brief): BriefSta
   for (const key of FLAG_FIELDS) if (typeof project[key] === "boolean") brief[key] = project[key] as boolean;
   for (const key of ["water", "wastewater"] as const) if ((CHOICES[key] as readonly string[]).includes(String(project[key]))) brief[key] = String(project[key]);
   if (Number(project.construction_value) > 0) brief.construction_value = String(project.construction_value);
+  if (Number.isFinite(Number(project.hvac_value)) && Number(project.hvac_value) > 0) brief.hvac_value = String(project.hvac_value);
   if (Array.isArray(project.scope_items)) brief.scope_items = project.scope_items.filter(id => typeof id === "string" && Object.hasOwn(estimator.scopeItems, id));
   const d = estimator.projectTypes[project.type];
   if (brief.hard_surface_sqft !== d.hard_surface_sqft || brief.disturbance_sqft !== d.disturbance_sqft || brief.grading_cy !== d.grading_cy) brief.site = "custom";

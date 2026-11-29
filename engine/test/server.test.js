@@ -117,7 +117,7 @@ test('MCP: tools, caveats as data, address resolution and a link into the web re
   assert(!('findings' in out) && !('citations' in out), 'MCP never returns the full report');
   assert.equal(s.lines.find((l) => l.event === 'estimate_run').source, 'mcp');
 
-  const unsupported = await client.callTool({ name: 'estimate_permit_costs', arguments: { county: 'wa-pierce', parcel_key: '1', project: { type: 'adu' } } });
+  const unsupported = await client.callTool({ name: 'estimate_permit_costs', arguments: { county: 'wa-unsupported', parcel_key: '1', project: { type: 'adu' } } });
   assert.equal(unsupported.isError, true);
   assert.equal(unsupported.structuredContent.code, 'unsupported_county');
 
