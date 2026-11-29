@@ -128,11 +128,11 @@ it.each([
   const user = userEvent.setup();
   const estimator = fakeEstimator();
   estimator.counties.push({ id: "wa-pierce", name: "Pierce County, WA" }, { id: "wa-snohomish", name: "Snohomish County, WA" });
-  const hit = { county, countyName, label: "1 SYNTHETIC AVE", parcel_key: "123456" };
+  const hit = { county, countyName, label: "1 SYNTHETIC AVE", sublabel: "SYNTHETIC CITY", parcel_key: "123456" };
   estimator.search.mockResolvedValue({ hits: [hit], failed: [], truncated: false });
   const onFullReport = vi.fn();
   render(<EstimateFlow audience="pro" loader={async () => estimator} onFullReport={onFullReport} onPricing={vi.fn()} />);
-  expect(await screen.findByText(/Pierce and Snohomish counties/)).toBeInTheDocument();
+  expect(await screen.findByText(/Pierce,? and Snohomish counties/)).toBeInTheDocument();
   await user.type(screen.getByRole("combobox"), "1 Sythetic Ave");
   await user.click(await screen.findByRole("option", { name: new RegExp(countyName) }));
   await user.click(screen.getByRole("button", { name: /Get estimate/ }));
