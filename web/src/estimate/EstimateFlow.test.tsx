@@ -120,3 +120,24 @@ it("searches an address entered while the public estimate form is loading", asyn
   expect(await screen.findByRole("option", { name: /1 SYNTHETIC RD/ })).toBeInTheDocument();
   expect(estimator.search).toHaveBeenCalledTimes(1);
 });
+
+it.each([
+  ["wa-pierce", "Pierce County, WA"],
+  ["wa-snohomish", "Snohomish County, WA"],
+])("shows live coverage and opens a selected %s estimate", async (county, countyName) => {
+  const user = userEvent.setup();
+  const estimator = fakeEstimator();
+  estimator.counties.push({ id: "wa-pierce", name: "Pierce County, WA" }, { id: "wa-snohomish", name: "Snohomish County, WA" });
+  const hit = { county, countyName, label: "1 SYNTHETIC AVE", parcel_key: "123456" };
+  estimator.search.mockResolvedValue({ hits: [hit], failed: [], truncated: false });
+  const onFullReport = vi.fn();
+  render(<EstimateFlow audience="pro" loader={async () => estimator} onFullReport={onFullReport} onPricing={vi.fn()} />);
+  expect(await screen.findByText(/Pierce and Snohomish counties/)).toBeInTheDocument();
+  await user.type(screen.getByRole("combobox"), "1 Sythetic Ave");
+  await user.click(await screen.findByRole("option", { name: new RegExp(countyName) }));
+  await user.click(screen.getByRole("button", { name: /Get estimate/ }));
+  await screen.findByText("$12,345 – $23,457");
+  expect(estimator.estimate.mock.calls[0][0]).toMatchObject({ county });
+  await user.click(screen.getByRole("button", { name: /Open the full report/ }));
+  expect(onFullReport).toHaveBeenCalledWith(expect.objectContaining({ county }));
+});

@@ -13,7 +13,9 @@ The hosted workspace screens parcel maps and permit summaries, ties agency requi
 ## Start here
 
 - **[Product strategy and beta plan](docs/PRODUCT_STRATEGY.md)**: beachhead, deferred features, MCP and public-view plans, beta metrics and national expansion approach.
-- **[Bid Assistant](docs/BID_ASSISTANT.md)**: put in a Kitsap, King, Skagit or Pierce parcel and a project type, get the agencies involved, a sourced permitting cost range and a provisional constraint map. See [Pierce and Kirkland source review](docs/PIERCE_KIRKLAND_SOURCES.md) for the latest coverage. Run `node bid-assistant/server.js` and open http://localhost:8080.
+- **[Bid Assistant](docs/BID_ASSISTANT.md)**: put in a Kitsap, King, Skagit, Pierce or Snohomish parcel and a project type, get the agencies involved, a sourced permitting cost range and a provisional constraint map. See [Pierce and Kirkland source review](docs/PIERCE_KIRKLAND_SOURCES.md) for the preceding expansion. Run `node bid-assistant/server.js` and open http://localhost:8080.
+
+- [Snohomish bid coverage: municipal sources, limits and verification](docs/SNOHOMISH_SOURCES.md)
 
 - [Automation-first permitting pre-check direction](docs/AUTOMATED_PRECHECK_PIPELINE.md)
 - [Test-parcel pipeline results and AI costs](docs/CASCADE_RUN_RESULTS.md)
@@ -49,6 +51,7 @@ node tests/bid_assistant_geo.test.cjs
 node tests/bid_assistant_engine.test.cjs
 node tests/bid_assistant_drafts.test.cjs
 node tests/bid_assistant_regions.test.cjs
+node tests/bid_assistant_snohomish.test.cjs
 node tests/bid_assistant_ui.test.cjs # requires web dependencies
 node tests/bid_assistant_live.cjs
 node tests/bid_assistant_regions_live.cjs # optional regional GIS checks

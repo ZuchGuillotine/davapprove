@@ -51,7 +51,7 @@ export default function BidWorkspace({ agencyName = "", accountKey = "", enabled
   const selected = initial.get("draft");
   const publisher = initial.has("agency") ? (initial.get("agency") || "") : agencyName;
   const parcel = initial.get("parcel");
-  const directReport = parcel && /^[a-z0-9 .-]{3,50}$/i.test(parcel) && /^wa-(?:kitsap|king|skagit)$/.test(initial.get("county") || "")
+  const directReport = parcel && /^[a-z0-9 .-]{3,50}$/i.test(parcel) && /^wa-[a-z]+$/.test(initial.get("county") || "")
     ? "#" + [...initial.entries()].filter(([name]) => ["parcel", "county", "project", "type"].includes(name))
       .map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join("&")
     : "";

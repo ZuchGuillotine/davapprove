@@ -16,10 +16,17 @@ import supplements from './packs.generated.mjs';
 import census from './counties.json' with { type: 'json' };
 
 const rulesets = { federal: federalRules, 'wa-state': stateRules, 'wa-kitsap': kitsapRules, 'wa-regional': regionalRules };
-const countyCodes = { 'wa-kitsap': '53035', 'wa-king': '53033', 'wa-skagit': '53057', 'wa-pierce': '53053' };
-const byCode = new Map(Object.entries(countyCodes).map(([id, code]) => [code, id]));
-const available = base.meta.jurisdictions.filter(county => county.available);
 const packsByPath = new Map(supplements.map(pack => [manifest.regions[pack.region.id].url, pack]));
+const censusCodeByName = new Map(Object.entries(census).map(([code, [state, name]]) => [`${name}, ${state}`, code]));
+export const supportedCounties = base.meta.jurisdictions.filter(county => county.available).map(({ id, name }) => {
+  const code = censusCodeByName.get(name);
+  if (!code) throw new Error(`No Census county code for enabled jurisdiction ${name}`);
+  if (id !== kitsap.id && !packsByPath.has(manifest.regions[id]?.url))
+    throw new Error(`No bundled county pack for enabled jurisdiction ${id}`);
+  return { id, name, code };
+});
+const codeById = new Map(supportedCounties.map(({ id, code }) => [id, code]));
+const byCode = new Map(supportedCounties.map(({ id, code }) => [code, id]));
 const loader = Regions.create(base, manifest, async path => ({
   ok: packsByPath.has(path),
   json: async () => packsByPath.get(path),
@@ -35,7 +42,7 @@ export class ClientError extends Error {
 export const countyOptions = Object.entries(census).map(([code, [state, name]]) => ({ code, state, name }));
 
 async function context(id) {
-  if (!Object.hasOwn(countyCodes, id)) throw new ClientError('Select a supported county.');
+  if (!codeById.has(id)) throw new ClientError('Select a supported county.');
   const data = await loader.load(id);
   const pack = id === kitsap.id ? kitsap : Regional.create(data.region);
   return { pack, data, rulesets, Geo, Screen, Engine };
@@ -57,10 +64,10 @@ const displayData = data => ({
 });
 
 export async function metadata() {
-  const counties = await Promise.all(available.map(async county => {
+  const counties = await Promise.all(supportedCounties.map(async county => {
     const { pack, data } = await context(county.id);
     const { id, center, zoom, examples } = pack;
-    return { id, name: county.name, code: countyCodes[id], center, zoom, examples, data: displayData(data) };
+    return { id, name: county.name, code: codeById.get(id), center, zoom, examples, data: displayData(data) };
   }));
   return { counties, scopeItems: Quick.SCOPE_ITEMS, projectTypes: Engine.PROJECT_TYPES };
 }
@@ -68,8 +75,8 @@ export async function metadata() {
 export async function search({ query, county }) {
   if (typeof query !== 'string' || query.trim().length < 3 || query.length > 150)
     throw new ClientError('Enter a street address or parcel number.');
-  if (county && !Object.hasOwn(countyCodes, county)) throw new ClientError('Select a supported county.');
-  const requested = county ? available.filter(row => row.id === county) : available;
+  if (county && !codeById.has(county)) throw new ClientError('Select a supported county.');
+  const requested = county ? supportedCounties.filter(row => row.id === county) : supportedCounties;
   const settled = await Promise.allSettled(requested.map(async row => {
     const { pack } = await context(row.id);
     const rows = await pack.search(query.trim());
@@ -77,14 +84,16 @@ export async function search({ query, county }) {
       truncated: !!rows.truncated,
       hits: rows.slice(0, 6).map(hit => ({
         label: hit.label, sublabel: hit.sublabel, parcel_key: String(hit.parcel_key),
-        county: row.id, countyName: row.name,
+        county: row.id, countyName: row.name, score: hit.score || 0,
       })),
     };
   }));
   const failed = requested.filter((_, index) => settled[index].status === 'rejected').map(row => row.name);
   const results = settled.flatMap(result => result.status === 'fulfilled' ? [result.value] : []);
   if (!results.length) throw new ClientError('Parcel search is unavailable right now. Retry in a moment.', 503);
-  return { hits: results.flatMap(row => row.hits).slice(0, 10), failed, truncated: results.some(row => row.truncated) };
+  const candidates = results.flatMap(row => row.hits).sort((a, b) => b.score - a.score);
+  const hits = candidates.slice(0, 10).map(({ score, ...hit }) => hit);
+  return { hits, failed, truncated: candidates.length > hits.length || results.some(row => row.truncated) };
 }
 
 function checkProject(input) {
@@ -141,7 +150,7 @@ function reportView(result, deps, screening) {
 }
 
 export function countyIdForCode(code) { return byCode.get(code); }
-export function countyArea(id) { return coverageRequest(countyCodes[id]); }
+export function countyArea(id) { return coverageRequest(codeById.get(id)); }
 
 export function coverageRequest(code) {
   if (typeof code !== 'string' || !Object.hasOwn(census, code)) throw new ClientError('Select a US county or county equivalent.');
@@ -151,7 +160,7 @@ export function coverageRequest(code) {
 
 export async function assess(input, { source, detailed, record, onScreened }) {
   const { county, county_code: code, parcel, point, snapshot, track = true } = input;
-  const area = coverageRequest(code || countyCodes[county]);
+  const area = coverageRequest(code || codeById.get(county));
   if (!area.supported) {
     await record(area, true);
     return { ...area, coverage: 'unsupported' };

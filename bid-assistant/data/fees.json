@@ -7888,5 +7888,2342 @@
   "note": "Goat Hill overlay adds 5%; confirm mapped applicability and assessment base with Kirkland before entering the surcharge.",
   "work_stage": "early_bid",
   "approved_design_revision": null
+ },
+ {
+  "id": "wa-snohomish-county-building",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/DocumentCenter/View/48736/18---Fees-Residential-Building-Permits-PDF",
+   "title": "Snohomish County: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. Includes combined new R-3 mechanical/plumbing inspection allowance of 11%, 65% review and 3% technology; state fee separate. Base application, site review and impacts are additional. Published band bases are retained as printed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 45,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 45,
+     "step": 100,
+     "rate": 3.7
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 100.5,
+     "step": 1000,
+     "rate": 17.5
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 503,
+     "step": 1000,
+     "rate": 10.5
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 765.5,
+     "step": 1000,
+     "rate": 9.75
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1253,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 4053,
+     "step": 1000,
+     "rate": 6.5
+    },
+    {
+     "up_to": 5000000,
+     "over": 1000000,
+     "base": 7453,
+     "step": 1000,
+     "rate": 4.3
+    },
+    {
+     "up_to": null,
+     "over": 5000000,
+     "base": 24503,
+     "step": 1000,
+     "rate": 4
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0.03,
+   "flat": 6.5,
+   "permit_factor": 1.11
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-county-building-adu",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: adu building and trade review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/DocumentCenter/View/48736/18---Fees-Residential-Building-Permits-PDF",
+   "title": "Snohomish County: adu building and trade review",
+   "checked": "2026-11-28"
+  },
+  "note": "New-home combined fee does not establish this scope. Confirm occupancy, separate structures, valuation and trade work.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-county-building-addition",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: addition building and trade review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/DocumentCenter/View/48736/18---Fees-Residential-Building-Permits-PDF",
+   "title": "Snohomish County: addition building and trade review",
+   "checked": "2026-11-28"
+  },
+  "note": "New-home combined fee does not establish this scope. Confirm occupancy, separate structures, valuation and trade work.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-county-building-other_structure",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: other_structure building and trade review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/DocumentCenter/View/48736/18---Fees-Residential-Building-Permits-PDF",
+   "title": "Snohomish County: other_structure building and trade review",
+   "checked": "2026-11-28"
+  },
+  "note": "New-home combined fee does not establish this scope. Confirm occupancy, separate structures, valuation and trade work.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-county-base",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: residential base application",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 154.5,
+  "high": 154.5,
+  "confidence": "medium",
+  "source": {
+   "url": "https://snohomish.county.codes/SCC/30.86.400",
+   "title": "Snohomish County: residential base application",
+   "checked": "2026-11-28"
+  },
+  "note": "$150 base plus 3% technology.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-county-site",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: new-home site review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 329.6,
+  "high": 329.6,
+  "confidence": "medium",
+  "source": {
+   "url": "https://snohomish.county.codes/SCC/30.86.400",
+   "title": "Snohomish County: new-home site review",
+   "checked": "2026-11-28"
+  },
+  "note": "$320 plus 3% technology; new buildings; reductions/credits require review.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-county-site-addition",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: addition site review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 164.8,
+  "high": 164.8,
+  "confidence": "medium",
+  "source": {
+   "url": "https://snohomish.county.codes/SCC/30.86.400",
+   "title": "Snohomish County: addition site review",
+   "checked": "2026-11-28"
+  },
+  "note": "Half of $320 site-review fee plus 3% technology; confirm scope.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-county-driveway",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: county-road driveway review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 360.5,
+  "high": 360.5,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/DocumentCenter/View/48736/18---Fees-Residential-Building-Permits-PDF",
+   "title": "Snohomish County: county-road driveway review",
+   "checked": "2026-11-28"
+  },
+  "note": "$350 plus 3% allowance only if county-road access permit is needed; not all parcels.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-county-critical",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: critical-area site review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 257.5,
+  "high": 257.5,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/DocumentCenter/View/48736/18---Fees-Residential-Building-Permits-PDF",
+   "title": "Snohomish County: critical-area site review",
+   "checked": "2026-11-28"
+  },
+  "note": "$250 plus 3% technology; additional studies, delineation and mitigation review are separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-everett-building",
+  "region": "wa-snohomish",
+  "label": "Everett: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Everett",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.everettwa.gov/DocumentCenter/View/187/Residential-building-permit-fees-PDF?bidId=",
+   "title": "Everett: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. 2026 residential schedule; planning review is a separate line. Trades, fire, civil and impacts are additional.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 2000,
+     "over": 0,
+     "base": 150,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 295.5,
+     "step": 1000,
+     "rate": 22.75
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 818.75,
+     "step": 1000,
+     "rate": 21.75
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 1362.5,
+     "step": 1000,
+     "rate": 20.75
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 2400,
+     "step": 1000,
+     "rate": 8.75
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 5900,
+     "step": 1000,
+     "rate": 7.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 9775,
+     "step": 1000,
+     "rate": 5.75
+    }
+   ],
+   "plan_ratio": 0.75,
+   "technology_ratio": 0,
+   "flat": 6.5
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-everett-planning",
+  "region": "wa-snohomish",
+  "label": "Everett: planning review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Everett",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.everettwa.gov/DocumentCenter/View/187/Residential-building-permit-fees-PDF?bidId=",
+   "title": "Everett: planning review",
+   "checked": "2026-11-28"
+  },
+  "note": "Residential planning review is 10% of the building permit fee. This is separate from 75% building plan review.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 2000,
+     "over": 0,
+     "base": 150,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 295.5,
+     "step": 1000,
+     "rate": 22.75
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 818.75,
+     "step": 1000,
+     "rate": 21.75
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 1362.5,
+     "step": 1000,
+     "rate": 20.75
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 2400,
+     "step": 1000,
+     "rate": 8.75
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 5900,
+     "step": 1000,
+     "rate": 7.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 9775,
+     "step": 1000,
+     "rate": 5.75
+    }
+   ],
+   "plan_ratio": 0.1,
+   "technology_ratio": 0,
+   "flat": 0,
+   "permit_factor": 0
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-everett-flood",
+  "region": "wa-snohomish",
+  "label": "Everett: floodplain permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Everett",
+  "low": 1587,
+  "high": 1587,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.everettwa.gov/DocumentCenter/View/27190/2026-Land-Use-Fee-Schedule",
+   "title": "Everett: floodplain permit",
+   "checked": "2026-11-28"
+  },
+  "note": "2026 land-use schedule; floodplain scope must be confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-marysville-building",
+  "region": "wa-snohomish",
+  "label": "Marysville: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Marysville",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/49264475",
+   "title": "Marysville: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. MMC 16.04.045. Uses entered valuation; ICC valuation modifiers are not applied again to that input. Published table discontinuities are preserved. State/technology charges, city electrical and land-use review are quote gaps.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 50,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 50,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5680.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 0
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-lynnwood-building",
+  "region": "wa-snohomish",
+  "label": "Lynnwood: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lynnwood",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://lynnwood.municipal.codes/LMC/3.104.160",
+   "title": "Lynnwood: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. LMC 3.104.160, 2026 column; 65% review and 2.5% technology. City electrical, civil and planning remain additional.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 1000,
+     "over": 0,
+     "base": 114,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 1000,
+     "base": 114,
+     "step": 100,
+     "rate": 5.74
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 171.35,
+     "step": 1000,
+     "rate": 25.23
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 751.73,
+     "step": 1000,
+     "rate": 17.21
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 1181.86,
+     "step": 1000,
+     "rate": 12.62
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1812.71,
+     "step": 1000,
+     "rate": 10.32
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 5941.91,
+     "step": 1000,
+     "rate": 9.18
+    },
+    {
+     "up_to": 5000000,
+     "over": 1000000,
+     "base": 10529.91,
+     "step": 1000,
+     "rate": 5.74
+    },
+    {
+     "up_to": null,
+     "over": 5000000,
+     "base": 33469.91,
+     "step": 1000,
+     "rate": 5.4
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0.025,
+   "flat": 6.5
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-mukilteo-building",
+  "region": "wa-snohomish",
+  "label": "Mukilteo: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mukilteo",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://mukilteowa.gov/DocumentCenter/View/1396/2026-Master-Fee-Schedule-PDF",
+   "title": "Mukilteo: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. Resolution 2026-08 effective October 12, 2026. ICC/BCI and Good Construction valuation adjustment must be checked by city; table discontinuities preserved. Consultant administrative surcharge is not applied to ordinary building fees.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 2000,
+     "over": 0,
+     "base": 135,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 135,
+     "step": 1000,
+     "rate": 18.5
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 495,
+     "step": 1000,
+     "rate": 14.5
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 866.25,
+     "step": 1000,
+     "rate": 10.5
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1388.75,
+     "step": 1000,
+     "rate": 8.5
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 4688.75,
+     "step": 1000,
+     "rate": 7.5
+    },
+    {
+     "up_to": 3000000,
+     "over": 1000000,
+     "base": 8263.75,
+     "step": 1000,
+     "rate": 6
+    },
+    {
+     "up_to": null,
+     "over": 3000000,
+     "base": 23263.75,
+     "step": 1000,
+     "rate": 3.5
+    }
+   ],
+   "plan_ratio": 0.75,
+   "technology_ratio": 0.03,
+   "flat": 6.5
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-mill-creek-building",
+  "region": "wa-snohomish",
+  "label": "Mill Creek: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mill Creek",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://millcreekwa.gov/sites/default/files/2026-03/city-wide-master-fee-schedule-2026.pdf",
+   "title": "Mill Creek: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. Resolution 2025-810: percentages of excess valuation, not dollars per thousand; 70% review, 3% technology. Engineering inspection and plan review are additional.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 2000,
+     "over": 0,
+     "base": 88,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 175,
+     "step": 1,
+     "rate": 0.02
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 635,
+     "step": 1,
+     "rate": 0.015
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 1010,
+     "step": 1,
+     "rate": 0.01
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1510,
+     "step": 1,
+     "rate": 0.008
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 4710,
+     "step": 1,
+     "rate": 0.007
+    },
+    {
+     "up_to": 5000000,
+     "over": 1000000,
+     "base": 8210,
+     "step": 1,
+     "rate": 0.006
+    },
+    {
+     "up_to": null,
+     "over": 5000000,
+     "base": 32210,
+     "step": 1,
+     "rate": 0.005
+    }
+   ],
+   "plan_ratio": 0.7,
+   "technology_ratio": 0.03,
+   "flat": 6.5,
+   "prorated": true
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-mill-creek-design",
+  "region": "wa-snohomish",
+  "label": "Mill Creek: Design Review Board initial deposit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mill Creek",
+  "low": 1802.5,
+  "high": 1802.5,
+  "confidence": "medium",
+  "source": {
+   "url": "https://millcreekwa.gov/sites/default/files/2026-03/city-wide-master-fee-schedule-2026.pdf",
+   "title": "Mill Creek: Design Review Board initial deposit",
+   "checked": "2026-11-28"
+  },
+  "note": "$1,750 initial deposit plus 3% technology for small Process I design review, only if routed to the Board. Actual hourly billing can exceed deposit.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-mountlake-terrace-building",
+  "region": "wa-snohomish",
+  "label": "Mountlake Terrace: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mountlake Terrace",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmlt.com/DocumentCenter/View/24360/Building-Electrical-and-Fire-Permit-Fees",
+   "title": "Mountlake Terrace: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. June 1, 2026 schedule: hourly bases use $218, 65% plan review and 5% technology. State and administrative charges require confirmation; older $200/hour schedule is not used.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 1400,
+     "over": 0,
+     "base": 109,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 1400,
+     "base": 109,
+     "step": 100,
+     "rate": 4.65
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 163.5,
+     "step": 1000,
+     "rate": 19
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 708.5,
+     "step": 1000,
+     "rate": 13.65
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 1144.5,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1853,
+     "step": 1000,
+     "rate": 7.9
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 6049.5,
+     "step": 1000,
+     "rate": 6.8
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 10573,
+     "step": 1000,
+     "rate": 5.75
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0.05,
+   "flat": 0
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-mountlake-terrace-electrical",
+  "region": "wa-snohomish",
+  "label": "Mountlake Terrace: new-home electrical permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mountlake Terrace",
+  "low": 743.93,
+  "high": 743.93,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmlt.com/DocumentCenter/View/24360/Building-Electrical-and-Fire-Permit-Fees",
+   "title": "Mountlake Terrace: new-home electrical permit",
+   "checked": "2026-11-28"
+  },
+  "note": "3.25 hours at $218 plus 5% technology; temporary service and additional review are separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-arlington-building",
+  "region": "wa-snohomish",
+  "label": "Arlington: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Arlington",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.arlingtonwa.gov/DocumentCenter/View/15252/Resolution-No-2026-007-Fee-Resolution",
+   "title": "Arlington: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. Resolution 2026-007 adopted fee table retains its printed 2024 column label; no invented annual uplift. Processing/technology fee is separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 35.5,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 35.5,
+     "step": 100,
+     "rate": 4.57
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 104.05,
+     "step": 1000,
+     "rate": 21.03
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 587.74,
+     "step": 1000,
+     "rate": 15.24
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 967.24,
+     "step": 1000,
+     "rate": 10.61
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1497.74,
+     "step": 1000,
+     "rate": 8.41
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 4861.74,
+     "step": 1000,
+     "rate": 7.19
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 8456.74,
+     "step": 1000,
+     "rate": 5.49
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-arlington-processing",
+  "region": "wa-snohomish",
+  "label": "Arlington: building processing / technology fee",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Arlington",
+  "low": 25,
+  "high": 25,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.arlingtonwa.gov/DocumentCenter/View/15252/Resolution-No-2026-007-Fee-Resolution",
+   "title": "Arlington: building processing / technology fee",
+   "checked": "2026-11-28"
+  },
+  "note": "Per building permit. Separate land-use, civil and utility permits each may incur their own processing fee.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-arlington-critical",
+  "region": "wa-snohomish",
+  "label": "Arlington: critical-area site-plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Arlington",
+  "low": 180,
+  "high": 180,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.arlingtonwa.gov/DocumentCenter/View/15252/Resolution-No-2026-007-Fee-Resolution",
+   "title": "Arlington: critical-area site-plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Applies when not included with another land-use review; recording and consultant charges are additional.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-monroe-building",
+  "region": "wa-snohomish",
+  "label": "Monroe: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Monroe",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://monroewa.gov/DocumentCenter/View/18428/Schedule-A-General-Development-Fees---Effective-07-01-2026-PDF",
+   "title": "Monroe: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. Schedule A effective July 1, 2026. Printed $5000,001 lower-band typo interpreted as $500,001 from preceding band and explicit first-$500,000 formula. No expired downtown waiver is applied.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 35,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 35,
+     "step": 100,
+     "rate": 4
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 95,
+     "step": 1000,
+     "rate": 18
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 532,
+     "step": 1000,
+     "rate": 13
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 857,
+     "step": 1000,
+     "rate": 9
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1307,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 4107,
+     "step": 1000,
+     "rate": 6
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 7107,
+     "step": 1000,
+     "rate": 5
+    }
+   ],
+   "plan_ratio": 0.75,
+   "technology_ratio": 0.05,
+   "flat": 6.5
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-monroe-site",
+  "region": "wa-snohomish",
+  "label": "Monroe: site-plan review without SEPA",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Monroe",
+  "low": 863.1,
+  "high": 863.1,
+  "confidence": "medium",
+  "source": {
+   "url": "https://monroewa.gov/DocumentCenter/View/18428/Schedule-A-General-Development-Fees---Effective-07-01-2026-PDF",
+   "title": "Monroe: site-plan review without SEPA",
+   "checked": "2026-11-28"
+  },
+  "note": "$822 plus 5% technology; conditional on site-plan review route. SEPA, civil and fire district charges are separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-snohomish-building",
+  "region": "wa-snohomish",
+  "label": "Snohomish: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.snohomishwa.gov/DocumentCenter/View/4182",
+   "title": "Snohomish: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. City building Schedule A, 75% plan review and 5% technology. Table band discontinuities retained; land-use/design review and site work remain additional.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 50,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 50,
+     "step": 100,
+     "rate": 3.32
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 99.86,
+     "step": 1000,
+     "rate": 15.18
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 449.14,
+     "step": 1000,
+     "rate": 10.79
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 718.89,
+     "step": 1000,
+     "rate": 7.26
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1081.89,
+     "step": 1000,
+     "rate": 5.89
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 4082.13,
+     "step": 1000,
+     "rate": 5.06
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 6612.13,
+     "step": 1000,
+     "rate": 4
+    }
+   ],
+   "plan_ratio": 0.75,
+   "technology_ratio": 0.05,
+   "flat": 6.5
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-snohomish-traffic",
+  "region": "wa-snohomish",
+  "label": "Snohomish: single-home traffic impact allowance",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Snohomish",
+  "low": 5366.55,
+  "high": 5366.55,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.snohomishwa.gov/DocumentCenter/View/1279",
+   "title": "Snohomish: single-home traffic impact allowance",
+   "checked": "2026-11-28"
+  },
+  "note": "$5,111 for assumed one p.m. peak-hour trip plus 5% technology; credits/exemptions need confirmation.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-snohomish-park",
+  "region": "wa-snohomish",
+  "label": "Snohomish: park impact range",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Snohomish",
+  "low": 3475.5,
+  "high": 12043.5,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.snohomishwa.gov/DocumentCenter/View/1279",
+   "title": "Snohomish: park impact range",
+   "checked": "2026-11-28"
+  },
+  "note": "Published $3,310–$11,470 SFR size range plus 5% technology; final floor-area band and credits require confirmation.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-snohomish-school",
+  "region": "wa-snohomish",
+  "label": "Snohomish: school mitigation allowance",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Snohomish",
+  "low": 5629.05,
+  "high": 5629.05,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.snohomishwa.gov/DocumentCenter/View/1279",
+   "title": "Snohomish: school mitigation allowance",
+   "checked": "2026-11-28"
+  },
+  "note": "$5,361 SFR allowance plus 5% technology from February 2026 city handout; confirm district schedule and credits.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-stanwood-building",
+  "region": "wa-snohomish",
+  "label": "Stanwood: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Stanwood",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.stanwoodwa.org/DocumentCenter/View/1713/-Community-Development-Fee-Schedule-PDF?bidId=",
+   "title": "Stanwood: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. 2026 resolution. Printed $3,793.75 base above $500,000 and other table discontinuities preserved; confirm with city before fixing a bid. Planning, civil and surcharges require confirmation.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 25,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 70.75,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 392.75,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 644.25,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3793.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-building",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: building and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+   "title": "Bothell: building and plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "Entered valuation is a proxy for agency-assessed construction valuation, not a fixed permit quote. 2026 Form A; valuation is higher of submitted cost and ICC calculation. Printed bases preserved. Trades, energy, planning, site review and fire check are additional.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 38,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 38,
+     "step": 100,
+     "rate": 6
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 107,
+     "step": 1000,
+     "rate": 22
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 598,
+     "step": 1000,
+     "rate": 15
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 982,
+     "step": 1000,
+     "rate": 11
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1514,
+     "step": 1000,
+     "rate": 9
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 4921,
+     "step": 1000,
+     "rate": 8
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 8540,
+     "step": 1000,
+     "rate": 7
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0.05,
+   "flat": 6.5
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-planning-home",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: single-family planning review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 242.55,
+  "high": 242.55,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+   "title": "Bothell: single-family planning review",
+   "checked": "2026-11-28"
+  },
+  "note": "2026 Form A amount plus 5% technology. ADU applicability requires its separate checklist.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-planning-addition",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: single-family planning review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 242.55,
+  "high": 242.55,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+   "title": "Bothell: single-family planning review",
+   "checked": "2026-11-28"
+  },
+  "note": "2026 Form A amount plus 5% technology. ADU applicability requires its separate checklist.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-site-home",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: residential site review and inspection",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 875.7,
+  "high": 875.7,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+   "title": "Bothell: residential site review and inspection",
+   "checked": "2026-11-28"
+  },
+  "note": "2026 Form A amount plus 5% technology. ADU applicability requires its separate checklist.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-site-addition",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: residential site review and inspection",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 875.7,
+  "high": 875.7,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+   "title": "Bothell: residential site review and inspection",
+   "checked": "2026-11-28"
+  },
+  "note": "2026 Form A amount plus 5% technology. ADU applicability requires its separate checklist.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-energy-home",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: energy-code review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 241.5,
+  "high": 241.5,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+   "title": "Bothell: energy-code review",
+   "checked": "2026-11-28"
+  },
+  "note": "2026 Form A amount plus 5% technology. ADU applicability requires its separate checklist.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-energy-addition",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: energy-code review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 241.5,
+  "high": 241.5,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+   "title": "Bothell: energy-code review",
+   "checked": "2026-11-28"
+  },
+  "note": "2026 Form A amount plus 5% technology. ADU applicability requires its separate checklist.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-fire",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: fire plan check",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+   "title": "Bothell: fire plan check",
+   "checked": "2026-11-28"
+  },
+  "note": "$0.16/sq ft plus 5% technology; new buildings and additions.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "area",
+   "base": 0,
+   "per_sqft": 0.168
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-critical",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: critical-areas alteration review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 5087.25,
+  "high": 5087.25,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/6164/Land-Use-and-Planning-Fees---C",
+   "title": "Bothell: critical-areas alteration review",
+   "checked": "2026-11-28"
+  },
+  "note": "$4,845 plus 5% technology if alteration permit is needed; proximity alone does not establish alteration.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-edmonds-building",
+  "region": "wa-snohomish",
+  "label": "Edmonds: building, planning and surcharges",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Edmonds",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_16494932/File/Services/Permits%20Development/General%20Permit%20Assistance/Development%20Fees/2026%20Clean%20Copy%20v2%20for%20council%20PLANNING%20AND%20DEVELOPMENT%20FEE%20GUIDE%2010.15.25%20TC.pdf",
+   "title": "Edmonds: building, planning and surcharges",
+   "checked": "2026-11-28"
+  },
+  "note": "Current city-linked 2026 guide still labels its cover draft. Verify adopted version before pricing; includes separate planning/engineering scope, tree and ESLHA review. County rates are withheld.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-lake-stevens-building",
+  "region": "wa-snohomish",
+  "label": "Lake Stevens: building, plan review and trades",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lake Stevens",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.lakestevenswa.gov/DocumentCenter/View/15979/2026-02-Fee-Resolution-Updated-3-10-26",
+   "title": "Lake Stevens: building, plan review and trades",
+   "checked": "2026-11-28"
+  },
+  "note": "Resolution 2026-02 is published, but Table 1A contains inconsistent first-dollar thresholds/bases. Request city calculation before pricing building and percentage-based trades; county rates are withheld.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-lake-stevens-site",
+  "region": "wa-snohomish",
+  "label": "Lake Stevens: site-plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lake Stevens",
+  "low": 1416.45,
+  "high": 1416.45,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.lakestevenswa.gov/DocumentCenter/View/15979/2026-02-Fee-Resolution-Updated-3-10-26",
+   "title": "Lake Stevens: site-plan review",
+   "checked": "2026-11-28"
+  },
+  "note": "$1,349 plus 5% technology if a site-plan review is required. Payment-processing fees depend on payment method and are not assumed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-lake-stevens-shoreline",
+  "region": "wa-snohomish",
+  "label": "Lake Stevens: shoreline review alternatives",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lake Stevens",
+  "low": 631.05,
+  "high": 1255.8,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.lakestevenswa.gov/DocumentCenter/View/15979/2026-02-Fee-Resolution-Updated-3-10-26",
+   "title": "Lake Stevens: shoreline review alternatives",
+   "checked": "2026-11-28"
+  },
+  "note": "Exemption $601 to substantial development $1,196, plus 5% technology. This is an alternatives allowance, not both permits; floodplain and conditional use review may add costs.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-county-remaining",
+  "region": "wa-snohomish",
+  "label": "Snohomish County: additional local review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish County",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/DocumentCenter/View/48736/18---Fees-Residential-Building-Permits-PDF",
+   "title": "Snohomish County: additional local review",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-everett-remaining",
+  "region": "wa-snohomish",
+  "label": "Everett: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Everett",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.everettwa.gov/DocumentCenter/View/187/Residential-building-permit-fees-PDF?bidId=",
+   "title": "Everett: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-marysville-remaining",
+  "region": "wa-snohomish",
+  "label": "Marysville: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Marysville",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://ecode360.com/49264475",
+   "title": "Marysville: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-lynnwood-remaining",
+  "region": "wa-snohomish",
+  "label": "Lynnwood: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lynnwood",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://lynnwood.municipal.codes/LMC/3.104.160",
+   "title": "Lynnwood: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-edmonds-remaining",
+  "region": "wa-snohomish",
+  "label": "Edmonds: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Edmonds",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_16494932/File/Services/Permits%20Development/General%20Permit%20Assistance/Development%20Fees/2026%20Clean%20Copy%20v2%20for%20council%20PLANNING%20AND%20DEVELOPMENT%20FEE%20GUIDE%2010.15.25%20TC.pdf",
+   "title": "Edmonds: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-lake-stevens-remaining",
+  "region": "wa-snohomish",
+  "label": "Lake Stevens: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lake Stevens",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.lakestevenswa.gov/DocumentCenter/View/15979/2026-02-Fee-Resolution-Updated-3-10-26",
+   "title": "Lake Stevens: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-mukilteo-remaining",
+  "region": "wa-snohomish",
+  "label": "Mukilteo: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mukilteo",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://mukilteowa.gov/DocumentCenter/View/1396/2026-Master-Fee-Schedule-PDF",
+   "title": "Mukilteo: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-mill-creek-remaining",
+  "region": "wa-snohomish",
+  "label": "Mill Creek: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mill Creek",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://millcreekwa.gov/sites/default/files/2026-03/city-wide-master-fee-schedule-2026.pdf",
+   "title": "Mill Creek: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-mountlake-terrace-remaining",
+  "region": "wa-snohomish",
+  "label": "Mountlake Terrace: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mountlake Terrace",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.cityofmlt.com/DocumentCenter/View/24360/Building-Electrical-and-Fire-Permit-Fees",
+   "title": "Mountlake Terrace: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-arlington-remaining",
+  "region": "wa-snohomish",
+  "label": "Arlington: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Arlington",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.arlingtonwa.gov/DocumentCenter/View/15252/Resolution-No-2026-007-Fee-Resolution",
+   "title": "Arlington: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-monroe-remaining",
+  "region": "wa-snohomish",
+  "label": "Monroe: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Monroe",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://monroewa.gov/DocumentCenter/View/18428/Schedule-A-General-Development-Fees---Effective-07-01-2026-PDF",
+   "title": "Monroe: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-snohomish-remaining",
+  "region": "wa-snohomish",
+  "label": "Snohomish: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishwa.gov/DocumentCenter/View/4182",
+   "title": "Snohomish: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-stanwood-remaining",
+  "region": "wa-snohomish",
+  "label": "Stanwood: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Stanwood",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.stanwoodwa.org/DocumentCenter/View/1713/-Community-Development-Fee-Schedule-PDF?bidId=",
+   "title": "Stanwood: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-bothell-remaining",
+  "region": [
+   "wa-king",
+   "wa-snohomish"
+  ],
+  "label": "Bothell: additional land-use / civil / surcharge scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bothell",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+   "title": "Bothell: additional land-use / civil / surcharge scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirm zoning and allowed use, civil/drainage review, fire access, tree permits, design/historic review and surcharge scope. Items already priced above must not be billed twice. This gap is excluded from the subtotal until scoped.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-arlington-sprinkler",
+  "region": "wa-snohomish",
+  "label": "Arlington: fire-sprinkler design / review scope",
+  "kind": "professional",
+  "basis": "published",
+  "payee": "Arlington",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.arlingtonwa.gov/DocumentCenter/View/14615/20260218_Fire-Sprinkler-Checklist",
+   "title": "Arlington: fire-sprinkler design / review scope",
+   "checked": "2026-11-28"
+  },
+  "note": "Scope fire-sprinkler design and separate review with the fire authority; installation and water-service capacity costs are additional. No verified local professional price is available.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-septic",
+  "region": "wa-snohomish",
+  "label": "Snohomish Health: new septic application and permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Snohomish Health",
+  "low": 1590,
+  "high": 1760,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.snohd.org/270/Permits-Fees",
+   "title": "Snohomish Health: new septic application and permit",
+   "checked": "2026-11-28"
+  },
+  "note": "Gravity/pressure $1,185 plus $405 permit; other approved systems $1,355 plus $405. System type must be confirmed. Excludes designer, testing, construction and additional health clearance.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-unpriced-local",
+  "region": "wa-snohomish",
+  "label": "Local permitting authority / fees",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Local permitting authority / fees",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://snohomishcountywa.gov/1279/PDS-GIS-Maps-Information",
+   "title": "Local permitting authority / fees",
+   "checked": "2026-11-28"
+  },
+  "note": "Municipal, tribal or other authority is unresolved or not priced; county rates are not a substitute.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-impact",
+  "region": "wa-snohomish",
+  "label": "Remaining school / park / traffic / fire impact fees",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Remaining school / park / traffic / fire impact fees",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://snohomishcountywa.gov/1279/PDS-GIS-Maps-Information",
+   "title": "Remaining school / park / traffic / fire impact fees",
+   "checked": "2026-11-28"
+  },
+  "note": "Districts, credits and dwelling type change fees. Do not add amounts already listed in city lines.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-utility",
+  "region": "wa-snohomish",
+  "label": "Water / sewer connection and capacity charges",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Water / sewer connection and capacity charges",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://snohomishcountywa.gov/1279/PDS-GIS-Maps-Information",
+   "title": "Water / sewer connection and capacity charges",
+   "checked": "2026-11-28"
+  },
+  "note": "Provider, meter capacity, off-site work and credits must be confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-trades",
+  "region": "wa-snohomish",
+  "label": "Remaining trade / civil / access permits",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Remaining trade / civil / access permits",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://snohomishcountywa.gov/1279/PDS-GIS-Maps-Information",
+   "title": "Remaining trade / civil / access permits",
+   "checked": "2026-11-28"
+  },
+  "note": "Scope and fixtures are unresolved; do not duplicate priced mechanical/plumbing or electrical lines.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-electrical",
+  "region": "wa-snohomish",
+  "label": "Electrical authority project quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Electrical authority project quote",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://lni.wa.gov/licensing-permits/electrical/electrical-permits-fees-and-inspections/city-electrical-permits-inspections",
+   "title": "Electrical authority project quote",
+   "checked": "2026-11-28"
+  },
+  "note": "Municipal or tribal inspection authority and scope require confirmation.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-district",
+  "region": "wa-snohomish",
+  "label": "Dike / drainage district permissions",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Dike / drainage district permissions",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://snohomishcountywa.gov/1279/PDS-GIS-Maps-Information",
+   "title": "Dike / drainage district permissions",
+   "checked": "2026-11-28"
+  },
+  "note": "District connection, drainage, easement and facility fees require a district quote.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-ecologist",
+  "region": "wa-snohomish",
+  "label": "Snohomish: ecological consultant allowance",
+  "kind": "professional",
+  "basis": "market",
+  "payee": "Environmental consultant",
+  "low": 2520,
+  "high": 6300,
+  "confidence": "medium",
+  "source": {
+   "url": "https://wetlands-wildlife.com/rates.htm",
+   "title": "Wetlands & Wildlife published environmental consulting rate",
+   "checked": "2026-11-28"
+  },
+  "note": "Provider publishes $210/hour and explicitly serves Snohomish County. Bid assumption: 12–30 hours for fieldwork, reporting and travel; assumed hours are a workflow allowance, not a quoted project price. Complex delineation/mitigation may exceed this range. Replace with a scoped proposal.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "method": {
+   "type": "hourly_allowance",
+   "rate": 210,
+   "hours_low": 12,
+   "hours_high": 30,
+   "assumption_basis": "workflow"
+  },
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-geotech",
+  "region": "wa-snohomish",
+  "label": "Snohomish geotechnical consultant",
+  "kind": "professional",
+  "basis": "published",
+  "payee": "Snohomish geotechnical consultant",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://snohomishcountywa.gov/2925/Critical-Area-Requirements",
+   "title": "Snohomish geotechnical consultant",
+   "checked": "2026-11-28"
+  },
+  "note": "Obtain a local proposal for slope, subsurface and foundation investigation; complexity and drilling change cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-brier-quote",
+  "region": "wa-snohomish",
+  "label": "Brier: municipal permitting quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Brier",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/381/Cities",
+   "title": "Brier municipal authority; fee transcription pending",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirmed incorporated municipality; city fee/code research remains open. County rates do not apply as a substitute. Obtain building, land-use, civil and local surcharge scope from the municipality.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-darrington-quote",
+  "region": "wa-snohomish",
+  "label": "Darrington: municipal permitting quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Darrington",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/381/Cities",
+   "title": "Darrington municipal authority; fee transcription pending",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirmed incorporated municipality; city fee/code research remains open. County rates do not apply as a substitute. Obtain building, land-use, civil and local surcharge scope from the municipality.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-gold-bar-quote",
+  "region": "wa-snohomish",
+  "label": "Gold Bar: municipal permitting quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Gold Bar",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/381/Cities",
+   "title": "Gold Bar municipal authority; fee transcription pending",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirmed incorporated municipality; city fee/code research remains open. County rates do not apply as a substitute. Obtain building, land-use, civil and local surcharge scope from the municipality.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-granite-falls-quote",
+  "region": "wa-snohomish",
+  "label": "Granite Falls: municipal permitting quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Granite Falls",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/381/Cities",
+   "title": "Granite Falls municipal authority; fee transcription pending",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirmed incorporated municipality; city fee/code research remains open. County rates do not apply as a substitute. Obtain building, land-use, civil and local surcharge scope from the municipality.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-index-quote",
+  "region": "wa-snohomish",
+  "label": "Index: municipal permitting quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Index",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/381/Cities",
+   "title": "Index municipal authority; fee transcription pending",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirmed incorporated municipality; city fee/code research remains open. County rates do not apply as a substitute. Obtain building, land-use, civil and local surcharge scope from the municipality.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-sultan-quote",
+  "region": "wa-snohomish",
+  "label": "Sultan: municipal permitting quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Sultan",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/381/Cities",
+   "title": "Sultan municipal authority; fee transcription pending",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirmed incorporated municipality; city fee/code research remains open. County rates do not apply as a substitute. Obtain building, land-use, civil and local surcharge scope from the municipality.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-snohomish-woodway-quote",
+  "region": "wa-snohomish",
+  "label": "Woodway: municipal permitting quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Woodway",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.snohomishcountywa.gov/381/Cities",
+   "title": "Woodway municipal authority; fee transcription pending",
+   "checked": "2026-11-28"
+  },
+  "note": "Confirmed incorporated municipality; city fee/code research remains open. County rates do not apply as a substitute. Obtain building, land-use, civil and local surcharge scope from the municipality.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
  }
 ]

@@ -94,7 +94,7 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
         value={initial && hit?.county === initial.county && hit.parcel_key === initial.parcel ? hit.label : ""}
         onSelect={value => { setHit(value); setSummary(null); setEditing(true); setError(""); }}
         label={plain ? "Where is the property?" : "Property address or parcel number"} />
-      <p className="estimate-coverage"><MapPin size={14} /> Kitsap, King, Skagit and Pierce counties, Washington. More counties are on the way.</p>
+      {estimator && <p className="estimate-coverage"><MapPin size={14} /> Washington coverage in {new Intl.ListFormat("en-US").format(estimator.counties.map(county => county.name.replace(/ County, (?:WA|Washington)$/, "")))} counties.</p>}
       <CoverageRequest />
     </div>
 

@@ -55,7 +55,7 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
 
     const meta = await (await request('/beta-api/meta', 'invited')).json();
     assert.deepEqual(meta.counties.map(({ id, code }) => [id, code]).sort(), [
-      ['wa-king', '53033'], ['wa-kitsap', '53035'], ['wa-pierce', '53053'], ['wa-skagit', '53057'],
+      ['wa-king', '53033'], ['wa-kitsap', '53035'], ['wa-pierce', '53053'], ['wa-skagit', '53057'], ['wa-snohomish', '53061'],
     ]);
     const pierce = await request('/beta-api/coverage', 'invited', { county_code: '53053' });
     assert.deepEqual(await pierce.json(), { state: 'WA', county: 'Pierce County', supported: true });
@@ -82,17 +82,20 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
   }
 });
 
-test('server reports retain Pierce and Kirkland prices and cited evidence', async () => {
+test('server reports retain county prices, cited evidence and provisional maps', async () => {
   for (const [county, city, fee, expected] of [
     ['wa-pierce', null, 'wa-pierce-county-building', 4733.47],
     ['wa-king', 'Kirkland', 'wa-king-kirkland-building', 9083.52],
+    ['wa-snohomish', 'Everett', 'wa-snohomish-everett-building', 11009.63],
+    ['wa-snohomish', 'Bothell', 'wa-snohomish-bothell-building', 9225.13],
+    ['wa-king', 'Bothell', 'wa-snohomish-bothell-building', 9225.13],
   ]) {
     const { region } = supplements.find(pack => pack.region.id === county);
     const pack = Regional.create(region);
     const layers = Object.fromEntries(pack.layers.map(layer => [layer.id, {
       id: layer.id, status: 'none', features: [], classes: {}, near_classes: [],
     }]));
-    if (city) layers.city = { ...layers.city, status: 'on_parcel', features: [{ attrs: { NAME: city, UNINC: 0 } }] };
+    if (city) layers.city = { ...layers.city, status: 'on_parcel', features: [{ attrs: { [region.city.name_field || 'NAME']: city, UNINC: 0 } }] };
     const snapshot = {
       parcel: { parcel_key: 'TEST', situs: 'Synthetic test site', geometry: { rings: [
         [[-122.4, 47.1], [-122.399, 47.1], [-122.399, 47.101], [-122.4, 47.101], [-122.4, 47.1]],

@@ -1,0 +1,82 @@
+{
+  "checked": "2026-11-28",
+  "files": [
+    {
+      "source": "arlington",
+      "url": "https://www.arlingtonwa.gov/DocumentCenter/View/15252/Resolution-No-2026-007-Fee-Resolution",
+      "sha256": "25d89cd1c3a26499a48d3ccd87475ed5188cad8a42c980f7582ba30626fe06f3",
+      "bytes": 9773943,
+      "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "bothell",
+      "url": "https://www.bothellwa.gov/DocumentCenter/View/878/A---Building-Fees-PDF",
+      "sha256": "fb2dbfbcede48fb2be4f33958dc1942e35946178ded978756df11ac88df1aea4",
+      "bytes": 201220,
+      "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "health",
+      "url": "https://www.snohd.org/DocumentCenter/View/15554/Ord-No-BOH26-03_2026-Fee-Adjustment",
+      "sha256": "1ef6a2a88cedb9b76208922775bde11430cdbe32f2e9a0c6a15f890c5a7ced70",
+      "bytes": 508058,
+      "use": "excluded draft; live fee page used instead"
+    },
+    {
+      "source": "lake-stevens",
+      "url": "https://www.lakestevenswa.gov/DocumentCenter/View/15979/2026-02-Fee-Resolution-Updated-3-10-26",
+      "sha256": "fb7bfaa9e6653af575097c66b83db43d6b7e9f9d8cad4cbddb42e7f1d2727662",
+      "bytes": 1148573,
+      "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "mill-creek",
+      "url": "https://millcreekwa.gov/sites/default/files/2026-03/city-wide-master-fee-schedule-2026.pdf",
+      "sha256": "a447dff3e95393f058228f1bc13667b21dab689b3d4976f41d8223a203983281",
+      "bytes": 937925,
+      "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "monroe",
+      "url": "https://monroewa.gov/DocumentCenter/View/18428/Schedule-A-General-Development-Fees---Effective-07-01-2026-PDF",
+      "sha256": "6049e87a58071d686da822783f91f8607ea0d5843aa384f96d7fb8ac9b937e8a",
+      "bytes": 314615,
+      "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "mountlake-terrace",
+      "url": "https://www.cityofmlt.com/DocumentCenter/View/24360/Building-Electrical-and-Fire-Permit-Fees",
+      "sha256": "e377762bdaf379e15c39ab6d568a0d26ebb38a6ab2811eb133c1a5e6af5139dd",
+      "bytes": 198980,
+      "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "mukilteo",
+      "url": "https://mukilteowa.gov/DocumentCenter/View/1396/2026-Master-Fee-Schedule-PDF",
+      "sha256": "0dae66c4c7a2ef7467dd2eaf6391f83d93a270056afa3f37576b66607f887a21",
+      "bytes": 398446,
+      "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "snohomish-home",
+      "url": "https://www.snohomishwa.gov/DocumentCenter/View/1279",
+      "sha256": "0a57c6cf249b27288d9dbf49fba66fa7f9be85464ff194805a6b9f26c1eb4dc1",
+      "bytes": 142446,
+      "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "snohomish",
+      "url": "https://www.snohomishwa.gov/DocumentCenter/View/4182",
+      "sha256": "4550e2b2a4a6d36bd624b9c3e5400828cb4befd1ae6f5280a0e85a3268506bb0",
+      "bytes": 176119,
+      "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "stanwood",
+      "url": "https://www.stanwoodwa.org/DocumentCenter/View/1713/-Community-Development-Fee-Schedule-PDF?bidId=",
+      "sha256": "dcbd9de45ee0b66063ae7b962c7498e0ff8adb2f2e76ebf2d5d43d5f0bdb529c",
+      "bytes": 2451134,
+      "use": "official published source; see review notes for ambiguities"
+    }
+  ]
+}

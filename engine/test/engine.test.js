@@ -78,7 +78,7 @@ test('full report has findings, sourced costs and only the citations it uses', a
 
 test('coverage lists the supported counties and the scope catalog', () => {
   const c = createEngine(fakeDeps()).coverage();
-  assert.deepEqual(c.counties.map((x) => x.id), ['wa-kitsap', 'wa-king', 'wa-skagit', 'wa-pierce']);
+  assert.deepEqual(c.counties.map((x) => x.id), ['wa-kitsap', 'wa-king', 'wa-skagit', 'wa-pierce', 'wa-snohomish']);
   assert.equal(c.scope_items.solar, Quick.SCOPE_ITEMS.solar.label);
   assert.equal(c.project_type_defaults.adu.new_sqft, 800);
 });
@@ -93,4 +93,16 @@ test('trade selections appear in the report as priced permits instead of unasses
   assert.equal(report.summary.estimate.low, 289.95);
   assert.equal(report.costs.items.find(item => item.fee === 'lni-residential-circuits').low, 78.80);
   assert.ok(report.citations['wac-296-46b-901']);
+});
+
+test('county autocomplete ranks stronger matches across counties before limiting the list', async () => {
+  const engine = createEngine(fakeDeps({ hits: {
+    'wa-kitsap': Array.from({ length: 6 }, (_, n) => ({ label: 'Kitsap alternate', parcel_key: n, score: .68 })),
+    'wa-king': Array.from({ length: 6 }, (_, n) => ({ label: 'King alternate', parcel_key: n, score: .72 })),
+    'wa-pierce': [{ label: 'Pierce close match', parcel_key: '31', score: .94 }],
+    'wa-snohomish': [{ label: 'Snohomish exact match', parcel_key: '42', score: 1 }],
+  } }));
+  const result = await engine.search('1 synthetic');
+  assert.deepEqual(result.hits.slice(0, 2).map(hit => hit.county), ['wa-snohomish', 'wa-pierce']);
+  assert.equal(result.truncated, true);
 });

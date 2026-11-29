@@ -101,10 +101,11 @@ function createEngine(deps = {}) {
     settled.forEach((result, index) => {
       if (result.status === 'rejected') { failed.push(counties[index].id); return; }
       truncated = truncated || result.value.truncated;
-      result.value.hits.slice(0, 6).forEach((h) => hits.push({ label: h.label, sublabel: h.sublabel || null, parcel_key: String(h.parcel_key), county: result.value.county.id, county_name: result.value.county.name }));
+      result.value.hits.slice(0, 6).forEach((h) => hits.push({ label: h.label, sublabel: h.sublabel || null, parcel_key: String(h.parcel_key), county: result.value.county.id, county_name: result.value.county.name, score: h.score || 0 }));
     });
     if (failed.length === counties.length) throw new EngineError(503, 'search_unavailable', 'County parcel search is unavailable right now. Retry shortly.');
-    return { hits: hits.slice(0, 10), failed_counties: failed, truncated };
+    hits.sort((a, b) => b.score - a.score);
+    return { hits: hits.slice(0, 10).map(({ score, ...hit }) => hit), failed_counties: failed, truncated: truncated || hits.length > 10 };
   }
 
   function checkProject(project) {
