@@ -1,13 +1,11 @@
 # Bid Assistant
 
-## Snohomish coverage — November 28, 2026
+## Live coverage and trade permits — November 29, 2026
 
-The new Snohomish pack routes all incorporated municipalities separately from unincorporated county parcels. County and selected city fee calculations, local zoning/ordinance follow-ups, tribal and dike/drainage checks preserve the lightweight bid flow and provisional map. Bothell shares its city records across King and Snohomish. Unverified fees remain explicit quote gaps. See [sources, limitations and verification](SNOHOMISH_SOURCES.md). Prepared in an isolated checkout; live deployment is not implied.
+The public address search covers Kitsap, King, Skagit, Pierce and Snohomish. Snohomish routes incorporated municipalities separately from unincorporated county parcels. County and selected city fees, local ordinance follow-ups, and tribal and dike/drainage checks appear in the report. Bothell uses the same city records across both counties. Unverified fees remain explicit quote gaps. [Snohomish sources and verification](SNOHOMISH_SOURCES.md)
 
+Heat pumps and EV chargers add mechanical or electrical permit allowances when the screening identifies the authority and the published schedule supports a price. Reports list the specific map or record sources that could not be read and flag fees that require confirmation. The cited report remains free during beta with a confirmed account. [Beta operations](operations.md#public-estimates-and-beta-reports)
 
-## November 23, 2026: hosted private beta
-
-The hosted estimate, detailed report and homeowner view require a beta invitation. The Cloudflare Worker runs the rule engine and holds the county source packs. The browser renders parcel-specific results and applies custom bid allowances to the returned cost lines. Saved snapshots can be reopened and recalculated server-side. The standalone Node tool remains available for local development. See [private beta operations](operations.md#private-beta) for invitations, deployment, the MCP tool and anonymous county-level metrics.
 
 ## Pierce and Kirkland update — November 23, 2026
 

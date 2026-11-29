@@ -2,9 +2,9 @@
 
 Property-development feasibility and approval coordination, starting with Kitsap County, Washington.
 
-## Private beta
+## Public estimates and beta reports
 
-[Davapprove](https://davapprove.com) opens to a sign-in page. Invited testers use a one-time link or their existing account to open the address-first estimate for Kitsap, King and Skagit counties. Detailed reports and saved bids require beta access. The homeowner estimate is also invite-only. See [beta operations](docs/operations.md#private-beta).
+The professional and homeowner landing pages offer free parcel estimates in Kitsap, King, Skagit, Pierce and Snohomish counties. A confirmed account can open the cited report free during beta. Invited testers can save and share bids. [Davapprove](https://davapprove.com) · [Beta operations](docs/operations.md#public-estimates-and-beta-reports)
 
 ## Bid-first workflow
 

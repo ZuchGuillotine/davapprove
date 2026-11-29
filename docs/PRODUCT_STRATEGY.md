@@ -13,7 +13,7 @@ The direction is **one buyer, several surfaces**. The paying customer is the res
 ## Implementation status — November 23, 2026
 
 - **Project workspace:** the feature flag is off by default. Enable it for a build with `VITE_FEATURE_PROJECTS=true` or in an invited browser session with `/?features=projects`. Use `/?features=none` to turn it off for that browser.
-- **Private beta:** visitors sign in with an invited account before opening the address-first estimate or homeowner view. Full reports use backend issuance and saved screening snapshots. The beta pricing prompt begins after the first owned bid and offers **Continue free**. See [beta operations](operations.md#private-beta).
+- **Public estimates and beta reports:** anyone can open the address-first estimate or homeowner view. A confirmed account can open a full report. For invited testers, report issuance saves a screening snapshot, and the beta pricing prompt begins after the first owned bid and offers **Continue free**. [Beta operations](operations.md#public-estimates-and-beta-reports)
 - **MCP:** the public, rate-limited Hetzner service provides coverage, parcel search, and basic estimates with structured caveats and a link to the website. The web and MCP use the same Supabase beta events table. See [engine operations](../engine/README.md).
 - **Hosted reference data:** the server loads the screening engine, rules, and county packs. The browser receives the selected estimate or cited report along with presentation code.
 

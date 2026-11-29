@@ -1,6 +1,6 @@
 # Davapprove pilot operations
 
-Updated November 23, 2026. See [implementation status](IMPLEMENTATION_STATUS.md) for release limits. Secrets are stored in ignored, permission-restricted files and on the dedicated host; never copy them into frontend variables or this document.
+Updated November 29, 2026. See [implementation status](IMPLEMENTATION_STATUS.md) for release limits. Store secrets in ignored, permission-restricted files and on the dedicated host.
 
 ## Deployed resources
 
@@ -29,11 +29,11 @@ docker compose -p davapprove --env-file deploy/.env -f deploy/compose.yaml logs 
 
 Rebuilding only API/worker preserves the tunnel process. Never run `down -v` during a routine deployment. Before a future release, retain the previous API/worker image IDs and source archive, apply compatible migrations, then rebuild. Rollback retags the retained images and recreates API/worker without rebuilding; it does not roll back database migrations or evidence. A full rollback/restore drill remains a pilot acceptance task.
 
-## Private beta
+## Public estimates and beta reports
 
-The website uses the Hetzner Node engine for GIS search, parcel screening and report issuance. The Cloudflare Worker uses the shared JavaScript modules for the report workspace. Static assets include the React interface and report presentation scripts. Browser responses include the requested estimate or report and its applicable citations. The web, homeowner and workspace routes require a confirmed Supabase account with the server-controlled `davapprove_beta` app metadata flag. The existing confirmed project members were granted access during migration. The deployed project API is proxied from a same-origin path for the deferred project workspace.
+The professional and homeowner landing pages show public address search and free estimates for Kitsap, King, Skagit, Pierce and Snohomish counties. The Cloudflare Worker serves the React UI, county metadata and fuzzy address search. The Hetzner Node engine processes the estimates, limited to five per hour for a guest. A confirmed Supabase account can open a cited full report free during beta. The Worker forwards a fresh full report request to the same screening engine used for the estimate. Saved bid issuance and the deferred project workspace require the server-controlled `davapprove_beta` app metadata flag.
 
-Supabase Auth uses `https://davapprove.com` as its Site URL. Public signup is disabled. The allowed redirects include the production root, recovery and pending-report URLs and `https://davapprove-preview.delicacybydesign.workers.dev/**`. One-time email sign-in uses the existing signed [Send Email hook](../auth-email/README.md), which accepts both app origins. Testers can also sign in with a password and use **Account & password**.
+Supabase Auth uses `https://davapprove.com` as its Site URL. Public signup is enabled and requires email confirmation. The allowed redirects include the production root, recovery and pending-report URLs and `https://davapprove-preview.delicacybydesign.workers.dev/**`. One-time email sign-in uses the existing signed [Send Email hook](../auth-email/README.md), which accepts both app origins. Account holders can also sign in with a password.
 
 To provision a tester, load the server-only Supabase URL and service role into the operator environment and generate a link:
 
@@ -45,7 +45,7 @@ This grants beta access and produces a private, one-use HTML link without sendin
 
 ### Report issuance
 
-The estimate endpoint returns an account-bound reference valid for 30 minutes. Opening the full report sends this reference to the Worker and saves a bid from the existing map snapshot. Supabase checks that the tester remains entitled, serializes issuance for each account, and records the reference on the bid. Retries return the same bid ID, including after the temporary reference expires. Existing saved bids still trigger the beta pricing preview after the first owned bid. **Continue free** uses the same reference to complete issuance.
+For invited testers, the estimate endpoint returns an account-bound reference valid for 30 minutes. Opening the full report sends this reference to the issuance endpoint and saves a bid from the existing map snapshot. Supabase checks that the tester remains entitled, serializes issuance for each account, and records the reference on the bid. Retries return the same bid ID, including after the temporary reference expires. Existing saved bids still trigger the beta pricing preview after the first owned bid. **Continue free** uses the same reference to complete issuance.
 
 The workspace reopens reports using the saved bid and the existing owner and collaborator permissions. Reopening and editing assumptions reuse the map snapshot. **Refresh maps** fetches current GIS data for the existing bid. These actions do not issue another report. New assessments created directly in the workspace also get a server-issued bid.
 
@@ -55,13 +55,15 @@ Unused snapshots live in a private Supabase table, separate from beta events. Th
 
 `public.beta_events` records state, county, support status, project type, selected upgrades, map coverage and web or MCP source for supported screenings. Unsupported locations get only state and county, a timestamp and the unsupported flag. The event schema has no fields for address, parcel, account ID, names or free-form feedback. A failed GIS lookup is `unavailable`; an incomplete screen stays `partial`. Failed or empty autocomplete responses do not log unsupported demand. The web county selector uses the [Census Bureau national county codes](https://www2.census.gov/geo/docs/reference/codes2020/national_county2020.txt).
 
-The public Streamable HTTP MCP endpoint is `https://mcp.davapprove.com/mcp`. Anonymous clients use its rate-limited coverage, parcel search and basic estimate tools. Estimates include quote and coverage caveats and link to the invite-gated website for the full report. The API hostname’s MCP alias and the earlier Worker MCP endpoint still require invited sessions.
+The public Streamable HTTP MCP endpoint is `https://mcp.davapprove.com/mcp`. Anonymous clients use its rate-limited coverage, parcel search and basic estimate tools. Estimates include coverage gaps and allowances that require quotes, and link to the website for the signed-in full report. The API hostname’s MCP alias and the Worker MCP endpoint require invited sessions.
 
 ### Deploying the beta
 
 Apply the Supabase migrations for beta events and report issuance before deploying a new beta environment. Configure the Worker secrets `SUPABASE_PUBLISHABLE_KEY` and `BETA_EVENTS_SERVICE_KEY` through Wrangler. The latter is the server credential for writing metrics and running report issuance and snapshot cleanup. Row-level security and grants prevent browser access to the table.
 
-Run `npm --prefix web test`, `npm --prefix web run build`, and `node --test tests/private_beta_worker.test.mjs`. Then run `npx wrangler deploy --dry-run` and `npx wrangler deploy` from `web/`. The same Worker serves both hostnames. The previous static-only version exposed the bid engine and should stay out of rotation for an invite-only deployment.
+Run `npm --prefix web test`, `npm --prefix web run build`, and `node --test tests/private_beta_worker.test.mjs`. Then run `npx wrangler deploy --dry-run` and `npx wrangler deploy` from `web/`. The same Worker serves both hostnames. Use a rollback version with server-side screening and the confirmed-account report gate.
+
+The November 29 release uses Cloudflare Worker version `8ddb367c-7cc9-4ff5-ac23-dd315db592ec` from commit `bc1f5fc` and Hetzner image `davapprove-engine:bid-reports-5dcffa5`. The prior engine image is tagged `davapprove-engine:before-bid-reports-5dcffa5` and its source archive is in `/opt/davapprove-releases/bid-reports-5dcffa5/`.
 
 ### Hetzner API and MCP
 
