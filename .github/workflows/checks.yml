@@ -33,6 +33,7 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f tests/rls_assertions.sql
       - run: psql -v ON_ERROR_STOP=1 -f tests/bid_rls_assertions.sql
       - run: psql -v ON_ERROR_STOP=1 -f tests/beta_events_assertions.sql
+      - run: psql -v ON_ERROR_STOP=1 -f tests/report_issuance_assertions.sql
   backend:
     runs-on: ubuntu-latest
     steps:
@@ -76,6 +77,18 @@ jobs:
       - run: npm run build
       - run: node --test ../tests/private_beta_worker.test.mjs
       - run: npx wrangler deploy --dry-run
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm --prefix engine ci
+      - run: npm --prefix engine test
+      - run: docker build -f deploy/engine.Dockerfile -t davapprove-engine:ci .
   ai-proxy:
     runs-on: ubuntu-latest
     defaults:

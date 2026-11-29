@@ -3,9 +3,11 @@ import { ArrowRight, FileText, HardHat, Info, LoaderCircle, MapPin, Pencil, Tag,
 import { loadEstimator, range, money, type EstimateSummary, type Estimator, type ParcelHit, type ReportRequest } from "../bidEngine";
 import type { Audience } from "../pricing";
 import { PLANS } from "../pricing";
+import { BetaApiError } from "../betaApi";
 import AddressSearch from "./AddressSearch";
 import CoverageRequest from "./CoverageRequest";
-import ProjectBrief, { defaultBrief, toProject, type BriefState } from "./ProjectBrief";
+import ProjectBrief, { briefFromProject, defaultBrief, toProject, type BriefState } from "./ProjectBrief";
+import { parseEstimateLink, stripEstimateLink } from "./deepLink";
 import "./estimate.css";
 
 const PLAIN_LEVEL: Record<string, string> = { required: "Will be involved", likely: "Probably involved", possible: "May be involved", unknown: "Couldn't check" };
@@ -15,12 +17,14 @@ const PLAIN_LEVEL: Record<string, string> = { required: "Will be involved", like
  * The parent decides what "full report" means for the current visitor (email capture,
  * pricing prompt or straight to the report).
  */
-export default function EstimateFlow({ audience, onFullReport, onPricing, loader = loadEstimator }: {
+export default function EstimateFlow({ audience, onFullReport, onPricing, onEstimateLimit, loader = loadEstimator }: {
   audience: Audience;
   onFullReport: (request: ReportRequest) => void;
   onPricing: () => void;
+  onEstimateLimit?: (request: ReportRequest) => void;
   loader?: () => Promise<Estimator>;
 }) {
+  const [initial] = useState(() => parseEstimateLink(window.location.search, window.location.hash));
   const [estimator, setEstimator] = useState<Estimator | null>(null);
   const [loadError, setLoadError] = useState("");
   const [hit, setHit] = useState<ParcelHit | null>(null);
@@ -36,10 +40,20 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, loader
 
   useEffect(() => {
     let active = true;
-    loader().then(value => { if (active) { setEstimator(value); setBrief(defaultBrief(value)); } })
+    loader().then(value => {
+      if (!active) return;
+      setEstimator(value);
+      const county = initial && value.counties.find(item => item.id === initial.county);
+      const linked = initial && county && briefFromProject(value, initial.project);
+      if (initial && county && linked) {
+        setHit({ label: initial.label || `Parcel ${initial.parcel}`, parcel_key: initial.parcel, county: county.id, countyName: county.name });
+        setBrief(linked);
+        stripEstimateLink();
+      } else setBrief(defaultBrief(value));
+    })
       .catch(err => { if (active) setLoadError(err instanceof Error ? err.message : String(err)); });
     return () => { active = false; };
-  }, [loader]);
+  }, [loader, initial]);
 
   const briefKey = brief ? JSON.stringify(toProject(brief)) : "";
   const stale = !!summary && ranFor !== `${hit?.county}:${hit?.parcel_key}:${briefKey}`;
@@ -57,37 +71,43 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, loader
       setEditing(false);
       setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 0);
     } catch (err) {
-      if (version === runVersion.current) setError(err instanceof Error ? err.message : String(err));
+      if (version !== runVersion.current) return;
+      if (err instanceof BetaApiError && err.status === 429 && err.code === "estimate_limit") {
+        onEstimateLimit?.({ county: hit.county, parcel: hit.parcel_key, label: hit.label, project, audience });
+      }
+      setError(err instanceof Error ? err.message : String(err));
     } finally {
       if (version === runVersion.current) setRunning(null);
     }
   }
 
   function requestReport() {
-    if (!hit || !brief || !summary) return;
-    onFullReport({ county: hit.county, parcel: hit.parcel_key, label: summary.parcel.label, project: toProject(brief), audience });
+    if (!hit || !brief || !summary || stale) return;
+    onFullReport({ estimateRef: summary.estimate_ref, county: hit.county, parcel: hit.parcel_key, label: summary.parcel.label, project: toProject(brief), audience });
   }
 
   if (loadError) return <div className="estimate-card error-card" role="alert"><TriangleAlert size={18} /> {loadError} <button className="secondary" onClick={() => window.location.reload()}>Retry</button></div>;
 
   return <div className={`estimate-flow ${plain ? "plain" : "pro"}`}>
     <div className="estimate-card search-card">
-      <AddressSearch estimator={estimator} autoFocus onSelect={value => { setHit(value); setSummary(null); setEditing(true); setError(""); }}
+      <AddressSearch estimator={estimator}
+        value={initial && hit?.county === initial.county && hit.parcel_key === initial.parcel ? hit.label : ""}
+        onSelect={value => { setHit(value); setSummary(null); setEditing(true); setError(""); }}
         label={plain ? "Where is the property?" : "Property address or parcel number"} />
       <p className="estimate-coverage"><MapPin size={14} /> Kitsap, King, Skagit and Pierce counties, Washington. More counties are on the way.</p>
       <CoverageRequest />
     </div>
 
-    {hit && estimator && brief && <>
+    {estimator && brief && <>
       {summary && !editing ? <div className="estimate-card brief-summary">
         <div><span className="eyebrow">PROJECT</span><b>{summary.project_label}</b>
           <small>{[brief.new_sqft ? `${brief.new_sqft.toLocaleString()} sq ft` : "", brief.scope_items.length ? `${brief.scope_items.length} upgrade${brief.scope_items.length === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")}</small></div>
         <button className="secondary" onClick={() => setEditing(true)}><Pencil size={15} /> Change project details</button>
       </div> : <div className="estimate-card">
-        <div className="selected-parcel"><MapPin size={16} /><span><b>{hit.label}</b><small>{[hit.sublabel, hit.countyName].filter(Boolean).join(" · ")}</small></span></div>
+        {hit && <div className="selected-parcel"><MapPin size={16} /><span><b>{hit.label}</b><small>{[hit.sublabel, hit.countyName].filter(Boolean).join(" · ")}</small></span></div>}
         <ProjectBrief estimator={estimator} variant={plain ? "plain" : "pro"} value={brief} onChange={setBrief} />
         <div className="run-row">
-          <button className="primary run-button" disabled={!!running} onClick={run}>
+          <button className="primary run-button" disabled={!hit || !!running} onClick={run}>
             {running ? <><LoaderCircle className="spin" size={17} /> Checking agencies and maps…</> : <>{summary ? "Update estimate" : plain ? "See what it might cost" : "Get estimate"} <ArrowRight size={17} /></>}
           </button>
           {running && <div className="run-progress" role="status" aria-live="polite">

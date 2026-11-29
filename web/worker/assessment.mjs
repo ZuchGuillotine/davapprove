@@ -2,6 +2,7 @@ import Geo from '../../bid-assistant/lib/geo.js';
 import Screen from '../../bid-assistant/lib/screen.js';
 import Engine from '../../bid-assistant/lib/engine.js';
 import Quick from '../../bid-assistant/lib/quick.js';
+import Drafts from '../../bid-assistant/lib/drafts.js';
 import base from '../../bid-assistant/data/data.js';
 import manifest from '../../bid-assistant/data/regions.js';
 import Regions from '../../bid-assistant/lib/regions.js';
@@ -106,24 +107,28 @@ function restoreScreening(saved, deps) {
   return { parcel, screening: { ...screening, parcel } };
 }
 
-function reportView(result, deps) {
-  const { data } = deps;
-  const { parcel, screening, facts, constraints, grid, report } = result;
+function screeningView(screening, pack) {
   const validStatuses = ['on_parcel', 'nearby', 'none', 'unknown', 'found'];
   const layers = Object.fromEntries(Object.entries(screening.layers).map(([id, row]) => {
-    const layer = deps.pack.layers.find(entry => entry.id === id);
+    const layer = pack.layers.find(entry => entry.id === id);
     if (!layer) return null;
     const { label, publisher, caveat, style, url } = layer;
     return [id, { ...row, layer: { label, publisher, caveat, style, url }, search_ft: Number(row.search_ft) || 0,
       status: validStatuses.includes(row.status) ? row.status : 'unknown' }];
   }).filter(Boolean));
   const tables = Object.fromEntries(Object.entries(screening.tables).map(([id, row]) => {
-    const table = deps.pack.tables.find(entry => entry.id === id);
+    const table = pack.tables.find(entry => entry.id === id);
     return table ? [id, { ...row, table: { label: table.label, url: table.url }, status: validStatuses.includes(row.status) ? row.status : 'unknown' }] : null;
   }).filter(Boolean));
+  return { ...screening, parcel: undefined, layers, tables };
+}
+
+function reportView(result, deps, screening) {
+  const { data } = deps;
+  const { parcel, facts, constraints, grid, report } = result;
   const cited = new Set([...report.findings, ...report.independent_checks].flatMap(item => item.citations));
   return {
-    parcel, screening: { ...screening, parcel: undefined, layers, tables }, facts, grid, report,
+    parcel, screening, facts, grid, report,
     constraints: constraints.map(({ id, short, label, citation, tier, basis }) => ({ id, short, label, citation, tier, basis })),
     data: { ...displayData(data),
       routing: { checked: data.routing.checked, tribal_contact_limit: data.routing.tribal_contact_limit },
@@ -135,13 +140,16 @@ function reportView(result, deps) {
   };
 }
 
+export function countyIdForCode(code) { return byCode.get(code); }
+export function countyArea(id) { return coverageRequest(countyCodes[id]); }
+
 export function coverageRequest(code) {
   if (typeof code !== 'string' || !Object.hasOwn(census, code)) throw new ClientError('Select a US county or county equivalent.');
   const [state, county] = census[code];
   return { state, county, supported: byCode.has(code) };
 }
 
-export async function assess(input, { source, detailed, record }) {
+export async function assess(input, { source, detailed, record, onScreened }) {
   const { county, county_code: code, parcel, point, snapshot, track = true } = input;
   const area = coverageRequest(code || countyCodes[county]);
   if (!area.supported) {
@@ -174,8 +182,12 @@ export async function assess(input, { source, detailed, record }) {
   }
   const summary = Quick.summarize(result, project, deps.data);
   const coverage = summary.coverage.complete ? 'complete' : 'partial';
+  const screening = detailed || onScreened ? screeningView(result.screening, deps.pack) : null;
+  if (onScreened) await onScreened(Drafts.snapshot({
+    parcel: result.parcel, facts: result.facts, pack: deps.pack, screening, overrides: {},
+  }, project, result.facts.parcel.situs, '', ''));
   await trackEvent(coverage);
   if (!detailed) return summary;
-  const view = reportView(result, deps);
+  const view = reportView(result, deps, screening);
   return { ...view, summary, coverage, unassessed_scope: summary.unassessed_scope };
 }

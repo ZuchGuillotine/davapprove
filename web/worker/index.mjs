@@ -1,5 +1,6 @@
 import { assess, ClientError, countyOptions, metadata, search } from './assessment.mjs';
 import { handleMcp } from './mcp.mjs';
+import { estimateWithReference, issueFromEstimate, openWorkspaceReport, purgeExpiredEstimates } from './reports.mjs';
 
 const cookie = '__Host-davapprove-beta';
 const privateHeaders = { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer' };
@@ -10,13 +11,13 @@ const withPrivateHeaders = response => {
   return result;
 };
 
-async function tester(request, env, bearerOnly) {
+async function tester(request, env, bearerOnly, inviteOnly = true) {
   const authorization = request.headers.get('Authorization');
   const cookies = request.headers.get('Cookie') || '';
   const token = authorization
     ? /^Bearer ([\w.-]+)$/i.exec(authorization)?.[1]
     : !bearerOnly && cookies.split(';').map(part => part.trim()).find(part => part.startsWith(cookie + '='))?.slice(cookie.length + 1);
-  if (!token) throw new ClientError('Sign in with your beta invitation to continue.', 401);
+  if (!token) throw new ClientError(inviteOnly ? 'Sign in with your beta invitation to continue.' : 'Sign in with a confirmed account to continue.', 401);
   const response = await fetch(env.SUPABASE_URL + '/auth/v1/user', {
     headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, Authorization: 'Bearer ' + token },
     signal: AbortSignal.timeout(8000),
@@ -24,9 +25,11 @@ async function tester(request, env, bearerOnly) {
   if (response.status === 401 || response.status === 403) throw new ClientError('Your beta sign-in has expired. Sign in again.', 401);
   if (!response.ok) throw new ClientError('Beta sign-in is temporarily unavailable.', 503);
   const user = await response.json();
-  if (user.app_metadata?.davapprove_beta !== true || !user.email_confirmed_at)
-    throw new ClientError('This account needs a beta invitation.', 403);
-  return { id: user.id, token };
+  if (!user.id || user.is_anonymous || !user.email_confirmed_at)
+    throw new ClientError('Sign in with a confirmed account to continue.', 401);
+  const invited = user.app_metadata?.davapprove_beta === true;
+  if (inviteOnly && !invited) throw new ClientError('This account needs a beta invitation.', 403);
+  return { id: user.id, token, invited };
 }
 
 function sessionCookie(token) {
@@ -92,7 +95,7 @@ async function route(request, env, ctx) {
   if (path === '/api/v1/config' && request.method === 'GET') return json({
     private_beta: true, mode: 'supabase', supabase_url: env.SUPABASE_URL,
     publishable_key: env.SUPABASE_PUBLISHABLE_KEY, email_delivery_enabled: true,
-    max_pdf_bytes: env.PROJECT_MAX_PDF_BYTES,
+    max_pdf_bytes: env.PROJECT_MAX_PDF_BYTES, estimate_origin: env.PROJECT_API_ORIGIN,
   });
   if (path.startsWith('/api/v1/')) {
     // Protect the deferred projects UI's same-origin API proxy as well as the estimate routes.
@@ -118,30 +121,45 @@ async function route(request, env, ctx) {
       response.headers.set('Set-Cookie', sessionCookie(''));
       return response;
     }
+    if (path === '/beta-api/meta' && request.method === 'GET') return json(await metadata());
+    if (path === '/beta-api/counties' && request.method === 'GET') return json(countyOptions);
+    if (path === '/beta-api/search' && request.method === 'POST') {
+      const address = request.headers.get('CF-Connecting-IP') || 'local';
+      if (!(await env.BETA_RATE_LIMIT.limit({ key: 'search:' + address })).success)
+        throw new ClientError('Too many searches. Try again shortly.', 429);
+      return json(await search(await input(request)));
+    }
     const session = path === '/beta-api/session';
-    const user = await tester(request, env, session);
+    const publicReport = path === '/beta-api/report';
+    const user = await tester(request, env, session, !session && !publicReport);
     if (session && request.method === 'POST') {
-      const response = json({ allowed: true });
+      const response = json({ allowed: true, invited: user.invited });
       response.headers.set('Set-Cookie', sessionCookie(user.token));
       return response;
     }
-    if (path === '/beta-api/meta' && request.method === 'GET') return json(await metadata());
-    if (path === '/beta-api/counties' && request.method === 'GET') return json(countyOptions);
     if (request.method !== 'POST') throw new ClientError('Route not found.', 404);
     if (!(await env.BETA_RATE_LIMIT.limit({ key: user.id })).success) throw new ClientError('Too many requests. Try again shortly.', 429);
     const body = await input(request);
-    if (path === '/beta-api/search') return json(await search(body));
-    if (path === '/beta-api/estimate' || path === '/beta-api/report' || path === '/beta-api/coverage')
-      return json(await assess(path === '/beta-api/coverage' ? { county_code: body.county_code } : body, {
-        source: 'web', detailed: path === '/beta-api/report', record: (event, required) => recordEvent(env, ctx, event, required),
-      }));
+    const record = (event, required) => recordEvent(env, ctx, event, required);
+    if (path === '/beta-api/estimate') return json(await estimateWithReference(body, env, user, record));
+    if (path === '/beta-api/issue-report') return json(await issueFromEstimate(body, env, user));
+    if (publicReport) {
+      if (user.invited || body.draft_id !== undefined)
+        return json(await openWorkspaceReport(body, env, user, record));
+      // A confirmed account can open a new report; only invited accounts use the beta issuance records.
+      return json(await assess({ county: body.county, parcel: body.parcel, point: body.point, project: body.project },
+        { source: 'web', detailed: true, record }));
+    }
+    if (path === '/beta-api/coverage') return json(await assess({ county_code: body.county_code }, {
+      source: 'web', detailed: false, record,
+    }));
     throw new ClientError('Route not found.', 404);
   }
   if (path === '/bid-assistant' || path === '/bid-assistant/' || path.startsWith('/bid-assistant/')) {
     if (!/^\/bid-assistant\/(?:index\.html|app\.js|hosted\.js|styles\.css|lib\/(?:geo|presentation|guidance|report|drafts|account-storage|exports)\.js|lib\/workspace-navigation\.(?:css|js)|vendor\/leaflet\/(?:leaflet\.(?:js|css)|images\/[\w-]+\.png))$/.test(path))
       throw new ClientError('Route not found.', 404);
     if (path.endsWith('/index.html')) {
-      await tester(request, env, false);
+      await tester(request, env, false, false);
       const response = withPrivateHeaders(await env.ASSETS.fetch(request));
       response.headers.set('X-Frame-Options', 'SAMEORIGIN');
       return response;
@@ -154,6 +172,9 @@ async function route(request, env, ctx) {
 }
 
 export default {
+  async scheduled(_event, env) {
+    await purgeExpiredEstimates(env);
+  },
   async fetch(request, env, ctx) {
     try {
       return await route(request, env, ctx);

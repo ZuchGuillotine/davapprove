@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <script>
-if (!new URLSearchParams(location.search).has('embedded') && (location.hostname === 'davapprove.com' || location.hostname.endsWith('.workers.dev'))) {
+// Hosted standalone visits enter the signed-in workspace. Local development keeps the standalone view.
+if (!new URLSearchParams(location.search).has('embedded') && !/^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) {
   var params = new URLSearchParams(location.hash.slice(1));
   var safe = new URLSearchParams();
   ['draft','agency','parcel','county','type','project'].forEach(function(key) { if(params.has(key)) safe.set(key,params.get(key)); });

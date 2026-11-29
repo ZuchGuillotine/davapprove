@@ -5,6 +5,7 @@ export const apiBase =
   (import.meta.env.PROD ? "" : (import.meta.env.VITE_API_URL || "").replace(/\/$/, "")) + "/api/v1";
 let sample = false;
 let client: SupabaseClient | null = null;
+let estimateOrigin = "";
 let requestGeneration = 0;
 export function invalidateRequests() {
   requestGeneration++;
@@ -16,6 +17,9 @@ export function setSampleMode(value: boolean) {
 export function getAuth() {
   return client;
 }
+export function getEstimateOrigin() {
+  return estimateOrigin;
+}
 export async function configure() {
   let config: Json = {};
   try {
@@ -26,6 +30,8 @@ export async function configure() {
   } catch {
     /* Explicit sample mode remains available; never silently treat failure as live. */
   }
+  const direct = safeUrl(config.estimate_origin);
+  estimateOrigin = direct ? new URL(direct).origin : "";
   const url = import.meta.env.VITE_SUPABASE_URL || config.supabase_url;
   const key =
     import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || config.publishable_key;
