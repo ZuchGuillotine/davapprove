@@ -80,7 +80,7 @@
     return parcel;
   }
 
-  function runFeatureLayer(layer, parcel) {
+  function runFeatureLayer(layer, parcel, opts) {
     var env = expandEnvelope(parcel.envelope, layer.search_ft || 0, parcel.centroid_ll[1]);
     var params = {
       geometry: env,
@@ -89,10 +89,11 @@
       geometryPrecision: 7
     };
     if (layer.max_offset_ft) params.maxAllowableOffset = layer.max_offset_ft / Geo.FT_PER_DEG_LAT;
-    return Arc.query(layer.url, params, { timeoutMs: layer.timeout_ms }).then(function (r) {
+    return Arc.query(layer.url, params, opts).then(function (r) {
+      var missingGeometry = false;
       var feats = r.features.map(function (f) {
         var shape = Geo.shapeFromEsri(f.geometry, parcel.proj);
-        if (!shape) return null;
+        if (!shape || !shape.bbox.every(Number.isFinite)) { missingGeometry = true; return null; }
         var d = Geo.shapeDistance(parcel.shape, shape);
         var ref = shape.type === 'point' ? shape.rings[0][0] : nearestVertex(shape, parcel.centroid_xy);
         return {
@@ -107,10 +108,11 @@
       feats.sort(function (a, b) { return a.distance_ft - b.distance_ft; });
       var status = !feats.length ? 'none' : feats[0].on_parcel ? 'on_parcel' : 'nearby';
       var res = { id: layer.id, kind: 'features', status: status, features: feats, search_ft: layer.search_ft || 0 };
-      if (r.exceeded) {
+      if (r.exceeded || missingGeometry) {
         // The server cut the list short, so absence cannot be trusted.
         res.truncated = true;
-        if (status === 'none') { res.status = 'unknown'; res.error = 'Result truncated by the map service.'; }
+        if (status === 'none') res.status = 'unknown';
+        res.error = missingGeometry ? 'The map service omitted usable geometry for some features.' : 'Result truncated by the map service.';
       }
       return res;
     });
@@ -127,14 +129,14 @@
     return best;
   }
 
-  function runAttributeLayer(layer, parcel) {
+  function runAttributeLayer(layer, parcel, opts) {
     var geom = { points: parcel.interior_points, spatialReference: { wkid: 4326 } };
     return Arc.query(layer.url, {
       geometry: geom, geometryType: 'esriGeometryMultipoint',
       where: layer.where || '1=1',
       outFields: (layer.fields || ['*']).join(','),
       returnGeometry: false
-    }, { timeoutMs: layer.timeout_ms }).then(function (r) {
+    }, opts).then(function (r) {
       if (r.exceeded) throw new Error('Jurisdiction or district result truncated by the map service.');
       var seen = {}, feats = [];
       r.features.forEach(function (f) {
@@ -145,17 +147,19 @@
     });
   }
 
-  function runProbeLayer(layer, parcel) {
+  function runProbeLayer(layer, parcel, opts) {
     var near = expandEnvelope(parcel.envelope, layer.search_ft || 0, parcel.centroid_ll[1]);
     // One cheap question first: is anything mapped on or near the parcel at all?
     return Arc.query(layer.url, {
       geometry: near, where: layer.where || '1=1', outFields: layer.class_field,
       returnGeometry: false, returnDistinctValues: true
-    }, { timeoutMs: layer.timeout_ms }).then(function (r) {
+    }, opts).then(function (r) {
+      if (r.exceeded) throw new Error('Hazard classes were truncated by the map service.');
       var nearClasses = uniq(r.features.map(function (f) { return String(f.attributes[layer.class_field]); }));
       if (!nearClasses.length) return { id: layer.id, kind: 'probe', status: 'none', classes: {}, near_classes: [], search_ft: layer.search_ft || 0 };
       return Arc.probeCoverage(layer.url, parcel.envelope, {
-        classField: layer.class_field, where: layer.where, maxDepth: layer.max_depth || 4, timeoutMs: layer.timeout_ms
+        classField: layer.class_field, where: layer.where, maxDepth: layer.max_depth || 4,
+        timeoutMs: opts.timeoutMs, signal: opts.signal
       }).then(function (p) {
         var classes = {}, any = false;
         Object.keys(p.classes).forEach(function (c) {
@@ -181,7 +185,7 @@
   }
 
   /** Raster layers answer /identify one point at a time; sample a few interior points and keep every value. */
-  function runIdentifyLayer(layer, parcel) {
+  function runIdentifyLayer(layer, parcel, opts) {
     var pts = [parcel.centroid_ll].concat(parcel.interior_points).slice(0, layer.samples || 5);
     var e = expandEnvelope(parcel.envelope, 200, parcel.centroid_ll[1]);
     var tasks = pts.map(function (p) {
@@ -190,28 +194,35 @@
           f: 'json', geometry: { x: p[0], y: p[1], spatialReference: { wkid: 4326 } }, geometryType: 'esriGeometryPoint', sr: 4326,
           tolerance: 1, mapExtent: [e.xmin, e.ymin, e.xmax, e.ymax].join(','), imageDisplay: '400,400,96',
           layers: 'all:' + layer.url.match(/\/(\d+)$/)[1], returnGeometry: false
-        }, { timeoutMs: layer.timeout_ms }).then(function (j) {
-          return (j.results || []).map(function (r) { return r.attributes && (r.attributes['Raster.Value'] || r.attributes['Pixel Value'] || r.attributes['UniqueValue.Pixel Value'] || r.value); });
+        }, opts).then(function (j) {
+          if (!j || !Array.isArray(j.results)) throw new Error('Missing raster sample results.');
+          return { values: j.results.map(function (r) {
+            var attributes = r.attributes || {};
+            return attributes['Raster.Value'] ?? attributes['Pixel Value'] ?? attributes['UniqueValue.Pixel Value'] ?? r.value;
+          }).filter(function (v) { return v != null && v !== '' && Number.isFinite(Number(v)); }).map(Number) };
+        }).catch(function (err) {
+          return { values: [], error: err.message };
         });
       };
     });
     return Arc.pool(tasks, 3).then(function (lists) {
-      var vals = [];
-      lists.forEach(function (l) { l.forEach(function (v) { var n = Number(v); if (isFinite(n)) vals.push(n); }); });
-      if (!vals.length) return { id: layer.id, kind: 'identify', status: 'unknown', error: 'The raster service returned no value at the sampled points.', features: [], values: [] };
-      return { id: layer.id, kind: 'identify', status: 'on_parcel', features: [], values: vals, max: Math.max.apply(null, vals), search_ft: 0 };
+      var vals = lists.flatMap(function (sample) { return sample.values; });
+      var failed = lists.find(function (sample) { return sample.error; });
+      if (!vals.length) return { id: layer.id, kind: 'identify', status: 'unknown', error: failed ? failed.error : 'The raster service returned no value at the sampled points.', features: [], values: [] };
+      return { id: layer.id, kind: 'identify', status: 'on_parcel', features: [], values: vals, max: Math.max.apply(null, vals),
+        search_ft: 0, truncated: !!failed, error: failed && failed.error };
     });
   }
 
   function uniq(a) { var s = {}; return a.filter(function (v) { return s[v] ? false : (s[v] = true); }); }
 
-  function runTable(table, parcel) {
+  function runTable(table, parcel, opts) {
     var where = table.where(parcel);
     if (!where) return Promise.resolve({ id: table.id, status: 'unknown', rows: [], error: 'No account key available for this lookup.' });
     return Arc.query(table.url, {
       where: where, outFields: (table.fields || ['*']).join(','), returnGeometry: false,
       orderByFields: table.order_by
-    }).then(function (r) {
+    }, opts).then(function (r) {
       if (r.exceeded && !r.features.length) throw new Error('Record lookup was truncated; absence cannot be determined.');
       return { id: table.id, status: r.features.length ? 'found' : 'none', rows: r.features.map(function (f) { return f.attributes; }), truncated: r.exceeded };
     });
@@ -237,7 +248,7 @@
     var layerTasks = layers.map(function (layer) {
       return function () {
         var run = layer.kind === 'attributes' ? runAttributeLayer : layer.kind === 'probe' ? runProbeLayer : layer.kind === 'identify' ? runIdentifyLayer : runFeatureLayer;
-        return guard(layer.id, layer.kind, run(layer, parcel)).then(function (res) {
+        return guard(layer.id, layer.kind, run(layer, parcel, { timeoutMs: layer.timeout_ms, signal: opts.signal })).then(function (res) {
           res.layer = layer;
           res.checked_at = new Date().toISOString();
           tick(layer.label);
@@ -247,7 +258,7 @@
     });
     var tableTasks = tables.map(function (t) {
       return function () {
-        return guard(t.id, 'table', runTable(t, parcel)).then(function (res) { res.table = t; tick(t.label); return res; });
+        return guard(t.id, 'table', runTable(t, parcel, { signal: opts.signal })).then(function (res) { res.table = t; tick(t.label); return res; });
       };
     });
 

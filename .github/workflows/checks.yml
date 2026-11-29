@@ -39,11 +39,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r backend/requirements.lock
-      - run: PYTHONPATH=backend pytest backend/tests -q
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: pip install -r backend/requirements.lock
+      - run: PYTHONPATH=backend pytest backend/tests -q
+      - run: node tests/bid_assistant_mcp.test.cjs
       - run: node tests/report_logic.test.cjs
   frontend:
     runs-on: ubuntu-latest

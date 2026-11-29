@@ -5,9 +5,15 @@ const path = require('node:path');
 const { JSDOM } = require('../web/node_modules/jsdom');
 const root=path.join(__dirname,'../bid-assistant');
 const pause=()=>new Promise(r=>setTimeout(r,0));
-async function boot(saved, hash='') {
- const dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'), {url:'http://localhost:8081/'+hash,runScripts:'outside-only'});
+async function boot(saved, hash='', { managed = false, pending } = {}) {
+ const query = managed ? '?embedded=1' + (pending ? '&account=1' : '') : '';
+ const dom=new JSDOM(fs.readFileSync(path.join(root,'index.html'),'utf8'), {url:'http://localhost:8081/'+query+hash,runScripts:'outside-only'});
  const w=dom.window;
+ if (managed) {
+  const marker = w.document.createElement('meta'); marker.name = 'davapprove-managed-bids'; w.document.head.append(marker);
+  w.HTMLElement.prototype.scrollIntoView = () => {};
+  if (pending) w.sessionStorage.setItem('davapprove.pending-bid', JSON.stringify(pending));
+ }
  let copied=''; Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async text=>{copied=text;}}});
  const layer=()=>({addTo(){return this;},bindTooltip(){return this;},clearLayers(){},getBounds(){return {pad(){return this;}};}});
  const map={setView(){return this;},fitBounds(){},on(){},invalidateSize(){},attributionControl:{setPrefix(){}}};
@@ -18,8 +24,7 @@ async function boot(saved, hash='') {
  const parcel=w.BidScreen.buildParcel([{geometry:{rings:[[[-122.65,47.6],[-122.649,47.6],[-122.649,47.601],[-122.65,47.601],[-122.65,47.6]]]}}],{parcel_key:'123456',rp_acct_id:123456});
  pack.search=async()=>[{label:'SYNTHETIC SITE',parcel_key:'123456'}];
  pack.parcelById=async()=>parcel;
- w.BidScreen.screenParcel=async()=>{
-  screens++;
+ const fixtureScreening=()=>{
   const active=w.BidApp ? w.BidApp.state.pack : pack;
   const layers=Object.fromEntries(active.layers.map(l=>[l.id,{id:l.id,layer:l,kind:l.kind,status:'none',features:[],classes:{},near_classes:[],values:[]}]));
   if(active.id!=='wa-kitsap') layers.city={...layers.city,status:'on_parcel',features:[{attrs:{NAME:active.id==='wa-king'?'Seattle':'MOUNT VERNON',UNINC:0}}]};
@@ -30,8 +35,18 @@ async function boot(saved, hash='') {
   tables.address={...tables.address,status:'found',rows:[{SITUS_ADDR:'SYNTHETIC SITE',ACCT_NO:'TEST-123'}]};
   return {pack_id:active.id,parcel,layers,tables,screened_at:'2026-11-13T00:00:00Z'};
  };
+ w.BidScreen.screenParcel=async()=>{ screens++; return fixtureScreening(); };
  let accountDrafts = saved ? JSON.parse(saved) : [];
+ const accountCalls = [];
  w.BidAccount={request:async(op,payload)=>{
+  accountCalls.push({op,payload});
+  if(op==='estimate')return { parcel: { parcel_key: '123456', geometry: parcel.geometry, situs: 'SYNTHETIC SITE' }, base: { low: 100, high: 350 }, contingent: { low: 0, high: 0 }, quoteNeeded: 1, incomplete: true, coverage: { maps: ['FEMA flood zones'], records: ['Permit history'], jurisdictionUnresolved: false }, sources: [] };
+  if(op==='report'){
+   if (!pending) return null;
+   const screening = fixtureScreening();
+   screening.reference_revision = w.BID_DATA.meta.reference_revision || w.BID_DATA.meta.shared_revision;
+   return JSON.parse(JSON.stringify({ screening }));
+  }
   if(op==='list')return structuredClone(accountDrafts);
   if(op==='get')return structuredClone(accountDrafts.find(d=>d.id===payload.id));
   if(op==='save'){accountDrafts=accountDrafts.filter(d=>d.id!==payload.draft.id);accountDrafts.unshift(structuredClone(payload.draft));return payload.draft;}
@@ -39,11 +54,13 @@ async function boot(saved, hash='') {
  }};
  w.eval(fs.readFileSync(path.join(root,'app.js'),'utf8')); await pause();
  const $=s=>w.document.querySelector(s), change=(selector,value)=>{const el=$(selector);el.value=value;el.dispatchEvent(new w.Event('change',{bubbles:true}));};
- return {dom,w,$,change,screens:()=>screens,copied:()=>copied,saved:()=>JSON.stringify(accountDrafts)};
+ return {dom,w,$,change,accountCalls,screens:()=>screens,copied:()=>copied,saved:()=>JSON.stringify(accountDrafts)};
 }
 (async()=>{
  let b=await boot(); b.$('#q').value='123456'; b.$('#search-form').dispatchEvent(new b.w.Event('submit',{bubbles:true,cancelable:true})); await pause();
- assert.equal(b.screens(),1); assert(!b.$('#results').hidden); assert.match(b.$('#map-coverage').textContent,/Coverage incomplete/);
+ assert.equal(b.screens(),1); assert(!b.$('#results').hidden); assert.match(b.$('#map-coverage').textContent,/Map checks are incomplete/);
+ assert.match(b.$('#bid-costs').textContent,/Map checks incomplete for .*flood/i);
+ assert(b.$('#bid-source-coverage a[href^="https://hazards.fema.gov"]'));
  assert.match(b.$('#bid-constraints').textContent,/Coverage incomplete/);
  assert(!b.$('#bid-constraints').textContent.includes('No mapped constraint reaches this lot'));
  assert.match(b.$('#save-status').textContent,/Saved to your account/);
@@ -138,7 +155,7 @@ async function boot(saved, hash='') {
  assert.equal(b.w.BidApp.state.pack.id,'wa-king');
  let active=b.w.BidApp.state.pack; active.search=async()=>[{label:'KING SYNTHETIC',parcel_key:'123456'}];active.parcelById=b.w.BidPacks['wa-kitsap'].parcelById;
  b.$('#q').value='1234567890';b.$('#search-form').dispatchEvent(new b.w.Event('submit',{bubbles:true,cancelable:true}));await pause();await pause();
- assert.equal(b.w.BidApp.state.facts.jurisdiction.city,'Seattle');assert.match(b.$('#map-coverage').textContent,/Coverage incomplete/);
+ assert.equal(b.w.BidApp.state.facts.jurisdiction.city,'Seattle');assert.match(b.$('#map-coverage').textContent,/Map checks are incomplete/);
  assert.match(b.$('#bid-summary').textContent,/Siting statusUnconfirmed/);
  assert(!b.$('#bid-constraints').textContent.includes('Buffers are the standard code widths'));
  assert(b.$('#a-prior_planning_review').closest('label').hidden);
@@ -167,6 +184,47 @@ async function boot(saved, hash='') {
  b.$('#btn-import-legacy').click(); await pause(); await pause();
  assert.equal(JSON.parse(b.saved()).length,JSON.parse(saved).length);
  assert.equal(b.w.localStorage.getItem('davapprove.bid-drafts.v1'),null);
+ b.dom.window.close();
+ b = await boot(undefined, '', { managed: true });
+ assert(b.$('#assumptions').open, 'project details are visible on the guest entry');
+ b.change('#ptype', 'adu');
+ b.change('#a-bedrooms', '2');
+ b.$('#a-hvac').checked = true;
+ b.change('#a-hvac_value', '1200');
+ b.change('#a-ev_charging', 'circuit');
+ b.$('#q').value = '123456';
+ b.$('#search-form').dispatchEvent(new b.w.Event('submit', { bubbles: true, cancelable: true }));
+ await pause();
+ assert.equal(b.accountCalls.length, 0, 'selecting a parcel uses no guest estimate');
+ b.$('#btn-estimate').click();
+ await pause();
+ assert.equal(b.screens(), 0, 'managed guests cannot run a full report in the frame');
+ assert.match(b.$('#estimate-summary').textContent, /\$100 to \$350/);
+ assert.match(b.$('#estimate-summary').textContent, /Map checks incomplete for FEMA flood zones/);
+ assert.match(b.$('#estimate-summary').textContent, /Record checks incomplete for Permit history/);
+ assert(b.$('#results').hidden);
+ assert(b.$('#btn-copy').disabled);
+ b.$('#btn-full-report').click();
+ await pause();
+ assert.deepEqual(b.accountCalls.map(call => call.op), ['estimate', 'report']);
+ const pending = b.accountCalls[1].payload;
+ assert.equal(pending.input.project.bedrooms, '2');
+ assert.equal(pending.input.project.hvac, true);
+ assert.equal(pending.input.project.ev_charging, 'circuit');
+ b.change('#a-ev_charging', 'service');
+ assert(b.$('#estimate-preview').hidden, 'changed scope invalidates the displayed estimate');
+ b.dom.window.close();
+ b = await boot(undefined, '', { managed: true, pending });
+ await pause();
+ assert(b.accountCalls.some(call => call.op === 'report'));
+ assert.equal(b.$('#a-bedrooms').value, '2');
+ assert.equal(b.$('#a-hvac_value').value, '1200');
+ assert.equal(b.$('#a-ev_charging').value, 'circuit');
+ assert(b.$('#bid-agencies a[href$="296-46B-901"]'));
+ assert.equal(b.$('tr[data-fee="dcd-residential-mechanical"] .lo').value,'211.15');
+ assert.equal(b.screens(), 0);
+ assert(!b.$('#results').hidden, 'a signed-in report can render the screened snapshot from the API');
+ assert(!b.$('#btn-copy').disabled);
  b.dom.window.close();
  console.log('PASS: bid UI (screening, failed maps, quote editing, validation, saving, reopening, reset and failed lookup).');
 })().catch(e=>{console.error(e);process.exitCode=1;});

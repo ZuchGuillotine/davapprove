@@ -2205,7 +2205,13 @@ input[type="checkbox"] {
 .bid-workspace-heading p { margin: 0; color: #68766f; font-size: 13px; }
 .bid-workspace-heading a { color: #315b47; font-size: 12px; white-space: nowrap; }
 .bid-workspace iframe { display: block; width: 100%; height: calc(100vh - 235px); min-height: 650px; border: 1px solid #dce3d9; border-radius: 12px; background: #f5f6f1; }
+.bid-landing { display: flex; flex-direction: column; height: 100dvh; }
+.bid-landing-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; padding: 10px clamp(12px, 3vw, 32px); background: #fff; border-bottom: 1px solid #dce3d9; }
+.bid-landing-header .brand { color: #20362d; margin: 0; }
+.bid-landing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.bid-workspace-landing { flex: 1; min-height: 0; }
 @media (max-width: 900px) { .bid-content { padding: 12px; } .bid-workspace-heading { align-items: flex-start; flex-direction: column; gap: 10px; } .bid-workspace iframe { height: 85vh; min-height: 600px; } }
+.bid-workspace-landing iframe { height: 100%; min-height: 0; border: 0; border-radius: 0; }
 
 /* Workspace routes stay reachable when the desktop sidebar is hidden. */
 .workspace-breadcrumb { border: 0; background: transparent; padding: 4px 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

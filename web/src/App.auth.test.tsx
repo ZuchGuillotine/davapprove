@@ -2,6 +2,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "./App";
+import { bidResumeKey } from "./BidWorkspace";
 
 const mocks = vi.hoisted(() => ({
   onChange: null as null | ((event: string, session: any) => void),
@@ -39,6 +40,7 @@ const session = {
 };
 beforeEach(() => {
   cleanup();
+  sessionStorage.removeItem(bidResumeKey);
   vi.resetAllMocks();
   mocks.onChange = null;
   window.history.replaceState(null, "", "/");
@@ -84,12 +86,32 @@ it("restores a real session, lets existing link users set a password, and clears
   );
   await user.click(screen.getByRole("button", { name: "Leave workspace" }));
   expect(
-    await screen.findByRole("button", { name: "Sign in to workspace" }),
+    await screen.findByRole("button", { name: "Sign in" }),
   ).toBeInTheDocument();
   expect(
     screen.queryByRole("button", { name: "Account & password" }),
   ).not.toBeInTheDocument();
   expect(mocks.signOut).toHaveBeenCalledWith({ scope: "local" });
+});
+
+it("prompts for a report only when requested and returns to that bid after sign-in", async () => {
+  render(<App />);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  const frame = screen.getByTitle("Early bid assessment workspace");
+  const source = { postMessage: vi.fn() };
+  Object.defineProperty(frame, "contentWindow", { value: source });
+  const payload = { input: { county: "wa-kitsap", parcel: "1224310", project: { type: "adu" } }, label: "Test parcel" };
+  await act(async () => window.dispatchEvent(new MessageEvent("message", {
+    source: source as unknown as Window,
+    origin: window.location.origin,
+    data: { channel: "davapprove-bids", requestId: "pending-report", operation: "report", payload },
+  })));
+  expect(screen.getByRole("dialog")).toHaveTextContent("Sign in to see the full report");
+  expect(JSON.parse(sessionStorage.getItem(bidResumeKey)!)).toEqual(payload);
+  await event("SIGNED_IN");
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(window.location.search).toBe("?workspace=bids");
+  expect(screen.getByTitle("Early bid assessment workspace").getAttribute("src")).toContain("account=1");
 });
 it("routes recovery sessions to the password form before fetching any project", async () => {
   const user = userEvent.setup();

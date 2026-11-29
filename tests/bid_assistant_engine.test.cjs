@@ -76,6 +76,36 @@ assert(has(r, /Road approach/), 'vacant lot needs a road approach');
 assert(has(r, /Stormwater site plan/) && !has(r, /^Site Development Activity Permit/), 'default house is under the SDAP thresholds');
 assert(r.findings.every((f) => f.level !== 'unknown'));
 
+// Trade allowances use the declared scope and fee authority, including standalone projects.
+const trades = { type: 'trade_only', hvac: true, ev_charging: 'circuit' };
+let trade = run(facts(), trades);
+assert.equal(cost(trade, 'dcd-building-permit'), undefined);
+assert.deepStrictEqual([cost(trade, 'dcd-residential-mechanical').low, cost(trade, 'dcd-residential-mechanical').high], [77.25, 211.15]);
+assert.equal(cost(trade, 'lni-residential-circuits').low, 78.80);
+assert.equal(has(trade, /EV charger wiring/).level, 'required');
+assert(has(trade, /EV charger wiring/).citations.includes('wac-296-46b-901'));
+for (const [valuation, expected] of [[500, 77.25], [500.01, 103], [1000, 103], [1000.01, 211.15]]) {
+  assert.equal(Engine.roundMoney(cost(run(facts(), { ...trades, hvac_value: valuation }), 'dcd-residential-mechanical').high), expected);
+}
+const newHomeTrades = run(facts(), { ...trades, type: 'new_sfr' });
+assert(cost(newHomeTrades, 'lni-electrical') && !cost(newHomeTrades, 'lni-residential-circuits'));
+assert(!cost(newHomeTrades, 'dcd-residential-mechanical') && /includes mechanical fees/.test(has(newHomeTrades, /HVAC mechanical permit/).why));
+assert(cost(run(facts(), { ...trades, ev_charging: 'service' }), 'lni-electrical').unpriced);
+const unresolvedTrades = run(facts({ jurisdiction: { trust_status: 'unknown' } }), trades);
+assert(!cost(unresolvedTrades, 'dcd-residential-mechanical') && !cost(unresolvedTrades, 'lni-residential-circuits'));
+assert(cost(unresolvedTrades, 'local-hvac-quote').unpriced && cost(unresolvedTrades, 'lni-electrical-unresolved').unpriced);
+for (const [city, fee, low] of [['Bainbridge Island', 'bi-hvac', 232], ['Bremerton', 'br-hvac', 40.64], ['Poulsbo', 'pb-hvac', 116.96]]) {
+  trade = run(facts({ jurisdiction: { city } }), trades);
+  assert.equal(cost(trade, fee).low, low);
+  assert(!cost(trade, 'dcd-residential-mechanical'));
+}
+assert(cost(run(facts({ jurisdiction: { city: 'Port Orchard' } }), trades), 'po-trades').unpriced);
+const mappedWetland = facts({ wetland: { status: 'on_parcel', on_parcel: true, count: 1, min_distance_ft: 0 } });
+const existingWork = run(mappedWetland, trades);
+assert.equal(has(existingWork, /equipment siting near mapped wetlands/).level, 'possible');
+assert(!cost(existingWork, 'pro-wetland-delineation'));
+assert(cost(run(mappedWetland, { ...trades, disturbance_sqft: 100 }), 'pro-wetland-delineation'), 'reported ground work keeps the site screen active');
+
 // ---- thresholds read from the code library ------------------------------------------------------
 r = run(facts(), { type: 'new_sfr', grading_cy: 150 });
 assert(has(r, /^Site Development Activity Permit/) && cost(r, 'dcd-sdap-sfr'), '150 cu yd of grading triggers an SDAP');
@@ -183,7 +213,7 @@ for (const key of ['wetland', 'stream', 'geohazard', 'flood', 'shoreline', 'cara
   assert(r.findings.some((f) => f.level === 'unknown'), 'unreadable ' + key + ' layer must surface as unknown');
 }
 r = run(facts({ permits: { status: 'unknown' } }), { type: 'new_sfr' });
-assert(has(r, /County permit records: map layer could not be read/));
+assert(has(r, /County permit records could not be checked/));
 
 // ---- every rule resolves its citations and fees for every project type and setting --------------
 const settings = [facts(), facts({ jurisdiction: { city: 'Poulsbo' } }), facts({ jurisdiction: { uga: 'Silverdale UGA' }, parcel: { vacant: false } }),
@@ -240,7 +270,7 @@ assert(pack.layers.concat(pack.tables).every(l => (l.fields || []).every(f => !/
 const partialScreen = { screened_at: '2026-11-13T00:00:00Z', layers: { wetland: { status: 'nearby', truncated: true, layer: { label: 'Wetland inventory' } } } };
 const partialFlags = Report.flags({ findings: [] }, facts(), grid(0, 0), partialScreen);
 assert(!partialFlags.some(f => f.text.includes('No mapped')) && partialFlags.some(f => f.level === 'unknown'), 'truncated maps cannot produce a clean meeting flag');
-assert(Report.memo(reuse, facts(), grid(0, 0), partialScreen, DATA).includes('Wetland inventory: partial result'), 'memo retains incomplete map coverage');
+assert(Report.memo(reuse, facts(), grid(0, 0), partialScreen, DATA).includes('Wetland inventory — Partial result'), 'memo retains incomplete map coverage');
 
 
 // ---- independently sourced agency routing; no county records required ---------------------------

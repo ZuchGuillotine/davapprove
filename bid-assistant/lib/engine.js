@@ -42,8 +42,11 @@
     rebuild: { label: 'Tear down and rebuild', new_sqft: 2400, hard_surface_sqft: 4500, disturbance_sqft: 12000, grading_cy: 100, bedrooms: 3, new_dwelling: true, demo: true },
     shoreline_structure: { label: 'Dock, bulkhead or other shoreline structure', new_sqft: 0, hard_surface_sqft: 0, disturbance_sqft: 1500, grading_cy: 20, bedrooms: 0, new_dwelling: false, in_water: true },
     short_plat: { label: 'Short plat (divide into lots)', new_sqft: 0, hard_surface_sqft: 6000, disturbance_sqft: 30000, grading_cy: 300, bedrooms: 0, new_dwelling: false, lots: 2 },
-    clearing: { label: 'Clearing and grading only', new_sqft: 0, hard_surface_sqft: 0, disturbance_sqft: 20000, grading_cy: 200, bedrooms: 0, new_dwelling: false, tree_clearing: true }
+    clearing: { label: 'Clearing and grading only', new_sqft: 0, hard_surface_sqft: 0, disturbance_sqft: 20000, grading_cy: 200, bedrooms: 0, new_dwelling: false, tree_clearing: true },
+    trade_only: { label: 'Residential HVAC or EV charger only', new_sqft: 0, hard_surface_sqft: 0, disturbance_sqft: 0, grading_cy: 0, bedrooms: 0, new_dwelling: false }
   };
+
+  var EV_SCOPES = { none: 'No new charger wiring reported', circuit: 'New dedicated circuit on existing service', service: 'New charger wiring with service/feeder changes or uncertain capacity' };
 
   /** Fill a partial project description with the defaults for its type. */
   function normaliseProject(input) {
@@ -56,6 +59,9 @@
       label: d.label,
       new_sqft: num(input.new_sqft, d.new_sqft),
       construction_value: num(input.construction_value, 0),
+      hvac: input.hvac === true,
+      hvac_value: num(input.hvac_value, 0),
+      ev_charging: Object.prototype.hasOwnProperty.call(EV_SCOPES, input.ev_charging) ? input.ev_charging : 'none',
       prior_planning_review: ['yes', 'no'].indexOf(input.prior_planning_review) >= 0 ? input.prior_planning_review : 'unknown',
       hard_surface_sqft: num(input.hard_surface_sqft, d.hard_surface_sqft),
       disturbance_sqft: num(input.disturbance_sqft, d.disturbance_sqft),
@@ -105,6 +111,11 @@
       fill: project.fill_discharge, waters: project.waters_us,
       mapped: wet.on_parcel || (stream.streams || []).some(function (s) { return s.on_parcel; }) || (stream.lakes || []).some(function (s) { return s.on_parcel; }),
       missing: wet.status === 'unknown' || stream.status === 'unknown' || sh.status === 'unknown' };
+  }
+
+  function tradeWithoutSiteWork(p) {
+    return p.type === 'trade_only' && !p.new_sqft && !p.hard_surface_sqft && !p.disturbance_sqft && !p.grading_cy &&
+      !p.tree_clearing && !p.in_water && p.fill_discharge !== 'yes' && !p.floodplain_modification && p.flood_work !== 'yes' && p.floodway_work !== 'yes';
   }
 
   /**
@@ -167,6 +178,7 @@
     return {
       landContext: function (facts, project) { return landContext(facts, project, data); },
       waterContext: waterContext,
+      tradeWithoutSiteWork: tradeWithoutSiteWork,
       cite: function (id) { return data.citations[id]; },
       rangeText: function (id) { var f = data.fees[id]; return f.confidence === 'unsourced' ? 'quote needed' : '$' + roundMoney(f.low).toLocaleString('en-US') + ' to $' + roundMoney(f.high).toLocaleString('en-US'); },
       fee: function (id) { return data.fees[id]; },
@@ -275,6 +287,7 @@
     var result = JSON.parse(JSON.stringify(report));
     result.costs.items.forEach(function (c) {
       c.reference_low = c.low; c.reference_high = c.high;
+      c.reference_unpriced = c.unpriced;
       var o = overrides[c.fee];
       if (!o) return;
       var hasRange = o.low != null || o.high != null;
@@ -297,7 +310,10 @@
     LEVEL_RANK: LEVEL_RANK,
     PROJECT_TYPES: PROJECT_TYPES,
     SCOPE_FIELDS: SCOPE_FIELDS,
+    EV_SCOPES: EV_SCOPES,
     normaliseProject: normaliseProject,
+    landContext: landContext,
+    tradeWithoutSiteWork: tradeWithoutSiteWork,
     evaluate: evaluate,
     applyOverrides: applyOverrides,
     totals: totals,

@@ -31,11 +31,23 @@ Rebuilding only API/worker preserves the tunnel process. Never run `down -v` dur
 
 Frontend: put the current HTTPS API origin in ignored `web/.env.production` as `VITE_API_URL`, then run `npm --prefix web test`, `npm --prefix web run build`, and from `web/`, `npx wrangler deploy`. Public Supabase settings can be obtained from the API; no worker key belongs in `VITE_*` variables.
 
+## Permitting estimates over MCP
+
+The API exposes Streamable HTTP at `/mcp` with the read-only `estimate_permitting_costs` tool. Run the API locally and point an MCP client at `http://127.0.0.1:8000/mcp`. For a hosted API, set `DAVAPPROVE_MCP_HOSTS` to the exact public API hostname(s), comma separated, and use the same path. Browser origins use the existing `CORS_ORIGINS` configuration. Parcel lookups share the public estimate quota and concurrency limit, so preserve the trusted client IP at the ingress.
+
+The tool accepts partial `location` and `project` arguments. Carry them forward in each call and present the first relevant `next_questions` entry, if any. For an ambiguous match, ask the user to select a candidate and then call with its `county` and `parcel_number`. Set `no_parcel_yet` when the user is exploring an area and `jurisdiction_type` to `unincorporated` only for an explicit county scenario. Send `unknown` for a scope input the user cannot answer. No account, bid or project record is created by this tool.
+
+An estimate includes the priced subtotal, separate potential extras, itemized unpriced costs, findings, citations and known coverage gaps. The result distinguishes reported details from the Bid Assistant's existing scenario defaults. Fees come from the deployed, versioned Bid Assistant packs. The tool queries current parcel sources but does not re-fetch fee schedules on each call. Check the reported source and pack dates when reviewing a price. [Bid Assistant coverage and verification](BID_ASSISTANT.md#what-was-verified-and-what-was-not)
+
 ## Preview hostname and sign-in
 
 Cloudflare Quick Tunnels are temporary development endpoints with no uptime guarantee. On a tunnel restart, inspect `docker compose ... logs tunnel` for the new `trycloudflare.com` URL, update `web/.env.production`, and redeploy the frontend. The app URL remains stable, but live API access is interrupted until this update. Replace this with a controlled hostname before a dependable external beta.
 
 The frontend supports Supabase email/password sign-in, email/password registration, recovery links, and an **Account & password** panel for existing users, including users who originally signed in with an operator link. Password sign-in works independently of email delivery. Sessions restore on reload; sign-out clears private workspace state and discards outstanding project requests. New accounts receive no existing project membership automatically.
+
+The guest estimate landing uses `POST /api/v1/bid-estimates`. The API allows five guest screening attempts per rolling hour and sends `429` with `Retry-After` on the sixth. The counter is shared by tabs and browsers on the same IPv4 address or IPv6 /64. Address suggestions use the public county index and do not consume estimates. Confirmed accounts can request the full screening at `POST /api/v1/bid-reports`.
+
+Release the API image before publishing the frontend and build from the full repository so the API image contains the Node screening code and reference bundles. Keep the API origin private. The preview tunnel supplies `CF-Connecting-IP` for the quota, and direct Caddy ingress overwrites it with the connection address. The counter is stored on the existing /data volume and is shared by workers using that filesystem. Local API development defaults to the socket address.
 
 **Current email configuration:** the Supabase Send Email hook sends through Cloudflare as **Davapprove <davapprove@haidaa.com>**, using the already verified domain. The hook and `EMAIL_DELIVERY_ENABLED=true` are deployed, with signup and password-reset controls enabled. Email confirmation remains required; new accounts receive no existing project access. No domain purchase, DNS change, Resend account or plan upgrade was needed. An authorized recovery request reached Cloudflare successfully on November 14 at 18:17 UTC. The recipient subsequently confirmed receipt in chat. The full signup/confirmation and password-change round trips remain unverified.
 

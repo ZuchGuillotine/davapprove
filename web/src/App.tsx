@@ -42,7 +42,7 @@ import { Upload as TusUpload } from "tus-js-client";
 import WorkflowEvidence, { statusTone } from "./WorkflowEvidence";
 import DocumentCoverage from "./DocumentCoverage";
 import FactEvidence from "./FactEvidence";
-import BidWorkspace from "./BidWorkspace";
+import BidWorkspace, { bidResumeKey, type BidSignInReason } from "./BidWorkspace";
 import WorkspaceSharing from "./WorkspaceSharing";
 import AuthPanel, { PasswordForm } from "./AuthPanel";
 import type {
@@ -105,6 +105,7 @@ function Empty({
 }
 export default function App() {
   const [accountOpen, setAccountOpen] = useState(false);
+  const [signInReason, setSignInReason] = useState<BidSignInReason | null>(null);
   const [accountEmail, setAccountEmail] = useState("");
   const [accountAgencyName, setAccountAgencyName] = useState("");
   const [passwordRecovery, setPasswordRecovery] = useState(false);
@@ -168,7 +169,7 @@ export default function App() {
     setDocuments([]); setFacts([]); setAssessment(null); setComments([]); setJobs([]);
     setSelected(new Set()); setComment(""); setBidsOpen(false); setBidWorkspaceVisited(false); setProjectLoading(false);
     setNewOpen(false); setEditIntent(false); setViewDoc(null); setGeometryOpen(false); setEditingFact(null);
-    setAccountOpen(false); setAccountEmail(""); setAccountAgencyName(""); setNotice(""); setError(""); setBusy("");
+    setAccountOpen(false); setSignInReason(null); setAccountEmail(""); setAccountAgencyName(""); setNotice(""); setError(""); setBusy("");
   }
   function finishRecovery() {
     recoveryGate.current = false;
@@ -210,7 +211,10 @@ export default function App() {
           const metadata = session.user.user_metadata || {};
           const agency = [metadata.business_name, metadata.company_name, metadata.organization_name, metadata.agency_name].find(value => typeof value === "string" && value.trim());
           setAccountAgencyName(typeof agency === "string" ? agency.trim().slice(0, 160) : "");
-          setBidsOpen(new URLSearchParams(window.location.search).get("workspace") === "bids");
+          let resumeBid = false;
+          try { resumeBid = !!sessionStorage.getItem(bidResumeKey); } catch { /* Storage may be disabled. */ }
+          if (resumeBid) navigateWorkspace("bids");
+          else setBidsOpen(new URLSearchParams(window.location.search).get("workspace") === "bids");
           setEntered(true);
           setProjectLoading(true);
           const generation = workspaceGeneration.current;
@@ -237,6 +241,7 @@ export default function App() {
         if (session.error || authLinkError.current || (recoveryGate.current && !session.data.session)) {
           authLinkError.current = false;
           finishRecovery();
+          setSignInReason("account");
           setError("This sign-in or recovery link is invalid or expired. Sign in with your password or request a new link.");
           return;
         }
@@ -249,7 +254,7 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    if (!newOpen && !editIntent && !viewDoc && !geometryOpen && !editingFact && !accountOpen)
+    if (!newOpen && !editIntent && !viewDoc && !geometryOpen && !editingFact && !accountOpen && !signInReason)
       return;
     const previous = document.activeElement as HTMLElement | null;
     const dialog = document.querySelector<HTMLElement>('[role="dialog"]');
@@ -268,6 +273,7 @@ export default function App() {
         setEditingFact(null);
         setViewDoc(null);
         setAccountOpen(false);
+        setSignInReason(null);
       }
       if (event.key === "Tab") {
         const controls = focusable(),
@@ -287,7 +293,7 @@ export default function App() {
       document.removeEventListener("keydown", handle);
       previous?.focus();
     };
-  }, [newOpen, editIntent, viewDoc, geometryOpen, editingFact, accountOpen]);
+  }, [newOpen, editIntent, viewDoc, geometryOpen, editingFact, accountOpen, signInReason]);
   async function run(label: string, fn: () => Promise<void>) {
     const generation = workspaceGeneration.current;
     setBusy(label);
@@ -568,89 +574,46 @@ export default function App() {
   const unreviewed = facts.filter(
     (f) => f.review_status !== "accepted" && f.review_status !== "rejected" && (!f.classification || f.classification.bucket === "review_now"),
   );
-  if (!entered || passwordRecovery)
+  const signInDialog = signInReason && (
+    <div className="modal-backdrop">
+      <section className="modal" role="dialog" aria-modal="true" aria-labelledby="sign-in-title">
+        <button className="close" aria-label="Close" onClick={() => setSignInReason(null)}><X /></button>
+        <h2 id="sign-in-title">Sign in or create an account</h2>
+        {signInReason === "report" && <p>Sign in to see the full report, including itemized costs, agency requirements and the parcel constraints map.</p>}
+        {signInReason === "limit" && <p>You’ve used five guest estimates in the past hour. Sign in to continue, or wait and try again.</p>}
+        {error && <p role="alert" className="error">{error}</p>}
+        <AuthPanel available={!!config?.authAvailable} emailEnabled={!!config?.email_delivery_enabled} />
+        {config && !config.authAvailable && <p className="small muted">Sign-in is currently unavailable.</p>}
+      </section>
+    </div>
+  );
+  if (passwordRecovery)
     return (
       <div className="welcome">
-        <div className="welcome-art">
-          <Brand />
-          <div className="contours" />
-          <div className="welcome-copy">
-            <span className="eyebrow">
-              A clearer path from parcel to project
-            </span>
-            <h1>
-              Understand your site.
-              <br />
-              Plan your next move.
-            </h1>
-            <p>
-              Bring property records, site constraints and permitting
-              dependencies into one considered workspace.
-            </p>
-            <div className="welcome-features">
-              <span>
-                <Layers size={18} /> Evidence, in context
-              </span>
-              <span>
-                <GitBranch size={18} /> A connected workflow
-              </span>
-            </div>
-          </div>
-          <div className="welcome-bottom">
-            KITSAP COUNTY + POULSBO <span>RESIDENTIAL PILOT</span>
-          </div>
-        </div>
+        <div className="welcome-art"><Brand /></div>
         <div className="welcome-form">
-          <Badge tone="green">Private beta</Badge>
-          <h2>
-            Welcome to your
-            <br />
-            project workspace.
-          </h2>
-          {passwordRecovery ? <>
-            <p>Choose a new password for {accountEmail || "your account"}.</p>
-            <PasswordForm onSaved={() => { finishRecovery(); enterLocal(); setNotice("Password updated."); }} />
-            <button className="text-button" onClick={() => run("Signing out", leaveWorkspace)}>Cancel and sign out</button>
-          </> : <>
-            <p>Sign in with your email and password, or create a beta account.</p>
-            <AuthPanel available={!!config?.authAvailable} emailEnabled={!!config?.email_delivery_enabled} />
-          </>}
-          {notice && <p className="notice">{notice}</p>}
-          {error && (
-            <p role="alert" className="error">
-              {error}
-            </p>
-          )}
-          {config && !config.authAvailable && (
-            <p className="small muted">
-              Live sign-in is awaiting the connected deployment.
-            </p>
-          )}
-          {!passwordRecovery && <><div className="or">
-            <span />
-            or explore first
-            <span />
-          </div>
-          <a className="primary full bid-entry" href="/bid-assistant/index.html?public=1">Start a bid assessment <ArrowUpRight size={17} /></a>
-          <p className="small muted">Public parcel screening. Sign in to save bids and share them with collaborators.</p>
-          <button className="secondary full" onClick={enterDemo}>
-            Explore the sample project
-            <ArrowUpRight size={17} />
-          </button>
-          <p className="small muted">
-            A clearly labeled, interactive example. No real property assessment.
-          </p>
-          {config?.mode === "demo" && (
-            <button className="text-button" onClick={enterLocal}>
-              Open local development workspace →
-            </button>
-          )}
-          </>}
-          <div className="privacy">
-            <ShieldCheck size={17} /> Project documents stay private to your
-            team.
-          </div>
+          <h2>Set a new password</h2>
+          <p>Choose a new password for {accountEmail || "your account"}.</p>
+          <PasswordForm onSaved={() => { finishRecovery(); enterLocal(); setNotice("Password updated."); }} />
+          <button className="text-button" onClick={() => run("Signing out", leaveWorkspace)}>Cancel and sign out</button>
+          {error && <p role="alert" className="error">{error}</p>}
         </div>
+      </div>
+    );
+  if (!entered)
+    return (
+      <div className="bid-landing">
+        <header className="bid-landing-header">
+          <Brand />
+          <div className="bid-landing-actions">
+            <a className="text-button" href="https://research.davapprove.com/research/">Research &amp; Updates</a>
+            <button className="text-button" onClick={enterDemo}>Explore the sample project</button>
+            <button className="secondary" onClick={() => setSignInReason("account")}>Sign in</button>
+            {config?.mode === "demo" && <button className="text-button" onClick={enterLocal}>Open local development workspace →</button>}
+          </div>
+        </header>
+        <BidWorkspace landing enabled={false} onRequireSignIn={setSignInReason} />
+        {signInDialog}
       </div>
     );
   return (
@@ -694,6 +657,8 @@ export default function App() {
           </button>
         ))}
         <div className="sidebar-footer">
+          <a className="nav-item" href="https://research.davapprove.com/research/">Research &amp; Updates</a>
+          <a className="nav-item" href="https://research.davapprove.com/permit-statistics/">Washington statistics</a>
           <div className="pilot-label">
             <Leaf size={16} />
             <span>
@@ -775,7 +740,7 @@ export default function App() {
               </button>
             </div>
           )}
-          {(bidsOpen || bidWorkspaceVisited) && <div hidden={!bidsOpen}><BidWorkspace agencyName={accountAgencyName} accountKey={accountEmail} enabled={!sample && !!accountEmail} /></div>}
+          {(bidsOpen || bidWorkspaceVisited) && <div hidden={!bidsOpen}><BidWorkspace agencyName={accountAgencyName} accountKey={accountEmail} enabled={!sample && !!accountEmail} onRequireSignIn={setSignInReason} /></div>}
           {bidsOpen ? null : projectLoading ? (
             <section
               className="project-loading panel"
@@ -1660,6 +1625,7 @@ export default function App() {
           }}
         />
       )}
+      {signInDialog}
       {accountOpen && <div className="modal-backdrop">
         <section className="modal" role="dialog" aria-modal="true" aria-labelledby="account-title">
           <button className="close" aria-label="Close account settings" onClick={() => setAccountOpen(false)}><X /></button>

@@ -1,9 +1,10 @@
 import {afterEach, expect, it, vi} from 'vitest';
 import {act, cleanup, render, screen} from '@testing-library/react';
 import BidWorkspace from './BidWorkspace';
-const {request}=vi.hoisted(()=>({request:vi.fn()}));
+const {request,requestLive}=vi.hoisted(()=>({request:vi.fn(),requestLive:vi.fn()}));
 vi.mock('./bidStorage',()=>({bidRequest:request}));
-afterEach(()=>{cleanup();request.mockReset();});
+vi.mock('./api',()=>({requestLive}));
+afterEach(()=>{cleanup();request.mockReset();requestLive.mockReset();sessionStorage.clear();});
 function event(source:any,origin=location.origin){return new MessageEvent('message',{origin,source,data:{channel:'davapprove-bids',requestId:'request-1',operation:'list'}});}
 it('accepts messages only from its own same-origin frame',async()=>{
  render(<BidWorkspace accountKey="alice@example.test" />);
@@ -34,4 +35,20 @@ it('sample mode cannot save to a signed-in account',async()=>{
  await act(async()=>{window.dispatchEvent(event(target));});
  expect(request).not.toHaveBeenCalled();
  expect(target.postMessage).toHaveBeenCalledWith(expect.objectContaining({error:expect.stringContaining('Sign in')}),location.origin);
+});
+it('opens sign-in on the estimate quota response and preserves the attempted inputs', async () => {
+ const onRequireSignIn = vi.fn();
+ render(<BidWorkspace enabled={false} onRequireSignIn={onRequireSignIn} />);
+ const source = { postMessage: vi.fn() };
+ Object.defineProperty(screen.getByTitle('Early bid assessment workspace'), 'contentWindow', { value: source });
+ const payload = { input: { county: 'wa-kitsap', parcel: '1224310', project: { type: 'adu' } }, label: 'Selected parcel' };
+ requestLive.mockRejectedValue(Object.assign(new Error('Guest estimate limit reached'), { status: 429 }));
+ await act(async () => window.dispatchEvent(new MessageEvent('message', {
+  origin: location.origin,
+  source: source as unknown as Window,
+  data: { channel: 'davapprove-bids', requestId: 'estimate-6', operation: 'estimate', payload },
+ })));
+ expect(requestLive).toHaveBeenCalledWith('/bid-estimates', 'POST', payload.input, expect.any(AbortSignal), false);
+ expect(onRequireSignIn).toHaveBeenCalledWith('limit');
+ expect(JSON.parse(sessionStorage.getItem('davapprove.pending-bid')!)).toEqual(payload);
 });

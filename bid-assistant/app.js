@@ -5,6 +5,8 @@
   var Geo = window.BidGeo, Screen = window.BidScreen, Engine = window.BidEngine, Report = window.BidReport;
   var DATA = window.BID_DATA, PACKS = window.BidPacks, RULESETS = window.BidRuleSets;
   var regionLoader = window.BidRegions && window.BidRegions.create(DATA, window.BID_REGIONS, window.fetch.bind(window));
+  var managed = !!document.querySelector('meta[name="davapprove-managed-bids"]');
+  var guest = managed && !new URLSearchParams(location.search).has('account');
 
   var state = {
     pack: PACKS['wa-kitsap'],
@@ -56,7 +58,7 @@
     map.on('click', function (e) {
       if (state.busy) return;
       if (map.getZoom() < 14) { toast('Zoom in closer to pick a parcel.'); return; }
-      loadParcel(function () { return state.pack.parcelAtPoint(e.latlng.lng, e.latlng.lat); }, 'the clicked location');
+      chooseParcel({ point: { longitude: e.latlng.lng, latitude: e.latlng.lat } }, 'Map location selected');
     });
   }
 
@@ -80,7 +82,7 @@
 
   function drawAnalysis() {
     overlayGroup.clearLayers(); gridGroup.clearLayers(); quadGroup.clearLayers();
-    var s = state.screening, p = state.parcel, g = state.grid;
+    var s = state.screening, p = state.parcel, g = state.grid, incomplete = incompleteMap();
     // mapped features
     Object.keys(s.layers).forEach(function (id) {
       var res = s.layers[id], layer = res.layer, st = layer.style;
@@ -99,7 +101,7 @@
     var half = g.step_ft / 2;
     g.cells.forEach(function (c) {
       var a = p.proj.toLL([c.x - half, c.y - half]), b = p.proj.toLL([c.x + half, c.y + half]);
-      L.rectangle([ll(a), ll(b)], { stroke: false, fillColor: c.cls === 'clear' && incompleteMap() ? '#7c8790' : TIER_STYLE[c.cls].color, fillOpacity: c.cls === 'clear' ? 0.25 : c.cls === 'review' ? 0.28 : 0.5, renderer: canvas, interactive: false }).addTo(gridGroup);
+      L.rectangle([ll(a), ll(b)], { stroke: false, fillColor: c.cls === 'clear' && incomplete ? '#7c8790' : TIER_STYLE[c.cls].color, fillOpacity: c.cls === 'clear' ? 0.25 : c.cls === 'review' ? 0.28 : 0.5, renderer: canvas, interactive: false }).addTo(gridGroup);
     });
     // quadrant cross and labels
     var bb = p.shape.bbox, c0 = g.centroid;
@@ -137,16 +139,21 @@
     $('legend').hidden = false;
   }
 
-  function incompleteMap() {
+  function localSitingUnresolved() {
     return !!state.facts.regional || state.facts.jurisdiction.status === 'unknown' || !!state.facts.jurisdiction.city || !!state.facts.jurisdiction.reservation || !!state.facts.jurisdiction.off_reservation_trust ||
-      (state.facts.jurisdiction.tribal_names || []).length > 0 || ['tribal', 'exclusive_federal'].indexOf(readProject().land_status) >= 0 ||
-      Object.keys(state.screening.layers).some(function (id) { var r = state.screening.layers[id]; return r.status === 'unknown' || r.truncated; });
+      (state.facts.jurisdiction.tribal_names || []).length > 0 || ['tribal', 'exclusive_federal'].indexOf(readProject().land_status) >= 0;
+  }
+
+  function incompleteMap() {
+    return localSitingUnresolved() || Report.sourceGaps(state.screening).maps.length > 0;
   }
 
   function setBusy(busy) {
     state.busy = busy;
     document.querySelectorAll('#search-form input, #search-form select, #search-form button, #bid-details input, #bid-details textarea, #btn-new, #saved-bids').forEach(function (el) { el.disabled = busy; });
     ['btn-print', 'btn-copy', 'btn-map-export', 'btn-save', 'btn-refresh'].forEach(function (id) { $(id).disabled = busy || !state.report; });
+    $('btn-full-report').disabled = busy;
+    $('btn-estimate').disabled = busy || !state.guestSelection;
   }
 
   // ---------------------------------------------------------------- search and run
@@ -182,50 +189,109 @@
     }).catch(function(err){if(version!==searchVersion || q!==$('q').value.trim() || pack!==state.pack)return;setStatus('Parcel search unavailable: '+esc(err.message)+'. Retry the search or use the parcel map.','error');});
   }
   function pick(hit) {
-    ++searchVersion; clearTimeout(searchTimer);
-    $('q').value = hit.label;
-    loadParcel(function () { return state.pack.parcelById(hit.parcel_key); }, hit.label);
+    chooseParcel({ parcel: hit.parcel_key }, hit.label);
   }
 
-  function loadParcel(getParcel, what, refreshing) {
+  function chooseParcel(selection, label) {
+    ++searchVersion; clearTimeout(searchTimer);
+    $('q').value = label;
+    $('suggestions').hidden = true;
+    if (!guest) { loadParcel(selection, label); return; }
+    state.guestSelection = selection;
+    state.guestLabel = label;
+    state.estimateSelection = null;
+    $('estimate-preview').hidden = true;
+    $('btn-estimate').disabled = false;
+    setStatus('');
+  }
+
+  function screeningRequest(selection, label) {
+    return { input: Object.assign({ county: state.pack.id, project: readProject() }, selection), label: label };
+  }
+
+  function renderEstimate(result) {
+    var parcel = result.parcel;
+    state.estimateSelection = { parcel: parcel.parcel_key };
+    state.estimateLabel = parcel.situs || 'Parcel ' + parcel.parcel_key;
+    state.guestSelection = state.estimateSelection;
+    state.guestLabel = $('q').value = state.estimateLabel;
+    drawParcel(parcel);
+    $('map-coverage').textContent = 'Assessor parcel boundary. See the full report for mapped constraints.';
+    document.querySelector('.map-heading').classList.toggle('incomplete', result.incomplete);
+    var summary = '<p class="estimate-parcel">' + esc(state.estimateLabel) + '</p><div class="tiles">' +
+      tile('Priced base allowance', range(result.base.low, result.base.high), 'Required or likely items with prices') +
+      tile('Additional allowances', result.contingent.high ? range(result.contingent.low, result.contingent.high) : 'None priced', 'Possible triggers') + '</div>';
+    if (result.quoteNeeded) summary += '<p>' + result.quoteNeeded + (result.quoteNeeded === 1 ? ' item still needs a quote.' : ' items still need quotes.') + '</p>';
+    if (result.coverage) {
+      var coverage = result.coverage;
+      if (coverage.maps.length) summary += '<p class="status warn">Map checks incomplete for ' + esc(coverage.maps.join(', ')) + '. Related permits and studies may still need an allowance.</p>';
+      if (coverage.records.length) summary += '<p class="hint">Record checks incomplete for ' + esc(coverage.records.join(', ')) + '. Confirm permit history or reuse with the issuing agency.</p>';
+      if (coverage.jurisdictionUnresolved) summary += '<p class="status warn">The local permitting authority is unresolved. Confirm the jurisdiction before relying on local fees.</p>';
+    } else if (result.incomplete) summary += '<p class="status warn">Some public sources could not be checked. The estimate may omit additional costs.</p>';
+    if (result.sources.length) summary += '<details><summary>Pricing sources</summary><ul>' + result.sources.map(function (source) {
+      return '<li><a href="' + esc(source.url) + '" target="_blank" rel="noopener">' + esc(source.title) + '</a></li>';
+    }).join('') + '</ul></details>';
+    $('estimate-summary').innerHTML = summary;
+    $('estimate-preview').hidden = false;
+    $('estimate-preview').scrollIntoView({ block: 'nearest' });
+  }
+
+  function renderScreening(screening) {
+    state.screening = screening;
+    state.parcel = screening.parcel;
+    state.referenceRevision = DATA.meta.reference_revision || DATA.meta.shared_revision;
+    if (managed && screening.reference_revision !== state.referenceRevision) throw new Error('County sources changed. Reload the page and try again.');
+    screening.reference_revision = state.referenceRevision;
+    state.facts = state.pack.deriveFacts(screening);
+    state.draftId = state.draftId || crypto.randomUUID();
+    drawParcel(state.parcel);
+    location.hash = 'county=' + state.pack.id + '&parcel=' + encodeURIComponent(state.parcel.parcel_key) + '&type=' + $('ptype').value;
+    setBusy(false);
+    setStatus('');
+    evaluate();
+  }
+
+  async function loadParcel(selection, what, refreshing) {
     if (state.busy) return;
     ++searchVersion; clearTimeout(searchTimer); $('suggestions').hidden=true;
-    state.report = null; state.facts = null; state.constraintLand = null;
+    state.report = null; state.facts = null; state.constraintLand = null; state.estimateSelection = null;
     $('print-parcel-map').innerHTML = '';
     setBusy(true);
     if (!refreshing) { state.overrides = {}; state.draftId = null; $('bid-title').value = ''; $('bid-notes').value = ''; }
-    $('results').hidden = true; $('intro').hidden = true; $('legend').hidden = true;
+    $('results').hidden = true; $('intro').hidden = true; $('legend').hidden = true; $('estimate-preview').hidden = true;
     $('bid-details').hidden = true;
     overlayGroup.clearLayers(); gridGroup.clearLayers(); quadGroup.clearLayers(); parcelLayer.clearLayers();
     $('map-coverage').textContent = 'Reading public map layers. Siting area is not yet assessed.';
     setStatus('Finding the parcel for ' + esc(what) + '&hellip;', 'busy');
-    getParcel().then(function (parcel) {
-      if (!parcel) { setBusy(false); setStatus('No tax parcel found at ' + esc(what) + '. It may be right-of-way, water or an untaxed tract.', 'warn'); return null; }
-      state.parcel = parcel;
+    try {
+      if (managed) {
+        setStatus('Checking public maps and pricing for ' + esc(what) + '&hellip;', 'busy');
+        var result = await window.BidAccount.request(guest ? 'estimate' : 'report', screeningRequest(selection, what));
+        if (guest) {
+          setStatus('');
+          renderEstimate(result);
+        } else {
+          var snapshot = result.screening;
+          // The server sends geometry and attributes. Rebuild the local coordinate projector for the map.
+          delete snapshot.parcel.proj;
+          snapshot.parcel = Screen.buildParcel([{ geometry: snapshot.parcel.geometry }], snapshot.parcel);
+          renderScreening(snapshot);
+        }
+        return;
+      }
+      var parcel = selection.parcel ? await state.pack.parcelById(selection.parcel) : await state.pack.parcelAtPoint(selection.point.longitude, selection.point.latitude);
+      if (!parcel) { setStatus('No tax parcel found at ' + esc(what) + '. It may be right-of-way, water or an untaxed tract.', 'warn'); return; }
       drawParcel(parcel);
-      location.hash = 'county=' + state.pack.id + '&parcel=' + encodeURIComponent(parcel.parcel_key) + '&type=' + $('ptype').value;
-      return Screen.screenParcel(state.pack, parcel, {
+      renderScreening(await Screen.screenParcel(state.pack, parcel, {
         onProgress: function (done, total, label) {
           setStatus('<div class="bar"><span style="width:' + Math.round((100 * done) / total) + '%"></span></div>Reading map layers: ' + done + ' of ' + total + ' <span class="hint">' + esc(label) + '</span>', 'busy');
         }
-      }).then(function (screening) {
-        state.screening = screening;
-        state.referenceRevision = DATA.meta.reference_revision || DATA.meta.research_date;
-        screening.reference_revision = state.referenceRevision;
-        state.facts = state.pack.deriveFacts(screening);
-        state.constraints = RULESETS[state.pack.constraint_ruleset || state.pack.id].constraints(screening, state.facts, DATA);
-        state.grid = Geo.gridAnalyze(parcel.shape, state.constraints, { targetSamples: 3000 });
-        state.draftId = state.draftId || crypto.randomUUID();
-        setBusy(false);
-        setStatus('');
-        evaluate();
-        drawAnalysis();
-      });
-    }).catch(function (err) {
-      setBusy(false);
+      }));
+    } catch (err) {
       setStatus('Could not complete the screening: ' + esc(err.message), 'error');
-      if (window.console) console.error(err);
-    });
+      $('map-coverage').textContent = 'Map screening is unavailable for this request.';
+      document.querySelector('.map-heading').classList.add('incomplete');
+    } finally { setBusy(false); }
   }
 
   function updateGuidance() {
@@ -239,6 +305,9 @@
     ['demo', 'in_water', 'tree_clearing', 'state_highway_access'].forEach(function (k) { p[k] = $('a-' + k).checked; });
     Object.keys(Engine.SCOPE_FIELDS).forEach(function (k) { p[k] = $('a-' + k).value; });
     ['federal_nexus', 'federal_operator', 'common_plan', 'floodplain_modification'].forEach(function (k) { p[k] = $('a-' + k).checked; });
+    p.hvac = $('a-hvac').checked;
+    p.hvac_value = $('a-hvac_value').value;
+    p.ev_charging = $('a-ev_charging').value;
     p.flood_rise_ft = $('a-flood_rise_ft').value;
     return p;
   }
@@ -249,6 +318,10 @@
     ['water', 'wastewater', 'prior_planning_review'].forEach(function (k) { $('a-' + k).value = p[k]; });
     Object.keys(Engine.SCOPE_FIELDS).forEach(function (k) { $('a-' + k).value = p[k]; });
     ['federal_nexus', 'federal_operator', 'common_plan', 'floodplain_modification'].forEach(function (k) { $('a-' + k).checked = p[k]; });
+    $('a-hvac').checked = p.hvac;
+    $('a-hvac_value').value = p.hvac_value || '';
+    $('a-ev_charging').value = p.ev_charging;
+    $('trade-assumptions').open = p.type === 'trade_only' || p.hvac || p.ev_charging !== 'none';
     $('a-flood_rise_ft').value = p.flood_rise_ft == null ? '' : p.flood_rise_ft;
     $('agency-assumptions').open = p.in_water;
     updateGuidance();
@@ -306,7 +379,10 @@
     $('bid-details').hidden = false;
     if (!$('bid-title').value) $('bid-title').value = f.parcel.situs || 'Parcel ' + f.parcel.key;
     $('snapshot-status').textContent = 'Map snapshot: ' + new Date(state.screening.screened_at).toLocaleString() + '. Refresh maps to check for changes. No design revision has been approved.';
-    $('map-coverage').textContent = incompleteMap() ? 'Coverage incomplete: some layers or local buffers are unresolved. Gray cells are not cleared for building.' : 'Potential siting cells exclude the mapped constraints shown. Zoning, agriculture, septic reserves and easements remain to be confirmed.';
+    var mapGaps = Report.sourceGaps(state.screening).maps;
+    $('map-coverage').textContent = mapGaps.length ? 'Map checks are incomplete. See Source coverage for affected layers. Gray cells are unresolved.' :
+      localSitingUnresolved() ? 'Local siting rules or jurisdiction need confirmation. Gray cells are unresolved.' :
+      'Potential siting cells exclude the mapped constraints shown. Zoning, agriculture, septic reserves and easements remain to be confirmed.';
     document.querySelector('.map-heading').classList.toggle('incomplete', incompleteMap());
     renderExport();
   }
@@ -409,7 +485,7 @@
           '<td><input type="checkbox" class="inc" ' + (c.excluded ? '' : 'checked') + ' aria-label="Include ' + esc(c.label) + '"></td>' +
           '<td><b>' + esc(c.label) + '</b><small>' + esc(c.payee || '') + (c.note ? ' · ' + esc(c.note) : '') + '</small>' +
           '<span class="kind ' + c.kind + '">' + KIND_LABEL[c.kind] + '</span><small>' + src + '</small>' +
-          (c.edited ? '<small>Your allowance. Reference: ' + (c.confidence === 'unsourced' ? 'unpriced' : range(c.reference_low, c.reference_high)) + '</small>' : '') +
+          (c.edited ? '<small>Your allowance. Reference: ' + (c.reference_unpriced ? 'unpriced' : range(c.reference_low, c.reference_high)) + '</small>' : '') +
           '<input class="cost-note" aria-label="Quote or exclusion note for ' + esc(c.label) + '" placeholder="Quote reference / exclusion reason" value="' + esc(c.override_note || '') + '">' +
           (state.overrides[c.fee] ? '<button type="button" class="reset-cost">Reset to reference</button>' : '') + '</td>' +
           '<td class="num"><input type="number" class="lo" min="0" step="any" placeholder="Quote" value="' + (c.unpriced ? '' : Engine.roundMoney(c.low)) + '" aria-label="Low for ' + esc(c.label) + '"></td>' +
@@ -421,11 +497,23 @@
     var base = rows('base'), cont = rows('contingent');
     return '<div class="card costs" id="bid-costs"><h2>Build the permitting allowance</h2>' +
       '<p class="hint">Permit fees, technical studies and listed connection charges. Add your own quote or range; uncheck work priced elsewhere. Sources remain attached when you edit. Construction, architectural design, utility extensions and mitigation work are excluded.</p>' +
-      (incompleteMap() ? '<p class="coverage-callout">Partial scope: unresolved map coverage or local rules can add requirements and costs. This is a priced subtotal, not a complete project budget.</p>' : '') +
+      renderCoverageSummary() +
       (t.unpriced.length ? '<p class="unpriced-callout"><b>' + t.unpriced.length + ' items need a quote.</b> Unpriced work is outside these subtotals. Enter allowances before presenting a complete bid.</p>' : '') +
       table(base || '<tr><td colspan="4">No base items priced.</td></tr>', 'Priced base subtotal', t.base) +
       (cont ? '<h3>Additional allowances</h3><p class="hint">Possible triggers and alternative scopes. Confirm which apply before adding them together.</p>' + table(cont, 'If all listed allowances apply', t.contingent) : '') +
       '<p class="hint">Excluding a cost does not remove its requirement. Some agency review fees are unpublished and require an agency quote.</p></div>';
+  }
+
+  function renderCoverageSummary() {
+    var gaps = Report.sourceGaps(state.screening);
+    var notices = [];
+    if (gaps.maps.length) notices.push('Map checks incomplete for ' + esc(gaps.maps.map(function (gap) { return gap.label; }).join(', ')) + '. Related permits and studies may still need an allowance. Refresh maps to retry or check the listed sources before finalizing the bid.');
+    if (localSitingUnresolved()) notices.push(state.facts.jurisdiction.status === 'unknown' ?
+      'Confirm the permitting authority at the work location before relying on local fees.' :
+      'Confirm local siting and buffer rules with the permitting authority. Those rules can change the scope and cost.');
+    if (gaps.records.length) notices.push('Record checks incomplete for ' + esc(gaps.records.map(function (gap) { return gap.label; }).join(', ')) + '. Confirm any prior permit or fee credit with the issuing agency.');
+    return notices.length ? '<div class="coverage-callout">' + notices.map(function (notice) { return '<p>' + notice + '</p>'; }).join('') +
+      (gaps.maps.length || gaps.records.length ? '<a href="#bid-source-coverage">See source coverage</a>' : '') + '</div>' : '';
   }
 
   function renderConstraints(g, f) {
@@ -468,17 +556,20 @@
 
   var STATUS_LABEL = { on_parcel: 'On the parcel', nearby: 'Nearby', none: 'Not mapped here', unknown: 'Could not check', found: 'Found' };
   function renderChecks(s) {
+    function sourceLabel(source) {
+      return /^https:\/\//.test(source.url) ? '<a href="' + esc(source.url) + '" target="_blank" rel="noopener">' + esc(source.label) + '</a>' : esc(source.label);
+    }
     var rows = Object.keys(s.layers).map(function (id) {
       var r = s.layers[id], l = r.layer;
-      var detail = r.status === 'unknown' ? esc(r.error || '') : r.kind === 'features' && r.features.length ? (r.features[0].on_parcel ? '' : Math.round(r.features[0].distance_ft) + ' ft ' + r.features[0].bearing) : '';
-      return '<tr class="' + r.status + '"><td>' + esc(l.label) + '<small>' + esc(l.publisher) + (l.caveat ? ' · ' + esc(l.caveat) : '') + '</small></td><td><span class="st ' + r.status + '">' + (r.truncated ? 'Partial result · incomplete' : STATUS_LABEL[r.status]) + '</span>' + (detail ? '<small>' + detail + '</small>' : '') + '</td><td class="num">' + (r.search_ft ? r.search_ft + ' ft' : 'parcel') + '</td></tr>';
+      var detail = r.error || (r.kind === 'features' && r.features.length && !r.features[0].on_parcel ? Math.round(r.features[0].distance_ft) + ' ft ' + r.features[0].bearing : '');
+      return '<tr class="' + r.status + '"><td>' + sourceLabel(l) + '<small>' + esc(l.publisher) + (l.caveat ? ' · ' + esc(l.caveat) : '') + '</small></td><td><span class="st ' + r.status + '">' + (r.truncated && r.status !== 'unknown' ? 'Partial result · incomplete' : STATUS_LABEL[r.status]) + '</span>' + (detail ? '<small>' + esc(detail) + '</small>' : '') + '</td><td class="num">' + (r.search_ft ? r.search_ft + ' ft' : 'parcel') + '</td></tr>';
     }).join('');
     rows += Object.keys(s.tables).map(function (id) {
       var r = s.tables[id];
-      return '<tr class="' + r.status + '"><td>' + esc(r.table.label) + '</td><td>' + (r.truncated ? 'Partial result · incomplete' : r.status === 'none' ? 'No linked rows' : STATUS_LABEL[r.status]) + (r.error ? '<small>' + esc(r.error) + '</small>' : '') + '</td><td>account</td></tr>';
+      return '<tr class="' + r.status + '"><td>' + sourceLabel(r.table) + '</td><td>' + (r.truncated ? 'Partial result · incomplete' : r.status === 'none' ? 'No linked rows' : STATUS_LABEL[r.status]) + (r.error ? '<small>' + esc(r.error) + '</small>' : '') + '</td><td>account</td></tr>';
     }).join('');
     var unknown = Object.values(s.layers).concat(Object.values(s.tables)).filter(function (r) { return r.status === 'unknown' || r.truncated; }).length;
-    return '<details class="card checks"' + (unknown ? ' open' : '') + '><summary><h2>What was checked <span class="hint">' + Object.keys(s.layers).length + ' map layers' + (unknown ? ', ' + unknown + ' could not be read' : '') + '</span></h2></summary>' +
+    return '<details class="card checks" id="bid-source-coverage"' + (unknown ? ' open' : '') + '><summary><h2>Source coverage <span class="hint">' + Object.keys(s.layers).length + ' map layers' + (unknown ? ', ' + unknown + ' incomplete source checks' : '') + '</span></h2></summary>' +
       '<table><thead><tr><th>Layer</th><th>Result</th><th class="num">Search</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="hint">&ldquo;Not mapped here&rdquo; describes the map, not the ground. Screened ' + esc(s.screened_at.slice(0, 16).replace('T', ' ')) + ' UTC.</p></details>';
   }
@@ -539,7 +630,7 @@
       await selectCounty(d.screening.pack_id, false);
       if (opening !== openVersion) return;
       state.pack = PACKS[d.screening.pack_id]; state.draftId = d.id;
-      state.referenceRevision = DATA.meta.reference_revision || DATA.meta.research_date;
+      state.referenceRevision = DATA.meta.reference_revision || DATA.meta.shared_revision;
       state.parcel = Screen.buildParcel([{ geometry: d.parcel.geometry }], d.parcel);
       state.screening = d.screening; state.screening.parcel = state.parcel; state.constraintLand = null;
       state.overrides = d.overrides || {};
@@ -565,8 +656,10 @@
     ++searchVersion; clearTimeout(searchTimer);
     if (state.busy) return;
     state.parcel = state.screening = state.facts = state.grid = state.report = state.draftId = null;
+    state.guestSelection = null;
+    state.estimateSelection = null;
     state.overrides = {}; $('q').value = ''; $('bid-title').value = ''; $('bid-notes').value = '';
-    $('results').hidden = $('bid-details').hidden = $('legend').hidden = true;
+    $('results').hidden = $('bid-details').hidden = $('legend').hidden = $('estimate-preview').hidden = true;
     $('intro').hidden = false; $('suggestions').hidden = true;
     $('saved-bids').value = ''; $('ptype').value = 'new_sfr'; fillAssumptions('new_sfr');
     parcelLayer.clearLayers(); overlayGroup.clearLayers(); gridGroup.clearLayers(); quadGroup.clearLayers();
@@ -634,6 +727,9 @@
   }
 
   function init() {
+    Object.keys(Engine.EV_SCOPES).forEach(function (key) {
+      $('a-ev_charging').add(new Option(Engine.EV_SCOPES[key], key));
+    });
     $('agency-scope-fields').innerHTML = Object.keys(Engine.SCOPE_FIELDS).map(function (key) {
       var field = Engine.SCOPE_FIELDS[key];
       return '<label>' + esc(field.label) + '<select id="a-' + key + '">' + Object.keys(field.choices).map(function (value) { return '<option value="' + value + '">' + esc(field.choices[value]) + '</option>'; }).join('') + '</select></label>';
@@ -647,11 +743,15 @@
     DATA.meta.jurisdictions.forEach(function (j) {
       var o = document.createElement('option'); o.value = j.id; o.textContent = j.name + (j.available ? '' : ' (planned)'); o.disabled = !j.available; js.appendChild(o);
     });
-    var params = {};
-    location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) params[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+    var params = Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
     $('bid-agency').value = window.BidExports.agencyName(params.agency);
     if (params.type && Engine.PROJECT_TYPES[params.type]) sel.value = params.type;
     fillAssumptions(sel.value);
+    if (guest) {
+      $('assumptions').open = true;
+      $('q-help').open = false;
+      $('btn-estimate').hidden = false;
+    }
     initMap();
     // If the page is served by bid-assistant/server.js, use its relay as a fallback for map
     // servers that refuse cross-origin browser requests.
@@ -664,6 +764,11 @@
     $('q').addEventListener('input', function(){
       ++searchVersion; clearTimeout(searchTimer); $('suggestions').hidden=true;
       if(state.busy)return;
+      if (guest) {
+        state.guestSelection = null;
+        state.estimateSelection = null;
+        $('btn-estimate').disabled = $('estimate-preview').hidden = true;
+      }
       setStatus('');
       if(this.value.trim().length>=3)searchTimer=setTimeout(function(){onSearch(null,true);},400);
     });
@@ -672,6 +777,13 @@
     $('agency-assumptions').addEventListener('input', updateGuidance);
     $('assumptions').addEventListener('change', evaluate);
     $('agency-assumptions').addEventListener('change', evaluate);
+    $('trade-assumptions').addEventListener('change', evaluate);
+    $('search-form').addEventListener('change', function () {
+      if (!guest || !state.estimateSelection) return;
+      state.estimateSelection = null;
+      $('estimate-preview').hidden = true;
+      setStatus('Project assumptions changed. Get an updated estimate.', '');
+    });
     $('results').addEventListener('change', onCostEdit);
     $('btn-print').addEventListener('click', function () { renderExport(); window.print(); });
     $('btn-map-export').addEventListener('click', downloadMap);
@@ -686,6 +798,13 @@
     });
     window.addEventListener('afterprint', function () { reopened.forEach(function (d) { d.open = false; }); reopened = []; if (priorPrintTitle !== null) document.title = priorPrintTitle; priorPrintTitle = null; map.invalidateSize(); });
     $('btn-copy').addEventListener('click', copyMemo);
+    $('btn-full-report').addEventListener('click', function () {
+      if (state.estimateSelection) window.BidAccount.request('report', screeningRequest(state.estimateSelection, state.estimateLabel))
+        .catch(function (err) { setStatus(esc(err.message), 'error'); });
+    });
+    $('btn-estimate').addEventListener('click', function () {
+      if (state.guestSelection) loadParcel(state.guestSelection, state.guestLabel);
+    });
     $('btn-save').addEventListener('click', saveBid);
     $('btn-new').addEventListener('click', newBid);
     $('btn-share').addEventListener('click', function () { $('bid-sharing').hidden = !$('bid-sharing').hidden; });
@@ -714,12 +833,12 @@
       } catch (err) { $('save-status').textContent = 'Import incomplete; browser copies preserved. ' + err.message; }
       finally { this.disabled = false; }
     });
-    $('btn-refresh').addEventListener('click', function () { var key = state.parcel.parcel_key; loadParcel(function () { return state.pack.parcelById(key); }, 'parcel ' + key, true); });
+    $('btn-refresh').addEventListener('click', function () { var key = state.parcel.parcel_key; loadParcel({ parcel: key }, 'parcel ' + key, true); });
     $('saved-bids').addEventListener('change', function () { if (this.value) openDraft(this.value); });
     ['bid-title', 'bid-notes', 'bid-agency'].forEach(function (id) { $(id).addEventListener('change', function () { if (state.report) renderExport(); saveBid(); }); });
     document.querySelector('.section-nav').addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) { e.preventDefault(); var el = $(a.hash.slice(1)); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
     $('results').addEventListener('click', function (e) { if (e.target.classList.contains('reset-cost')) { delete state.overrides[e.target.closest('tr').dataset.fee]; evaluate(); } });
-    draftOptions().catch(function(err) { $('save-status').textContent = err.message; });
+    if (!guest) draftOptions().catch(function(err) { $('save-status').textContent = err.message; });
 
     $('examples').innerHTML = state.pack.examples.map(function (x, i) { return '<a href="#" data-example="' + i + '">' + esc(x.label) + '</a>'; }).join(' · ');
     document.addEventListener('click', function (e) {
@@ -729,10 +848,25 @@
       if (state.busy) return;
       var x = state.pack.examples[Number(a.dataset.example)];
       sel.value = x.type; fillAssumptions(x.type); $('q').value = '';
-      loadParcel(function () { return state.pack.parcelById(x.parcel_key); }, x.label);
+      chooseParcel({ parcel: x.parcel_key }, x.label);
     });
-    if (params.draft) openDraft(params.draft);
-    else if (params.parcel) selectCounty(params.county || 'wa-kitsap', false).then(function(){loadParcel(function () { return state.pack.parcelById(params.parcel); }, 'parcel ' + params.parcel);}).catch(function(e){setStatus(esc(e.message),'error');});
+    var pending;
+    if (managed && !guest) {
+      try {
+        pending = JSON.parse(sessionStorage.getItem('davapprove.pending-bid'));
+        sessionStorage.removeItem('davapprove.pending-bid');
+      } catch (_) { /* The assessment can be started again when storage is unavailable. */ }
+    }
+    if (pending && pending.input) {
+      var input = pending.input;
+      selectCounty(input.county, false).then(function () {
+        sel.value = Object.prototype.hasOwnProperty.call(Engine.PROJECT_TYPES, input.project.type) ? input.project.type : 'new_sfr';
+        fillAssumptions(sel.value, input.project);
+        $('q').value = pending.label || '';
+        return loadParcel(input.parcel ? { parcel: input.parcel } : { point: input.point }, pending.label || 'the selected parcel');
+      }).catch(function (e) { setStatus(esc(e.message), 'error'); });
+    } else if (params.draft && !guest) openDraft(params.draft);
+    else if (params.parcel) selectCounty(params.county || 'wa-kitsap', false).then(function(){chooseParcel({ parcel: params.parcel }, 'Parcel ' + params.parcel);}).catch(function(e){setStatus(esc(e.message),'error');});
     window.BidApp = { state: state };
   }
 

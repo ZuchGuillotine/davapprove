@@ -172,10 +172,12 @@ describe("project workspace", () => {
     expect(await screen.findByText(/· Revision 2/)).toBeInTheDocument();
   }, 15000);
   it("does not silently present a disconnected backend as a live workspace", async () => {
+    const user = userEvent.setup();
     render(<App />);
-    await screen.findByText(
-      "Live sign-in is awaiting the connected deployment.",
-    );
+    expect(screen.getByTitle("Early bid assessment workspace")).toBeVisible();
+    expect(screen.queryByRole("form", { name: "Sign in" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    await screen.findByText("Sign-in is currently unavailable.");
     expect(
       screen.getByRole("button", { name: "Sign in to workspace" }),
     ).toBeDisabled();
@@ -197,10 +199,12 @@ describe("project workspace", () => {
     );
     const user = userEvent.setup();
     render(<App />);
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
     await waitFor(() => expect(screen.getByRole("button", { name: "Sign in to workspace" })).toBeEnabled());
     await user.click(screen.getByRole("button", { name: "Create account" }));
     expect(screen.getByRole("button", { name: "Create beta account" })).toBeDisabled();
     expect(screen.getByText(/Email confirmation and recovery are being set up/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Close" }));
     await user.click(
       screen.getByRole("button", { name: /Explore the sample project/ }),
     );

@@ -2,11 +2,15 @@
 <html lang="en">
 <head>
 <script>
-if (!new URLSearchParams(location.search).has('embedded') && !new URLSearchParams(location.search).has('public') && location.hostname.endsWith('.workers.dev')) {
-  var params = new URLSearchParams(location.hash.slice(1));
-  var safe = new URLSearchParams();
-  ['draft','agency','parcel','county'].forEach(function(key) { if(params.has(key)) safe.set(key,params.get(key)); });
-  location.replace('/?workspace=bids#' + safe.toString());
+if (document.querySelector('meta[name="davapprove-managed-bids"]')) {
+  if (window.parent === window) {
+    var params = new URLSearchParams(location.hash.slice(1));
+    var safe = new URLSearchParams();
+    ['draft','agency','parcel','county','type'].forEach(function(key) { if(params.has(key)) safe.set(key,params.get(key)); });
+    location.replace('/?workspace=bids' + (safe.size ? '#' + safe.toString() : ''));
+  } else if (!new URLSearchParams(location.search).has('account')) {
+    document.documentElement.classList.add('guest-screening');
+  }
 }
 </script>
 <meta charset="utf-8">
@@ -31,7 +35,7 @@ if (!new URLSearchParams(location.search).has('embedded') && !new URLSearchParam
     </div>
   </div>
   <div class="topbar-right">
-    <label class="sr-only" for="jurisdiction">Jurisdiction</label>
+    <label class="sr-only" for="jurisdiction">County</label>
     <select id="jurisdiction" title="Jurisdiction pack"></select>
     <button id="btn-print" class="ghost" type="button" disabled>Print / PDF</button>
     <button id="btn-map-export" class="ghost" type="button" disabled>Download parcel map</button>
@@ -58,24 +62,24 @@ if (!new URLSearchParams(location.search).has('embedded') && !new URLSearchParam
 <main class="layout">
   <section class="panel" id="panel">
     <form id="search-form" class="card search" autocomplete="off">
-      <span class="eyebrow">A clearer second meeting</span>
-      <h2>Start with the site.</h2>
-      <p class="hint">Public maps, code and permit summaries. No document uploads or evidence-review queue.</p>
-      <label for="q">Parcel</label>
+      <h2>Estimate permitting costs</h2>
+      <label for="q">Property address or parcel number</label>
       <div class="search-row">
         <input id="q" type="search" placeholder="Street address, tax account number, or click the map" aria-describedby="q-help">
         <button type="submit">Find</button>
       </div>
-      <p id="q-help" class="hint">Try an example: <span id="examples"></span></p>
+      <details id="q-help" class="hint" open>
+        <summary>Example parcels</summary>
+        <div id="examples"></div>
+      </details>
       <ul id="suggestions" class="suggestions" hidden></ul>
 
       <label for="ptype">Project</label>
       <select id="ptype"></select>
+      <button type="button" id="btn-estimate" hidden disabled>Get free estimate</button>
 
       <details id="assumptions">
         <summary>Project assumptions <span class="hint">(editable planning scenario)</span><span id="assumption-trigger-summary" class="assumption-trigger-summary"></span></summary>
-        <p class="hint">Project-type defaults are examples, not site measurements. Use ? for explanations and replace estimates as the design develops.</p>
-        <p id="assumption-threshold-note" class="hint"></p>
         <div class="grid2">
           <label>New building area (sq ft)<input type="number" min="0" step="50" id="a-new_sqft"></label>
           <label>Estimated permit valuation ($)<input type="number" min="0" step="any" id="a-construction_value" placeholder="Enter bid valuation"></label>
@@ -108,6 +112,17 @@ if (!new URLSearchParams(location.search).has('embedded') && !new URLSearchParam
           <label><input type="checkbox" id="a-tree_clearing"> Clearing of forested land</label>
           <label><input type="checkbox" id="a-state_highway_access"> Driveway connects to a state highway</label>
         </div>
+        <p class="hint">Project-type defaults are examples, not site measurements. Use ? for explanations and replace estimates as the design develops.</p>
+        <p id="assumption-threshold-note" class="hint"></p>
+      </details>
+      <details id="trade-assumptions">
+        <summary>HVAC and EV charger</summary>
+        <div class="checks"><label><input id="a-hvac" type="checkbox"> Install or replace a residential HVAC system</label></div>
+        <div class="grid2">
+          <label>HVAC bid valuation ($)<input type="number" id="a-hvac_value" min="0" step="any" placeholder="If known"></label>
+          <label>Residential EV charger wiring<select id="a-ev_charging"></select></label>
+        </div>
+        <p class="hint">Allowances cover permits and inspections. Price equipment, installation and any service upgrade with the trade contractor.</p>
       </details>
       <details id="agency-assumptions">
         <summary>Agency scope · water, tribal land &amp; floodplain</summary>
@@ -124,6 +139,14 @@ if (!new URLSearchParams(location.search).has('embedded') && !new URLSearchParam
     </form>
 
     <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+    <section id="estimate-preview" class="card estimate-preview" aria-live="polite" hidden>
+      <h2>Preliminary estimate</h2>
+      <div id="estimate-summary"></div>
+      <p class="hint">The full report adds itemized permit and study allowances, direct code links, a parcel constraints map and an editable bid memo.</p>
+      <div class="estimate-actions">
+        <button type="button" id="btn-full-report">Get full report</button>
+      </div>
+    </section>
     <section id="bid-details" class="card" hidden>
       <label for="bid-agency">Bid owner / agency</label>
       <input id="bid-agency" maxlength="160" autocomplete="organization" placeholder="e.g. Davin Designs LLC" aria-describedby="bid-agency-help">

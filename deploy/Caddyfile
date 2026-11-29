@@ -4,5 +4,7 @@
         X-Content-Type-Options nosniff
         Referrer-Policy strict-origin-when-cross-origin
     }
-    reverse_proxy api:8000
+    reverse_proxy api:8000 {
+        header_up CF-Connecting-IP {remote_host}
+    }
 }

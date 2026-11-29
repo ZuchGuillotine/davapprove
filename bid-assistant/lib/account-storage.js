@@ -13,7 +13,7 @@
     if (parent === window) return Promise.reject(new Error('Open the signed-in workspace to save and retrieve bids.'));
     var requestId = crypto.randomUUID();
     return new Promise(function (resolve, reject) {
-      var timer = setTimeout(function () { pending.delete(requestId); reject(new Error('The workspace did not respond. Check your connection and reopen the workspace before retrying.')); }, 45000);
+      var timer = setTimeout(function () { pending.delete(requestId); reject(new Error('The workspace did not respond. Check your connection and reopen the workspace before retrying.')); }, operation === 'estimate' || operation === 'report' ? 100000 : 45000);
       pending.set(requestId, { resolve: resolve, reject: reject, timer: timer });
       parent.postMessage({channel:'davapprove-bids',requestId:requestId,operation:operation,payload:payload}, location.origin);
     });

@@ -53,6 +53,9 @@ button:disabled { opacity: .45; cursor: default; }
 .search label { display: block; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin: 10px 0 4px; }
 .search label:first-child { margin-top: 0; }
 .search-row { display: flex; gap: 8px; }
+.search #q-help { margin-top: 6px; }
+.search #q-help summary { cursor: pointer; }
+.search #assumptions > .hint { margin-top: 8px; }
 .search input[type=search], .search select, .grid2 input, .grid2 select { width: 100%; padding: 8px 10px; border: 1px solid #c3ccd6; border-radius: 6px; background: #fff; color: var(--ink); }
 .suggestions { list-style: none; margin: 6px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; max-height: 240px; overflow: auto; }
 .suggestions button { width: 100%; text-align: left; background: #fff; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 8px 10px; font-weight: 400; }
@@ -79,6 +82,15 @@ details#assumptions > summary { cursor: pointer; font-weight: 600; font-size: 13
 .parcel dd { margin: 0; font-weight: 500; }
 
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.guest-screening .bidbar, .guest-screening .topbar-right button { display: none; }
+.guest-screening .topbar { justify-content: flex-start; padding: 8px 14px; }
+.guest-screening .topbar .brand { display: none; }
+.guest-screening .topbar-right label { position: static; }
+.estimate-preview .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.estimate-preview p, .estimate-preview details { margin: 8px 0; }
+.estimate-parcel { font-weight: 600; }
+.estimate-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+#btn-estimate { margin-top: 10px; }
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: flex; flex-direction: column; gap: 2px; }
 .tile span { font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); }
 .tile b { font-size: 19px; line-height: 1.2; color: var(--brand); }
@@ -229,6 +241,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 #results > * { scroll-margin-top: 12px; }
 @media (max-width: 1100px) { .layout { grid-template-columns: minmax(460px, 53%) 1fr; } .topbar-right { flex-wrap: wrap; justify-content: flex-end; } }
 @media (max-width: 980px) { .layout { display: flex; } .mapwrap { flex: none; height: 440px; } .panel { overflow: visible; padding: 12px; } .bidbar { padding: 10px 14px; } }
+@media (max-width: 980px) { .guest-screening .layout { flex-direction: column; } }
 @media (max-width: 600px) { .topbar { flex-wrap: wrap; padding: 12px; gap: 10px; } .topbar h1 span { display: block; margin: 0; font-size: 13px; } .topbar-right { justify-content: flex-start; gap: 5px; } .topbar-right button, .bidbar button { font-size: 12px; padding: 7px 9px; } .topbar select { max-width: 150px; font-size: 12px; } .mapwrap { height: 350px; } .map-heading { left: 50px; right: 40px; padding: 8px; } .card { padding: 12px; } .tile b { font-size: 18px; } .costs { overflow-x: auto; } .costs table { min-width: 440px; } .bidbar #save-status { width: 100%; } }
 @media print { .bidbar, .section-nav, .reset-cost { display: none !important; } .map-heading { top: 8px; } .mapwrap { height: 5in; } .costs { overflow: visible; } .costs input.cost-note { border: 0; } .costs table { min-width: 0; } #bid-details input, #bid-details textarea { border: 0; } }
 @media (max-width: 600px) { .panel, .card, #results { min-width: 0; } .permits, .constraints, .checks { overflow-x: auto; } .parcel dd { overflow-wrap: anywhere; } .agency, .finding, .cite { min-width: 0; overflow-wrap: anywhere; } }

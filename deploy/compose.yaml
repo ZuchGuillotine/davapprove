@@ -12,6 +12,8 @@ services:
       DATA_DIR: /data
       MAX_PDF_BYTES: ${MAX_PDF_BYTES:-52428800}
       EMAIL_DELIVERY_ENABLED: ${EMAIL_DELIVERY_ENABLED:-false}
+      BID_CLIENT_IP_HEADER: CF-Connecting-IP
+      DAVAPPROVE_MCP_HOSTS: ${DAVAPPROVE_MCP_HOSTS:-}
     volumes:
       - temporary:/data
     expose:

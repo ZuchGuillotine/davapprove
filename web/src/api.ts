@@ -16,6 +16,11 @@ export function setSampleMode(value: boolean) {
 export function getAuth() {
   return client;
 }
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+  }
+}
 export async function configure() {
   let config: Json = {};
   try {
@@ -46,9 +51,18 @@ export async function request<T = any>(
   body?: any,
   signal?: AbortSignal,
 ): Promise<T> {
-  const generation = requestGeneration;
   if (sample) return demoRequest(path, method, body);
-  const session = client ? await client.auth.getSession() : null;
+  return requestLive(path, method, body, signal);
+}
+export async function requestLive<T = any>(
+  path: string,
+  method: string,
+  body?: any,
+  signal?: AbortSignal,
+  authenticated = true,
+): Promise<T> {
+  const generation = requestGeneration;
+  const session = client && authenticated ? await client.auth.getSession() : null;
   const token = session?.data.session?.access_token;
   if (generation !== requestGeneration) throw Error("Workspace changed. Please try again.");
   const headers: Record<string, string> = {};
@@ -70,10 +84,11 @@ export async function request<T = any>(
     } catch {
       /* Response may be a proxy error. */
     }
-    throw Error(
+    throw new ApiError(
       typeof error.detail === "string"
         ? error.detail
         : `Request failed (${r.status}). Please try again.`,
+      r.status,
     );
   }
   const result = r.status === 204 ? undefined : await r.json();

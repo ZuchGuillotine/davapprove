@@ -14,6 +14,8 @@ class Settings:
     max_pdf_pages: int = 500
     bucket: str = 'project-documents'
     email_delivery_enabled: bool = os.getenv('EMAIL_DELIVERY_ENABLED', 'false').lower() in ('true','1','yes')
+    bid_client_ip_header: str = os.getenv('BID_CLIENT_IP_HEADER', '')
+    mcp_hosts: str = os.getenv('DAVAPPROVE_MCP_HOSTS', '')
     job_timeout_seconds: int = 1200
     ai_api_key: str = os.getenv('AI_API_KEY', '')
     ai_base_url: str = os.getenv('AI_BASE_URL', 'https://api.openai.com/v1')

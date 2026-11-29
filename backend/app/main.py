@@ -2,14 +2,18 @@ import asyncio
 import hashlib
 import re
 import uuid
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 import httpx
-from fastapi import FastAPI, Depends, Header, HTTPException, UploadFile, File
+from fastapi import FastAPI, Depends, Header, HTTPException, Request, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
+from starlette.routing import Route
 from .config import Settings
+from . import bid_screening
+from .permit_mcp import permit_mcp_app
 from .store import SQLiteStore,SupabaseStore,NotFound,Conflict,now,ident
 from .evaluation import assess, revision_impact
 
@@ -55,9 +59,17 @@ def create_app(settings=None,store=None):
     settings=settings or Settings()
     if settings.mode not in ('demo','supabase'):raise RuntimeError('DAVAPPROVE_MODE must be demo or supabase')
     demo_store=store or (SQLiteStore(settings.data_dir/'demo.sqlite3') if settings.mode=='demo' else None)
-    app=FastAPI(title='Davapprove API',version='0.1.0')
+    bid_slots = asyncio.Semaphore(4)
+    mcp_app = permit_mcp_app(settings, bid_slots)
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        async with mcp_app.router.lifespan_context(mcp_app):
+            yield
+
+    app=FastAPI(title='Davapprove API',version='0.1.0',lifespan=lifespan)
     app.state.settings=settings;app.state.store=demo_store
-    app.add_middleware(CORSMiddleware,allow_origins=settings.cors_origins.split(','),allow_credentials=False,allow_methods=['GET','POST','PATCH','OPTIONS'],allow_headers=['Authorization','Content-Type','X-Demo-User'])
+    app.add_middleware(CORSMiddleware,allow_origins=settings.cors_origins.split(','),allow_credentials=False,allow_methods=['GET','POST','PATCH','OPTIONS'],allow_headers=['Authorization','Content-Type','X-Demo-User','MCP-Protocol-Version','Mcp-Method','Mcp-Name','Mcp-Param'])
     @app.exception_handler(NotFound)
     async def missing(request,exc):return JSONResponse(status_code=404,content={'detail':'Not found or not authorized'})
     @app.exception_handler(Conflict)
@@ -68,20 +80,62 @@ def create_app(settings=None,store=None):
         return {'status':'ok' if configured else 'degraded','mode':settings.mode,'configured':configured}
     @app.get('/api/v1/config')
     def config():return {'mode':settings.mode,'supabase_url':settings.supabase_url,'publishable_key':settings.publishable_key,'max_pdf_bytes':settings.max_pdf_bytes,'email_delivery_enabled':settings.email_delivery_enabled,'notice':'Synthetic demo accounts; do not upload private records.' if settings.mode=='demo' else None}
+    async def verified_user(authorization):
+        if not authorization or not authorization.startswith('Bearer '):raise HTTPException(401,'Sign in required')
+        async with httpx.AsyncClient(timeout=15) as client:
+            r=await client.get(settings.supabase_url+'/auth/v1/user',headers={'apikey':settings.publishable_key,'Authorization':authorization})
+        if r.status_code!=200:raise HTTPException(401,'Session expired or invalid')
+        return r.json()
     async def session(authorization:str|None=Header(default=None),x_demo_user:str|None=Header(default=None)):
         if settings.mode=='demo':
             user=x_demo_user or 'demo-user'
             if not re.fullmatch('[A-Za-z0-9_-]{1,80}',user):raise HTTPException(400,'Invalid demo user')
             yield (user,demo_store,None)
             return
-        if not authorization or not authorization.startswith('Bearer '):raise HTTPException(401,'Sign in required')
+        user=await verified_user(authorization)
         token=authorization[7:]
-        async with httpx.AsyncClient(timeout=15) as client:
-            r=await client.get(settings.supabase_url+'/auth/v1/user',headers={'apikey':settings.publishable_key,'Authorization':authorization})
-        if r.status_code!=200:raise HTTPException(401,'Session expired or invalid')
         db=SupabaseStore(settings,token)
-        try: yield (r.json()['id'],db,token)
+        try: yield (user['id'],db,token)
         finally: db.client.close()
+    async def require_bid_account(authorization):
+        if not settings.supabase_url or not settings.publishable_key:
+            raise HTTPException(401, 'Sign in required')
+        try:
+            user = await verified_user(authorization)
+        except httpx.RequestError as exc:
+            raise HTTPException(503, 'Sign-in verification is temporarily unavailable.') from exc
+        if user.get('is_anonymous') or not user.get('email_confirmed_at'):
+            raise HTTPException(401, 'Sign in with a confirmed account.')
+
+    async def screen_bid(body, full):
+        try:
+            await asyncio.wait_for(bid_slots.acquire(), timeout=1)
+        except TimeoutError as exc:
+            raise HTTPException(503, 'Estimate screening is busy. Please try again shortly.') from exc
+        try:
+            result = await bid_screening.run_screening(body, full)
+            return JSONResponse(result, headers={'Cache-Control': 'no-store'})
+        finally:
+            bid_slots.release()
+
+    @app.post('/api/v1/bid-estimates')
+    async def bid_estimate(body: bid_screening.BidScreeningInput, request: Request, authorization: str | None = Header(default=None)):
+        if authorization:
+            await require_bid_account(authorization)
+        else:
+            visitor = bid_screening.guest_key(request, settings.bid_client_ip_header)
+            retry_after = await asyncio.to_thread(bid_screening.reserve_guest_estimate, settings.data_dir, visitor)
+            if retry_after:
+                raise HTTPException(
+                    429, 'You’ve reached the guest estimate limit. Sign in to keep estimating or try again later.',
+                    headers={'Retry-After': str(retry_after), 'Cache-Control': 'no-store'},
+                )
+        return await screen_bid(body, False)
+
+    @app.post('/api/v1/bid-reports')
+    async def bid_report(body: bid_screening.BidScreeningInput, authorization: str | None = Header(default=None)):
+        await require_bid_account(authorization)
+        return await screen_bid(body, True)
     def project_for(pid,ctx,write=False):
         user,db,_=ctx;p=db.project(pid,user)
         if write and db.role(pid,user) not in ('owner','editor'):raise HTTPException(403,'Editor access required')
@@ -307,6 +361,7 @@ def create_app(settings=None,store=None):
             d=ctx[1].record(body.document_id,'document')
             if d['project_id']!=pid:raise HTTPException(400,'Document is outside project')
         return ctx[1].save('comment',{'id':ident(),'project_id':pid,**body.model_dump(),'revision':body.revision or p['current_revision'],'author':ctx[0],'created_at':now()})
+    app.router.routes.append(Route('/mcp', endpoint=mcp_app))
     return app
 
 app=create_app()
