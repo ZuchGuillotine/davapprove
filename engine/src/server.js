@@ -72,9 +72,9 @@ function createApp(options = {}) {
     const forwarded = cfg.trustProxy && req.headers['x-forwarded-for'];
     return (forwarded ? String(forwarded).split(',').at(-1).trim() : req.socket.remoteAddress) || 'unknown';
   }
-  function limit(req, name) {
+  function limit(req, name, key = clientKey(req)) {
     const { limit: max, windowMs } = cfg.limits[name];
-    const result = limiter.take(`${name}:${clientKey(req)}`, max, windowMs);
+    const result = limiter.take(`${name}:${key}`, max, windowMs);
     if (!result.allowed) throw new HttpError(429, 'rate_limited', 'Too many requests. Try again shortly.', { 'Retry-After': String(result.retryAfter) });
   }
 
@@ -165,6 +165,14 @@ function createApp(options = {}) {
       limitEstimate(req, account);
       if (account?.user.invited) return send(res, 200, await beta.invitedEstimate(body, account.user));
       return send(res, 200, await beta.estimate(body));
+    }
+    if (req.method === 'POST' && path === '/api/v1/engine/report' && beta) {
+      const account = await verifiedAccount(req);
+      if (!account) throw new HttpError(401, 'sign_in_required', 'Sign in with a confirmed account to continue.');
+      if (account.user.invited) throw new HttpError(403, 'report_issuance_required', 'Open the report from your bid workspace.');
+      limit(req, 'report', account.user.id);
+      const body = await readJson(req);
+      return send(res, 200, await beta.accountReport({ ...estimateInput(body), point: body.point }));
     }
     if (beta) {
       const user = await betaUser(req);

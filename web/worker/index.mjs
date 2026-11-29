@@ -153,8 +153,16 @@ async function route(request, env, ctx) {
       if (user.invited || body.draft_id !== undefined)
         return json(await openWorkspaceReport(body, env, user, record));
       // A confirmed account can open a new report; only invited accounts use the beta issuance records.
-      return json(await assess({ county: body.county, parcel: body.parcel, point: body.point, project: body.project },
-        { source: 'web', detailed: true, record }));
+      const assessment = { county: body.county, parcel: body.parcel, point: body.point, project: body.project };
+      if (env.PROJECT_API_ORIGIN) {
+        const target = new URL('/api/v1/engine/report', env.PROJECT_API_ORIGIN);
+        const response = await fetch(target, {
+          method: 'POST', headers: { Authorization: 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+          body: JSON.stringify(assessment), redirect: 'error', signal: AbortSignal.timeout(80_000),
+        });
+        return withPrivateHeaders(response);
+      }
+      return json(await assess(assessment, { source: 'web', detailed: true, record }));
     }
     throw new ClientError('Route not found.', 404);
   }

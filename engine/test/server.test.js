@@ -144,9 +144,12 @@ test('hosted report API and the API hostname MCP alias require a beta session', 
     estimate: async () => ({ summary: true }),
     invitedEstimate: async (body, user) => { calls.push({ body, user }); return { estimate_ref: 'opaque' }; },
     report: async (body, user) => { calls.push({ body, user }); return { status: 'issued' }; },
+    accountReport: async body => ({ assessment: body }),
   };
   const auth = { verify: async token => token === 'invited' ? { id: 'tester' } : null };
-  const accountAuth = { verify: async token => token === 'invited' ? { id: 'tester', invited: true } : null };
+  const accountAuth = { verify: async token => ({
+    invited: { id: 'tester', invited: true }, confirmed: { id: 'account', invited: false },
+  })[token] || null };
   const server = http.createServer(createApp({ beta, auth, accountAuth, accessLog: false, config: { corsOrigins: ['https://davapprove.com'] } }));
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());
@@ -161,6 +164,13 @@ test('hosted report API and the API hostname MCP alias require a beta session', 
   assert.deepEqual(await (await post(base, '/api/v1/reports', report, headers)).json(), { status: 'issued' });
   assert.deepEqual(await (await post(base, '/api/v1/estimate', estimateBody)).json(), { summary: true });
   assert.deepEqual(calls.map(call => call.user), [{ id: 'tester', invited: true }, { id: 'tester', token: 'invited' }]);
+  assert.equal((await post(base, '/api/v1/engine/report', estimateBody)).status, 401);
+  assert.equal((await post(base, '/api/v1/engine/report', estimateBody, headers)).status, 403);
+  const confirmed = { Authorization: 'Bearer confirmed' };
+  assert.equal((await post(base, '/api/v1/reports', report, confirmed)).status, 401);
+  const fresh = await post(base, '/api/v1/engine/report', { ...estimateBody, snapshot: 'caller-supplied' }, confirmed);
+  assert.equal(fresh.status, 200);
+  assert.deepEqual(await fresh.json(), { assessment: estimateBody });
 });
 
 test('public MCP writes supported and county-only unsupported events without a token', async t => {

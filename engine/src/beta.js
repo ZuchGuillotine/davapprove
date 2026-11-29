@@ -30,6 +30,8 @@ async function loadBeta(env) {
     metadata, search, countyOptions, countyArea, coverageRequest, countyIdForCode, record, ClientError,
     coverage: body => assess({ county_code: body.county_code }, { source: 'web', detailed: false, record }),
     estimate: body => assess({ county: body.county, parcel: body.parcel, project: body.project }, { source: 'web', detailed: false, record }),
+    accountReport: body => assess({ county: body.county, parcel: body.parcel, point: body.point, project: body.project },
+      { source: 'web', detailed: true, record }),
     invitedEstimate: (body, user) => estimateWithReference(body, bindings, user, record),
     report: (body, user) => body.estimate_ref !== undefined
       ? issueFromEstimate(body, bindings, user)

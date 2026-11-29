@@ -14,12 +14,19 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
     SUPABASE_URL: 'https://project.example',
     SUPABASE_PUBLISHABLE_KEY: 'synthetic-public',
     BETA_EVENTS_SERVICE_KEY: 'synthetic-service',
+    PROJECT_API_ORIGIN: 'https://screening.example',
     ASSETS: { fetch: async () => new Response('shell') },
     BETA_RATE_LIMIT: { limit: async () => ({ success: true }) },
   };
   const ctx = { waitUntil: promise => pending.push(promise) };
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (url, options) => {
+    url = String(url);
+    if (url === 'https://screening.example/api/v1/engine/report') {
+      assert.equal(options.headers.Authorization, 'Bearer uninvited');
+      assert.deepEqual(JSON.parse(options.body), { county: 'wa-pierce', parcel: '123456', project: { type: 'adu' } });
+      return Response.json({ report: { findings: [] } });
+    }
     if (url.endsWith('/auth/v1/user')) {
       const invited = options.headers.Authorization === 'Bearer invited';
       return Response.json({ id: 'tester', email_confirmed_at: '2026-11-22', app_metadata: { davapprove_beta: invited } });
@@ -41,6 +48,10 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
     assert.equal((await request('/bid-assistant/index.html')).status, 401);
     assert.equal((await request('/bid-assistant/index.html', 'uninvited')).status, 200);
     assert.equal((await request('/beta-api/report', undefined, {})).status, 401);
+    const fresh = await request('/beta-api/report', 'uninvited', {
+      county: 'wa-pierce', parcel: '123456', project: { type: 'adu' }, snapshot: 'caller-supplied',
+    });
+    assert.deepEqual(await fresh.json(), { report: { findings: [] } });
     assert.equal((await request('/mcp')).status, 401);
     assert.equal((await request('/mcp', 'uninvited')).status, 403);
     for (const path of ['/bid-assistant/lib/engine.js', '/bid-assistant/data/data.js', '/bid-assistant/data/regions.js', '/bid-assistant/data/bundles/wa-pierce.6c11c53d761f88a4.json', '/bid-assistant/rules/wa-kitsap.js']) {
