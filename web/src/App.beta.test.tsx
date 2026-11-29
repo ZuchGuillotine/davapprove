@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { fakeEstimator } from "./estimate/test-fixtures";
+import { fakeEstimator, summary } from "./estimate/test-fixtures";
+import { BetaApiError } from "./betaApi";
 
 /* Beta build: project management hidden, the estimate is the product. */
 const mocks = vi.hoisted(() => ({
@@ -11,7 +12,6 @@ const mocks = vi.hoisted(() => ({
   updateUser: vi.fn(),
   signInWithOtp: vi.fn(),
   request: vi.fn(),
-  ownedCount: 0,
   privateBeta: false,
   betaApi: vi.fn(),
   estimator: null as any,
@@ -29,7 +29,6 @@ vi.mock("./api", () => ({
         return { data: { subscription: { unsubscribe() {} } } };
       },
     },
-    from: () => ({ select: () => ({ eq: async () => ({ count: mocks.ownedCount, error: null }) }) }),
   }),
   request: mocks.request,
   setSampleMode: vi.fn(),
@@ -37,9 +36,12 @@ vi.mock("./api", () => ({
   safeUrl: (value: string) => value,
   documentUrl: vi.fn(),
 }));
-vi.mock("./betaApi", () => ({ betaApi: mocks.betaApi }));
+vi.mock("./betaApi", async original => ({ ...(await original<typeof import("./betaApi")>()), betaApi: mocks.betaApi }));
 vi.mock("./bidEngine", async original => ({ ...(await original<typeof import("./bidEngine")>()), loadEstimator: async () => mocks.estimator }));
 
+const estimateRef = "719c610a-7708-489f-970a-a762840fb001";
+const bidId = "719c610a-7708-489f-970a-a762840fb002";
+const issued = { status: "issued", id: bidId };
 const user1 = { id: "beta-user", email: "beta@example.com", user_metadata: { business_name: "Synthetic Builders" } };
 const pending = { county: "wa-kitsap", parcel: "123", label: "1 SYNTHETIC RD", audience: "pro", project: { type: "adu", new_sqft: 800, scope_items: ["solar"] }, at: Date.now() };
 
@@ -50,9 +52,9 @@ beforeEach(() => {
   window.localStorage.clear();
   window.history.replaceState(null, "", "/");
   mocks.onChange = null;
-  mocks.ownedCount = 0;
   mocks.privateBeta = false;
-  mocks.estimator = fakeEstimator();
+  mocks.estimator = fakeEstimator(summary({ estimate_ref: estimateRef }));
+  mocks.betaApi.mockResolvedValue(issued);
   mocks.getSession.mockResolvedValue({ data: { session: null }, error: null });
   mocks.signInWithOtp.mockResolvedValue({ error: null });
   mocks.updateUser.mockResolvedValue({ error: null });
@@ -70,25 +72,23 @@ async function signIn(session: any = { user: user1 }) {
   await act(async () => { mocks.onChange!("SIGNED_IN", session); });
 }
 async function estimate(user: ReturnType<typeof userEvent.setup>) {
-  await user.type(await screen.findByRole("combobox"), "1 synth");
+  await user.type(await screen.findByRole("combobox", { name: /Property address or parcel number/ }), "1 synth");
   await user.click(await screen.findByRole("option", { name: /1 SYNTHETIC RD/ }));
   await user.click(screen.getByRole("button", { name: /Get estimate/ }));
   await screen.findByText("$12,345 – $23,457");
 }
 
-it("requires an invitation before opening the private estimate or homeowner page", async () => {
+it("shows public estimates with the project fields immediately and keeps private projects invitation-only", async () => {
   mocks.privateBeta = true;
-  window.history.replaceState(null, "", "/homeowner?features=projects");
-  mocks.betaApi.mockRejectedValueOnce(new Error("This account needs a beta invitation."));
+  window.history.replaceState(null, "", "/?features=projects");
+  mocks.betaApi.mockResolvedValue({ allowed: true, invited: false });
   await renderApp();
-  expect(await screen.findByRole("button", { name: "Email sign-in link" })).toBeInTheDocument();
-  expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
-  await signIn({ user: user1, access_token: "uninvited-session" });
-  expect(await screen.findByRole("alert")).toHaveTextContent("needs a beta invitation");
-  expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
-  mocks.betaApi.mockResolvedValueOnce({ allowed: true });
-  await signIn({ user: user1, access_token: "invited-session" });
-  expect(await screen.findByRole("combobox", { name: "Where is the property?" })).toBeInTheDocument();
+  expect(await screen.findByRole("combobox", { name: /Property address or parcel number/ })).toBeInTheDocument();
+  expect(await screen.findByLabelText("Project type")).toBeInTheDocument();
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  await signIn({ user: user1, access_token: "confirmed-session" });
+  expect(await screen.findByRole("heading", { name: "New estimate" })).toBeInTheDocument();
+  expect(mocks.request).not.toHaveBeenCalledWith("/projects");
 });
 
 it("opens on the address box, with no project workspace or sample project", async () => {
@@ -100,23 +100,28 @@ it("opens on the address box, with no project workspace or sample project", asyn
   expect(mocks.request).not.toHaveBeenCalled();
 });
 
-it("captures an email for the full report and remembers which report to open", async () => {
+it("asks for sign-in or signup when a guest requests the full report and remembers its inputs", async () => {
   const user = userEvent.setup();
+  mocks.estimator = fakeEstimator(summary());
   await renderApp();
   await estimate(user);
   await user.click(screen.getByRole("button", { name: /Open the full report/ }));
-  const dialog = screen.getByRole("dialog", { name: "Get the full report" });
-  await user.type(within(dialog).getByLabelText("Email"), "pro@example.com");
-  await user.type(within(dialog).getByLabelText(/Business name/), "Synthetic Builders");
-  await user.click(within(dialog).getByLabelText(/founding pro directory/));
-  await user.click(within(dialog).getByRole("button", { name: /Email me the link/ }));
-  expect(await screen.findByRole("dialog", { name: "Check your email" })).toBeInTheDocument();
-  expect(mocks.signInWithOtp).toHaveBeenCalledWith({
-    email: "pro@example.com",
-    options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + "/?report=pending", data: { signup_source: "estimate", audience: "pro", business_name: "Synthetic Builders", founding_listing_interest: true } },
-  });
+  const dialog = screen.getByRole("dialog", { name: "Sign in or create an account" });
+  expect(within(dialog).getByRole("button", { name: "Create account" })).toBeInTheDocument();
+  expect(mocks.signInWithOtp).not.toHaveBeenCalled();
   const saved = JSON.parse(window.localStorage.getItem("davapprove.pending-report")!);
   expect(saved).toMatchObject({ county: "wa-kitsap", parcel: "123", project: { type: "new_sfr" }, audience: "pro" });
+});
+
+it("prompts a guest on the hourly estimate limit and keeps the attempted inputs", async () => {
+  const user = userEvent.setup();
+  mocks.estimator.estimate = async () => { throw new BetaApiError("Guest estimate limit reached", 429, "estimate_limit"); };
+  await renderApp();
+  await user.type(await screen.findByRole("combobox", { name: /Property address or parcel number/ }), "1 synth");
+  await user.click(await screen.findByRole("option", { name: /1 SYNTHETIC RD/ }));
+  await user.click(screen.getByRole("button", { name: /Get estimate/ }));
+  expect(await screen.findByRole("dialog")).toHaveTextContent("five guest estimates in the past hour");
+  expect(JSON.parse(window.localStorage.getItem("davapprove.pending-report")!)).toMatchObject({ parcel: "123", project: { type: "new_sfr" } });
 });
 
 it("opens the pending report after the email link, in a workspace without projects", async () => {
@@ -139,7 +144,7 @@ it("opens the pending report after the email link, in a workspace without projec
 
 it("shows the beta pricing prompt from the second report, continues free and saves feedback", async () => {
   const user = userEvent.setup();
-  mocks.ownedCount = 1;
+  mocks.betaApi.mockImplementation(async (_path, body) => body.confirmed ? issued : { status: "confirm" });
   await renderApp();
   await signIn();
   expect(await screen.findByRole("heading", { name: "New estimate" })).toBeInTheDocument();
@@ -155,7 +160,8 @@ it("shows the beta pricing prompt from the second report, continues free and sav
   expect(mocks.updateUser).toHaveBeenCalledWith({ data: { pricing_feedback: [expect.objectContaining({ audience: "pro", response: "too_high", note: "Per report is fine at $25" })] } });
   await user.click(within(dialog).getByRole("button", { name: "Continue free (beta)" }));
   const frame = await screen.findByTitle("Early bid assessment workspace");
-  expect(decodeURIComponent(frame.getAttribute("src")!)).toContain("parcel=123");
+  expect(frame.getAttribute("src")).toContain("#draft=" + bidId);
+  expect(mocks.betaApi).toHaveBeenLastCalledWith("issue-report", { estimate_ref: estimateRef, publisher: "Synthetic Builders", confirmed: true });
 });
 
 it("keeps the first report free", async () => {
@@ -164,6 +170,9 @@ it("keeps the first report free", async () => {
   await signIn();
   await estimate(user);
   await user.click(screen.getByRole("button", { name: /Open the full report/ }));
-  expect(await screen.findByTitle("Early bid assessment workspace")).toBeInTheDocument();
+  const frame = await screen.findByTitle("Early bid assessment workspace");
+  expect(frame.getAttribute("src")).toContain("#draft=" + bidId);
+  expect(mocks.betaApi).toHaveBeenCalledWith("issue-report", { estimate_ref: estimateRef, publisher: "Synthetic Builders", confirmed: false });
+  expect(window.location.hash).toBe("#draft=" + bidId);
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 });

@@ -5,6 +5,8 @@
 **/node_modules
 **/.venv
 **/__pycache__
-web
+web/*
+!web/worker
+web/worker/packs.generated.mjs
 docs
 tests

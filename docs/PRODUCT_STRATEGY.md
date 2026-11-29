@@ -12,11 +12,10 @@ The direction is **one buyer, several surfaces**. The paying customer is the res
 
 ## Implementation status — November 23, 2026
 
-- **Done (decision 2):** project management is behind a feature flag, off by default. Turn it on per build with `VITE_FEATURE_PROJECTS=true`, or per browser with `/?features=projects` (`/?features=none` turns it off). The signed-out home page is the professional estimate landing; the signed-in workspace shows **New estimate**, **Saved reports** and **Pricing**.
-- **Done (decision 1):** address-first estimate with a button-driven project description and a basic range; full report behind email capture (one-time sign-in link); pricing prompt from the second report with "Continue free (beta)" and pricing feedback. See [UX design brief](UX_DESIGN_BRIEF.md).
-- **Done (decision 4, unlisted):** homeowner page at `/homeowner`, `noindex`, with a directory teaser.
-- **Not started (decision 3):** the MCP server. `bid-assistant/lib/quick.js` (`analyze`, `summarize`) is the intended engine entry point.
-- **Known limit:** the report gate is a product gate, not a security boundary. The screening engine and source library ship to the browser. A real paid tier needs the detailed report computed or served by the backend.
+- **Project workspace:** the feature flag is off by default. Enable it for a build with `VITE_FEATURE_PROJECTS=true` or in an invited browser session with `/?features=projects`. Use `/?features=none` to turn it off for that browser.
+- **Private beta:** visitors sign in with an invited account before opening the address-first estimate or homeowner view. Full reports use backend issuance and saved screening snapshots. The beta pricing prompt begins after the first owned bid and offers **Continue free**. See [beta operations](operations.md#private-beta).
+- **MCP:** the public, rate-limited Hetzner service provides coverage, parcel search, and basic estimates with structured caveats and a link to the website. The web and MCP use the same Supabase beta events table. See [engine operations](../engine/README.md).
+- **Hosted reference data:** the server loads the screening engine, rules, and county packs. The browser receives the selected estimate or cited report along with presentation code.
 
 ## Decisions
 

@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import EstimateFlow from "./EstimateFlow";
 import { fakeEstimator, summary } from "./test-fixtures";
@@ -82,4 +82,41 @@ it("gives homeowners plain language, who is involved and the directory teaser", 
   expect(screen.getByRole("link", { name: /Join the founding directory/ })).toHaveAttribute("href", "/?listing=1");
   await user.click(screen.getByRole("button", { name: /Get the full report · \$29/ }));
   await waitFor(() => expect(onFullReport).toHaveBeenCalledWith(expect.objectContaining({ audience: "homeowner" })));
+});
+
+it("prefills an MCP link and requests a report using the new estimate reference", async () => {
+  const payload = btoa(JSON.stringify({
+    county: "wa-kitsap", parcel: "123", label: "Synthetic linked parcel", project: { type: "adu", new_sqft: 480, scope_items: ["solar"] },
+  })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  window.history.replaceState(null, "", "/#estimate=" + payload);
+  try {
+    const user = userEvent.setup();
+    const onFullReport = vi.fn();
+    const estimator = fakeEstimator(summary({ estimate_ref: "synthetic-opaque-reference" }));
+    render(<EstimateFlow audience="pro" loader={async () => estimator} onFullReport={onFullReport} onPricing={vi.fn()} />);
+    expect(await screen.findByText("Synthetic linked parcel")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("combobox")).toHaveValue("Synthetic linked parcel"));
+    expect(window.location.hash).toBe("");
+    await user.click(screen.getByRole("button", { name: /Get estimate/ }));
+    expect(await screen.findByText("$12,345 – $23,457")).toBeInTheDocument();
+    expect(estimator.estimate.mock.calls[0][1]).toMatchObject({ type: "adu", new_sqft: 480, scope_items: ["solar"] });
+    await user.click(screen.getByRole("button", { name: /Open the full report/ }));
+    expect(onFullReport).toHaveBeenCalledWith(expect.objectContaining({ estimateRef: "synthetic-opaque-reference" }));
+  } finally {
+    window.history.replaceState(null, "", "/");
+  }
+});
+
+
+it("searches an address entered while the public estimate form is loading", async () => {
+  const user = userEvent.setup();
+  const estimator = fakeEstimator();
+  let finish!: (value: typeof estimator) => void;
+  const loader = () => new Promise<typeof estimator>(resolve => { finish = resolve; });
+  render(<EstimateFlow audience="pro" loader={loader} onFullReport={vi.fn()} onPricing={vi.fn()} />);
+  await user.type(screen.getByRole("combobox"), "1 synth");
+  expect(screen.getByRole("status")).toHaveTextContent("Loading county records");
+  await act(async () => finish(estimator));
+  expect(await screen.findByRole("option", { name: /1 SYNTHETIC RD/ })).toBeInTheDocument();
+  expect(estimator.search).toHaveBeenCalledTimes(1);
 });

@@ -72,3 +72,98 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
     globalThis.fetch = originalFetch;
   }
 });
+
+test('an issued estimate reopens the saved screening without another GIS request', async () => {
+  const reportId = '3fec9e69-dd26-487c-a7cd-657e58d7b001';
+  const snapshots = new Map();
+  let saved, gisCalls = 0;
+  const originalFetch = globalThis.fetch;
+  const env = {
+    SUPABASE_URL: 'https://project.example',
+    SUPABASE_PUBLISHABLE_KEY: 'synthetic-public',
+    BETA_EVENTS_SERVICE_KEY: 'synthetic-service',
+    BETA_RATE_LIMIT: { limit: async () => ({ success: true }) },
+  };
+  const ctx = { waitUntil: () => {} };
+  globalThis.fetch = async (target, options) => {
+    const url = new URL(String(target));
+    if (url.pathname === '/auth/v1/user') {
+      return Response.json({ id: options.headers.Authorization.slice(7), email_confirmed_at: '2026-11-22',
+        app_metadata: { davapprove_beta: true } });
+    }
+    if (url.pathname === '/rest/v1/rpc/stage_beta_estimate') {
+      assert.equal(options.headers.Authorization, 'Bearer synthetic-service');
+      const { account, estimate_ref, snapshot } = JSON.parse(options.body);
+      snapshots.set(estimate_ref, { account, snapshot });
+      return Response.json(true);
+    }
+    if (url.pathname === '/rest/v1/rpc/issue_beta_report') {
+      const { account, estimate_ref, publisher } = JSON.parse(options.body);
+      if (saved?.reference === estimate_ref && saved.account === account) return Response.json({ status: 'issued', id: reportId });
+      const pending = snapshots.get(estimate_ref);
+      if (pending?.account !== account) return Response.json({ status: 'missing' });
+      saved = { data: { ...pending.snapshot, id: reportId, agency_name: publisher }, account, reference: estimate_ref };
+      snapshots.delete(estimate_ref);
+      return Response.json({ status: 'issued', id: reportId });
+    }
+    if (url.pathname === '/rest/v1/bids') {
+      assert.equal(url.searchParams.get('id'), 'eq.' + reportId);
+      return Response.json(options.headers.Authorization === 'Bearer ' + saved.account ? [{ data: saved.data }] : []);
+    }
+    if (url.pathname === '/rest/v1/beta_events') return new Response(null, { status: 201 });
+    gisCalls++;
+    if (url.pathname.includes('Tax_Parcel_lot_polygons') && url.searchParams.get('where') === 'RP_ACCT_ID = 123456') {
+      return Response.json({ features: [{
+        attributes: { RP_ACCT_ID: 123456 },
+        geometry: { rings: [[[-122.56, 47.62], [-122.56, 47.621], [-122.559, 47.621], [-122.559, 47.62], [-122.56, 47.62]]] },
+      }] });
+    }
+    return Response.json({ features: [] });
+  };
+  function post(path, body, account = 'tester') {
+    return worker.fetch(new Request(base + '/beta-api/' + path, {
+      method: 'POST', body: JSON.stringify(body),
+      headers: { Authorization: 'Bearer ' + account, Origin: base, 'Content-Type': 'application/json' },
+    }), env, ctx);
+  }
+  try {
+    const estimate = await post('estimate', { county: 'wa-kitsap', parcel: '123456', project: { type: 'adu', scope_items: ['solar'] } });
+    const summary = await estimate.json();
+    assert.equal(estimate.status, 200, summary.detail);
+    assert.match(summary.estimate_ref, /^[0-9a-f-]{36}$/i);
+    assert.ok(!summary.report && !summary.screening);
+    assert.ok(gisCalls > 0);
+    const reads = gisCalls;
+
+    const body = { estimate_ref: summary.estimate_ref, publisher: 'Test studio' };
+    assert.equal((await post('issue-report', body, 'outsider')).status, 404);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      assert.deepEqual(await (await post('issue-report', body)).json(), { status: 'issued', id: reportId });
+    }
+    assert.equal((await post('report', { draft_id: reportId }, 'outsider')).status, 404);
+    assert.equal((await post('report', { snapshot: saved.data })).status, 400);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const response = await post('report', { draft_id: reportId });
+      const detail = await response.json();
+      assert.equal(response.status, 200, detail.detail);
+      assert.equal(detail.screening.screened_at, summary.screened_at);
+      assert.deepEqual(detail.summary.estimate, summary.estimate);
+      assert.deepEqual(detail.unassessed_scope.map(item => item.id), ['solar']);
+    }
+    assert.equal(gisCalls, reads);
+
+    const direct = { report_request: '3fec9e69-dd26-487c-a7cd-657e58d7b002',
+      county: 'wa-kitsap', parcel: '123456', project: { type: 'adu' }, publisher: 'Test studio' };
+    const directResponse = await post('report', direct);
+    assert.equal(directResponse.status, 200);
+    assert.equal((await directResponse.json()).bid_id, reportId);
+    const afterDirect = gisCalls;
+    assert.ok(afterDirect > reads);
+    const repeatedResponse = await post('report', direct);
+    assert.equal(repeatedResponse.status, 200);
+    assert.equal((await repeatedResponse.json()).bid_id, reportId);
+    assert.equal(gisCalls, afterDirect);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

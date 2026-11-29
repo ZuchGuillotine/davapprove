@@ -6,8 +6,6 @@ export type Audience = "pro" | "homeowner";
 
 export type Plan = { id: string; name: string; price: string; cadence: string; features: string[]; highlight?: boolean };
 
-export const FREE_REPORTS = 1;
-
 export const PLANS: Record<Audience, Plan[]> = {
   pro: [
     {

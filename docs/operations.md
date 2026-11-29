@@ -6,9 +6,9 @@ Updated November 23, 2026. See [implementation status](IMPLEMENTATION_STATUS.md)
 
 - Private beta: https://davapprove.com and https://davapprove-preview.delicacybydesign.workers.dev — Cloudflare Worker `davapprove-preview`.
 - Supabase: project `znoysvmruyzlfllqblpi`, **Davapprove**, HAIDAA organization, `us-west-1`. Currently Free, not the proposed Pro tier. Migrations have been applied and security/performance advisors returned no notices.
-- Hetzner: server `175016728`, **davapprove-beta**, `178.105.77.156`, CX23 in Falkenstein. Ubuntu 24.04, 2 vCPU, 4 GB RAM, 40 GB disk. Firewall `davapprove-beta` exposes SSH only; API access uses an outbound HTTPS tunnel.
+- Hetzner: server `175016728`, **davapprove-beta**, `178.105.77.156`, CX23 in Falkenstein. Ubuntu 24.04, 2 vCPU, 4 GB RAM, 40 GB disk. Firewall `davapprove-beta` allows SSH and Caddy HTTP/HTTPS.
 - Server login: `ssh -i ~/.ssh/hetzner root@178.105.77.156`. Application directory `/opt/davapprove`. This is separate from Orbitfleet; do not deploy to `5.78.196.181`.
-- API preview: https://exclusive-orbit-fruit-appendix.trycloudflare.com — temporary hostname; see recovery below.
+- API and MCP: https://api.davapprove.com and https://mcp.davapprove.com/mcp. The existing Quick Tunnel is kept as a rollback path.
 
 Verified account quote: server $6.49/month + IPv4 $0.60/month = **$7.09/month**, excluding usage outside included allowances. Supabase and static hosting currently use free tiers. Platform OpenAI processing is enabled with a $5/month application allowance. A future $25 Supabase Pro subscription would bring the base to $32.09, leaving room within the $50 budget for bounded AI and backups. No Pro or Workers paid-plan upgrade was activated.
 
@@ -31,7 +31,7 @@ Rebuilding only API/worker preserves the tunnel process. Never run `down -v` dur
 
 ## Private beta
 
-The Cloudflare Worker runs the bid engine, GIS search, parcel screening and fee evaluation. Static assets include the React interface and report presentation scripts. Browser responses include the requested estimate or report and its applicable citations. The web, homeowner and workspace routes require a confirmed Supabase account with the server-controlled `davapprove_beta` app metadata flag. The existing confirmed project members were granted access during migration. The deployed project API is proxied from a same-origin path for the deferred project workspace.
+The website uses the Hetzner Node engine for GIS search, parcel screening and report issuance. The Cloudflare Worker uses the shared JavaScript modules for the report workspace. Static assets include the React interface and report presentation scripts. Browser responses include the requested estimate or report and its applicable citations. The web, homeowner and workspace routes require a confirmed Supabase account with the server-controlled `davapprove_beta` app metadata flag. The existing confirmed project members were granted access during migration. The deployed project API is proxied from a same-origin path for the deferred project workspace.
 
 Supabase Auth uses `https://davapprove.com` as its Site URL. Public signup is disabled. The allowed redirects include the production root, recovery and pending-report URLs and `https://davapprove-preview.delicacybydesign.workers.dev/**`. One-time email sign-in uses the existing signed [Send Email hook](../auth-email/README.md), which accepts both app origins. Testers can also sign in with a password and use **Account & password**.
 
@@ -43,19 +43,33 @@ python3 scripts/create_beta_link.py person@example.com --output .data/private-be
 
 This grants beta access and produces a private, one-use HTML link without sending an email. Share it only with its intended recipient. The invitation grants no project or bid membership. Supabase Auth email links expire after one hour. Use a new output path when issuing a replacement link.
 
+### Report issuance
+
+The estimate endpoint returns an account-bound reference valid for 30 minutes. Opening the full report sends this reference to the Worker and saves a bid from the existing map snapshot. Supabase checks that the tester remains entitled, serializes issuance for each account, and records the reference on the bid. Retries return the same bid ID, including after the temporary reference expires. Existing saved bids still trigger the beta pricing preview after the first owned bid. **Continue free** uses the same reference to complete issuance.
+
+The workspace reopens reports using the saved bid and the existing owner and collaborator permissions. Reopening and editing assumptions reuse the map snapshot. **Refresh maps** fetches current GIS data for the existing bid. These actions do not issue another report. New assessments created directly in the workspace also get a server-issued bid.
+
+Unused snapshots live in a private Supabase table, separate from beta events. The Worker runs a cleanup every 15 minutes. The project data retention for an issued bid follows account bid storage.
+
 ### Metrics and MCP
 
 `public.beta_events` records state, county, support status, project type, selected upgrades, map coverage and web or MCP source for supported screenings. Unsupported locations get only state and county, a timestamp and the unsupported flag. The event schema has no fields for address, parcel, account ID, names or free-form feedback. A failed GIS lookup is `unavailable`; an incomplete screen stays `partial`. Failed or empty autocomplete responses do not log unsupported demand. The web county selector uses the [Census Bureau national county codes](https://www2.census.gov/geo/docs/reference/codes2020/national_county2020.txt).
 
-The invited-only Streamable HTTP MCP endpoint is `https://davapprove.com/mcp`. Configure a client that can send an `Authorization: Bearer …` header with the access token from an invited Supabase session. `screen_parcel` accepts a five-digit county FIPS code. In a covered county, supply the county parcel key and project description. An unsupported county needs only the FIPS code. The tool returns structured findings, costs, coverage and citations for a supported result. It uses the same screening service and rate limiter as the web app. Tokens expire with the Supabase session.
+The public Streamable HTTP MCP endpoint is `https://mcp.davapprove.com/mcp`. Anonymous clients use its rate-limited coverage, parcel search and basic estimate tools. Estimates include quote and coverage caveats and link to the invite-gated website for the full report. The API hostname’s MCP alias and the earlier Worker MCP endpoint still require invited sessions.
 
 ### Deploying the beta
 
-Apply the Supabase migration for `beta_events` before deploying a new beta environment. Configure the Worker secrets `SUPABASE_PUBLISHABLE_KEY` and `BETA_EVENTS_SERVICE_KEY` through Wrangler. The latter is a server credential for inserting events. Row-level security and grants prevent browser access to the table.
+Apply the Supabase migrations for beta events and report issuance before deploying a new beta environment. Configure the Worker secrets `SUPABASE_PUBLISHABLE_KEY` and `BETA_EVENTS_SERVICE_KEY` through Wrangler. The latter is the server credential for writing metrics and running report issuance and snapshot cleanup. Row-level security and grants prevent browser access to the table.
 
 Run `npm --prefix web test`, `npm --prefix web run build`, and `node --test tests/private_beta_worker.test.mjs`. Then run `npx wrangler deploy --dry-run` and `npx wrangler deploy` from `web/`. The same Worker serves both hostnames. The previous static-only version exposed the bid engine and should stay out of rotation for an invite-only deployment.
 
-If the project tunnel rotates, verify `/health` against the replacement tunnel, update `PROJECT_API_ORIGIN` in `web/wrangler.jsonc`, and deploy. Screening and MCP use the Worker directly. Account and project processing remain separate as described above.
+### Hetzner API and MCP
+
+DNS-only records point the API and MCP hostnames to the Hetzner origin. Caddy obtains and renews HTTPS certificates with TCP 80 and 443 open. The `domain` Compose profile starts Caddy and the engine alongside the API and worker. Keep `API_DOMAIN`, `MCP_DOMAIN`, `PUBLIC_APP_URL` and `CORS_ORIGINS` in the protected `deploy/.env`. Allow the apex and preview origins. The engine uses the server-only Supabase service role for issuance and beta events.
+
+Deploy the engine and proxy without rebuilding the existing background worker. On an actively running host use `docker compose -p davapprove --env-file deploy/.env -f deploy/compose.yaml --profile domain up -d --build --no-deps engine proxy`. Recreate the API from its existing image when applying its CORS environment. Verify both HTTPS health endpoints, preflight from the app origin, and Supabase-authenticated report issuance before deploying the web build.
+
+Build with `VITE_ENGINE_API=true VITE_API_URL=https://api.davapprove.com npm --prefix web run build`, then deploy the Worker from `web/`. `PROJECT_API_ORIGIN` points the Worker’s project endpoints to the same API host. The previous release and Quick Tunnel provide a rollback path. Do not publish any service-role key through Vite.
 
 ## Health and recovery
 
@@ -219,3 +233,15 @@ Validation: 66 frontend tests, all bid/research checks, disposable-database migr
 Production and preview serve Worker version `53be96cc-254c-45f6-a4a8-d1abfb4f3eca`. The Auth Email Worker uses version `3785716b-c6f0-4dcc-ba47-9b8f8dae7276` and sender `davapprove@davapprove.com`. Cloudflare verified the sending domain and published SPF, DKIM, DMARC and bounce MX records.
 
 Live checks exercised one-time links on both hosts, rejected a reused link, enforced the invitation on an authenticated account, served a Kitsap estimate and cited report, reopened its stored map snapshot, and logged county-only demand from both web and MCP. The sample report reported partial map coverage. Synthetic accounts and event rows were removed. No delivery test email was sent to a tester.
+
+Worker version `a5f5d2d3-fbcd-46f6-a9a3-4139e9e8a00b` moved report issuance to Supabase. A live Kitsap estimate produced one saved bid from two concurrent issue requests. A second invited account could not use the reference or open the bid. Reopening twice preserved the estimate and map timestamp and left the account with one saved bid.
+
+The Hetzner domain release uses Cloudflare Worker version `39b9a59d-f7bb-4dc5-ac04-4f52d0d83a29`. Both HTTPS health endpoints and app-origin preflight passed. A real invited Supabase session screened a Kitsap parcel, issued one report from concurrent requests, and reopened the original snapshot. The MCP listed all three tools, produced an estimate link, and recorded confirmed unsupported geography in the shared table. Synthetic accounts, bids, and events from the checks were removed.
+
+## November 28 public estimate gate release
+
+The hosted site at https://davapprove.com opens on the estimate form. The browser uses the engine at https://api.davapprove.com for estimates and shares its rolling hourly guest quota with the public MCP endpoint. The engine stores the quota on the named `guest_estimate_quota` volume. Address lookups do not use this quota.
+
+The Worker requires a confirmed account for detailed and saved reports. Saved reports are read with the user's bearer token and existing row-level access rules. The Worker still enforces the invitation requirement on the private project API. Confirmed email signup is enabled through the existing Auth email hook.
+
+Cloudflare version `f086b215-d061-4c9a-bc70-c5a64add44e4` is the final landing update. The pre-release Worker version is `39b9a59d-f7bb-4dc5-ac04-4f52d0d83a29`. The retained engine image is `davapprove-engine:before-guest-estimates`, with the pre-release source and image ID at `/opt/davapprove-releases/guest-estimates-20261129/base/`. A full rollback restores the previous Worker, engine image and Compose configuration, and sets Supabase Auth `disable_signup` back to true. Retain the quota volume and existing accounts.

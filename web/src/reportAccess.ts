@@ -1,4 +1,5 @@
 import { getAuth } from "./api";
+import { betaApi } from "./betaApi";
 import type { ReportRequest } from "./bidEngine";
 import type { Audience } from "./pricing";
 
@@ -21,7 +22,7 @@ export function takePendingReport(): ReportRequest | null {
     const value = JSON.parse(raw);
     if (!value || Date.now() - Number(value.at) > PENDING_MAX_AGE_MS) return null;
     if (typeof value.county !== "string" || typeof value.parcel !== "string" || !value.project || typeof value.project.type !== "string") return null;
-    return { county: value.county, parcel: value.parcel, label: String(value.label || ""), project: value.project, audience: value.audience === "homeowner" ? "homeowner" : "pro" };
+    return { ...(typeof value.estimateRef === "string" ? { estimateRef: value.estimateRef } : {}), county: value.county, parcel: value.parcel, label: String(value.label || ""), project: value.project, audience: value.audience === "homeowner" ? "homeowner" : "pro" };
   } catch {
     return null;
   }
@@ -38,21 +39,15 @@ export function hasPendingReport() {
 /** Fragment for the full report workspace. Only these keys cross into the assessment frame. */
 export function reportHash(request: ReportRequest, agency = "") {
   // The workspace decodes each value with decodeURIComponent, so encode the same way ("+" stays literal).
-  const pairs: [string, string][] = [["county", request.county], ["parcel", request.parcel], ["type", request.project.type], ["project", JSON.stringify(request.project)], ["estimate", "1"]];
+  const pairs: [string, string][] = [["county", request.county], ["parcel", request.parcel], ["type", request.project.type], ["project", JSON.stringify(request.project)]];
   if (agency.trim()) pairs.push(["agency", agency.trim().slice(0, 160)]);
   return "#" + pairs.map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join("&");
 }
 
-/** Full reports this account created (saved bids it owns). Shared bids do not count. */
-export async function ownedReportCount(): Promise<number> {
-  const client = getAuth();
-  if (!client) return 0;
-  const { data } = await client.auth.getSession();
-  const user = data.session?.user;
-  if (!user) return 0;
-  const { count, error } = await client.from("bids").select("id", { count: "exact", head: true }).eq("owner_id", user.id);
-  if (error) throw error;
-  return count || 0;
+type ReportReceipt = { status: "confirm" } | { status: "issued"; id: string };
+
+export function issueReport(reference: string, publisher: string, confirmed = false) {
+  return betaApi<ReportReceipt>("issue-report", { estimate_ref: reference, publisher, confirmed });
 }
 
 export type CaptureDetails = { email: string; businessName?: string; listingInterest?: boolean; audience: Audience };

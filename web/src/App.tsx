@@ -47,13 +47,13 @@ import WorkspaceSharing from "./WorkspaceSharing";
 import AuthPanel, { PasswordForm } from "./AuthPanel";
 import { projectsEnabled } from "./features";
 import EstimateFlow from "./estimate/EstimateFlow";
-import Landing, { BrandMark } from "./estimate/Landing";
+import Landing from "./estimate/Landing";
 import HomeownerPage from "./HomeownerPage";
 import { betaApi } from "./betaApi";
 import type { Session } from "@supabase/supabase-js";
 import { PricingDialog } from "./estimate/Dialogs";
-import { FREE_REPORTS, type Audience } from "./pricing";
-import { ownedReportCount, reportHash, takePendingReport } from "./reportAccess";
+import type { Audience } from "./pricing";
+import { issueReport, reportHash, takePendingReport } from "./reportAccess";
 import type { ReportRequest } from "./bidEngine";
 import type {
   Assessment,
@@ -124,24 +124,40 @@ export default function App() {
   const [bidsOpen, setBidsOpen] = useState(() => new URLSearchParams(window.location.search).get("workspace") === "bids");
   const [bidWorkspaceVisited, setBidWorkspaceVisited] = useState(false);
   // Project management is hidden for the bid-assessment beta (docs/PRODUCT_STRATEGY.md).
-  const [projectsOn] = useState(projectsEnabled);
+  const [projectsOn, setProjectsOn] = useState(projectsEnabled);
+  const showProjects = useRef(projectsOn);
   const [report, setReport] = useState<{ hash: string; nonce: number } | null>(null);
   const [pricing, setPricing] = useState<{ mode: "limit" | "info"; audience: Audience; request?: ReportRequest; agency?: string } | null>(null);
-  function showReport(request: ReportRequest, agency: string) {
-    setReport({ hash: reportHash(request, agency), nonce: Date.now() });
+  const issuingReport = useRef<object | null>(null);
+  function showReport(hash: string) {
+    setReport({ hash, nonce: Date.now() });
     navigateWorkspace("bids");
-  }
-  /** Full report: first one free; from the second, the beta pricing prompt (always "continue free"). */
-  const closePricing = useCallback(() => setPricing(null), []);
-  async function openReport(request: ReportRequest, agency = accountAgencyName) {
-    let used = 0;
-    try {
-      used = await ownedReportCount();
-    } catch {
-      used = 0; // Reports are free during the beta; a failed count never blocks one.
+    if (hash.startsWith("#draft=")) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search + hash);
     }
-    if (used >= FREE_REPORTS) setPricing({ mode: "limit", audience: request.audience, request, agency });
-    else showReport(request, agency);
+  }
+  const closePricing = useCallback(() => setPricing(null), []);
+  async function openReport(request: ReportRequest, agency = accountAgencyName, confirmed = false) {
+    if (issuingReport.current) return;
+    if (!request.estimateRef) {
+      showReport(reportHash(request, agency));
+      return;
+    }
+    const attempt = {};
+    issuingReport.current = attempt;
+    const generation = workspaceGeneration.current;
+    setError("");
+    try {
+      const receipt = await issueReport(request.estimateRef, agency, confirmed);
+      if (generation !== workspaceGeneration.current) return;
+      if (receipt.status === "confirm") setPricing({ mode: "limit", audience: request.audience, request, agency });
+      else showReport("#draft=" + encodeURIComponent(receipt.id));
+    } catch (cause) {
+      if (generation === workspaceGeneration.current)
+        setError(cause instanceof Error ? cause.message : "Could not open the report. Please retry.");
+    } finally {
+      if (issuingReport.current === attempt) issuingReport.current = null;
+    }
   }
   function navigateWorkspace(destination: "projects" | "bids") {
     const url = new URL(window.location.href);
@@ -195,6 +211,7 @@ export default function App() {
     workspaceGeneration.current++;
     invalidateRequests();
     setEntered(false); setSample(false); setSampleMode(false);
+    issuingReport.current = null;
     setReport(null); setPricing(null);
     setProjects([]); setProject(null); setCandidates([]); setCoverage([]);
     setDocuments([]); setFacts([]); setAssessment(null); setComments([]); setJobs([]);
@@ -228,7 +245,7 @@ export default function App() {
       const auth = getAuth();
       if (auth) {
         let openedUser: string | null = null;
-        const openSession = (session: Session | null) => {
+        const openSession = (session: Session | null, invited = true) => {
           if (!active || !session || authLinkError.current) return;
           if (recoveryGate.current) {
             openedUser = session.user.id;
@@ -254,7 +271,8 @@ export default function App() {
             window.history.replaceState(null, "", url.pathname + url.search);
           }
           if (pending) void openReport(pending, agencyName);
-          if (!projectsOn) return;
+          setProjectsOn(showProjects.current && invited);
+          if (!showProjects.current || !invited) return;
           setProjectLoading(true);
           const generation = workspaceGeneration.current;
           setTimeout(() => {
@@ -275,8 +293,8 @@ export default function App() {
               await betaApi("sign-out", {}, "");
               return;
             }
-            await betaApi("session", {}, token);
-            if (active && currentToken === token) openSession(session);
+            const verified = await betaApi<{ invited?: boolean }>("session", {}, token);
+            if (active && currentToken === token) openSession(session, verified.invited === true);
           }).catch(error => {
             if (!active || currentToken !== token) return;
             currentToken = null;
@@ -636,24 +654,7 @@ export default function App() {
   const unreviewed = facts.filter(
     (f) => f.review_status !== "accepted" && f.review_status !== "rejected" && (!f.classification || f.classification.bucket === "review_now"),
   );
-  if (!entered && !passwordRecovery && privateBeta) return (
-    <div className="landing">
-      <header className="landing-header"><BrandMark /></header>
-      <main className="landing-main">
-        <section className="landing-hero">
-          <span className="eyebrow">PRIVATE BETA</span>
-          <h1>Know the permits before you price the job.</h1>
-          <p>Davapprove helps builders and architects estimate permitting costs and flag site constraints early. Use your invitation or sign in with your beta account.</p>
-        </section>
-        <div className="estimate-card" style={{ maxWidth: "28rem" }}>
-          <AuthPanel inviteOnly available={!!config?.authAvailable} emailEnabled={!!config?.email_delivery_enabled} />
-          {notice && <p className="notice">{notice}</p>}
-          {error && <p className="error" role="alert">{error}</p>}
-        </div>
-      </main>
-    </div>
-  );
-  if (!entered && !passwordRecovery && !projectsOn)
+  if (!entered && !passwordRecovery && (privateBeta || !projectsOn))
     return <Landing audience="pro" config={config} error={error} notice={notice} />;
   if (!entered || passwordRecovery)
     return (
@@ -1775,7 +1776,7 @@ export default function App() {
         />
       )}
       {pricing && <PricingDialog audience={pricing.audience} mode={pricing.mode} signedIn={!sample && !!accountEmail} onClose={closePricing}
-        onContinue={pricing.request ? () => { const { request, agency } = pricing; setPricing(null); showReport(request!, agency ?? accountAgencyName); } : undefined} />}
+        onContinue={pricing.request ? () => { const { request, agency } = pricing; setPricing(null); void openReport(request!, agency ?? accountAgencyName, true); } : undefined} />}
       {accountOpen && <div className="modal-backdrop">
         <section className="modal" role="dialog" aria-modal="true" aria-labelledby="account-title">
           <button className="close" aria-label="Close account settings" onClick={() => setAccountOpen(false)}><X /></button>

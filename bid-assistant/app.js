@@ -189,7 +189,8 @@
     loadParcel(function () { return state.pack.parcelById(hit.parcel_key); }, hit.label);
   }
 
-  function loadParcel(getParcel, what, refreshing, fromEstimate) {
+  var reportIntent;
+  function loadParcel(getParcel, what, refreshing) {
     if (state.busy) return;
     ++searchVersion; clearTimeout(searchTimer); $('suggestions').hidden=true;
     state.report = null; state.rawReport = null; state.facts = null; state.constraintLand = null;
@@ -203,7 +204,13 @@
     setStatus('Finding the parcel for ' + esc(what) + '&hellip;', 'busy');
     getParcel().then(function (parcel) {
       if (!parcel) { setBusy(false); setStatus('No tax parcel found at ' + esc(what) + '. It may be right-of-way, water or an untaxed tract.', 'warn'); return null; }
-      if (hosted) return runHosted(Object.assign(parcel, { track: !fromEstimate }));
+      if (hosted) {
+        if (refreshing) return runHosted({ draft_id: state.draftId, refresh: true });
+        var payload = Object.assign({ county: state.pack.id, project: readProject(), publisher: readAgency() }, parcel);
+        var key = JSON.stringify(payload);
+        if (!reportIntent || reportIntent.key !== key) reportIntent = { key: key, id: crypto.randomUUID() };
+        return runHosted(Object.assign(payload, { report_request: reportIntent.id })).then(function () { reportIntent = null; });
+      }
       state.parcel = parcel;
       drawParcel(parcel);
       location.hash = 'county=' + state.pack.id + '&parcel=' + encodeURIComponent(parcel.parcel_key) + '&type=' + $('ptype').value;
@@ -283,14 +290,22 @@
       state.coverage = result.coverage;
       state.rawReport = result.report;
       state.referenceRevision = DATA.meta.reference_revision || DATA.meta.research_date;
-      state.draftId = state.draftId || crypto.randomUUID();
+      if (result.bid_id) {
+        state.draftId = result.bid_id;
+        // The next edit must use the revision of the bid the server just created.
+        await window.BidAccount.request('get', { id: result.bid_id });
+      }
       setBusy(false);
       applyOverrides();
       setStatus(restoring ? 'Saved map snapshot reopened. Refresh maps to check for changes.' : '', restoring ? 'warn' : '');
       drawParcel(state.parcel);
       drawAnalysis();
       render();
-      if (!restoring) saveBid();
+      if (result.bid_id) {
+        history.replaceState(null, '', '#draft=' + encodeURIComponent(result.bid_id));
+        $('save-status').textContent = 'Saved to your account';
+        draftOptions().catch(function () { /* The report remains saved. */ });
+      } else if (!restoring) saveBid();
     } finally {
       setBusy(false);
     }
@@ -299,9 +314,8 @@
   function refreshAssumptions() {
     if (!hosted) { evaluate(); return; }
     if (!state.facts || state.busy) return;
-    var snapshot = window.BidDrafts.snapshot(state, readProject(), '', '', '');
     var bounds = map.getBounds();
-    runHosted({ snapshot: { parcel: snapshot.parcel, screening: snapshot.screening } })
+    runHosted({ draft_id: state.draftId })
       .then(function () { map.fitBounds(bounds); })
       .catch(function (err) { setStatus(esc(err.message), 'error'); });
   }
@@ -610,7 +624,7 @@
         $('bid-agency').value = typeof d.agency_name === 'string' ? d.agency_name : '';
         $('intro').hidden = true;
         state.overrides = d.overrides || {};
-        await runHosted({ snapshot: { parcel: d.parcel, screening: d.screening } }, true);
+        await runHosted({ draft_id: d.id, project: undefined }, true);
         history.replaceState(null, '', '#draft=' + encodeURIComponent(d.id));
         $('saved-bids').value = d.id;
         $('save-status').textContent = 'Opened saved account bid';
@@ -641,6 +655,7 @@
     ++openVersion;
     ++searchVersion; clearTimeout(searchTimer);
     if (state.busy) return;
+    reportIntent = null;
     state.parcel = state.screening = state.facts = state.grid = state.report = state.rawReport = state.draftId = null;
     state.overrides = {}; $('q').value = ''; $('bid-title').value = ''; $('bid-notes').value = '';
     $('results').hidden = $('bid-details').hidden = $('legend').hidden = true;
@@ -817,7 +832,7 @@
       loadParcel(function () { return state.pack.parcelById(x.parcel_key); }, x.label);
     });
     if (params.draft) openDraft(params.draft);
-    else if (params.parcel) selectCounty(params.county || 'wa-kitsap', false).then(function(){loadParcel(function () { return state.pack.parcelById(params.parcel); }, 'parcel ' + params.parcel, false, params.estimate === '1');}).catch(function(e){setStatus(esc(e.message),'error');});
+    else if (params.parcel) selectCounty(params.county || 'wa-kitsap', false).then(function(){loadParcel(function () { return state.pack.parcelById(params.parcel); }, 'parcel ' + params.parcel);}).catch(function(e){setStatus(esc(e.message),'error');});
     window.BidApp = { state: state };
   }
 

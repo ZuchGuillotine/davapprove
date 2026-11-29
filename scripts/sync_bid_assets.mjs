@@ -16,9 +16,4 @@ await writeFile(path.join(destination, 'index.html'), html.replace(/<script src=
   return files.includes(file) || file.startsWith('vendor/') ? tag : '';
 }));
 
-// Bundle only the current county revisions into the Worker.
-const { default: manifest } = await import('../bid-assistant/data/regions.js');
-const imports = Object.values(manifest.regions).map(({ url }, i) =>
-  `import pack${i} from '../../bid-assistant/${url}' with { type: 'json' };`);
-await writeFile(path.join(root, 'web/worker/packs.generated.mjs'),
-  imports.join('\n') + '\nexport default [' + imports.map((_, i) => 'pack' + i).join(', ') + '];\n');
+await import('./sync_bid_packs.mjs');

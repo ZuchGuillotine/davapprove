@@ -5,8 +5,8 @@
 .landing-brand { text-decoration: none; color: var(--ink); }
 .brand-suffix { margin-left: 8px; font-family: "DM Sans", sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
 .landing-main { max-width: 860px; margin: 0 auto; padding: 8px clamp(16px, 4vw, 32px) 64px; }
-.landing-hero { text-align: center; padding: clamp(16px, 5vw, 48px) 0 24px; }
-.landing-hero h1 { font-family: Manrope, sans-serif; font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -1.4px; margin: 12px auto; max-width: 720px; color: var(--ink); }
+.landing-hero { text-align: center; padding: clamp(12px, 3vw, 28px) 0 16px; }
+.landing-hero h1 { font-family: Manrope, sans-serif; font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 auto 8px; max-width: 720px; color: var(--ink); }
 .landing-hero p { font-size: 16px; line-height: 1.55; color: #50645d; max-width: 640px; margin: 0 auto; }
 .landing-alert { margin: 0 0 16px; }
 .landing-footer { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 32px; font-size: 12px; color: var(--muted); text-align: center; }

@@ -20,8 +20,9 @@
   "vars": {
     "PROJECT_MAX_PDF_BYTES": 52428800,
     "SUPABASE_URL": "https://znoysvmruyzlfllqblpi.supabase.co",
-    "PROJECT_API_ORIGIN": "https://exclusive-orbit-fruit-appendix.trycloudflare.com"
+    "PROJECT_API_ORIGIN": "https://api.davapprove.com"
   },
+  "triggers": { "crons": ["*/15 * * * *"] },
   "ratelimits": [{
     "name": "BETA_RATE_LIMIT",
     "namespace_id": "2026112201",

@@ -1,6 +1,6 @@
 # Davapprove web workspace
 
-The React app and beta screening API deploy together as Cloudflare Worker `davapprove-preview`. Signed-out users see account access. Invited testers can open the address-first estimate, homeowner page, and full cited reports. The Worker holds the rule engine and reference packs. Hosted requests use the Worker's same-origin routes.
+The React app and beta screening API deploy together as Cloudflare Worker `davapprove-preview`. Signed-out users see account access. Invited testers can open the address-first estimate, homeowner page, and full cited reports. The Worker holds the rule engine and reference packs. The website uses the Hetzner engine when built with `VITE_ENGINE_API=true VITE_API_URL=https://api.davapprove.com`. Authentication and the embedded report workspace use same-origin routes. Set `VITE_FEATURE_PROJECTS=true` to enable the separate project workspace.
 
 For a local integrated build, run `npm ci` and `npm run build`, then `npx wrangler dev` with the desired Supabase publishable key and test metrics secret in the ignored `web/.dev.vars`. Use a test project and apply the beta migration there. The Vite dev server remains available for isolated project UI development with the Python API at `127.0.0.1:8000`. Run the standalone bid tool with `node bid-assistant/server.js` from the repo root.
 

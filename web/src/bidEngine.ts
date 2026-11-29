@@ -5,6 +5,7 @@ export type Level = "required" | "likely" | "possible" | "unknown";
 export type ParcelHit = { label: string; sublabel?: string; parcel_key: string; county: string; countyName: string };
 export type SearchResult = { hits: ParcelHit[]; failed: string[]; truncated: boolean };
 export type EstimateSummary = {
+  estimate_ref?: string;
   parcel: { key: string; label: string; jurisdiction: string; zoning: string | null };
   project_label: string;
   estimate: { low: number; high: number };
@@ -19,7 +20,7 @@ export type EstimateSummary = {
   screened_at: string;
 };
 export type ProjectBrief = Record<string, string | number | boolean | string[]> & { type: string; scope_items?: string[] };
-export type ReportRequest = { county: string; parcel: string; label: string; project: ProjectBrief; audience: Audience };
+export type ReportRequest = { estimateRef?: string; county: string; parcel: string; label: string; project: ProjectBrief; audience: Audience };
 export type Estimator = {
   counties: { id: string; name: string }[];
   scopeItems: Record<string, { label: string; group: string }>;
