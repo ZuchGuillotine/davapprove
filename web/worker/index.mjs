@@ -156,10 +156,16 @@ async function route(request, env, ctx) {
       const assessment = { county: body.county, parcel: body.parcel, point: body.point, project: body.project };
       if (env.PROJECT_API_ORIGIN) {
         const target = new URL('/api/v1/engine/report', env.PROJECT_API_ORIGIN);
-        const response = await fetch(target, {
+        const upstream = new Request(target, {
           method: 'POST', headers: { Authorization: 'Bearer ' + user.token, 'Content-Type': 'application/json' },
-          body: JSON.stringify(assessment), redirect: 'error', signal: AbortSignal.timeout(80_000),
+          body: JSON.stringify(assessment), redirect: 'manual', signal: AbortSignal.timeout(80_000),
         });
+        const response = await fetch(upstream).catch(error => {
+          console.warn('Report engine unavailable', error.name, error.message);
+          throw new ClientError('Report screening is temporarily unavailable. Retry in a moment.', 503);
+        });
+        if (response.status >= 300 && response.status < 400)
+          throw new ClientError('Report screening is temporarily unavailable. Retry in a moment.', 503);
         return withPrivateHeaders(response);
       }
       return json(await assess(assessment, { source: 'web', detailed: true, record }));

@@ -21,10 +21,10 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
   const ctx = { waitUntil: promise => pending.push(promise) };
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (url, options) => {
-    url = String(url);
-    if (url === 'https://screening.example/api/v1/engine/report') {
-      assert.equal(options.headers.Authorization, 'Bearer uninvited');
-      assert.deepEqual(JSON.parse(options.body), { county: 'wa-pierce', parcel: '123456', project: { type: 'adu' } });
+    if (url instanceof Request) {
+      assert.equal(url.url, 'https://screening.example/api/v1/engine/report');
+      assert.equal(url.headers.get('Authorization'), 'Bearer uninvited');
+      assert.deepEqual(await url.json(), { county: 'wa-pierce', parcel: '123456', project: { type: 'adu' } });
       return Response.json({ report: { findings: [] } });
     }
     if (url.endsWith('/auth/v1/user')) {
