@@ -56,6 +56,13 @@ async function event(name: string, value: any = session) {
     mocks.onChange!(name, value);
   });
 }
+it("opens the homeowner estimate and sign-in without a session", async () => {
+  window.history.replaceState(null, "", "/homeowner");
+  render(<App />);
+  expect(await screen.findByRole("combobox", { name: "Where is the property?" })).toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: /^Sign in$/ }));
+  expect(screen.getByRole("dialog", { name: "Sign in or create an account" })).toBeInTheDocument();
+});
 it("restores a real session, lets existing link users set a password, and clears access on sign-out", async () => {
   const user = userEvent.setup();
   mocks.getSession.mockResolvedValue({ data: { session }, error: null });

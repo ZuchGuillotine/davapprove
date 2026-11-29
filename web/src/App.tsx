@@ -654,8 +654,9 @@ export default function App() {
   const unreviewed = facts.filter(
     (f) => f.review_status !== "accepted" && f.review_status !== "rejected" && (!f.classification || f.classification.bucket === "review_now"),
   );
-  if (!entered && !passwordRecovery && (privateBeta || !projectsOn))
-    return <Landing audience="pro" config={config} error={error} notice={notice} />;
+  const homeownerRoute = /^\/homeowner\/?$/.test(window.location.pathname);
+  if (!entered && !passwordRecovery && (homeownerRoute || privateBeta || !projectsOn))
+    return <Landing audience={homeownerRoute ? "homeowner" : "pro"} config={config} error={error} notice={notice} />;
   if (!entered || passwordRecovery)
     return (
       <div className="welcome">
@@ -883,7 +884,7 @@ export default function App() {
             </div>
           )}
           {(bidsOpen || bidWorkspaceVisited) && <div hidden={!bidsOpen}><BidWorkspace agencyName={accountAgencyName} accountKey={accountEmail} enabled={!sample && !!accountEmail} report={report} /></div>}
-          {bidsOpen ? null : /^\/homeowner\/?$/.test(window.location.pathname) ? (
+          {bidsOpen ? null : homeownerRoute ? (
             <HomeownerPage onFullReport={request => void openReport(request)} onPricing={() => setPricing({ mode: "info", audience: "homeowner" })} />
           ) : !projectsOn ? (
             <section className="estimate-workspace" aria-label="New estimate">

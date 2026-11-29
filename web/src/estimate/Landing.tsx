@@ -40,8 +40,8 @@ export default function Landing({ audience, config, error, notice }: { audience:
       <BrandMark suffix={pro ? undefined : "for homeowners"} />
       <nav>
         <button className="text-link" onClick={() => setPricingOpen(true)}>Pricing</button>
-        {pro ? <button className="secondary" onClick={() => setSignInReason("account")}><LogIn size={16} /> Sign in</button>
-          : <a className="text-link" href="/">For builders and architects</a>}
+        {!pro && <a className="text-link" href="/">For builders and architects</a>}
+        <button className="secondary" onClick={() => setSignInReason("account")}><LogIn size={16} /> Sign in</button>
       </nav>
     </header>
     <main className="landing-main">
