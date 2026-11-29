@@ -162,26 +162,45 @@
 
   rule('wa.electrical', 'lni', 'Trade permits', function (ctx) {
     var p = ctx.project;
-    if (!(p.new_sqft > 0)) return null;
-    var region=ctx.data.region, j=ctx.facts.jurisdiction;
-    if (region && (ctx.helpers.landContext(ctx.facts,p).mode==='unknown' || j.status==='unknown' || (j.tribal_names||[]).length || ['tribal','exclusive_federal'].indexOf(p.land_status)>=0)) return {agency:region.id,level:'unknown',basis:'confirm',title:'Electrical inspection authority unresolved',why:'Confirm municipal, tribal or state inspection authority before pricing the electrical permit.',citations:['lni-city-jurisdictions'],costs:[{fee:region.id+'-electrical',unpriced:true}]};
+    var ev = p.ev_charging !== 'none';
+    if (!(p.new_sqft > 0) && !ev) return null;
+    var region = ctx.data.region, j = ctx.facts.jurisdiction, land = ctx.helpers.landContext(ctx.facts, p);
+    var citations = ['rcw-19.28.101', 'wac-296-46b-901', 'lni-city-jurisdictions'];
+    var scope = ev ? ' for EV charger wiring' : '';
+    if (j.status === 'unknown' || land.conflict || land.mode === 'tribal' || land.mode === 'federal' ||
+        (land.mode === 'unknown' && (region || j.trust_status === 'unknown' || j.military))) {
+      return { agency: region ? region.id : 'lni', level: 'unknown', basis: 'confirm', title: 'Electrical inspection authority unresolved' + scope,
+        jurisdiction: 'Electrical inspection authority to confirm',
+        why: 'Confirm municipal, tribal or state inspection authority for the work location before pricing the electrical permit.', citations: citations,
+        costs: [{ fee: region ? region.id + '-electrical' : 'lni-electrical-unresolved' }] };
+    }
     if(region&&region.id==='wa-pierce'){
       var provider=(ctx.facts.regional||{}).electrical_provider;
-      if(!provider||/tacoma/i.test(provider))return {agency:'tacoma-power',level:provider?'likely':'unknown',basis:'confirm',title:provider?'Tacoma Power electrical permit and inspection':'Electrical service territory needs confirmation',why:provider?'The service-area inventory identifies Tacoma Power, which performs electrical permitting and inspections across city boundaries. Verify the work address and obtain its project fee.':'The service-area map did not resolve one provider. Confirm Tacoma Power versus L&I jurisdiction before pricing electrical permits.',citations:['lni-city-jurisdictions','wa-pierce-electrical-source'],costs:[{fee:region.id+'-electrical',unpriced:true}]};
+      if(!provider||/tacoma/i.test(provider))return {agency:'tacoma-power',level:provider?'likely':'unknown',basis:'confirm',title:provider?'Tacoma Power electrical permit and inspection':'Electrical service territory needs confirmation',why:provider?'The service-area inventory identifies Tacoma Power, which performs electrical permitting and inspections across city boundaries. Verify the work address and obtain its project fee.':'The service-area map did not resolve one provider. Confirm Tacoma Power versus L&I jurisdiction before pricing electrical permits.',citations:citations.concat(['wa-pierce-electrical-source']),costs:[{fee:region.id+'-electrical',unpriced:true}]};
     }
-    if (region && region.electrical_cities.indexOf(j.city)>=0) {
-      var electricalIncluded=(region.profiles[j.city]||{}).electrical_priced_for_home && ['new_sfr','rebuild'].indexOf(p.type)>=0;
-      return {agency:(region.profiles[j.city]||{}).agency||region.id,level:'required',basis:'documented',title:j.city+' electrical permit and inspection',why:'L&I lists this city as issuing electrical permits and performing inspections. '+(electricalIncluded?'The local fee section includes the published new-home electrical permit formula; separate review or temporary power may add charges.':'A separate municipal electrical estimate is needed.'),citations:['lni-city-jurisdictions'],costs:electricalIncluded?[]:[{fee:region.id+'-electrical',unpriced:true}]};
+    if (region && region.electrical_cities.some(function (city) { return city.toLowerCase() === String(j.city).toLowerCase(); })) {
+      var electricalIncluded = (region.profiles[j.city] || {}).electrical_priced_for_home && ['new_sfr', 'rebuild'].indexOf(p.type) >= 0;
+      return { agency: (region.profiles[j.city] || {}).agency || region.id, level: 'required', basis: 'documented', title: j.city + ' electrical permit and inspection' + scope,
+        why: electricalIncluded ? 'The local fee section includes the published new-home electrical formula. Confirm any separate wiring or service inspection.' : 'L&I lists this city as issuing electrical permits and performing inspections. Request an estimate from the city or electrical contractor.',
+        citations: citations, costs: electricalIncluded ? [] : [region.id + '-electrical'] };
     }
-    var m = ctx.data.fees['lni-electrical'].method;
-    var fee = m.first_1300 + Math.max(0, Math.ceil((p.new_sqft - 1300) / 500)) * m.per_additional_500;
+    var allowance;
+    if (p.new_dwelling && p.new_sqft > 0) {
+      var m = ctx.data.fees['lni-electrical'].method;
+      var fee = m.first_1300 + Math.max(0, Math.ceil((p.new_sqft - m.initial_sqft) / m.additional_sqft)) * m.per_additional_500;
+      allowance = { fee: 'lni-electrical', low: fee, high: fee, note: ev ? 'Assumes the charger circuit is on the dwelling electrical permit. Confirm with the electrician if it will be permitted separately.' : 'New-dwelling electrical allowance. Confirm the permitted floor area and any separate temporary service.' };
+    } else if (p.ev_charging === 'circuit') {
+      allowance = 'lni-residential-circuits';
+    } else {
+      allowance = { fee: 'lni-electrical', unpriced: true, note: ev ? 'Scope the panel, service or feeder work with the electrician, then confirm the applicable fee and utility charges.' : 'Confirm the circuits, panels, new or altered service and any detached-building inspection with the electrician.' };
+    }
     return {
-      level: 'required', basis: 'documented',
-      title: 'Electrical permit and inspection',
-      why: 'Electrical work is permitted and inspected by the Department of Labor and Industries, not the county. The electrical contractor usually pulls it; it is listed so it is not double-counted or missed.',
-      confirm: region ? 'The checked L&I municipal list does not identify this location as a city electrical authority. Confirm the work address and land status.' : 'L&I’s municipal inspection list does not include Bainbridge Island, Bremerton, Poulsbo or Port Orchard. For normal state/local projects here, retain the separate L&I permit; confirm unusual land jurisdiction.',
-      citations: ['rcw-19.28.101', 'lni-city-jurisdictions'],
-      costs: [{ fee: 'lni-electrical', low: p.new_dwelling ? fee : m.first_1300 * 0.6, high: fee, note: 'New-residence schedule: $' + m.first_1300 + ' for the first 1,300 sq ft plus $' + m.per_additional_500 + ' per additional 500 sq ft. Temporary power and service changes are extra.' }]
+      level: ev || p.new_dwelling ? 'required' : 'likely', basis: ev || p.new_dwelling ? 'documented' : 'confirm',
+      jurisdiction: 'Washington · L&I electrical inspection jurisdiction',
+      title: 'Electrical permit and inspection' + scope,
+      why: ev ? 'Installing a new charger circuit or other new charger wiring requires electrical permitting and inspection.' : 'Route the electrical work separately to the electrical inspection authority. The contractor normally obtains the permit.',
+      confirm: ev ? 'Ask the electrician to verify capacity, circuit count and whether HVAC or other wiring shares this permit. Price equipment, wiring labor, trenching and utility work in the contractor bid.' : 'Confirm the work address, electrical scope and whether the contractor already carries the permit fee.',
+      citations: citations.concat(['wac-296-46b-906']), costs: [allowance]
     };
   });
 

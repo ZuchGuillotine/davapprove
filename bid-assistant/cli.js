@@ -28,8 +28,11 @@ function parseArgs(argv) {
   const out = { _: [], project: {} };
   const map = { 'construction-value':'construction_value', 'new-sqft': 'new_sqft', 'hard-surface': 'hard_surface_sqft', disturbance: 'disturbance_sqft', grading: 'grading_cy', bedrooms: 'bedrooms', lots: 'lots', wastewater: 'wastewater', water: 'water', type: 'type' };
   Object.keys(Engine.SCOPE_FIELDS).concat(['flood_rise_ft']).forEach(key => { map[key.replace(/_/g, '-')] = key; });
+  map['hvac-value'] = 'hvac_value';
+  map['ev-charging'] = 'ev_charging';
   const flags = { demo: 'demo', 'in-water': 'in_water', 'tree-clearing': 'tree_clearing', 'state-highway': 'state_highway_access' };
   ['federal_nexus', 'federal_operator', 'common_plan', 'floodplain_modification'].forEach(key => { flags[key.replace(/_/g, '-')] = key; });
+  flags.hvac = 'hvac';
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (!a.startsWith('--')) { out._.push(a); continue; }

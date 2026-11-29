@@ -13,6 +13,19 @@
   function pct(n) { return n > 0 && n < 1 ? '<1%' : Math.round(n) + '%'; }
   var QUAD_NAME = { NW: 'northwest', NE: 'northeast', SW: 'southwest', SE: 'southeast' };
 
+  function sourceGaps(screening) {
+    function gaps(results, metadata) {
+      return Object.entries(results || {}).filter(function (entry) {
+        return entry[1].status === 'unknown' || entry[1].truncated;
+      }).map(function (entry) {
+        var result = entry[1], source = result[metadata] || {};
+        return { label: source.label || entry[0], url: /^https:\/\//.test(source.url) ? source.url : null,
+          detail: result.error || (result.truncated ? 'Partial result' : 'Source unavailable') };
+      });
+    }
+    return { maps: gaps(screening.layers, 'layer'), records: gaps(screening.tables, 'table') };
+  }
+
   /** Short statements for the client meeting, most consequential first. */
   function flags(report, facts, grid, screening) {
     var out = [];
@@ -32,7 +45,7 @@
       out.push({ level: f.level, text: text, weight: weightOf(f) });
     });
     // 2. spatial flags from the grid
-    if (grid) {
+    if (grid && !Engine.tradeWithoutSiteWork(report.project || {})) {
       var constrained = grid.totals.core.pct + grid.totals.buffer.pct;
       Object.keys(grid.quadrants).forEach(function (q) {
         var Q = grid.quadrants[q];
@@ -88,10 +101,12 @@
       report.project.grading_cy ? report.project.grading_cy + ' cu yd grading' : null
     ].filter(Boolean).join(', ') + ')');
     if (report.project.construction_value) L.push('- Supplied construction valuation: ' + money(report.project.construction_value) + '; agency valuation not confirmed.' + (data.region ? '' : ' Prior planning review: ' + report.project.prior_planning_review + '.'));
+    if (report.project.hvac) L.push('- Residential HVAC installation or replacement included.' + (report.project.hvac_value ? ' Supplied HVAC bid valuation: ' + money(report.project.hvac_value) + '.' : ' HVAC bid valuation open.'));
+    if (report.project.ev_charging && report.project.ev_charging !== 'none') L.push('- EV charger wiring: ' + Engine.EV_SCOPES[report.project.ev_charging] + '.');
     L.push('- Screened: ' + screening.screened_at.slice(0, 10) + '. Code and fees checked ' + data.meta.research_date + '.');
     if (data.meta.municipal_fees_checked) L.push('- Municipal fee sources checked: ' + data.meta.municipal_fees_checked + '. Published rates are a research-date baseline; confirm collection date, city valuation, credits and unpriced items.');
     if (data.region) L.push('- County reference revision: ' + data.meta.reference_revision + '; checked ' + data.region.checked + '; review due ' + data.region.valid_through + '. ' + data.region.coverage_note);
-    if (screening.reference_revision && data.region && screening.reference_revision !== data.meta.reference_revision) L.push('- Original snapshot reference revision: ' + screening.reference_revision + '. Allowances were recalculated with the current library; retained custom quotes need review.');
+    if (screening.reference_revision && screening.reference_revision !== (data.meta.reference_revision || data.meta.shared_revision)) L.push('- Original snapshot reference revision: ' + screening.reference_revision + '. Allowances were recalculated with the current library; retained custom quotes need review.');
     L.push('- Independent agency-routing sources checked: ' + data.routing.checked + '. No county permit record is used to clear tribal, state or federal requirements.');
     L.push('- Agency-scope answers are bid assumptions, not verified agency determinations.');
     Object.keys(Engine.SCOPE_FIELDS).forEach(function (key) {
@@ -129,7 +144,7 @@
       a.findings.forEach(function (fid) {
         var f = byId[fid];
         L.push('- **' + f.title + '** (' + f.level + '; ' + (f.basis || 'confirm') + '). ' + f.why);
-        if (f.authority_role) L.push('  - Role: ' + f.authority_role + '. Jurisdiction: ' + f.jurisdiction + '. Source check: ' + f.research_date + '. Stage: early bid; no approved design revision.');
+        L.push('  - ' + (f.authority_role ? 'Role: ' + f.authority_role + '. ' : '') + 'Jurisdiction: ' + f.jurisdiction + '. Source check: ' + f.research_date + '. Stage: early bid; no approved design revision.');
         if (f.confirm) L.push('  - Confirm: ' + f.confirm);
         if (f.citations.length) {
           L.push('  - Code: ' + f.citations.map(function (id) { var c = data.citations[id]; return '[' + c.citation + '](' + c.url + ') (checked ' + c.fetched + '; ' + (c.source_currency || (c.verified ? 'source matched' : 'text not verified')) + ')'; }).join('; '));
@@ -144,7 +159,7 @@
     ['base', 'contingent'].forEach(function (bucket) {
       report.costs.items.filter(function (c) { return c.bucket === bucket; }).forEach(function (c) {
         L.push('| ' + c.label + (c.excluded ? ' (EXCLUDED)' : bucket === 'contingent' ? ' (conditional)' : '') + ' | ' + (c.payee || '') + ' | ' + c.kind.replace('_', ' ') + ' | ' + (c.unpriced ? 'Quote needed' : money(c.low)) + ' | ' + (c.unpriced ? 'Quote needed' : money(c.high)) + ' | ' +
-          (c.source ? '[' + (c.basis === 'published' ? 'published fee' : 'market range') + '](' + c.source.url + ') · ' + (c.source.date || '') : 'No published price') + (c.edited ? '; your allowance overrides reference' : '') + (c.override_note ? '; ' + c.override_note.replace(/\|/g, '/').replace(/\n/g, ' ') : '') + ' |');
+          (c.source ? '[' + (c.basis === 'published' ? 'published fee' : 'market range') + '](' + c.source.url + ') · ' + (c.source.date || '') : 'No published price') + (c.note ? '. ' + c.note.replace(/\|/g, '/') : '') + (c.edited ? '; your allowance overrides reference' : '') + (c.override_note ? '; ' + c.override_note.replace(/\|/g, '/').replace(/\n/g, ' ') : '') + ' |');
       });
     });
     L.push('| **Base total** | | | **' + money(t.base.low) + '** | **' + money(t.base.high) + '** | |');
@@ -170,16 +185,12 @@
       });
       L.push('');
     }
-    var unknown = Object.keys(screening.layers).filter(function (id) { return screening.layers[id].status === 'unknown' || screening.layers[id].truncated; });
-    if (unknown.length) {
-      L.push('## Incomplete map coverage');
+    var gaps = sourceGaps(screening);
+    [['Incomplete map coverage', gaps.maps], ['Incomplete record coverage', gaps.records]].forEach(function (section) {
+      if (!section[1].length) return;
+      L.push('## ' + section[0], '');
+      section[1].forEach(function (gap) { L.push('- ' + (gap.url ? '[' + gap.label + '](' + gap.url + ')' : gap.label) + ' — ' + gap.detail); });
       L.push('');
-      unknown.forEach(function (id) { var layer = screening.layers[id]; L.push('- ' + layer.layer.label + ': ' + (layer.error || (layer.truncated ? 'partial result' : 'no response'))); });
-      L.push('');
-    }
-    Object.keys(screening.tables || {}).forEach(function (id) {
-      var table = screening.tables[id];
-      if (table.status === 'unknown' || table.truncated) L.push('- Record coverage incomplete: ' + (table.table && table.table.label || id) + ' — ' + (table.error || 'partial result'));
     });
     L.push('---');
     L.push('Prepared with Davapprove.');
@@ -188,5 +199,5 @@
     return L.join('\n');
   }
 
-  return { flags: flags, memo: memo, money: money, range: range };
+  return { flags: flags, memo: memo, money: money, range: range, sourceGaps: sourceGaps };
 });

@@ -51,7 +51,7 @@ function fakeScreen(options) {
   assert(s.coverage.unread_layers.length >= 1);
 
   // Captured scope is deduplicated, filtered to known items and reported as unpriced.
-  assert.deepEqual(s.unassessed_scope.map(x => x.id), ['solar', 'heat_pump']);
+  assert.deepEqual(s.unassessed_scope.map(x => x.id), ['solar']);
 
   // The ungated summary carries no line items, excerpts or citations.
   const text = JSON.stringify(s);

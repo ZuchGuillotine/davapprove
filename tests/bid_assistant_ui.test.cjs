@@ -43,7 +43,7 @@ async function boot(saved, hash='') {
 }
 (async()=>{
  let b=await boot(); b.$('#q').value='123456'; b.$('#search-form').dispatchEvent(new b.w.Event('submit',{bubbles:true,cancelable:true})); await pause();
- assert.equal(b.screens(),1); assert(!b.$('#results').hidden); assert.match(b.$('#map-coverage').textContent,/Coverage incomplete/);
+ assert.equal(b.screens(),1); assert(!b.$('#results').hidden); assert.match(b.$('#map-coverage').textContent,/Map checks are incomplete/);
  assert.match(b.$('#bid-constraints').textContent,/Coverage incomplete/);
  assert(!b.$('#bid-constraints').textContent.includes('No mapped constraint reaches this lot'));
  assert.match(b.$('#save-status').textContent,/Saved to your account/);
@@ -138,7 +138,7 @@ async function boot(saved, hash='') {
  assert.equal(b.w.BidApp.state.pack.id,'wa-king');
  let active=b.w.BidApp.state.pack; active.search=async()=>[{label:'KING SYNTHETIC',parcel_key:'123456'}];active.parcelById=b.w.BidPacks['wa-kitsap'].parcelById;
  b.$('#q').value='1234567890';b.$('#search-form').dispatchEvent(new b.w.Event('submit',{bubbles:true,cancelable:true}));await pause();await pause();
- assert.equal(b.w.BidApp.state.facts.jurisdiction.city,'Seattle');assert.match(b.$('#map-coverage').textContent,/Coverage incomplete/);
+ assert.equal(b.w.BidApp.state.facts.jurisdiction.city,'Seattle');assert.match(b.$('#map-coverage').textContent,/Map checks are incomplete/);
  assert.match(b.$('#bid-summary').textContent,/Siting statusUnconfirmed/);
  assert(!b.$('#bid-constraints').textContent.includes('Buffers are the standard code widths'));
  assert(b.$('#a-prior_planning_review').closest('label').hidden);

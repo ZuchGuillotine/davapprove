@@ -26,20 +26,28 @@
     rebuild: { label: 'Tear down and rebuild', new_sqft: 2400, hard_surface_sqft: 4500, disturbance_sqft: 12000, grading_cy: 100, bedrooms: 3, new_dwelling: true, demo: true },
     shoreline_structure: { label: 'Dock, bulkhead or other shoreline structure', new_sqft: 0, hard_surface_sqft: 0, disturbance_sqft: 1500, grading_cy: 20, bedrooms: 0, new_dwelling: false, in_water: true },
     short_plat: { label: 'Short plat (divide into lots)', new_sqft: 0, hard_surface_sqft: 6000, disturbance_sqft: 30000, grading_cy: 300, bedrooms: 0, new_dwelling: false, lots: 2 },
-    clearing: { label: 'Clearing and grading only', new_sqft: 0, hard_surface_sqft: 0, disturbance_sqft: 20000, grading_cy: 200, bedrooms: 0, new_dwelling: false, tree_clearing: true }
+    clearing: { label: 'Clearing and grading only', new_sqft: 0, hard_surface_sqft: 0, disturbance_sqft: 20000, grading_cy: 200, bedrooms: 0, new_dwelling: false, tree_clearing: true },
+    trade_only: { label: 'Residential HVAC or EV charger only', new_sqft: 0, hard_surface_sqft: 0, disturbance_sqft: 0, grading_cy: 0, bedrooms: 0, new_dwelling: false }
   };
+
+  var EV_SCOPES = { none: 'No new charger wiring reported', circuit: 'New dedicated circuit on existing service', service: 'New charger wiring with service/feeder changes or uncertain capacity' };
 
   /** Fill a partial project description with the defaults for its type. */
   function normaliseProject(input) {
     input = input || {};
     var type = Object.prototype.hasOwnProperty.call(PROJECT_TYPES, input.type) ? input.type : 'new_sfr';
     var d = PROJECT_TYPES[type];
+    var scope = Array.isArray(input.scope_items) ? input.scope_items : [];
     function num(v, def) { var n = Number(v); return v === '' || v == null || !Number.isFinite(n) ? def : Math.max(0, n); }
     var project = {
       type: type,
       label: d.label,
       new_sqft: num(input.new_sqft, d.new_sqft),
       construction_value: num(input.construction_value, 0),
+      hvac: input.hvac === true || scope.indexOf('heat_pump') >= 0,
+      hvac_value: num(input.hvac_value, 0),
+      ev_charging: scope.indexOf('ev_charger') >= 0 ? (scope.indexOf('electrical_service') >= 0 || input.ev_charging === 'service' ? 'service' : 'circuit') :
+        Object.prototype.hasOwnProperty.call(EV_SCOPES, input.ev_charging) ? input.ev_charging : 'none',
       prior_planning_review: ['yes', 'no'].indexOf(input.prior_planning_review) >= 0 ? input.prior_planning_review : 'unknown',
       hard_surface_sqft: num(input.hard_surface_sqft, d.hard_surface_sqft),
       disturbance_sqft: num(input.disturbance_sqft, d.disturbance_sqft),
@@ -64,6 +72,11 @@
       project[key] = Object.prototype.hasOwnProperty.call(field.choices, input[key]) ? input[key] : field.default || 'unknown';
     });
     return project;
+  }
+
+  function tradeWithoutSiteWork(p) {
+    return p.type === 'trade_only' && !p.new_sqft && !p.hard_surface_sqft && !p.disturbance_sqft && !p.grading_cy &&
+      !p.tree_clearing && !p.in_water && p.fill_discharge !== 'yes' && !p.floodplain_modification && p.flood_work !== 'yes' && p.floodway_work !== 'yes';
   }
 
   function totals(items) {
@@ -91,7 +104,7 @@
   function applyOverrides(report, overrides) {
     var result = JSON.parse(JSON.stringify(report));
     result.costs.items.forEach(function (c) {
-      c.reference_low = c.low; c.reference_high = c.high;
+      c.reference_low = c.low; c.reference_high = c.high; c.reference_unpriced = c.unpriced;
       var o = overrides[c.fee];
       if (!o) return;
       var hasRange = o.low != null || o.high != null;
@@ -115,6 +128,8 @@
     PROJECT_TYPES: PROJECT_TYPES,
     SCOPE_FIELDS: SCOPE_FIELDS,
     normaliseProject: normaliseProject,
+    EV_SCOPES: EV_SCOPES,
+    tradeWithoutSiteWork: tradeWithoutSiteWork,
     applyOverrides: applyOverrides,
     totals: totals,
     roundMoney: roundMoney

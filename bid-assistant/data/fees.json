@@ -936,7 +936,7 @@
  },
  {
   "id": "lni-electrical",
-  "label": "Electrical permit, new residence",
+  "label": "Residential electrical permit",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "WA Labor and Industries",
@@ -961,7 +961,142 @@
   ],
   "method": {
    "first_1300": 119.9,
-   "per_additional_500": 38.2
+   "per_additional_500": 38.2,
+   "initial_sqft": 1300,
+   "additional_sqft": 500
+  },
+  "confidence": "high"
+ },
+ {
+  "id": "dcd-residential-mechanical",
+  "label": "Residential HVAC mechanical permit minimum",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kitsap DCD",
+  "low": 77.25,
+  "high": 211.15,
+  "unit": "per permit",
+  "note": "Published minimum allowance including the technology surcharge. Confirm the final county fee and any separate review or inspection charges.",
+  "source": {
+   "title": "Kitsap DCD fee schedule, Residential Mechanical & Plumbing Fees",
+   "url": "https://www.kitsap.gov/dcd/FormsandBrochures/Fee%20Schedule.pdf#page=2",
+   "date": "Revised May 2, 2026",
+   "checked": "2026-11-28"
+  },
+  "confidence": "high",
+  "method": {
+   "technology_surcharge": 0.03,
+   "bands": [
+    {
+     "up_to": 500,
+     "minimum": 75
+    },
+    {
+     "up_to": 1000,
+     "minimum": 100
+    },
+    {
+     "up_to": null,
+     "minimum": 205
+    }
+   ]
+  }
+ },
+ {
+  "id": "lni-residential-circuits",
+  "label": "Electrical permit for EV charger circuit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "WA Labor and Industries",
+  "low": 78.8,
+  "high": 78.8,
+  "unit": "per permit",
+  "note": "Circuit-only reference for up to four circuits on one existing panelboard with no service inspection. Confirm additional circuits, panels or inspections separately with the electrician.",
+  "source": {
+   "title": "WAC 296-46B-906(1)(d)(i) · Residential circuits only",
+   "url": "https://app.leg.wa.gov/WAC/default.aspx?cite=296-46B-906",
+   "date": "Effective July 1, 2026",
+   "checked": "2026-11-28"
+  },
+  "confidence": "high"
+ },
+ {
+  "id": "lni-electrical-unresolved",
+  "label": "Electrical permit and inspection allowance",
+  "kind": "agency_fee",
+  "basis": "market",
+  "payee": "Electrical inspection authority to confirm",
+  "low": 0,
+  "high": 0,
+  "unit": "per permit",
+  "note": "No published source can be applied until the electrical inspection authority for this location is confirmed.",
+  "source": null,
+  "confidence": "unsourced"
+ },
+ {
+  "id": "local-hvac-quote",
+  "label": "Residential HVAC mechanical permit allowance",
+  "kind": "agency_fee",
+  "basis": "market",
+  "payee": "Local mechanical permitting authority",
+  "low": 0,
+  "high": 0,
+  "unit": "per permit",
+  "note": "No published source has been applied to this HVAC scope. Request the permit fee from the local authority or mechanical contractor.",
+  "source": null,
+  "confidence": "unsourced"
+ },
+ {
+  "id": "bi-hvac",
+  "label": "Bainbridge Island residential HVAC permit allowance",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "City of Bainbridge Island",
+  "low": 232,
+  "high": 290,
+  "unit": "per permit",
+  "note": "Issuance plus one or two standard equipment charges, such as a furnace or a standard compressor and air handler. Larger equipment, more items and extra reviews can add fees.",
+  "source": {
+   "title": "Resolution 2025-16, Mechanical Permits",
+   "url": "https://www.bainbridgewa.gov/DocumentCenter/View/21993/2026-Fee-Schedule#page=23",
+   "date": "Effective January 1, 2026",
+   "checked": "2026-11-28"
+  },
+  "confidence": "high"
+ },
+ {
+  "id": "br-hvac",
+  "label": "Bremerton residential HVAC permit allowance",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "City of Bremerton",
+  "low": 40.64,
+  "high": 52.87,
+  "unit": "per permit",
+  "note": "Issuance plus a standard repair/alteration at the low end or a small compressor and air handler at the high end, with the technology surcharge. Confirm equipment classes and counts with the city.",
+  "source": {
+   "title": "2026 Rates & Fees, Exhibit 2 and DCD technology surcharge",
+   "url": "https://www.bremertonwa.gov/DocumentCenter/View/98/Rates-Fees-PDF#page=10",
+   "date": "2026 schedule",
+   "checked": "2026-11-28"
+  },
+  "confidence": "high"
+ },
+ {
+  "id": "pb-hvac",
+  "label": "Poulsbo residential HVAC permit allowance",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "City of Poulsbo",
+  "low": 116.96,
+  "high": 122.13,
+  "unit": "per permit",
+  "note": "Base permit plus one listed furnace or ductless heat pump fixture and the technology fee. Confirm equipment counts, extra fixtures and charges separately.",
+  "source": {
+   "title": "Mechanical and Plumbing Fixture Fees; Resolution 2025-02 base and technology fee",
+   "url": "https://poulsbo.gov/wp-content/uploads/2017/02/Mech-PlumbFixtureFees.pdf#page=1",
+   "date": "Fixture schedule linked by city; base effective February 12, 2025",
+   "checked": "2026-11-28"
   },
   "confidence": "high"
  },

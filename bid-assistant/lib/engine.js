@@ -109,6 +109,7 @@
     return {
       landContext: function (facts, project) { return landContext(facts, project, data); },
       waterContext: waterContext,
+      tradeWithoutSiteWork: Presentation.tradeWithoutSiteWork,
       cite: function (id) { return data.citations[id]; },
       rangeText: function (id) { var f = data.fees[id]; return f.confidence === 'unsourced' ? 'quote needed' : '$' + roundMoney(f.low).toLocaleString('en-US') + ' to $' + roundMoney(f.high).toLocaleString('en-US'); },
       fee: function (id) { return data.fees[id]; },

@@ -250,7 +250,7 @@
       costs.push({ fee: 'bi-plan-check', low: permit * fees['bi-plan-check'].method.rate, high: permit * fees['bi-plan-check'].method.rate, unpriced: !value, note: note });
       var review = permit * (p.type === 'adu' ? fees['bi-planning-review'].method.adu_rate : fees['bi-planning-review'].method.rate);
       if (p.prior_planning_review !== 'yes') costs.push({ fee: 'bi-planning-review', low: p.prior_planning_review === 'no' ? review : 0, high: review, unpriced: !value });
-      costs.push('bi-admin', 'bi-sbcc', 'bi-trades');
+      costs.push('bi-admin', 'bi-sbcc', p.hvac ? { fee: 'bi-trades', label: 'Other city plumbing and mechanical permits', note: 'Confirm trade work outside the separate HVAC allowance.' } : 'bi-trades');
       out.push(finding('Bainbridge building, plan check and planning / engineering review', 'Separate city charges were previously missing from the subtotal. Building and plan-check fees depend on valuation. Planning/engineering review applies without prior planning or zoning review; confirm any credit. Separate trade permits are not included in the building fee.', costs));
     }
     if (p.type === 'new_sfr' || p.type === 'adu') {
@@ -295,7 +295,8 @@
       var permit = valuation > 0 ? bracketFee(valuation, m.brackets) * (1 + m.technology_rate) : 0;
       var note = valuation > 0 ? 'Provisional fee from supplied valuation. Confirm the city’s adopted valuation and construction class; this is not a city quote.' : 'Enter estimated city permit valuation to price this line. Missing valuation is not a zero fee.';
       var building = [exact(prefix + '-building', permit, note, !valuation),
-        exact(prefix + '-plan-review', permit * fees[prefix + '-plan-review'].method.rate, note, !valuation), 'city-sbcc', prefix + '-trades'];
+        exact(prefix + '-plan-review', permit * fees[prefix + '-plan-review'].method.rate, note, !valuation), 'city-sbcc',
+        p.hvac && prefix !== 'po' ? { fee: prefix + '-trades', label: 'Other city plumbing, mechanical and fire permits', note: 'Confirm trade work outside the separate HVAC allowance.' } : prefix + '-trades'];
       if (prefix === 'po') building.push('po-technology');
       if (prefix === 'br' && p.type === 'new_sfr') building.push('br-energy');
       add('building permit and plan review', 'Separate city building and plan-review allowances. Technology charges are included where published; separate trade and fire permits still need scope. Prior planning review does not waive building review. ' +
@@ -395,8 +396,43 @@
     var garage = ctx.project.type === 'accessory';
     var rate = garage ? m.rates.garage : m.rates.residential;
     var fee = sq * rate * m.multiplier * (1 + m.technology_surcharge) + m.flat;
-    return { low: fee, high: fee, note: sq.toLocaleString() + ' sq ft at $' + rate + ' per sq ft ' + (garage ? 'garage' : 'residential') + ' valuation: ' + m.describe + '. Attached garages, decks and separate mechanical or plumbing permits add to this.' };
+    return { low: fee, high: fee, note: sq.toLocaleString() + ' sq ft at $' + rate + ' per sq ft ' + (garage ? 'garage' : 'residential') + ' valuation: ' + m.describe + '. Confirm whether garages, decks and any separately permitted trade work are included.' };
   }
+
+  rule('kitsap.hvac', 'kitsap-dcd', 'Trade permits', function (ctx) {
+    var p = ctx.project, j = ctx.facts.jurisdiction;
+    if (!p.hvac) return null;
+    var land = ctx.helpers.landContext(ctx.facts, p);
+    var finding = { title: 'Residential HVAC mechanical permit', level: 'likely', basis: 'confirm', citations: ['wa-residential-code'],
+      confirm: 'Check the mechanical scope and any separate electrical or gas work with the issuing authority. Get equipment and installation quotes from the trade contractor.' };
+    if (j.status === 'unknown' || land.conflict || land.mode === 'tribal' || land.mode === 'federal' ||
+        (land.mode === 'unknown' && (j.trust_status === 'unknown' || j.military))) {
+      finding.level = 'unknown';
+      finding.why = 'Confirm the permitting authority at the work location before applying a county or city fee.';
+      finding.costs = ['local-hvac-quote'];
+    } else if (j.city) {
+      var city = { 'Bainbridge Island': ['bi-hvac', 'bi-mechanical-fees'], Bremerton: ['br-hvac', 'br-mechanical-fees'],
+        'Port Orchard': ['po-trades', 'po-mechanical-application', 'po-fee-change'], Poulsbo: ['pb-hvac', 'pb-mechanical-fixtures', 'pb-building-fees'] }[j.city];
+      finding.agency = CITY_AGENCY[j.city] || 'kitsap-dcd';
+      finding.why = j.city === 'Port Orchard' ? 'The city announced a fee change. Request the applicable mechanical fee for the expected permit issuance date.' :
+        'Confirm the equipment count and whether the city charges the mechanical fee separately.';
+      finding.costs = [city ? city[0] : 'local-hvac-quote'];
+      if (city) finding.citations = finding.citations.concat(city.slice(1));
+    } else {
+      finding.citations.push('kitsap-residential-mechanical-fees');
+      if (p.type === 'new_sfr' || p.type === 'rebuild') {
+        finding.why = 'The county schedule includes mechanical fees in the building permit fee for new single-family construction. Confirm the HVAC is in the building application.';
+        finding.costs = [];
+      } else {
+        var fee = ctx.data.fees['dcd-residential-mechanical'];
+        var band = p.hvac_value > 0 && fee.method.bands.find(function (row) { return row.up_to == null || p.hvac_value <= row.up_to; });
+        var minimum = band ? band.minimum * (1 + fee.method.technology_surcharge) : null;
+        finding.why = 'The county publishes minimum fees by mechanical bid value. The allowance carries the applicable minimum or the range of published minimums when valuation is open.';
+        finding.costs = [{ fee: fee.id, low: minimum, high: minimum }];
+      }
+    }
+    return finding;
+  });
 
   rule('kitsap.impact_fees', 'kitsap-dcd', 'Impact fees', function (ctx) {
     if (!county(ctx) || !ctx.project.new_dwelling) return null;
@@ -418,10 +454,18 @@
   });
 
   // ================= critical areas =================
+  function tradeSiting(ctx, feature, citations) {
+    var city = ctx.facts.jurisdiction.city;
+    return { agency: CITY_AGENCY[city] || 'kitsap-dcd', level: 'possible', basis: 'confirm', title: 'Confirm equipment siting near ' + feature,
+      why: 'The inventory shows ' + feature + ' on or near this parcel. Equipment location, outdoor pads and trenching can change which reviews apply.',
+      confirm: 'Check the equipment and wiring footprint with the local permitting authority before carrying a site study.', citations: citations, costs: [] };
+  }
+
   rule('kitsap.wetland', 'kitsap-dcd', 'Wetlands', function (ctx) {
     var w = ctx.facts.wetland, d = ctx.data;
     if (w.status === 'unknown') return unknownFinding('Wetlands', 'Wetlands', ['kcc-19.200.215']);
     if (w.status === 'none') return null;
+    if (ctx.helpers.tradeWithoutSiteWork(ctx.project)) return tradeSiting(ctx, 'mapped wetlands', county(ctx) ? ['kcc-19.200.215'] : []);
     var review = wetlandReviewDistance(d), r = wetlandBufferRange(d, ctx.project.type === 'short_plat' ? 'high' : 'moderate'), sb = wetlandSetback(d);
     var cites = county(ctx) ? ['kcc-19.200.215', 'kcc-19.700.710', 'kcc-19.200.220', 'kcc-19.200.220-E'] : [];
     var out = [];
@@ -468,6 +512,7 @@
     if (s.status === 'unknown') return unknownFinding('Streams and habitat', 'Streams and lakes', ['kcc-19.300.315']);
     var waters = s.streams.concat(s.lakes).filter(function (x) { return x.type !== 'S' && x.type !== 'NOCH'; });
     if (!waters.length) return null;
+    if (ctx.helpers.tradeWithoutSiteWork(ctx.project)) return tradeSiting(ctx, 'mapped streams or lakes', county(ctx) ? ['kcc-19.300.315'] : []);
     var inUga = !!ctx.facts.jurisdiction.uga;
     var reach = waters.map(function (x) {
       var b = x.name !== undefined ? { ft: streamBuffers(d).lakes_less_than_20_acres_buffer_ft, label: 'lake or pond' } : streamBuffer(d, x.type, inUga);
@@ -514,6 +559,7 @@
     var g = ctx.facts.geohazard, d = ctx.data;
     if (g.status === 'unknown') return unknownFinding('Geologic hazards', 'Geologically hazardous areas', ['kcc-19.400.440']);
     if (g.status === 'none') return null;
+    if (ctx.helpers.tradeWithoutSiteWork(ctx.project)) return tradeSiting(ctx, 'mapped geologic hazards', county(ctx) ? ['kcc-19.400.440'] : []);
     var dist = geoScreenDistance(d);
     var cites = county(ctx) ? ['kcc-19.400.440', 'kcc-19.400.435', 'kcc-19.700.725'] : [];
     var grid = ctx.grid, hp = 0, mp = 0;
@@ -581,6 +627,7 @@
       return { level: 'possible', basis: 'workflow', agency: 'surveyor', title: 'Flood zone mapped next to the lot',
         why: 'A FEMA special flood hazard area is mapped within 100 ft but does not reach the lot on the effective map. Flood lines are drawn at coarse scale; confirm the building site elevation if it is low or near the water.', citations: ['cfr-44-60.3-permits'], costs: [] };
     }
+    if (ctx.helpers.tradeWithoutSiteWork(ctx.project)) return tradeSiting(ctx, 'the mapped floodplain', county(ctx) ? ['kcc-15.12.010', 'cfr-44-60.3-permits'] : ['cfr-44-60.3-permits']);
     var fp = 0; if (ctx.grid) ctx.grid.constraints.forEach(function (c) { if (c.id === 'sfha' || c.id === 'floodway') fp += c.pct; });
     var zone = 'Zone ' + f.zones.join(', ') + (f.bfe_ft ? ', base flood elevation ' + f.bfe_ft + ' ft' : '');
     if (!county(ctx)) {
@@ -625,6 +672,7 @@
       }
       return null;
     }
+    if (ctx.helpers.tradeWithoutSiteWork(p)) return tradeSiting(ctx, 'mapped shoreline jurisdiction', county(ctx) ? ['kcc-22.200.100', 'rcw-90.58.140'] : ['rcw-90.58.140']);
     if (!county(ctx)) {
       return { level: 'required', basis: 'documented', agency: CITY_AGENCY[ctx.facts.jurisdiction.city], title: 'Shoreline permit or exemption from the city', why: 'Part of the lot is in shoreline jurisdiction. The city administers its own shoreline master program under the state Shoreline Management Act.', citations: ['rcw-90.58.140', 'rcw-90.58.030-shorelands'], costs: ctx.facts.jurisdiction.city === 'Bainbridge Island' ? [{ fee: 'bi-shoreline', bucket: 'contingent' }] : [] };
     }
@@ -693,7 +741,7 @@
 
   // ================= site development and stormwater =================
   rule('kitsap.sdap', 'kitsap-dcd', 'Site development and stormwater', function (ctx) {
-    if (!county(ctx)) return null;
+    if (!county(ctx) || ctx.helpers.tradeWithoutSiteWork(ctx.project)) return null;
     var p = ctx.project, d = ctx.data, f = ctx.facts;
     var t10 = d.citations['kcc-12.10.030'].key_values, a = d.citations['kcc-12.20.010-A'].key_values, b = d.citations['kcc-12.20.010-B'].key_values;
     var urban = !!f.jurisdiction.uga;
@@ -881,7 +929,9 @@
   // ================= permit history =================
   rule('kitsap.history', 'kitsap-dcd', 'Permit history', function (ctx) {
     var P = ctx.facts.permits;
-    if (!P || P.status === 'unknown') return unknownFinding('Permit history', 'County permit records');
+    if (!P || P.status === 'unknown') return { level: 'unknown', basis: 'confirm', title: 'County permit records could not be checked',
+      why: 'The county records lookup was unavailable. Confirm prior permit scope, status and possible reuse directly with the issuing authority.',
+      citations: ['kitsap-permit-reactivation'], costs: [] };
     var redo = P.items.filter(function (i) { return (i.lapsed || /CANCELLED|WITHDRAWN|DENIED|RETURNED|REVOKED/.test(i.status)) && /site_development|shoreline|critical_area|land_use|land_division|residential_building|sepa|forest/.test(i.family); });
     var validity = ctx.data.citations['kcc-19.700.705'].key_values.report_validity_years;
     var out = [];
@@ -922,5 +972,6 @@
     return out;
   });
 
-  return { rules: rules, constraints: constraints, _internals: { wetlandBufferRange: wetlandBufferRange, streamBuffer: streamBuffer, shorelineBuffer: shorelineBuffer, tight: tight } };
+  return { rules: rules, constraints: constraints,
+    _internals: { wetlandBufferRange: wetlandBufferRange, streamBuffer: streamBuffer, shorelineBuffer: shorelineBuffer, tight: tight } };
 });

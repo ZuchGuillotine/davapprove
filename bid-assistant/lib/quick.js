@@ -23,7 +23,7 @@
   var SCOPE_ITEMS = {
     solar: { label: 'Solar panels', group: 'electrical' },
     battery: { label: 'Battery storage or generator', group: 'electrical' },
-    ev_charger: { label: 'EV charger', group: 'electrical' },
+    ev_charger: { label: 'EV charger on existing service', group: 'electrical' },
     electrical_service: { label: 'Electrical service upgrade', group: 'electrical' },
     heat_pump: { label: 'Heat pump, furnace or HVAC', group: 'mechanical' },
     water_heater: { label: 'Water heater', group: 'mechanical' },
@@ -90,7 +90,7 @@
   /** Re-evaluate a saved map snapshot without fetching current maps. */
   function evaluate(deps, parcel, project, screening) {
     var pack = deps.pack, data = deps.data, rulesets = deps.rulesets;
-    screening.reference_revision = screening.reference_revision || data.meta.reference_revision || data.meta.research_date;
+    screening.reference_revision = screening.reference_revision || data.meta.reference_revision || data.meta.shared_revision;
     var facts = pack.deriveFacts(screening);
     var constraints = rulesets[pack.constraint_ruleset || pack.id].constraints(screening, facts, data, project);
     var grid = deps.Geo.gridAnalyze(parcel.shape, constraints, { targetSamples: 3000 });
@@ -110,6 +110,12 @@
     var issues = report.findings.filter(function (f) { return f.level === 'required' || f.level === 'likely'; });
     var parcel = (facts && facts.parcel) || {};
     var scope = scopeItems(project && project.scope_items);
+    var unassessed = scope.filter(function (id) {
+      return id !== 'heat_pump' && id !== 'ev_charger' && !(id === 'electrical_service' && scope.indexOf('ev_charger') >= 0);
+    });
+    var unreadRecords = Object.entries(screening.tables || {}).filter(function (entry) {
+      return entry[1].status === 'unknown' || entry[1].truncated;
+    }).map(function (entry) { return entry[1].table && entry[1].table.label || entry[0]; });
     return {
       parcel: {
         key: parcel.key,
@@ -129,8 +135,8 @@
       },
       professionals: professionals.map(function (a) { return { name: a.name, level: a.level, role: a.role || '' }; }),
       issues: issues.map(function (f) { return { title: f.title, level: f.level }; }),
-      coverage: { complete: !incomplete(facts, screening, project), unread_layers: unreadLayers(screening) },
-      unassessed_scope: scope.map(function (id) { return { id: id, label: SCOPE_ITEMS[id].label }; }),
+      coverage: { complete: !incomplete(facts, screening, project) && !unreadRecords.length, unread_layers: unreadLayers(screening), unread_records: unreadRecords },
+      unassessed_scope: unassessed.map(function (id) { return { id: id, label: SCOPE_ITEMS[id].label }; }),
       checked: (data && data.meta && (data.meta.reference_revision || data.meta.research_date)) || null,
       screened_at: screening && screening.screened_at
     };

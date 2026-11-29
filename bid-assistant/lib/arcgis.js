@@ -16,7 +16,7 @@
   function getJson(url, params, opts) {
     opts = opts || {};
     return getJsonOnce(url, params, opts).catch(function (err) {
-      if (opts.noRetry) throw err;
+      if (opts.noRetry || (opts.signal && opts.signal.aborted)) throw err;
       // Second attempt goes through the same-origin relay when one is configured. Some public
       // servers answer server-to-server requests but refuse or drop browser cross-origin ones.
       var second = proxyPrefix ? Object.assign({}, opts, { viaProxy: true }) : opts;
@@ -29,6 +29,9 @@
   function setProxy(prefix) { proxyPrefix = prefix || null; }
 
   function getJsonOnce(url, params, opts) {
+    var signal = opts.signal;
+    var deadlineMessage = 'Screening time limit reached while checking ' + hostOf(url) + '.';
+    if (signal && signal.aborted) return Promise.reject(new Error(deadlineMessage));
     var qs = Object.keys(params || {})
       .filter(function (k) { return params[k] !== undefined && params[k] !== null; })
       .map(function (k) {
@@ -40,6 +43,8 @@
     var full = url + (qs ? (url.indexOf('?') >= 0 ? '&' : '?') + qs : '');
     var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, opts.timeoutMs || DEFAULT_TIMEOUT_MS) : null;
+    function abort() { ctrl.abort(); }
+    if (signal && ctrl) signal.addEventListener('abort', abort, { once: true });
     // POST keeps long geometries out of the URL; ArcGIS accepts form-encoded queries.
     var usePost = full.length > 1800;
     var target = opts.viaProxy && proxyPrefix ? proxyPrefix + encodeURIComponent(usePost ? url : full) : null;
@@ -58,10 +63,14 @@
         return json;
       })
       .catch(function (err) {
+        if (signal && signal.aborted) throw new Error(deadlineMessage);
         if (err && err.name === 'AbortError') throw new Error('Timed out contacting ' + hostOf(url));
         throw err;
       })
-      .finally(function () { if (timer) clearTimeout(timer); });
+      .finally(function () {
+        if (timer) clearTimeout(timer);
+        if (signal && ctrl) signal.removeEventListener('abort', abort);
+      });
   }
 
   function hostOf(url) {
@@ -79,8 +88,9 @@
     if (p.geometry && !p.inSR) p.inSR = 4326;
     if (p.geometry && !p.spatialRel) p.spatialRel = 'esriSpatialRelIntersects';
     return getJson(layerUrl.replace(/\/$/, '') + '/query', p, opts).then(function (json) {
+      if (!json || !Array.isArray(json.features)) throw new Error('Missing feature results from ' + hostOf(layerUrl));
       return {
-        features: json.features || [],
+        features: json.features,
         exceeded: !!json.exceededTransferLimit
       };
     });
@@ -122,6 +132,7 @@
         geometry: env, spatialRel: rel, where: where || opts.where || '1=1',
         outFields: field, returnGeometry: false, returnDistinctValues: true
       }, opts).then(function (r) {
+        if (r.exceeded) throw new Error('Hazard classes were truncated by the map service.');
         var seen = {};
         r.features.forEach(function (f) { seen[String(f.attributes[field])] = true; });
         return Object.keys(seen);

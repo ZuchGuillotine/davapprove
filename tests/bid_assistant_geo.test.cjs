@@ -76,4 +76,47 @@ const g3 = Geo.gridAnalyze(lot, [{ id: 'haz', label: 'hazard', tier: 'core', sha
 near(g3.totals.core.pct, 50, 1.0);
 assert.equal(g3.constraints[0].includes_coarse_cells, true);
 
-console.log('PASS: bid assistant geometry (projection, area, containment, distance, grid coverage, quadrants).');
+async function checkIncompleteMaps() {
+  const Screen = require('../bid-assistant/lib/screen.js');
+  const rings = [[[-122.6, 47.6], [-122.6, 47.601], [-122.599, 47.601], [-122.599, 47.6], [-122.6, 47.6]]];
+  const parcel = Screen.buildParcel([{ geometry: { rings } }]);
+  const layers = ['complete', 'malformed', 'missingGeometry', 'partial', 'partialProbe', 'slow'].map(id => ({
+    id, label: id, url: 'https://maps.example/' + id, kind: id === 'partialProbe' ? 'probe' : 'features', class_field: 'class'
+  }));
+  const responses = {
+    complete: { features: [] }, malformed: { unexpected: [] }, missingGeometry: { features: [{ attributes: {} }] },
+    partial: { features: [{ attributes: {}, geometry: { rings } }], exceededTransferLimit: true },
+    partialProbe: { features: [], exceededTransferLimit: true }
+  };
+  const originalFetch = global.fetch;
+  const deadline = new AbortController();
+  let slowRequests = 0;
+  global.fetch = (target, request) => {
+    const id = new URL(target).pathname.split('/')[1];
+    if (id !== 'slow') return Promise.resolve({ ok: true, json: async () => responses[id] });
+    slowRequests++;
+    return new Promise((_, reject) => {
+      request.signal.addEventListener('abort', () => reject(request.signal.reason), { once: true });
+      setImmediate(() => deadline.abort());
+    });
+  };
+  try {
+    const { layers: result } = await Screen.screenParcel({ id: 'synthetic', layers }, parcel, { signal: deadline.signal });
+    assert.equal(result.complete.status, 'none');
+    assert.equal(result.malformed.status, 'unknown');
+    assert.equal(result.missingGeometry.status, 'unknown');
+    assert.equal(result.partial.status, 'on_parcel');
+    assert(result.partial.truncated);
+    assert.equal(result.partialProbe.status, 'unknown');
+    assert.equal(result.slow.status, 'unknown');
+    assert.match(result.slow.error, /Screening time limit/);
+    assert.equal(slowRequests, 1, 'deadline cancels an outstanding request without a retry');
+  } finally {
+    global.fetch = originalFetch;
+  }
+}
+
+checkIncompleteMaps().then(() => console.log('PASS: bid assistant geometry and partial map screening.')).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

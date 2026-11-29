@@ -108,10 +108,13 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, loader
 
 function Coverage({ summary, plain }: { summary: EstimateSummary; plain: boolean }) {
   if (summary.coverage.complete) return <span className="stat ok"><Info size={15} /> {plain ? "All the maps we use were read" : "All map layers read"}</span>;
-  const unread = summary.coverage.unread_layers.length;
-  return <span className="stat warn"><TriangleAlert size={15} /> {unread
-    ? (plain ? `${unread} map${unread === 1 ? "" : "s"} couldn't be read, so the range may be low` : `${unread} map layer${unread === 1 ? "" : "s"} could not be read · range may be low`)
-    : (plain ? "Some local rules here still need a person to check" : "Coverage incomplete · local buffers or jurisdiction unresolved")}</span>;
+  const maps = summary.coverage.unread_layers;
+  const records = summary.coverage.unread_records || [];
+  return <>
+    {maps.length > 0 && <span className="stat warn"><TriangleAlert size={15} /> Map checks incomplete for {maps.join(", ")}. Related permits and studies may add costs.</span>}
+    {records.length > 0 && <span className="stat warn"><TriangleAlert size={15} /> Record checks incomplete for {records.join(", ")}. Confirm permit reuse with the issuing agency.</span>}
+    {!maps.length && !records.length && <span className="stat warn"><TriangleAlert size={15} /> {plain ? "Check local siting rules with the permitting office" : "Confirm local buffers and permitting authority"}</span>}
+  </>;
 }
 
 function StaleNote({ stale }: { stale: boolean }) {

@@ -28,6 +28,7 @@ export type BriefState = {
   common_plan: boolean;
   floodplain_modification: boolean;
   construction_value: string;
+  hvac_value: string;
   scope_items: string[];
 };
 
@@ -40,6 +41,7 @@ const TYPES: Record<string, { icon: ReactNode; plain: string; hint: string; size
   shoreline_structure: { icon: <Waves />, plain: "Dock, bulkhead or shoreline work", hint: "In or beside the water" },
   short_plat: { icon: <LayoutGrid />, plain: "Divide the lot", hint: "Short plat into new lots" },
   clearing: { icon: <Trees />, plain: "Clear or grade land", hint: "Site work only" },
+  trade_only: { icon: <Fan />, plain: "Install HVAC or an EV charger", hint: "Trade work only" },
 };
 
 const SCOPE_ICONS: Record<string, ReactNode> = {
@@ -71,6 +73,7 @@ export function defaultBrief(estimator: Estimator, type = "new_sfr", keep?: Part
     common_plan: keep?.common_plan || false,
     floodplain_modification: keep?.floodplain_modification || false,
     construction_value: keep?.construction_value || "",
+    hvac_value: keep?.hvac_value || "",
     scope_items: keep?.scope_items || [],
   };
 }
@@ -94,6 +97,7 @@ export function toProject(state: BriefState): Brief {
     common_plan: state.common_plan,
     floodplain_modification: state.floodplain_modification,
   };
+  if (state.scope_items.includes("heat_pump") && Number(state.hvac_value) > 0) project.hvac_value = Number(state.hvac_value);
   if (state.construction_value.trim() && Number(state.construction_value) > 0) project.construction_value = Number(state.construction_value);
   if (state.scope_items.length) project.scope_items = [...state.scope_items];
   return project;
@@ -209,6 +213,10 @@ export default function ProjectBrief({ estimator, variant, value, onChange }: { 
           {SCOPE_ICONS[id] || <Droplets />}{item.label}
         </button>)}
       </div>
+      {value.scope_items.includes("heat_pump") && <label className="brief-number wide">HVAC bid valuation (optional)
+        <span>$<input type="number" min="0" step="any" value={value.hvac_value} onChange={event => set({ hvac_value: event.target.value })} /></span>
+      </label>}
+      {value.scope_items.includes("ev_charger") && <p className="hint">Select electrical service upgrade too if a panel or utility service change may be needed.</p>}
     </section>
 
     {pro && <section className="brief-section">

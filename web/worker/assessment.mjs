@@ -113,13 +113,13 @@ function reportView(result, deps) {
   const layers = Object.fromEntries(Object.entries(screening.layers).map(([id, row]) => {
     const layer = deps.pack.layers.find(entry => entry.id === id);
     if (!layer) return null;
-    const { label, publisher, caveat, style } = layer;
-    return [id, { ...row, layer: { label, publisher, caveat, style }, search_ft: Number(row.search_ft) || 0,
+    const { label, publisher, caveat, style, url } = layer;
+    return [id, { ...row, layer: { label, publisher, caveat, style, url }, search_ft: Number(row.search_ft) || 0,
       status: validStatuses.includes(row.status) ? row.status : 'unknown' }];
   }).filter(Boolean));
   const tables = Object.fromEntries(Object.entries(screening.tables).map(([id, row]) => {
     const table = deps.pack.tables.find(entry => entry.id === id);
-    return table ? [id, { ...row, table: { label: table.label }, status: validStatuses.includes(row.status) ? row.status : 'unknown' }] : null;
+    return table ? [id, { ...row, table: { label: table.label, url: table.url }, status: validStatuses.includes(row.status) ? row.status : 'unknown' }] : null;
   }).filter(Boolean));
   const cited = new Set([...report.findings, ...report.independent_checks].flatMap(item => item.citations));
   return {
@@ -165,7 +165,7 @@ export async function assess(input, { source, detailed, record }) {
     try {
       const found = coordinates(point) && detailed ? await deps.pack.parcelAtPoint(...point) : await deps.pack.parcelById(parcel);
       if (!found) throw new ClientError('That parcel could not be found in county records.', 404);
-      result = await Quick.analyze(deps, found, project);
+      result = await Quick.analyze(deps, found, project, { signal: AbortSignal.timeout(70_000) });
     } catch (error) {
       await trackEvent('unavailable');
       if (error instanceof ClientError) throw error;

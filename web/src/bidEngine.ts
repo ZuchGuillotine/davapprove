@@ -13,7 +13,7 @@ export type EstimateSummary = {
   agencies: { firm: number; possible: number; professionals: number; list: { name: string; tier: string; level: Level; role: string }[] };
   professionals: { name: string; level: Level; role: string }[];
   issues: { title: string; level: Level }[];
-  coverage: { complete: boolean; unread_layers: string[] };
+  coverage: { complete: boolean; unread_layers: string[]; unread_records?: string[] };
   unassessed_scope: { id: string; label: string }[];
   checked: string | null;
   screened_at: string;
