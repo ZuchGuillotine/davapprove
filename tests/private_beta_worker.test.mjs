@@ -59,10 +59,12 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
     ]);
     const pierce = await request('/beta-api/coverage', 'invited', { county_code: '53053' });
     assert.deepEqual(await pierce.json(), { state: 'WA', county: 'Pierce County', supported: true });
+    const snohomish = await request('/beta-api/coverage', undefined, { county_code: '53061' });
+    assert.deepEqual(await snohomish.json(), { state: 'WA', county: 'Snohomish County', supported: true });
     assert.ok(meta.counties.every(county => !county.data.citations && !county.data.fees));
 
     const expectation = { state: 'AK', county: 'Kusilvak Census Area', supported: false };
-    const outside = await request('/beta-api/coverage', 'invited', {
+    const outside = await request('/beta-api/coverage', undefined, {
       county_code: '02158', parcel: 'ignored', project: { type: 'adu' },
     });
     assert.deepEqual(await outside.json(), { ...expectation, coverage: 'unsupported' });

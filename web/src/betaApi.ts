@@ -1,8 +1,6 @@
 import { getAuth, getEstimateOrigin } from "./api";
 
 const enginePaths: Record<string, string> = {
-  meta: "/api/v1/engine/meta", counties: "/api/v1/engine/counties",
-  search: "/api/v1/engine/search", coverage: "/api/v1/engine/coverage",
   estimate: "/api/v1/estimate", "issue-report": "/api/v1/reports",
 };
 const engineOrigin = import.meta.env.VITE_ENGINE_API === "true"

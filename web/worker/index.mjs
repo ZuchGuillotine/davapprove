@@ -123,11 +123,17 @@ async function route(request, env, ctx) {
     }
     if (path === '/beta-api/meta' && request.method === 'GET') return json(await metadata());
     if (path === '/beta-api/counties' && request.method === 'GET') return json(countyOptions);
-    if (path === '/beta-api/search' && request.method === 'POST') {
+    const searchRequest = path === '/beta-api/search';
+    if ((searchRequest || path === '/beta-api/coverage') && request.method === 'POST') {
       const address = request.headers.get('CF-Connecting-IP') || 'local';
-      if (!(await env.BETA_RATE_LIMIT.limit({ key: 'search:' + address })).success)
-        throw new ClientError('Too many searches. Try again shortly.', 429);
-      return json(await search(await input(request)));
+      const route = searchRequest ? 'search' : 'coverage';
+      if (!(await env.BETA_RATE_LIMIT.limit({ key: route + ':' + address })).success)
+        throw new ClientError('Too many requests. Try again shortly.', 429);
+      const body = await input(request);
+      if (searchRequest) return json(await search(body));
+      return json(await assess({ county_code: body.county_code }, {
+        source: 'web', detailed: false, record: (event, required) => recordEvent(env, ctx, event, required),
+      }));
     }
     const session = path === '/beta-api/session';
     const publicReport = path === '/beta-api/report';
@@ -150,9 +156,6 @@ async function route(request, env, ctx) {
       return json(await assess({ county: body.county, parcel: body.parcel, point: body.point, project: body.project },
         { source: 'web', detailed: true, record }));
     }
-    if (path === '/beta-api/coverage') return json(await assess({ county_code: body.county_code }, {
-      source: 'web', detailed: false, record,
-    }));
     throw new ClientError('Route not found.', 404);
   }
   if (path === '/bid-assistant' || path === '/bid-assistant/' || path.startsWith('/bid-assistant/')) {
