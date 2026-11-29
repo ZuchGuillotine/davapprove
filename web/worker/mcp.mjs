@@ -1,10 +1,18 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { WebStandardStreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js';
 import { z } from 'zod';
-import { assess, ClientError } from './assessment.mjs';
+import { assess, ClientError, supportedCounties } from './assessment.mjs';
 
 export async function handleMcp(request, record) {
   const server = new McpServer({ name: 'davapprove-beta', version: '1.0.0' });
+  server.registerTool('list_supported_counties', {
+    description: 'List the counties with Davapprove parcel-screening coverage and their Census county FIPS codes.',
+    inputSchema: {},
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  }, () => ({
+    content: [{ type: 'text', text: supportedCounties.map(({ name, code }) => `${name} (${code})`).join('\n') }],
+    structuredContent: { counties: supportedCounties },
+  }));
   server.registerTool('screen_parcel', {
     description: 'Screen a US residential parcel for permitting and study allowances. Use the five-digit Census county FIPS code. Unsupported counties return coverage status without an estimate.',
     inputSchema: {

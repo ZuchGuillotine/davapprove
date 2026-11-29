@@ -49,6 +49,8 @@ This grants beta access and produces a private, one-use HTML link without sendin
 
 The invited-only Streamable HTTP MCP endpoint is `https://davapprove.com/mcp`. Configure a client that can send an `Authorization: Bearer …` header with the access token from an invited Supabase session. `screen_parcel` accepts a five-digit county FIPS code. In a covered county, supply the county parcel key and project description. An unsupported county needs only the FIPS code. The tool returns structured findings, costs, coverage and citations for a supported result. It uses the same screening service and rate limiter as the web app. Tokens expire with the Supabase session.
 
+`list_supported_counties` returns the Worker’s active county names and FIPS codes without recording demand. The web and MCP resolve coverage from the enabled Bid Assistant jurisdictions, the bundled county packs and the Census code table. When adding a county, use its Census name followed by the state abbreviation in `bid-assistant/data/meta.json`, generate the pack and deploy the Worker. The MCP picks it up as part of that release.
+
 ### Deploying the beta
 
 Apply the Supabase migration for `beta_events` before deploying a new beta environment. Configure the Worker secrets `SUPABASE_PUBLISHABLE_KEY` and `BETA_EVENTS_SERVICE_KEY` through Wrangler. The latter is a server credential for inserting events. Row-level security and grants prevent browser access to the table.

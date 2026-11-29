@@ -3,6 +3,8 @@ import test from 'node:test';
 import worker from '../web/worker/index.mjs';
 import { assess } from '../web/worker/assessment.mjs';
 import supplements from '../web/worker/packs.generated.mjs';
+import census from '../web/worker/counties.json' with { type: 'json' };
+import bidData from '../bid-assistant/data/data.js';
 import Regional from '../bid-assistant/packs/wa-regional.js';
 
 const base = 'https://davapprove.com';
@@ -36,6 +38,15 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
       headers, method: body ? 'POST' : 'GET', body: body && JSON.stringify(body),
     }), env, ctx);
   }
+  async function callMcp(name, args = {}) {
+    const response = await request('/mcp', 'invited', {
+      jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args },
+    }, { Accept: 'application/json, text/event-stream' });
+    assert.equal(response.status, 200);
+    const { result } = await response.json();
+    assert.equal(result.isError ?? false, false);
+    return result.structuredContent;
+  }
   try {
     for (const path of ['/beta-api/meta', '/bid-assistant/index.html', '/mcp']) {
       assert.equal((await request(path)).status, 401);
@@ -52,27 +63,28 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
     })).status, 200);
 
     const meta = await (await request('/beta-api/meta', 'invited')).json();
-    assert.deepEqual(meta.counties.map(({ id, code }) => [id, code]).sort(), [
-      ['wa-king', '53033'], ['wa-kitsap', '53035'], ['wa-pierce', '53053'], ['wa-skagit', '53057'],
-    ]);
+    assert.deepEqual(meta.counties.map(({ id, name }) => ({ id, name })), bidData.meta.jurisdictions
+      .filter(row => row.available).map(({ id, name }) => ({ id, name })));
+    for (const county of meta.counties) {
+      const [state, name] = census[county.code];
+      assert.equal(county.name, `${name}, ${state}`);
+    }
     const pierce = await request('/beta-api/coverage', 'invited', { county_code: '53053' });
     assert.deepEqual(await pierce.json(), { state: 'WA', county: 'Pierce County', supported: true });
     assert.ok(meta.counties.every(county => !county.data.citations && !county.data.fees));
+    const { counties } = await callMcp('list_supported_counties');
+    assert.deepEqual(counties, meta.counties.map(({ id, name, code }) => ({ id, name, code })));
+    assert.deepEqual(events, [], 'Reading coverage does not create a demand event');
 
     const expectation = { state: 'AK', county: 'Kusilvak Census Area', supported: false };
     const outside = await request('/beta-api/coverage', 'invited', {
       county_code: '02158', parcel: 'ignored', project: { type: 'adu' },
     });
     assert.deepEqual(await outside.json(), { ...expectation, coverage: 'unsupported' });
-    const mcp = await worker.fetch(new Request(base + '/mcp', {
-      method: 'POST',
-      headers: { Authorization: 'Bearer invited', 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
-      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: {
-        name: 'screen_parcel',
-        arguments: { county_code: '02158', parcel: 'ignored', project: { type: 'adu', scope_items: ['solar'] } },
-      } }),
-    }), env, ctx);
-    assert.deepEqual((await mcp.json()).result.structuredContent, { ...expectation, coverage: 'unsupported' });
+    const mcp = await callMcp('screen_parcel', {
+      county_code: '02158', parcel: 'ignored', project: { type: 'adu', scope_items: ['solar'] },
+    });
+    assert.deepEqual(mcp, { ...expectation, coverage: 'unsupported' });
     await Promise.all(pending);
     assert.deepEqual(events, [expectation, expectation]);
   } finally {
