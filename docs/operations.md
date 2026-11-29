@@ -63,7 +63,7 @@ Apply the Supabase migrations for beta events and report issuance before deployi
 
 Run `npm --prefix web test`, `npm --prefix web run build`, and `node --test tests/private_beta_worker.test.mjs`. Then run `npx wrangler deploy --dry-run` and `npx wrangler deploy` from `web/`. The same Worker serves both hostnames. Use a rollback version with server-side screening and the confirmed-account report gate.
 
-The November 29 release uses Cloudflare Worker version `8ddb367c-7cc9-4ff5-ac23-dd315db592ec` from commit `bc1f5fc` and Hetzner image `davapprove-engine:bid-reports-5dcffa5`. The prior engine image is tagged `davapprove-engine:before-bid-reports-5dcffa5` and its source archive is in `/opt/davapprove-releases/bid-reports-5dcffa5/`.
+The November 29 release uses Cloudflare Worker version `3f5cb3e6-0f7b-4963-95df-e267773060e6` from commit `1e7f67d` and Hetzner image `davapprove-engine:bid-reports-5dcffa5`. The prior engine image is tagged `davapprove-engine:before-bid-reports-5dcffa5` and its source archive is in `/opt/davapprove-releases/bid-reports-5dcffa5/`.
 
 ### Hetzner API and MCP
 
