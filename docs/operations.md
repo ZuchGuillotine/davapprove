@@ -255,3 +255,15 @@ The hosted site at https://davapprove.com opens on the estimate form. The browse
 The Worker requires a confirmed account for detailed and saved reports. Saved reports are read with the user's bearer token and existing row-level access rules. The Worker still enforces the invitation requirement on the private project API. Confirmed email signup is enabled through the existing Auth email hook.
 
 Cloudflare version `f086b215-d061-4c9a-bc70-c5a64add44e4` is the final landing update. The pre-release Worker version is `39b9a59d-f7bb-4dc5-ac04-4f52d0d83a29`. The retained engine image is `davapprove-engine:before-guest-estimates`, with the pre-release source and image ID at `/opt/davapprove-releases/guest-estimates-20261129/base/`. A full rollback restores the previous Worker, engine image and Compose configuration, and sets Supabase Auth `disable_signup` back to true. Retain the quota volume and existing accounts.
+
+## Report purchases and account deletion
+
+The production app is the Cloudflare Worker `davapprove-preview` on davapprove.com. It uses the dedicated Hetzner screening engine for fresh reports and Supabase for report ownership and payment grants. Account settings lists owned report titles for deletion even after paid access expires. Deleting an account cancels its app-specific Stripe customer’s subscriptions, removes project storage through the Storage API, then deletes the Auth identity and dependent database rows.
+
+The Stripe account is brickedy. The report and monthly products are `prod_davapprove_full_report` and `prod_davapprove_monthly`. Live prices and the dedicated cancellation portal configuration are in the Worker configuration. The sandbox equivalents are `price_1UhOHrAsuvb7IMOUypGvZVy1` and `price_1UhOHsAsuvb7IMOUWP4KTmvV`. Use independent database and Stripe environments for test traffic.
+
+The Worker accepts signed Stripe events at `/beta-api/stripe-webhook`. It grants purchases after successful payment and uses the paid invoice timestamp for the 30-day cancellation cutoff. Standalone purchases are scoped to the buyer, parcel and project inputs. The buyer can reopen that scope after subscription expiry. Beta invitations use the existing operator-issued sign-in link and server-managed beta entitlement.
+
+The live webhook endpoint is `we_1UhOeSA6ktvpKM8HT5MvYrZb`. Configure its signing secret as `STRIPE_WEBHOOK_SECRET` and the live restricted Stripe API key as `STRIPE_API_KEY` on the Worker. Grant the key access for customers (including deletion), Checkout Sessions, subscription reads and Billing Portal sessions. The engine uses its existing Supabase service credential and does not need the Stripe key.
+
+The deletion release was verified on davapprove.com with a disposable account. For paid checkout rollout, deploy the engine with the permission check before directing traffic to the purchase Worker. Verify that the selected Worker version binds both secrets, since adding a secret creates a new version. An unentitled confirmed account should receive 402 at both the Worker and direct engine report endpoints.
