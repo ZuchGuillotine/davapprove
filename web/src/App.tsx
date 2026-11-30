@@ -795,6 +795,8 @@ export default function App() {
         ))}
         </>}
         <div className="sidebar-footer">
+          <a className="nav-item" href="https://research.davapprove.com/research/">Research &amp; Updates</a>
+          <a className="nav-item" href="https://research.davapprove.com/permit-statistics/">Washington statistics</a>
           <div className="pilot-label">
             <Leaf size={16} />
             <span>
