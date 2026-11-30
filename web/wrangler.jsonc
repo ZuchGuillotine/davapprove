@@ -18,6 +18,9 @@
   },
   "secrets": { "required": ["SUPABASE_PUBLISHABLE_KEY", "BETA_EVENTS_SERVICE_KEY"] },
   "vars": {
+    "STRIPE_REPORT_PRICE_ID": "price_1UhOL4A6ktvpKM8HZ3ARWAc4",
+    "STRIPE_MONTHLY_PRICE_ID": "price_1UhOL4A6ktvpKM8HLwL0n5jW",
+    "STRIPE_PORTAL_CONFIG": "bpc_1UhOMMA6ktvpKM8HOOGwC4mC",
     "PROJECT_MAX_PDF_BYTES": 52428800,
     "SUPABASE_URL": "https://znoysvmruyzlfllqblpi.supabase.co",
     "PROJECT_API_ORIGIN": "https://api.davapprove.com"

@@ -106,8 +106,8 @@ it("asks for sign-in or signup when a guest requests the full report and remembe
   await renderApp();
   await estimate(user);
   await user.click(screen.getByRole("button", { name: /Open the full report/ }));
-  const dialog = screen.getByRole("dialog", { name: "Sign in or create an account" });
-  expect(within(dialog).getByRole("button", { name: "Create account" })).toBeInTheDocument();
+  const dialog = screen.getByRole("dialog", { name: "Get the full report" });
+  expect(within(dialog).getByLabelText("Email")).toBeInTheDocument();
   expect(mocks.signInWithOtp).not.toHaveBeenCalled();
   const saved = JSON.parse(window.localStorage.getItem("davapprove.pending-report")!);
   expect(saved).toMatchObject({ county: "wa-kitsap", parcel: "123", project: { type: "new_sfr" }, audience: "pro" });
@@ -131,9 +131,8 @@ it("opens the pending report after the email link, in a workspace without projec
   await signIn();
   const frame = await screen.findByTitle("Early bid assessment workspace");
   const src = decodeURIComponent(frame.getAttribute("src")!);
-  expect(src).toContain("#county=wa-kitsap&parcel=123&type=adu&project=");
-  expect(src).toContain('"scope_items":["solar"]');
-  expect(src).toContain("agency=Synthetic Builders");
+  expect(src).toContain("#draft=" + bidId);
+  expect(mocks.betaApi).toHaveBeenCalledWith("open-report", expect.objectContaining({parcel:"123",publisher:"Synthetic Builders"}));
   expect(window.location.search).toBe("?workspace=bids");
   expect(window.localStorage.getItem("davapprove.pending-report")).toBeNull();
   expect(screen.getAllByRole("button", { name: /Saved reports/ }).length).toBeGreaterThan(0);
@@ -142,26 +141,19 @@ it("opens the pending report after the email link, in a workspace without projec
   expect(mocks.request).not.toHaveBeenCalled();
 });
 
-it("shows the beta pricing prompt from the second report, continues free and saves feedback", async () => {
+it("shows both purchase choices and the private beta option after email confirmation", async () => {
   const user = userEvent.setup();
-  mocks.betaApi.mockImplementation(async (_path, body) => body.confirmed ? issued : { status: "confirm" });
+  mocks.estimator = fakeEstimator(summary());
+  mocks.betaApi.mockRejectedValue(new BetaApiError("Choose report access",402));
   await renderApp();
   await signIn();
-  expect(await screen.findByRole("heading", { name: "New estimate" })).toBeInTheDocument();
   await estimate(user);
-  await user.click(screen.getByRole("button", { name: /Open the full report/ }));
-  const dialog = await screen.findByRole("dialog", { name: "You've used your free report" });
-  expect(within(dialog).getByText("$49")).toBeInTheDocument();
-  expect(within(dialog).getByText("$99")).toBeInTheDocument();
-  await user.click(within(dialog).getByRole("radio", { name: "Too high" }));
-  await user.type(within(dialog).getByLabelText(/What would you pay/), "Per report is fine at $25");
-  await user.click(within(dialog).getByRole("button", { name: "Send feedback" }));
-  expect(await within(dialog).findByText(/feedback is saved/)).toBeInTheDocument();
-  expect(mocks.updateUser).toHaveBeenCalledWith({ data: { pricing_feedback: [expect.objectContaining({ audience: "pro", response: "too_high", note: "Per report is fine at $25" })] } });
-  await user.click(within(dialog).getByRole("button", { name: "Continue free (beta)" }));
-  const frame = await screen.findByTitle("Early bid assessment workspace");
-  expect(frame.getAttribute("src")).toContain("#draft=" + bidId);
-  expect(mocks.betaApi).toHaveBeenLastCalledWith("issue-report", { estimate_ref: estimateRef, publisher: "Synthetic Builders", confirmed: true });
+  await user.click(screen.getByRole("button", {name:/Open the full report/}));
+  const dialog = await screen.findByRole("dialog",{name:"Get the full report"});
+  expect(within(dialog).getByRole("button",{name:/Buy this report · \$39/})).toBeInTheDocument();
+  expect(within(dialog).getByRole("button",{name:/Subscribe · \$79/})).toBeInTheDocument();
+  await user.click(within(dialog).getByRole("button",{name:/free beta link/}));
+  expect(within(dialog).getByLabelText("Private beta invitation link")).toBeInTheDocument();
 });
 
 it("keeps the first report free", async () => {

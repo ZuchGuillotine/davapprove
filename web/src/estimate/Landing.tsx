@@ -31,7 +31,8 @@ export default function Landing({ audience, config, error, notice }: { audience:
   const closeSignIn = useCallback(() => setSignInReason(null), []);
   function requireAccount(request: ReportRequest, reason: "report" | "limit") {
     savePendingReport(request);
-    setSignInReason(reason);
+    if (reason === "report") setCapture({ request });
+    else setSignInReason(reason);
   }
   const closePricing = useCallback(() => setPricingOpen(false), []);
 

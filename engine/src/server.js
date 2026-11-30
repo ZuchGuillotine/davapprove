@@ -172,7 +172,7 @@ function createApp(options = {}) {
       if (account.user.invited) throw new HttpError(403, 'report_issuance_required', 'Open the report from your bid workspace.');
       limit(req, 'report', account.user.id);
       const body = await readJson(req);
-      return send(res, 200, await beta.accountReport({ ...estimateInput(body), point: body.point }));
+      return send(res, 200, await beta.accountReport({ ...estimateInput(body), point: body.point, publisher:body.publisher }, account.user));
     }
     if (beta) {
       const user = await betaUser(req);

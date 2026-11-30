@@ -80,7 +80,7 @@ it("gives homeowners plain language, who is involved and the directory teaser", 
   expect(screen.getByText(/Map checks incomplete for Flood hazard/)).toBeInTheDocument();
   expect(screen.getByText(/This is not construction cost/)).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Join the founding directory/ })).toHaveAttribute("href", "/?listing=1");
-  await user.click(screen.getByRole("button", { name: /Get the full report · \$29/ }));
+  await user.click(screen.getByRole("button", { name: /Get the full report · \$39/ }));
   await waitFor(() => expect(onFullReport).toHaveBeenCalledWith(expect.objectContaining({ audience: "homeowner" })));
 });
 

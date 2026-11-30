@@ -49,11 +49,12 @@ import { projectsEnabled } from "./features";
 import EstimateFlow from "./estimate/EstimateFlow";
 import Landing from "./estimate/Landing";
 import HomeownerPage from "./HomeownerPage";
-import { betaApi } from "./betaApi";
+import { AccountBilling, PurchaseDialog } from "./ReportBilling";
+import { BetaApiError, betaApi } from "./betaApi";
 import type { Session } from "@supabase/supabase-js";
 import { PricingDialog } from "./estimate/Dialogs";
 import type { Audience } from "./pricing";
-import { issueReport, reportHash, takePendingReport } from "./reportAccess";
+import { issueReport, takePendingReport } from "./reportAccess";
 import type { ReportRequest } from "./bidEngine";
 import type {
   Assessment,
@@ -136,23 +137,40 @@ export default function App() {
       window.history.replaceState(null, "", window.location.pathname + window.location.search + hash);
     }
   }
+  const [purchase, setPurchase] = useState<ReportRequest | null>(null);
+  const closePurchase = useCallback(() => setPurchase(null), []);
   const closePricing = useCallback(() => setPricing(null), []);
   async function openReport(request: ReportRequest, agency = accountAgencyName, confirmed = false) {
     if (issuingReport.current) return;
-    if (!request.estimateRef) {
-      showReport(reportHash(request, agency));
-      return;
-    }
     const attempt = {};
     issuingReport.current = attempt;
     const generation = workspaceGeneration.current;
     setError("");
     try {
+      if (!request.estimateRef) {
+        const returnedFromCheckout = new URLSearchParams(location.search).get("paid") === "1";
+        const retrieve = () => betaApi<{id:string}>("open-report", {...request, publisher:agency});
+        let receipt;
+        for (let attempt = 0; ; attempt++) {
+          try { receipt = await retrieve(); break; }
+          catch (err) {
+            if (!returnedFromCheckout || attempt >= 5 || !(err instanceof BetaApiError) || err.status !== 402) throw err;
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            if (generation !== workspaceGeneration.current) return;
+          }
+        }
+        if (generation === workspaceGeneration.current) { setPurchase(null); showReport("#draft="+receipt.id); }
+        return;
+      }
       const receipt = await issueReport(request.estimateRef, agency, confirmed);
       if (generation !== workspaceGeneration.current) return;
       if (receipt.status === "confirm") setPricing({ mode: "limit", audience: request.audience, request, agency });
       else showReport("#draft=" + encodeURIComponent(receipt.id));
     } catch (cause) {
+      if (generation === workspaceGeneration.current && cause instanceof BetaApiError && cause.status === 402) {
+        setPurchase(request);
+        return;
+      }
       if (generation === workspaceGeneration.current)
         setError(cause instanceof Error ? cause.message : "Could not open the report. Please retry.");
     } finally {
@@ -217,7 +235,7 @@ export default function App() {
     setDocuments([]); setFacts([]); setAssessment(null); setComments([]); setJobs([]);
     setSelected(new Set()); setComment(""); setBidsOpen(false); setBidWorkspaceVisited(false); setProjectLoading(false);
     setNewOpen(false); setEditIntent(false); setViewDoc(null); setGeometryOpen(false); setEditingFact(null);
-    setAccountOpen(false); setAccountEmail(""); setAccountAgencyName(""); setNotice(""); setError(""); setBusy("");
+    setPurchase(null); setAccountOpen(false); setAccountEmail(""); setAccountAgencyName(""); setNotice(""); setError(""); setBusy("");
   }
   function finishRecovery() {
     recoveryGate.current = false;
@@ -1778,6 +1796,8 @@ export default function App() {
           }}
         />
       )}
+      {purchase && <PurchaseDialog request={purchase} authOrigin={String(config?.supabase_url || "")} onClose={closePurchase}
+        onRetry={() => void openReport(purchase)} />}
       {pricing && <PricingDialog audience={pricing.audience} mode={pricing.mode} signedIn={!sample && !!accountEmail} onClose={closePricing}
         onContinue={pricing.request ? () => { const { request, agency } = pricing; setPricing(null); void openReport(request!, agency ?? accountAgencyName, true); } : undefined} />}
       {accountOpen && <div className="modal-backdrop">
@@ -1786,6 +1806,7 @@ export default function App() {
           <span className="eyebrow">YOUR ACCOUNT</span>
           <h2 id="account-title">Set or change your password.</h2>
           <p>{accountEmail}</p>
+          <AccountBilling onDeleted={async () => { try { await leaveWorkspace(); } finally { clearWorkspace(); } }} />
           <PasswordForm onSaved={() => { setAccountOpen(false); setNotice("Password updated. Use your email and password next time you sign in."); }} />
         </section>
       </div>}

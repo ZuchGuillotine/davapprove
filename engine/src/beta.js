@@ -5,6 +5,7 @@ async function loadBeta(env) {
     await import('../../web/worker/assessment.mjs');
   const { estimateWithReference, issueFromEstimate, openWorkspaceReport } =
     await import('../../web/worker/reports.mjs');
+  const {reportAccess, reportReference} = await import('../../web/worker/report-permissions.mjs');
   const bindings = {
     SUPABASE_URL: (env.SUPABASE_URL || '').replace(/\/$/, ''),
     SUPABASE_PUBLISHABLE_KEY: env.SUPABASE_PUBLISHABLE_KEY,
@@ -30,8 +31,11 @@ async function loadBeta(env) {
     metadata, search, countyOptions, countyArea, coverageRequest, countyIdForCode, record, ClientError,
     coverage: body => assess({ county_code: body.county_code }, { source: 'web', detailed: false, record }),
     estimate: body => assess({ county: body.county, parcel: body.parcel, project: body.project }, { source: 'web', detailed: false, record }),
-    accountReport: body => assess({ county: body.county, parcel: body.parcel, point: body.point, project: body.project },
-      { source: 'web', detailed: true, record }),
+    accountReport: async (body,user) => {
+      const ref = await reportReference(user,body);
+      if (!await reportAccess(bindings,user,ref)) throw new ClientError('Choose report access to continue.',402);
+      return openWorkspaceReport({...body,report_request:ref},bindings,user,record);
+    },
     invitedEstimate: (body, user) => estimateWithReference(body, bindings, user, record),
     report: (body, user) => body.estimate_ref !== undefined
       ? issueFromEstimate(body, bindings, user)
