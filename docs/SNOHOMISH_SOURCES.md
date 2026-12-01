@@ -81,7 +81,7 @@ GIS queries request allowlisted public fields and use bounded concurrency/timeou
 - `node tests/bid_assistant_regions_live.cjs wa-snohomish` checks public civic parcel routing using ID, situs and city names only.
 - Worker tests check authenticated metadata/coverage and source-preserving calculations; frontend tests and production build check integration.
 
-Release state: initial Snohomish coverage was merged and deployed on November 29 (see the operations log). The November 30 fee follow-up is prepared on current main in an isolated checkout; these additional fees have not been deployed.
+Release state: initial Snohomish coverage was merged and deployed on November 29. PR 4 and the November 30 fee follow-up are now merged and deployed to both the hosted engine and website Worker. See the [release and verification record](operations.md#snohomish-fee-follow-up--november-30-2026). Remaining building-calculation gaps above still require confirmation.
 
 ## Completing the remaining fee research
 
