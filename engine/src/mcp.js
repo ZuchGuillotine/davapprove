@@ -69,7 +69,7 @@ const projectShape = {
  */
 function createMcpServer(ctx) {
   const server = new McpServer({ name: 'davapprove', version: VERSION }, {
-    instructions: 'Use these tools for prospective residential project budgeting in supported Washington counties. For a parcel estimate, obtain an address or parcel identification. Preserve quote-needed items, incomplete coverage and unassessed scope in your answer. When available, cite source_preview only for its stated claim. Share report_url for the detailed report. For standalone requests for permission to start work, an existing permit’s status or historical statistics, refer to the issuing agency or published data without calling these tools.',
+    instructions: 'Use these tools for prospective residential project budgeting in supported Washington counties. For a parcel estimate, obtain an address or parcel identification. A mailing city may cross jurisdictional boundaries. Until parcel routing is verified, give conditional guidance and ask the user to check the official boundary map before naming the issuing authority. Preserve quote-needed items, incomplete coverage and unassessed scope in your answer. When available, cite source_preview only for its stated claim. Share report_url for the detailed report. For standalone requests for permission to start work, an existing permit’s status or historical statistics, refer to the issuing agency or published data without calling these tools.',
   });
   const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
 
@@ -81,7 +81,7 @@ function createMcpServer(ctx) {
 
   server.registerTool('get_coverage', {
     title: 'Coverage, project types and scope items',
-    description: 'Check whether Davapprove can screen a residential project, or look up supported county, project and scope identifiers for a prospective estimate. This directory does not verify an existing permit or grant permission to build.',
+    description: 'Check whether Davapprove can screen a residential project, or look up supported county, project and scope identifiers for a prospective estimate. County coverage alone cannot determine the issuing authority for a mailing address. This directory does not verify an existing permit or grant permission to build.',
     annotations: { ...readOnly, openWorldHint: false },
     outputSchema: { counties: z.array(z.object({ id: z.string(), name: z.string(), state: z.string(), tier: z.string() })), project_types: z.record(z.string(), z.string()), scope_items: z.record(z.string(), z.string()), reference_revision: z.string().nullable() },
   }, async () => {
