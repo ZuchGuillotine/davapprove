@@ -1,3 +1,4 @@
+import { servePage } from './public-pages.mjs';
 import { checkout, portal, webhook, deleteAccount } from './billing.mjs';
 import { reportAccess, reportReference } from './report-permissions.mjs';
 import { assess, ClientError, countyOptions, metadata, search } from './assessment.mjs';
@@ -199,8 +200,7 @@ async function route(request, env, ctx) {
     return env.ASSETS.fetch(request);
   }
   if (path.startsWith('/assets/')) return env.ASSETS.fetch(request);
-  const shell = new URL('/index.html', url);
-  return withPrivateHeaders(await env.ASSETS.fetch(new Request(shell, request)));
+  return servePage(request, env, withPrivateHeaders);
 }
 
 export default {

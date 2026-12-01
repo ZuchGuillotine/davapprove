@@ -21,6 +21,41 @@ class EngineError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
 }
 
+// Publish provenance for a single priced base allowance. Only the MCP caller can opt in.
+// Keep this projection separate from the detailed report and its entitlement checks.
+function selectSourcePreview({ facts, screening, report }, summary, data) {
+  const jurisdiction = facts.jurisdiction;
+  if (!jurisdiction?.county || jurisdiction.status === 'unknown' || jurisdiction.trust_status !== 'none' ||
+      jurisdiction.military || jurisdiction.tribal_zoning || jurisdiction.reservation ||
+      jurisdiction.off_reservation_trust || jurisdiction.tribal_names?.length) return null;
+
+  // Regional packs use different authority layers. A truncated layer can still carry features.
+  const boundaryLayers = ['city', 'tribal_lands', 'reservation', 'military', 'zoning'];
+  if (boundaryLayers.some(id => screening.layers[id]?.truncated ||
+      screening.layers[id]?.status === 'unknown')) return null;
+
+  const candidates = report.costs.items.filter(item => {
+    if (item.kind !== 'agency_fee' || item.basis !== 'published' || item.unpriced ||
+        item.bucket !== 'base' || !['required', 'likely'].includes(item.level) ||
+        !(item.high > 0) || !item.payee || !(item.source?.date || item.source?.checked) || !URL.canParse(item.source.url)) return false;
+    // The published fee catalog can also link to aggregators and shared hosting.
+    // Only government-hosted sources are exposed in this small public preview.
+    const url = new URL(item.source.url);
+    return url.protocol === 'https:' && url.hostname.endsWith('.gov') && !url.username && !url.password;
+  });
+  const item = candidates.find(row => data.fees[row.fee]?.region === summary.county) || candidates[0];
+  if (!item) return null;
+  return {
+    claim: `The base estimate includes an agency-fee allowance payable to ${item.payee}.`,
+    authority: item.payee,
+    jurisdiction: summary.parcel.jurisdiction,
+    url: item.source.url,
+    source_date: item.source.date || null,
+    checked: item.source.checked || null,
+    qualifier: 'This source supports one component. The issuing authority confirms applicability and the amount due.',
+  };
+}
+
 /** A small FIFO-limited semaphore so a burst of estimates cannot flood county map servers. */
 function limiter(max) {
   let active = 0;
@@ -138,9 +173,11 @@ function createEngine(deps = {}) {
     return { result, project: normal, data, pack };
   }
 
-  async function estimate(input) {
+  async function estimate(input, { includeMcpSource = false } = {}) {
     const { result, project, data } = await analyze(input);
-    return { county: input.county, ...Quick.summarize(result, project, data) };
+    const summary = { county: input.county, ...Quick.summarize(result, project, data) };
+    if (includeMcpSource) summary.source_preview = selectSourcePreview(result, summary, data);
+    return summary;
   }
 
   /** The full report: what the signed-in workspace shows, as data. No geometry or owner fields. */

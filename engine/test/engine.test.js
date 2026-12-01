@@ -20,6 +20,43 @@ test('estimate is the shared summary for the parcel and project', async () => {
   assert(!/excerpt|citation|https?:\/\//i.test(JSON.stringify(s)), 'basic estimate carries no granular report content');
 });
 
+test('MCP preview credits one source used in the estimate and exposes only its provenance', async () => {
+  const engine = createEngine(fakeDeps());
+  const input = { county: 'wa-kitsap', parcel: PARCEL_KEY, project };
+  const report = await engine.report(input);
+  const { source_preview: preview } = await engine.estimate(input, { includeMcpSource: true });
+  assert.deepEqual(Object.keys(preview).sort(), ['authority', 'checked', 'claim', 'jurisdiction', 'qualifier', 'source_date', 'url']);
+  const selected = report.costs.items.find(row => row.kind === 'agency_fee' && row.basis === 'published' &&
+    row.bucket === 'base' && !row.unpriced && row.high > 0 && row.payee === preview.authority && row.source?.url === preview.url);
+  assert.ok(selected);
+  assert.equal(preview.jurisdiction, report.jurisdiction.label);
+  assert.equal(preview.source_date, selected.source.date);
+  assert.equal(preview.checked, selected.source.checked);
+  assert.ok(preview.claim.includes(selected.payee));
+  assert.match(preview.qualifier, /one component/);
+  assert.equal(new URL(preview.url).protocol, 'https:');
+  assert.deepEqual((await engine.estimate(input, { includeMcpSource: true })).source_preview, preview);
+  assert.equal((await engine.estimate({ ...input, includeMcpSource: true })).source_preview, undefined);
+});
+
+test('MCP withholds a source when the authority is unresolved, including incomplete boundary evidence', async () => {
+  const input = { county: 'wa-kitsap', parcel: PARCEL_KEY, project };
+  for (const outage of ['city', 'tribal_lands']) {
+    const engine = createEngine(fakeDeps({ outage }));
+    assert.equal((await engine.estimate(input, { includeMcpSource: true })).source_preview, null);
+  }
+  const deps = fakeDeps();
+  const original = deps.Screen.screenParcel;
+  deps.Screen.screenParcel = async (...args) => {
+    const screen = await original(...args);
+    screen.layers.reservation.truncated = true;
+    return screen;
+  };
+  const summary = await createEngine(deps).estimate(input, { includeMcpSource: true });
+  assert.equal(summary.source_preview, null);
+  assert.equal(summary.coverage.complete, false);
+});
+
 test('rejects bad input with specific errors', async () => {
   const engine = createEngine(fakeDeps({ down: ['wa-skagit'] }));
   const cases = [
