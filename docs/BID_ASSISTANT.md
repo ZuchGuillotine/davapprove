@@ -1,5 +1,9 @@
 # Bid Assistant
 
+## Municipal fee verification — November 30, 2026
+
+Residential building calculations now cover Snohomish County and fifteen of its cities, adding Edmonds, Sultan, Granite Falls and Woodway. Gold Bar and Index gain selected sourced components. Lake Stevens, Brier, Darrington, Gold Bar and Index retain precisely documented building-calculation gaps. See [source review and verification](SNOHOMISH_SOURCES.md) and [unsent fee-source requests](research/snohomish-fee-followups.md). This follow-up has not been deployed; the live coverage described below predates these fee additions.
+
 ## Live coverage and trade permits — November 29, 2026
 
 The public address search covers Kitsap, King, Skagit, Pierce and Snohomish. Snohomish routes incorporated municipalities separately from unincorporated county parcels. County and selected city fees, local ordinance follow-ups, and tribal and dike/drainage checks appear in the report. Bothell uses the same city records across both counties. Unverified fees remain explicit quote gaps. [Snohomish sources and verification](SNOHOMISH_SOURCES.md)
