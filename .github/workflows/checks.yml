@@ -34,6 +34,7 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f tests/bid_rls_assertions.sql
       - run: psql -v ON_ERROR_STOP=1 -f tests/beta_events_assertions.sql
       - run: psql -v ON_ERROR_STOP=1 -f tests/report_issuance_assertions.sql
+      - run: psql -v ON_ERROR_STOP=1 -f tests/report_billing_assertions.sql
   backend:
     runs-on: ubuntu-latest
     steps:

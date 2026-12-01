@@ -52,7 +52,7 @@ export function issueReport(reference: string, publisher: string, confirmed = fa
 
 export type CaptureDetails = { email: string; businessName?: string; listingInterest?: boolean; audience: Audience };
 
-/** Send a one-time sign-in link for an existing invited account. */
+/** Send a one-time sign-in link to confirm or create the report buyer’s account. */
 export async function sendReportLink(details: CaptureDetails) {
   const client = getAuth();
   if (!client) throw new Error("Sign-in is not available on this deployment yet.");
@@ -61,7 +61,7 @@ export async function sendReportLink(details: CaptureDetails) {
   if (details.listingInterest) metadata.founding_listing_interest = true;
   const { error } = await client.auth.signInWithOtp({
     email: details.email.trim(),
-    options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + "/?report=pending", data: metadata },
+    options: { shouldCreateUser: true, emailRedirectTo: window.location.origin + "/?report=pending", data: metadata },
   });
   if (error) throw error;
 }

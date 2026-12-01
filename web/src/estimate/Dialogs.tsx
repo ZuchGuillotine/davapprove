@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Check, LoaderCircle, Mail, X } from "lucide-react";
 import type { ReportRequest } from "../bidEngine";
-import { PLANS, type Audience } from "../pricing";
-import { savePendingReport, savePricingFeedback, sendReportLink } from "../reportAccess";
+import { type Audience } from "../pricing";
+import { savePendingReport, sendReportLink } from "../reportAccess";
 
 /** Accessible modal shell: focus moves in, Escape and Tab stay inside, focus returns on close. */
 export function Modal({ title, onClose, children, wide = false }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
@@ -67,14 +67,14 @@ export function EmailCapture({ audience, request, emailEnabled, listingDefault =
 
   const title = request ? (pro ? "Get the full report" : "Get your full report") : "Join the founding pro directory";
   if (sent) return <Modal title="Check your email" onClose={onClose}>
-    <p className="capture-sent"><Mail size={22} /> We sent a one-time link to <b>{email}</b>. {request ? "Open it on this device and your full report for " : "Open it to confirm your listing interest."}{request && <b>{request.label}</b>}{request ? " opens right away." : ""}</p>
+    <p className="capture-sent"><Mail size={22} /> We sent a one-time link to <b>{email}</b>. {request ? "Open it on this device to choose access for " : "Open it to confirm your listing interest."}{request && <b>{request.label}</b>}{request ? "." : ""}</p>
     <p className="hint">The link expires in an hour. No password needed. Check spam if it hasn't arrived in a few minutes.</p>
     <button className="secondary full" onClick={onClose}>Done</button>
   </Modal>;
 
   return <Modal title={title} onClose={onClose}>
     <p>{request
-      ? (pro ? "Every agency, study and fee behind the range, with the code sections and fee schedules, plus a branded PDF. Your first report is free." : "Every agency, study and fee behind the range, with links to the actual rules, as a PDF you can bring to builders.")
+      ? (pro ? "Every agency, study and fee behind the range, with the code sections and fee schedules, plus a branded PDF. Confirm your email to choose report access." : "Every agency, study and fee behind the range, with links to the actual rules, as a PDF you can bring to builders.")
       : "Builders and architects in the directory will be matched to homeowners by project type, jurisdiction and site conditions. Founding listings are free during the beta."}</p>
     {emailEnabled ? <form className="capture-form" onSubmit={submit}>
       <label>Email<input type="email" required autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@company.com" /></label>
@@ -88,52 +88,16 @@ export function EmailCapture({ audience, request, emailEnabled, listingDefault =
   </Modal>;
 }
 
-const RESPONSES: [string, string][] = [["fair", "Seems fair"], ["too_high", "Too high"], ["would_pay_more", "I'd pay more"], ["would_not_pay", "Wouldn't pay for this"]];
-
-/*
- * Pricing preview. In "limit" mode it is the second-report paywall; during the beta its only
- * action is "Continue free", and testers can tell us what they think of the price.
- */
-export function PricingDialog({ audience, mode, signedIn, onContinue, onClose }: {
+export function PricingDialog({ onContinue, onClose }: {
   audience: Audience;
   mode: "limit" | "info";
   signedIn: boolean;
   onContinue?: () => void;
   onClose: () => void;
 }) {
-  const plans = PLANS[audience];
-  const [response, setResponse] = useState("");
-  const [note, setNote] = useState("");
-  const [status, setStatus] = useState("");
-  async function sendFeedback(event: FormEvent) {
-    event.preventDefault();
-    if (!response) return;
-    try {
-      const saved = await savePricingFeedback({ audience, plan: plans.map(plan => plan.id).join(","), response, note });
-      setStatus(saved ? "Thanks. Your feedback is saved with your beta account." : "Sign in to send pricing feedback.");
-    } catch (err) {
-      setStatus(err instanceof Error ? err.message : String(err));
-    }
-  }
-  return <Modal title={mode === "limit" ? "You've used your free report" : "Pricing"} onClose={onClose} wide>
-    <p>{mode === "limit" ? "After the first report, full reports are a paid feature. During the beta they stay free: we'd value your honest reaction to the price." : "The address estimate is always free. Full cited reports are paid after your first one. Everything is free during the beta."}</p>
-    <div className="plan-grid">
-      {plans.map(plan => <article key={plan.id} className={`plan ${plan.highlight ? "highlight" : ""}`}>
-        <h3>{plan.name}</h3>
-        <p className="plan-price"><b>{plan.price}</b> {plan.cadence}</p>
-        <ul>{plan.features.map(feature => <li key={feature}><Check size={14} /> {feature}</li>)}</ul>
-        <span className="beta-tag">Free beta</span>
-      </article>)}
-    </div>
-    {onContinue && <button className="primary full" onClick={onContinue}>Continue free (beta)</button>}
-    {signedIn ? <form className="pricing-feedback" onSubmit={sendFeedback}>
-      <span className="brief-label">How does this pricing feel?</span>
-      <div className="chip-row" role="radiogroup" aria-label="Pricing feedback">
-        {RESPONSES.map(([key, label]) => <button key={key} type="button" role="radio" aria-checked={response === key} className={`chip ${response === key ? "on" : ""}`} onClick={() => setResponse(key)}>{label}</button>)}
-      </div>
-      <label>What would you pay, or how would you rather pay? <span className="hint">(optional)</span><textarea rows={2} maxLength={500} value={note} onChange={event => setNote(event.target.value)} /></label>
-      <button className="secondary" disabled={!response}>Send feedback</button>
-      {status && <p role="status" className="hint">{status}</p>}
-    </form> : <p className="hint">Beta testers can leave pricing feedback after signing in.</p>}
+  return <Modal title="Report pricing" onClose={onClose}>
+    <p>The basic estimate is free. A full report costs $39. A $79 monthly subscription includes unlimited full reports.</p>
+    <p>Invited beta accounts can open reports for free.</p>
+    {onContinue && <button className="primary" onClick={onContinue}>Continue with beta access</button>}
   </Modal>;
 }

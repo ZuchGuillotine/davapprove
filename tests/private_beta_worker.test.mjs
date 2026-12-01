@@ -8,6 +8,7 @@ import Regional from '../bid-assistant/packs/wa-regional.js';
 const base = 'https://davapprove.com';
 
 test('invitation gates and metrics are enforced at the Worker', async () => {
+  let entitled = false;
   const events = [];
   const pending = [];
   const env = {
@@ -31,6 +32,7 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
       const invited = options.headers.Authorization === 'Bearer invited';
       return Response.json({ id: 'tester', email_confirmed_at: '2026-11-22', app_metadata: { davapprove_beta: invited } });
     }
+    if (url.endsWith('/rpc/check_report_access')) return Response.json(entitled);
     assert.ok(url.endsWith('/rest/v1/beta_events'));
     assert.equal(options.headers.Authorization, 'Bearer synthetic-service');
     events.push(JSON.parse(options.body));
@@ -48,6 +50,10 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
     assert.equal((await request('/bid-assistant/index.html')).status, 401);
     assert.equal((await request('/bid-assistant/index.html', 'uninvited')).status, 200);
     assert.equal((await request('/beta-api/report', undefined, {})).status, 401);
+    assert.equal((await request('/beta-api/report','uninvited',{
+      county:'wa-pierce',parcel:'123456',project:{type:'adu'},
+    })).status,402);
+    entitled = true;
     const fresh = await request('/beta-api/report', 'uninvited', {
       county: 'wa-pierce', parcel: '123456', project: { type: 'adu' }, snapshot: 'caller-supplied',
     });
@@ -224,4 +230,33 @@ test('an issued estimate reopens the saved screening without another GIS request
   } finally {
     globalThis.fetch = originalFetch;
   }
+});
+
+test('only signed, paid report events grant a purchase to the matching account', async () => {
+  const { createHmac } = await import('node:crypto');
+  const original = globalThis.fetch;
+  const writes = [];
+  const env = {SUPABASE_URL:'https://example.test',BETA_EVENTS_SERVICE_KEY:'test',STRIPE_WEBHOOK_SECRET:'whsec_fixture'};
+  globalThis.fetch = async (url, options) => {
+    if (url.includes('/billing_accounts?')) return Response.json([{user_id:'buyer'}]);
+    writes.push([url,JSON.parse(options.body)]);
+    return new Response(null,{status:201});
+  };
+  async function deliver(status, uid, signed) {
+    const body = JSON.stringify({id:'evt_test',object:'event',type:'checkout.session.completed',data:{object:{
+      customer:'cus_example',mode:'payment',payment_status:status,amount_total:3900,currency:'usd',
+      metadata:{davapprove_user:uid,report_key:'scope'}}}});
+    const t = Math.floor(Date.now()/1000);
+    const sig = createHmac('sha256',signed ? env.STRIPE_WEBHOOK_SECRET : 'wrong').update(t+'.'+body).digest('hex');
+    return worker.fetch(new Request(base+'/beta-api/stripe-webhook',{method:'POST',body,
+      headers:{'stripe-signature':'t='+t+',v1='+sig}}),env,{});
+  }
+  try {
+    assert.equal((await deliver('paid','buyer',false)).status,400);
+    assert.equal((await deliver('unpaid','buyer',true)).status,200);
+    assert.equal((await deliver('paid','other',true)).status,200);
+    assert.equal(writes.length,0);
+    assert.equal((await deliver('paid','buyer',true)).status,200);
+    assert.deepEqual(writes[0][1],{user_id:'buyer',report_key:'scope'});
+  } finally {globalThis.fetch=original;}
 });

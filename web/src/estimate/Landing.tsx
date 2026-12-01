@@ -31,14 +31,16 @@ export default function Landing({ audience, config, error, notice }: { audience:
   const closeSignIn = useCallback(() => setSignInReason(null), []);
   function requireAccount(request: ReportRequest, reason: "report" | "limit") {
     savePendingReport(request);
-    setSignInReason(reason);
+    if (reason === "report") setCapture({ request });
+    else setSignInReason(reason);
   }
   const closePricing = useCallback(() => setPricingOpen(false), []);
 
   return <div className={`landing ${pro ? "pro" : "plain"}`}>
     <header className="landing-header">
       <BrandMark suffix={pro ? undefined : "for homeowners"} />
-      <nav>
+      <nav aria-label="Public navigation">
+        <a className="text-link research-link" href="https://research.davapprove.com/research/">Research &amp; Updates</a>
         <button className="text-link" onClick={() => setPricingOpen(true)}>Pricing</button>
         {!pro && <a className="text-link" href="/">For builders and architects</a>}
         <button className="secondary" onClick={() => setSignInReason("account")}><LogIn size={16} /> Sign in</button>

@@ -157,7 +157,7 @@ function ProResult({ summary, stale, onFullReport, onPricing }: { summary: Estim
     <StaleNote stale={stale} />
     <div className="result-actions">
       <button className="primary" onClick={onFullReport} disabled={stale}><FileText size={17} /> Open the full report</button>
-      <button className="text-link" onClick={onPricing}>Pricing: {price.price} {price.cadence} · free during beta</button>
+      <button className="text-link" onClick={onPricing}>Pricing: {price.price} {price.cadence}</button>
     </div>
     <p className="fine-print">The full report lists every agency, study and fee behind this range, with the code sections and fee schedules they come from. Screening estimate from public maps and published fee schedules{summary.checked ? ` (sources checked ${summary.checked})` : ""}. Not an approval, a determination or a quote.</p>
   </section>;

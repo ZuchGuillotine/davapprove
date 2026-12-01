@@ -1,3 +1,5 @@
+import { checkout, portal, webhook, deleteAccount } from './billing.mjs';
+import { reportAccess, reportReference } from './report-permissions.mjs';
 import { assess, ClientError, countyOptions, metadata, search } from './assessment.mjs';
 import { handleMcp } from './mcp.mjs';
 import { estimateWithReference, issueFromEstimate, openWorkspaceReport, purgeExpiredEstimates } from './reports.mjs';
@@ -29,7 +31,7 @@ async function tester(request, env, bearerOnly, inviteOnly = true) {
     throw new ClientError('Sign in with a confirmed account to continue.', 401);
   const invited = user.app_metadata?.davapprove_beta === true;
   if (inviteOnly && !invited) throw new ClientError('This account needs a beta invitation.', 403);
-  return { id: user.id, token, invited };
+  return { id: user.id, email:user.email, token, invited };
 }
 
 function sessionCookie(token) {
@@ -114,6 +116,10 @@ async function route(request, env, ctx) {
     if (!(await env.BETA_RATE_LIMIT.limit({ key: user.id })).success) throw new ClientError('Too many requests. Try again shortly.', 429);
     return withPrivateHeaders(await handleMcp(request, (event, required) => recordEvent(env, ctx, event, required)));
   }
+  if (path === '/beta-api/stripe-webhook' && request.method === 'POST') {
+    await webhook(request,env);
+    return json({received:true});
+  }
   if (path.startsWith('/beta-api/')) {
     if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) throw new ClientError('Origin is not allowed.', 403);
     if (path === '/beta-api/sign-out' && request.method === 'POST') {
@@ -137,7 +143,8 @@ async function route(request, env, ctx) {
     }
     const session = path === '/beta-api/session';
     const publicReport = path === '/beta-api/report';
-    const user = await tester(request, env, session, !session && !publicReport);
+    const accountRoutes = ['/beta-api/checkout','/beta-api/open-report','/beta-api/portal','/beta-api/delete-account'];
+    const user = await tester(request, env, session, !session && !publicReport && !accountRoutes.includes(path));
     if (session && request.method === 'POST') {
       const response = json({ allowed: true, invited: user.invited });
       response.headers.set('Set-Cookie', sessionCookie(user.token));
@@ -149,26 +156,34 @@ async function route(request, env, ctx) {
     const record = (event, required) => recordEvent(env, ctx, event, required);
     if (path === '/beta-api/estimate') return json(await estimateWithReference(body, env, user, record));
     if (path === '/beta-api/issue-report') return json(await issueFromEstimate(body, env, user));
-    if (publicReport) {
-      if (user.invited || body.draft_id !== undefined)
-        return json(await openWorkspaceReport(body, env, user, record));
-      // A confirmed account can open a new report; only invited accounts use the beta issuance records.
-      const assessment = { county: body.county, parcel: body.parcel, point: body.point, project: body.project };
-      if (env.PROJECT_API_ORIGIN) {
+    if (path === '/beta-api/checkout') return json(await checkout(env,user,body,url.origin));
+    if (path === '/beta-api/portal') return json(await portal(env,user,url.origin));
+    if (path === '/beta-api/delete-account') {
+      if (body.confirm !== 'delete') throw new ClientError('Confirm deletion first.',400);
+      await deleteAccount(env,user);
+      const response = json({deleted:true});
+      response.headers.set('Set-Cookie',sessionCookie(''));
+      return response;
+    }
+    if (publicReport || path === '/beta-api/open-report') {
+      if (publicReport && (user.invited || body.draft_id !== undefined))
+        return json(await openWorkspaceReport(body,env,user,record));
+      const reference = await reportReference(user,body);
+      if (!await reportAccess(env,user,reference)) throw new ClientError('Choose report access to continue.',402);
+      if (env.PROJECT_API_ORIGIN && !user.invited) {
         const target = new URL('/api/v1/engine/report', env.PROJECT_API_ORIGIN);
-        const upstream = new Request(target, {
-          method: 'POST', headers: { Authorization: 'Bearer ' + user.token, 'Content-Type': 'application/json' },
-          body: JSON.stringify(assessment), redirect: 'manual', signal: AbortSignal.timeout(80_000),
-        });
-        const response = await fetch(upstream).catch(error => {
-          console.warn('Report engine unavailable', error.name, error.message);
-          throw new ClientError('Report screening is temporarily unavailable. Retry in a moment.', 503);
-        });
-        if (response.status >= 300 && response.status < 400)
-          throw new ClientError('Report screening is temporarily unavailable. Retry in a moment.', 503);
-        return withPrivateHeaders(response);
+        const upstream = await fetch(new Request(target,{method:'POST',
+          headers:{Authorization:'Bearer '+user.token,'Content-Type':'application/json'},
+          body:JSON.stringify({county:body.county,parcel:body.parcel,point:body.point,project:body.project,publisher:body.publisher}),
+          redirect:'error',signal:AbortSignal.timeout(80000)}));
+        if (publicReport || !upstream.ok) return withPrivateHeaders(upstream);
+        const receipt = await upstream.json();
+        if (!receipt.bid_id) throw new ClientError('The report could not be saved. Please retry.',503);
+        return json({id:receipt.bid_id});
       }
-      return json(await assess(assessment, { source: 'web', detailed: true, record }));
+      const result = await openWorkspaceReport({county:body.county,parcel:body.parcel,point:body.point,project:body.project,
+        publisher:body.publisher,report_request:reference},env,user,record);
+      return json(publicReport ? result : {id:result.bid_id});
     }
     throw new ClientError('Route not found.', 404);
   }

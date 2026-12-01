@@ -67,6 +67,11 @@ async function savedBid(env, user, draftId) {
 async function renderSaved(input, env, user, record) {
   const saved = await savedBid(env, user, input.draft_id);
   const common = { county: saved.screening.pack_id, project: input.project ?? saved.project };
+  if (input.refresh === true && !user.invited) {
+    const { reportReference, reportAccess } = await import('./report-permissions.mjs');
+    const ref = await reportReference(user,{...common,parcel:saved.parcel.parcel_key});
+    if (!await reportAccess(env,user,ref)) throw new ClientError('Choose report access to refresh this parcel.',402);
+  }
   const payload = input.refresh === true
     ? { ...common, parcel: String(saved.parcel.parcel_key) }
     : { ...common, snapshot: saved };
