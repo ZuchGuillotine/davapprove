@@ -18,6 +18,11 @@
 {$MCP_DOMAIN} {
     encode zstd gzip
     header X-Content-Type-Options nosniff
+    @guide {
+        path / /docs /docs/
+        method GET HEAD
+    }
+    redir @guide https://davapprove.com/docs/mcp/ 308
     @mcp path /mcp /health
     handle @mcp {
         reverse_proxy engine:8080
