@@ -2,13 +2,13 @@
 
 ## Municipal fee verification — November 30, 2026
 
-Residential building calculations now cover Snohomish County and fifteen of its cities, adding Edmonds, Sultan, Granite Falls and Woodway. Gold Bar and Index gain selected sourced components. Lake Stevens, Brier, Darrington, Gold Bar and Index retain precisely documented building-calculation gaps. See [source review and verification](SNOHOMISH_SOURCES.md) and [unsent fee-source requests](research/snohomish-fee-followups.md). This follow-up has not been deployed; the live coverage described below predates these fee additions.
+Residential building calculations now cover Snohomish County and fifteen of its cities, adding Edmonds, Sultan, Granite Falls and Woodway. Gold Bar and Index gain selected sourced components. Lake Stevens, Brier, Darrington, Gold Bar and Index retain precisely documented building-calculation gaps. See [source review and verification](SNOHOMISH_SOURCES.md) and [unsent fee-source requests](research/snohomish-fee-followups.md). This follow-up was deployed to the engine and website Worker on November 30, 2026; see the [release record](operations.md#snohomish-fee-follow-up--november-30-2026).
 
 ## Live coverage and trade permits — November 29, 2026
 
 The public address search covers Kitsap, King, Skagit, Pierce and Snohomish. Snohomish routes incorporated municipalities separately from unincorporated county parcels. County and selected city fees, local ordinance follow-ups, and tribal and dike/drainage checks appear in the report. Bothell uses the same city records across both counties. Unverified fees remain explicit quote gaps. [Snohomish sources and verification](SNOHOMISH_SOURCES.md)
 
-Heat pumps and EV chargers add mechanical or electrical permit allowances when the screening identifies the authority and the published schedule supports a price. Reports list the specific map or record sources that could not be read and flag fees that require confirmation. The cited report remains free during beta with a confirmed account. [Beta operations](operations.md#public-estimates-and-beta-reports)
+Heat pumps and EV chargers add mechanical or electrical permit allowances when the screening identifies the authority and the published schedule supports a price. Reports list the specific map or record sources that could not be read and flag fees that require confirmation. Detailed reports follow the current purchase or beta-entitlement policy. [Report access operations](operations.md#report-purchases-and-account-deletion)
 
 
 ## Pierce and Kirkland update — November 23, 2026
