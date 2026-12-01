@@ -1,4 +1,4 @@
-# Snohomish bidding coverage — November 28, 2026
+# Snohomish bidding coverage — November 30, 2026
 
 This is an early-bid source pack, not an approval model. It uses public parcel geometry and situs, municipal boundaries and screening inventories. It does not load permit documents, owners or applicants, or decide whether old approvals can be reused.
 
@@ -6,7 +6,7 @@ This is an early-bid source pack, not an approval model. It uses public parcel g
 
 All twenty incorporated municipalities route to their own authority. County rates apply only to a resolved unincorporated parcel with ordinary local land jurisdiction. Mailing cities and urban-growth areas are not municipal boundaries. Bothell uses the same city records in the King and Snohomish packs.
 
-The county and eleven cities have transcribed residential building calculations: Everett, Marysville, Lynnwood, Mukilteo, Mill Creek, Mountlake Terrace, Arlington, Monroe, Snohomish, Stanwood and Bothell. Planning/site components are separately priced where verified. Edmonds and Lake Stevens have source-backed local checks but unresolved building calculations, as described below. Brier, Darrington, Gold Bar, Granite Falls, Index, Sultan and Woodway are authority-routing entries with explicit quote gaps; their municipal ordinances and fees still need research.
+The county and fifteen cities have transcribed residential building calculations: Everett, Marysville, Lynnwood, Edmonds, Mukilteo, Mill Creek, Mountlake Terrace, Arlington, Monroe, Snohomish, Stanwood, Bothell, Sultan, Granite Falls and Woodway. Planning/site components are separately priced where verified. Gold Bar has sourced impact and deposit components; Index has a conditional code-listed flood-permit base. Building totals remain unresolved in Lake Stevens, Brier, Darrington, Gold Bar and Index for the specific reasons below. These five are not treated as county-rate locations.
 
 Published fees are components, not total project costs. Entered construction value is a proxy for agency-assessed valuation. The agency may use ICC valuation, regional modifiers or the higher of submitted and calculated value. Impact credits, dwelling classifications, school/fire/utility service territories and prior payments are not resolved. User overrides retain the source and can replace allowances or fill quote gaps.
 
@@ -42,12 +42,20 @@ Each follow-up is stored in the jurisdiction profile with citations, applicabili
 - Arlington: Resolution **2026-007** contains a building table whose column still says 2024. Preserve the adopted document's printed rates; do not invent inflation adjustments.
 - Monroe: use Schedule A effective **July 1, 2026**. The printed `$5000,001` lower-bound typo is interpreted as `$500,001` from the preceding band and explicit first-$500,000 formula. Other published bases are preserved.
 - Several city tables contain discontinuous printed bases. Preserve source values and identify the need for city confirmation rather than silently smoothing the table.
-- Edmonds: the current city-linked guide's cover still says **draft**. Building totals remain **quote needed** until the adopted schedule is confirmed. The guide is a research lead, not proof of enactment.
-- Lake Stevens: Resolution **2026-02** has inconsistent first-dollar thresholds/bases in Table 1A. Building and percentage-based trade totals remain **quote needed** pending a city calculation. Published site-plan and shoreline alternatives are included conditionally.
+- Edmonds: the **live city fee page identifies its linked guide as effective January 1, 2026**. The guide retains draft cover text, disclosed in the provisional estimate. Residential Table 1 is transcribed literally, including first-dollar thresholds and discontinuous bases. Bundled 85% review includes Planning, Residential Fire and General Engineering; do not price these again. Technology and state surcharges are separate from that percentage; residential energy review is a separate line.
+- Lake Stevens: both Resolution **2026-02** and the newly downloaded **July 1, 2026 handout** were inspected. The handout visibly shifts right-column formulas into different valuation rows, leaves the first band blank and omits the resolution’s upper-band base. Building and percentage-based trade totals remain **quote needed** pending a corrected table or itemized city calculation. Published site-plan and shoreline alternatives are retained conditionally.
 - Health: the live Health Department fee webpage provides septic review and permit amounts. The downloaded BOH26-03 proposal was marked draft; it was not used as an adopted schedule.
 - Ecological consultant: Everett-based Wetlands & Wildlife publishes **$210/hour** and explicitly serves Snohomish. **12–30 hours** is an editable workflow assumption, producing **$2,520–$6,300**, not the provider's estimate for this parcel. Geotechnical work remains quote-needed; no unsupported fixed local report price was added.
 
-Full fee formulas, URLs and assumptions are in `bid-assistant/data/fees.json`; code/source excerpts and review dates are in `citations.json`. The source manifest below records hashes for the downloaded official PDFs, including the excluded draft. It allows a later reviewer to detect changed content behind stable URLs without putting bulk permit documents into the bidding path.
+- Sultan: follow the current Building page to the **corrected, fully executed February 2026 copy** of Resolution 25-14, not just the ArchiveCenter copy. Standard plan review is 65%; the 100% basic-plan setup rate is a different service. Site approval, direct-cost review and technology charges remain visible. The public MyGov estimator was inspected but did not produce a completed calculation during this review; no result is claimed from it.
+- Granite Falls: Resolution **2025-02**, effective January 1, 2026, contains the full table. Technology is 3% of the **base permit fee**, excluding state surcharges and deposits; it is not applied to the entire combined building/review amount. Ordinary site review and site-with-grading initial payments are alternatives, not cumulative charges. Deposits can be replenished and are not final cost ceilings. The printed first-$1,000,00 typo is interpreted from its million-dollar band; other printed bases are preserved.
+- Woodway: use the town’s schedule effective **January 21, 2026**, also preserved in MRSC’s sample library. Technology excludes state/facility/sewer/consultant charges. Stormwater capital costs depend on municipal zone, previously developed status and effective date; no generic city-wide capital fee is invented. Tree/grading fees use the value of that work, not the total home valuation.
+- Gold Bar: the current **2026 consolidated schedule** prices park/transport impacts and the single-lot review deposit. Building and plan review each reference “100%, International Building Code” without reproducing the numeric rate table. ICC construction valuation data does not supply a universal municipal permit fee. The actual incorporated table is still needed.
+- Brier: BMC 15.04.080 requires a council fee resolution. A secondary lead identifies Resolution 610 Exhibit A (2025); its contents and currentness were not verified. The city fee page and PDF fail TLS, including in the browser. No security bypass or secondary-source dollar estimate was used.
+- Darrington: official May 10, 2023 minutes confirm adoption of **GR 341**, but omit its numerical exhibit. The current building page, blank application, site search and public WordPress document catalog did not expose the rate table or amendments. Adoption minutes alone are not enough to calculate a fee.
+- Index: IMC 14.04.140 specifies actual consultant costs plus 10% administration beyond costs already covered by basic fees, and provides for a sufficiently scoped preapplication estimate within 28 days. The old county service agreement does not establish current customer rates. The code-listed flood fee is a conditional baseline because later council resolutions can supersede it.
+
+Full fee formulas, URLs and assumptions are in `bid-assistant/data/fees.json`; code/source excerpts and review dates are in `citations.json`. The source manifest below records hashes for the downloaded official PDFs, including excluded or conflicting publications. It allows a later reviewer to detect changed content behind stable URLs without putting bulk permit documents into the bidding path.
 
 ## Maps, agencies and limits
 
@@ -74,3 +82,9 @@ GIS queries request allowlisted public fields and use bounded concurrency/timeou
 - Worker tests check authenticated metadata/coverage and source-preserving calculations; frontend tests and production build check integration.
 
 Release state: implementation prepared in an isolated checkout to preserve newer uncommitted desktop work. This change does not by itself establish deployment to the live site.
+
+## Completing the remaining fee research
+
+Use the exact source/clarification requests in [municipal fee follow-ups](research/snohomish-fee-followups.md). They are prepared text, **not sent correspondence**. They ask for current fee exhibits and generic, itemized calculation examples; no parcel owner or applicant identity is needed.
+
+The November 30 pass downloaded and visually inspected Edmonds, Lake Stevens, Gold Bar, Sultan, Granite Falls and Woodway PDFs. Browser navigation and observed-page PDF export recovered documents unavailable through direct downloads. The hashes below distinguish the corrected/current documents from cached earlier versions. No PDF parsing or live code scraping was added to bid execution.

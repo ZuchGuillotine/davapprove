@@ -64,7 +64,39 @@ assert.equal(price('monroe-building').low,8104.36);
 assert.equal(price('stanwood-building').low,6658.06);
 assert.equal(price('ecologist').low,2520);
 assert.equal(price('ecologist').high,6300);
-assert.equal(price('edmonds-building').unpriced,true);
+assert.equal(price('edmonds-building').low,11340.15); // (5829 + 50*5.4)*1.85 + 50.50 + 6.50
+assert.equal(price('sultan-building').low,8310.26); // (4586 + 50*6)*1.65*1.03 + 6.50
+assert.equal(price('granite-falls-building').low,8448.5); // (4700 + 50*6.5)*(1 + .65 + .03) + 6.50
+assert.equal(price('woodway-building').low,9855.76); // (5435 + 50*5)*1.65*1.05 + 6.50
+// Literal first-dollar thresholds must not charge a step before excess exists.
+assert.equal(price('edmonds-building',2000).low,409.89);
+assert.equal(price('edmonds-building',2001).low,787.75);
+assert.equal(price('edmonds-building',2002).low,815.87);
+assert.equal(price('edmonds-building',25001).low,1845.95);
+assert.equal(price('woodway-building',2000).low,179.75);
+assert.equal(price('woodway-building',2001).low,214.4);
+assert.equal(price('granite-falls-building',500000).low,7104.5);
+assert.equal(price('granite-falls-building',500001).low,7913.42);
+for(const city of ['edmonds','sultan','granite-falls','woodway']){
+ assert.equal(price(city+'-building',0).unpriced,true);
+ const m=data.fees['wa-snohomish-'+city+'-building'].method;
+ for(const band of m.brackets)if(band.up_to!==null)for(const v of [band.up_to,band.up_to+1])assert(Number.isFinite(price(city+'-building',v).low));
+}
+const invalidBand=JSON.parse(JSON.stringify(data.fees['wa-snohomish-edmonds-building']));
+invalidBand.method.brackets[2].over=2002;
+assert.throws(()=>build.validateMethod(invalidBand),/Invalid valuation bands/);
+assert(report('Edmonds').costs.items.some(c=>c.fee==='wa-snohomish-edmonds-energy'&&c.low===143));
+assert(!report('Edmonds').costs.items.some(c=>/edmonds.*planning/.test(c.fee)), 'planning is bundled in the building review');
+const graniteSite=report('Granite Falls').costs.items.find(c=>c.fee==='wa-snohomish-granite-falls-site');
+assert.equal(graniteSite.low,253);assert.equal(graniteSite.high,1624);assert.equal(graniteSite.bucket,'contingent');
+assert.match(data.fees[graniteSite.fee].note,/not a final cost ceiling/);
+const goldImpact=report('Gold Bar').costs.items.find(c=>c.fee==='wa-snohomish-gold-bar-impact');
+assert.equal(goldImpact.low,3237);assert.equal(goldImpact.bucket,'contingent');
+assert(!report('Gold Bar',{type:'rebuild'}).costs.items.some(c=>c.fee==='wa-snohomish-gold-bar-impact'));
+assert.equal(report('Woodway').costs.items.find(c=>c.fee==='wa-snohomish-woodway-fire').low,139.65);
+for(const city of ['Brier','Darrington','Gold Bar','Index'])assert(report(city).costs.items.some(c=>c.fee==='wa-snohomish-'+city.toLowerCase().replaceAll(' ','-')+'-quote'&&c.unpriced));
+assert.match(data.fees['wa-snohomish-lake-stevens-building'].note,/visibly shifted/);
+assert.equal(data.fees['wa-snohomish-index-flood'].low,75);
 assert.equal(price('lake-stevens-building').unpriced,true);
 assert.equal(report('Bothell').costs.items.find(c=>c.fee==='wa-snohomish-bothell-planning-home').low,242.55);
 assert(report('Snohomish').findings.some(f=>/Historic District/.test(f.title)));
@@ -78,5 +110,5 @@ assert(!report(null,{water:'public'}).findings.some(f=>/watershed-specific/.test
 assert(Quick.incomplete(sample(null).facts,sample(null).screening,{type:'new_sfr'}));
 assert.equal(pack.tables.length,0,'lightweight bid does not fetch permit records');
 for(const layer of pack.layers)assert(!(layer.fields||[]).some(f=>/owner|applicant|\*/i.test(f)));
-for(const f of Object.values(supp.fees))assert(f.source?.url&&f.source.checked==='2026-11-28',f.id);
+for(const f of Object.values(supp.fees))assert(f.source?.url&&['2026-11-28','2026-11-30'].includes(f.source.checked),f.id);
 console.log('PASS: Snohomish municipality/tribal routing, fee calculations, local ordinances, independent agencies, failure handling and provisional map.');

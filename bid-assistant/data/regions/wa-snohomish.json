@@ -72,7 +72,7 @@
           "citations": [
             "wa-snohomish-agriculture"
           ],
-          "why": "New dwellings within designated farmland have a 50-foot setback; parcels adjoining designated farmland have a 100-foot setback, subject to the section\u2019s site-constraint and recorded-alternative provisions. Confirm designation and shared boundaries; agricultural notification polygons are not construction buffers.",
+          "why": "New dwellings within designated farmland have a 50-foot setback; parcels adjoining designated farmland have a 100-foot setback, subject to the section’s site-constraint and recorded-alternative provisions. Confirm designation and shared boundaries; agricultural notification polygons are not construction buffers.",
           "costs": []
         },
         {
@@ -204,7 +204,7 @@
           "citations": [
             "wa-snohomish-lynnwood-zoning"
           ],
-          "why": "Use adopted Title 8 and published administrator clarifications for neighborhood units, ADUs and design standards. Check the city\u2019s current critical-area rules and tree/landscape requirements; prior zoning titles and county zoning are not substitutes.",
+          "why": "Use adopted Title 8 and published administrator clarifications for neighborhood units, ADUs and design standards. Check the city’s current critical-area rules and tree/landscape requirements; prior zoning titles and county zoning are not substitutes.",
           "costs": []
         }
       ],
@@ -219,7 +219,8 @@
       "agency": "wa-snohomish-edmonds",
       "citations": [
         "wa-snohomish-edmonds-source",
-        "wa-snohomish-edmonds-geology"
+        "wa-snohomish-edmonds-geology",
+        "wa-snohomish-edmonds-current-source"
       ],
       "fees": [
         {
@@ -229,6 +230,10 @@
         {
           "fee": "wa-snohomish-edmonds-remaining",
           "trigger": "development"
+        },
+        {
+          "fee": "wa-snohomish-edmonds-energy",
+          "trigger": "home"
         }
       ],
       "checks": [
@@ -241,14 +246,14 @@
           "citations": [
             "wa-snohomish-edmonds-geology"
           ],
-          "why": "Confirm whether the parcel is in the designated North Edmonds Earth Subsidence and Landslide Hazard Area; special geotechnical peer review and deposits may apply. Also confirm current tree-retention/removal and design review requirements. City-linked guide adoption and actual site applicability remain unresolved.",
+          "why": "Confirm whether the parcel is in the designated North Edmonds Earth Subsidence and Landslide Hazard Area; special geotechnical peer review and deposits may apply. Also confirm current tree-retention/removal and design review requirements. Actual site applicability remains unresolved; the current city publication is used for provisional fee components.",
           "costs": []
         }
       ],
-      "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
-      "reviewed_on": "2026-11-28",
+      "coverage": "Sourced fee components; remaining building, site and consultant scope is identified separately.",
+      "reviewed_on": "2026-11-30",
       "review_due": "2027-01-01",
-      "reference_url": "https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_16494932/File/Services/Permits%20Development/General%20Permit%20Assistance/Development%20Fees/2026%20Clean%20Copy%20v2%20for%20council%20PLANNING%20AND%20DEVELOPMENT%20FEE%20GUIDE%2010.15.25%20TC.pdf"
+      "reference_url": "https://edmondswa.hosted.civiclive.com/UserFiles/Servers/Server_16494932/File/Services/Permits%20Development/General%20Permit%20Assistance/Development%20Fees/2026%20Clean%20Copy%20v2%20for%20council%20PLANNING%20AND%20DEVELOPMENT%20FEE%20GUIDE%2010.15.25%20TC.pdf"
     },
     "Lake Stevens": {
       "id": "wa-snohomish-lake-stevens-profile",
@@ -256,7 +261,8 @@
       "agency": "wa-snohomish-lake-stevens",
       "citations": [
         "wa-snohomish-lake-stevens-source",
-        "wa-snohomish-lake-stevens-critical"
+        "wa-snohomish-lake-stevens-critical",
+        "wa-snohomish-lake-stevens-handout-source"
       ],
       "fees": [
         {
@@ -291,7 +297,7 @@
         }
       ],
       "coverage": "Sourced residential components; conditional charges and quote gaps remain separate.",
-      "reviewed_on": "2026-11-28",
+      "reviewed_on": "2026-11-30",
       "review_due": "2027-01-01",
       "reference_url": "https://www.lakestevenswa.gov/DocumentCenter/View/15979/2026-02-Fee-Resolution-Updated-3-10-26"
     },
@@ -652,7 +658,7 @@
           "citations": [
             "wa-snohomish-bothell-shoreline"
           ],
-          "why": "Ecology approved the city\u2019s shoreline amendment in May 2026 to align critical-area, floodplain and wetland provisions. Check the current city rules and parcel zone; the same Bothell city schedule applies on either side of the King/Snohomish county boundary.",
+          "why": "Ecology approved the city’s shoreline amendment in May 2026 to align critical-area, floodplain and wetland provisions. Check the current city rules and parcel zone; the same Bothell city schedule applies on either side of the King/Snohomish county boundary.",
           "costs": []
         }
       ],
@@ -666,6 +672,7 @@
       "name": "Brier",
       "agency": "wa-snohomish-brier",
       "citations": [
+        "wa-snohomish-brier-source",
         "wa-snohomish-city-directory",
         "wa-snohomish-gis"
       ],
@@ -676,16 +683,17 @@
         }
       ],
       "checks": [],
-      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
-      "reviewed_on": "2026-11-28",
+      "coverage": "Sourced fee components; remaining building, site and consultant scope is identified separately.",
+      "reviewed_on": "2026-11-30",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+      "reference_url": "https://ecode360.com/49138062"
     },
     "Darrington": {
       "id": "wa-snohomish-darrington-profile",
       "name": "Darrington",
       "agency": "wa-snohomish-darrington",
       "citations": [
+        "wa-snohomish-darrington-source",
         "wa-snohomish-city-directory",
         "wa-snohomish-gis"
       ],
@@ -696,16 +704,17 @@
         }
       ],
       "checks": [],
-      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
-      "reviewed_on": "2026-11-28",
+      "coverage": "Sourced fee components; remaining building, site and consultant scope is identified separately.",
+      "reviewed_on": "2026-11-30",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+      "reference_url": "https://townofdarrington.com/wp-content/uploads/2023/09/E.-CM-Minutes-May-10-2023.pdf"
     },
     "Gold Bar": {
       "id": "wa-snohomish-gold-bar-profile",
       "name": "Gold Bar",
       "agency": "wa-snohomish-gold-bar",
       "citations": [
+        "wa-snohomish-gold-bar-source",
         "wa-snohomish-city-directory",
         "wa-snohomish-gis"
       ],
@@ -713,19 +722,41 @@
         {
           "fee": "wa-snohomish-gold-bar-quote",
           "trigger": "development"
+        },
+        {
+          "fee": "wa-snohomish-gold-bar-impact",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-snohomish-gold-bar-site-deposit",
+          "trigger": "conditional_home"
         }
       ],
-      "checks": [],
-      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
-      "reviewed_on": "2026-11-28",
+      "checks": [
+        {
+          "id": "gold-bar",
+          "title": "Gold Bar actual-cost development billing",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-gold-bar-source"
+          ],
+          "why": "Single-lot new or major rebuilt homes follow the city actual-cost development billing process with an initial deposit. Planning, consultant, hearing and shoreline costs can exceed published base charges. Building fee-table reference remains unresolved.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; remaining building, site and consultant scope is identified separately.",
+      "reviewed_on": "2026-11-30",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+      "reference_url": "https://cityofgoldbar.us/wp-content/uploads/2026/01/Fee-Schedule-2026.pdf"
     },
     "Granite Falls": {
       "id": "wa-snohomish-granite-falls-profile",
       "name": "Granite Falls",
       "agency": "wa-snohomish-granite-falls",
       "citations": [
+        "wa-snohomish-granite-falls-source",
         "wa-snohomish-city-directory",
         "wa-snohomish-gis"
       ],
@@ -733,39 +764,80 @@
         {
           "fee": "wa-snohomish-granite-falls-quote",
           "trigger": "development"
+        },
+        {
+          "fee": "wa-snohomish-granite-falls-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-granite-falls-site",
+          "trigger": "conditional_development"
         }
       ],
-      "checks": [],
-      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
-      "reviewed_on": "2026-11-28",
+      "checks": [
+        {
+          "id": "granite-falls",
+          "title": "Granite Falls drainage and review deposits",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-granite-falls-source"
+          ],
+          "why": "Drainage review and inspection, civil engineering and site review are separate scopes. Deposits against consultant review can be replenished; do not treat initial payments as total costs or substitute county rates.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; remaining building, site and consultant scope is identified separately.",
+      "reviewed_on": "2026-11-30",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+      "reference_url": "https://cms3.revize.com/revize/cityofgranitefalls/Documents/Departments/Finance/2026%20Fee%20Schedule.pdf"
     },
     "Index": {
       "id": "wa-snohomish-index-profile",
       "name": "Index",
       "agency": "wa-snohomish-index",
       "citations": [
+        "wa-snohomish-index-source",
         "wa-snohomish-city-directory",
-        "wa-snohomish-gis"
+        "wa-snohomish-gis",
+        "wa-snohomish-index-flood-source"
       ],
       "fees": [
         {
           "fee": "wa-snohomish-index-quote",
           "trigger": "development"
+        },
+        {
+          "fee": "wa-snohomish-index-flood",
+          "trigger": "conditional_flood"
         }
       ],
-      "checks": [],
-      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
-      "reviewed_on": "2026-11-28",
+      "checks": [
+        {
+          "id": "index",
+          "title": "Index preapplication consultant estimate",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-index-source"
+          ],
+          "why": "The town code provides a scoped estimate process before application. Confirm the current fee resolution and consultant costs, avoiding duplication of review already covered by the base fee. County service contracts do not transfer municipal land-use authority.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; remaining building, site and consultant scope is identified separately.",
+      "reviewed_on": "2026-11-30",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+      "reference_url": "https://ecode360.com/47097457"
     },
     "Sultan": {
       "id": "wa-snohomish-sultan-profile",
       "name": "Sultan",
       "agency": "wa-snohomish-sultan",
       "citations": [
+        "wa-snohomish-sultan-source",
         "wa-snohomish-city-directory",
         "wa-snohomish-gis"
       ],
@@ -773,19 +845,45 @@
         {
           "fee": "wa-snohomish-sultan-quote",
           "trigger": "development"
+        },
+        {
+          "fee": "wa-snohomish-sultan-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-sultan-site",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-snohomish-sultan-critical",
+          "trigger": "conditional_critical"
         }
       ],
-      "checks": [],
-      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
-      "reviewed_on": "2026-11-28",
+      "checks": [
+        {
+          "id": "sultan",
+          "title": "Sultan separate site approval and consultant cost recovery",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-sultan-source"
+          ],
+          "why": "An infill site can require site-plan approval without another land-use approval. Confirm whether plat conditions already cover that review. Critical-area, geology and outside-consultant review carry separate charges; a retainer is not a cap on the final bill.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; remaining building, site and consultant scope is identified separately.",
+      "reviewed_on": "2026-11-30",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+      "reference_url": "https://www.sultanwa.gov/DocumentCenter/View/7637/Resolution-25-14_2026-Fee-Schedule-Resolution"
     },
     "Woodway": {
       "id": "wa-snohomish-woodway-profile",
       "name": "Woodway",
       "agency": "wa-snohomish-woodway",
       "citations": [
+        "wa-snohomish-woodway-source",
         "wa-snohomish-city-directory",
         "wa-snohomish-gis"
       ],
@@ -793,13 +891,38 @@
         {
           "fee": "wa-snohomish-woodway-quote",
           "trigger": "development"
+        },
+        {
+          "fee": "wa-snohomish-woodway-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-snohomish-woodway-site",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-snohomish-woodway-fire",
+          "trigger": "new_home"
         }
       ],
-      "checks": [],
-      "coverage": "Municipal authority routing only; fee and ordinance research pending.",
-      "reviewed_on": "2026-11-28",
+      "checks": [
+        {
+          "id": "woodway",
+          "title": "Woodway zone-specific stormwater and tree-management costs",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "citations": [
+            "wa-snohomish-woodway-source"
+          ],
+          "why": "Verify municipal zoning and previously developed status before estimating the stormwater capital charge. Tree management and clearing/grading use separate work valuations. Drainage engineering bills actual costs; Point Wells/UV pricing cannot be inferred from ordinary residential zones.",
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; remaining building, site and consultant scope is identified separately.",
+      "reviewed_on": "2026-11-30",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.snohomishcountywa.gov/381/Cities"
+      "reference_url": "https://cms5.revize.com/revize/woodway/Documents/feeschedule/fee%20schedule%20-%202026-01%20-%20final.pdf"
     }
   },
   "electrical_cities": [
