@@ -76,7 +76,7 @@ jobs:
           node ../tests/bid_assistant_exports.test.cjs
           node ../tests/bid_workspace_navigation.test.cjs
       - run: npm run build
-      - run: node --test ../tests/private_beta_worker.test.mjs
+      - run: node --test ../tests/private_beta_worker.test.mjs ../tests/public_search_worker.test.mjs
       - run: npx wrangler deploy --dry-run
   engine:
     runs-on: ubuntu-latest
