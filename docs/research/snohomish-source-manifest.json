@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-28",
+  "checked": "2026-11-30",
   "files": [
     {
       "source": "arlington",
@@ -77,6 +77,54 @@
       "sha256": "dcbd9de45ee0b66063ae7b962c7498e0ff8adb2f2e76ebf2d5d43d5f0bdb529c",
       "bytes": 2451134,
       "use": "official published source; see review notes for ambiguities"
+    },
+    {
+      "source": "edmonds",
+      "url": "https://edmondswa.hosted.civiclive.com/UserFiles/Servers/Server_16494932/File/Services/Permits%20Development/General%20Permit%20Assistance/Development%20Fees/2026%20Clean%20Copy%20v2%20for%20council%20PLANNING%20AND%20DEVELOPMENT%20FEE%20GUIDE%2010.15.25%20TC.pdf",
+      "sha256": "b94c43db8160dc4f6ddb23e08fe2ce32b7fbd36fee8999a0e144964491c81861",
+      "bytes": 492173,
+      "checked": "2026-11-30",
+      "use": "provisional calculation supported by current city page effective-date statement; PDF draft cover disclosed"
+    },
+    {
+      "source": "lake-stevens-handout",
+      "url": "https://www.lakestevenswa.gov/DocumentCenter/View/15746/BLD-Fees-6-2026-Fee-Schedule?bidId=",
+      "sha256": "0453a3f74caf8c4c103eaac34c47cea5159f9add26a5693329a988dbaad708dc",
+      "bytes": 122849,
+      "checked": "2026-11-30",
+      "use": "conflicting rendered fee table; excluded from building pricing pending correction"
+    },
+    {
+      "source": "gold-bar",
+      "url": "https://cityofgoldbar.us/wp-content/uploads/2026/01/Fee-Schedule-2026.pdf",
+      "sha256": "95bcb0cd1d49a02d0e41358749ffaf390fb088dab589d7c20255c2e624d02be0",
+      "bytes": 187779,
+      "checked": "2026-11-30",
+      "use": "current official publication, downloaded and visually inspected; see source review notes"
+    },
+    {
+      "source": "sultan",
+      "url": "https://www.sultanwa.gov/DocumentCenter/View/7637/Resolution-25-14_2026-Fee-Schedule-Resolution",
+      "sha256": "1f9cf3d78d0d125ef0d740d32b2e8c15d553ff3bf2189897d3ac0a1fb7a723ea",
+      "bytes": 2475273,
+      "checked": "2026-11-30",
+      "use": "current official publication, downloaded and visually inspected; see source review notes"
+    },
+    {
+      "source": "granite-falls",
+      "url": "https://cms3.revize.com/revize/cityofgranitefalls/Documents/Departments/Finance/2026%20Fee%20Schedule.pdf",
+      "sha256": "aa25289bd5dfff98209cf772f4caaca90f4c78006f90f75818341e1a6882a426",
+      "bytes": 1794245,
+      "checked": "2026-11-30",
+      "use": "current official publication, downloaded and visually inspected; see source review notes"
+    },
+    {
+      "source": "woodway",
+      "url": "https://cms5.revize.com/revize/woodway/Documents/feeschedule/fee%20schedule%20-%202026-01%20-%20final.pdf",
+      "sha256": "bb819eb9e3c9f7913e6615739cefb2a65800244f4105d8f7a5e064d47d80059f",
+      "bytes": 266039,
+      "checked": "2026-11-30",
+      "use": "current official publication, downloaded and visually inspected; see source review notes"
     }
   ]
 }

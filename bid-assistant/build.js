@@ -22,7 +22,9 @@ function validateMethod(f) {
     let previous = 0;
     m.brackets.forEach((b,i) => {
       requireNumbers(b, ['over','base','step','rate']);
-      if (!b.step || b.over > previous || (b.up_to === null ? i !== m.brackets.length-1 : !number(b.up_to) || b.up_to <= previous)) throw new Error('Invalid valuation bands '+f.id);
+      // Some published whole-dollar tables charge excess above the first dollar
+      // of the new band. Preserve that threshold instead of rewriting the source.
+      if (!b.step || b.over > previous + (i ? 1 : 0) || (b.up_to === null ? i !== m.brackets.length-1 : !number(b.up_to) || b.up_to <= previous)) throw new Error('Invalid valuation bands '+f.id);
       previous = b.up_to;
     });
     for (const k of ['permit_factor','new_dwelling_factor','automation_min','automation_ratio','plan_min']) if (m[k] != null) requireNumbers(m,[k]);
