@@ -6,15 +6,21 @@
   if(!m)return f.confidence==='unsourced'?{fee:f.id,unpriced:true}:{fee:f.id};
   if(m.type==='valuation'){
    if(!(v>0))return {fee:f.id,unpriced:true,note:'Enter construction valuation to calculate this fee; it is not included in the subtotal yet.'};
-   var b=m.brackets.filter(function(b){return b.up_to==null||v<=b.up_to;})[0];
-   if(!b)return {fee:f.id,unpriced:true,note:'Valuation exceeds the verified table range. Request a quote.'};
+   var b=m.brackets.filter(function(b){return b.up_to==null||(b.exclusive_max?v<b.up_to:v<=b.up_to);})[0];
+   if(!b||b.unpriced)return {fee:f.id,unpriced:true,note:!b?'Valuation exceeds the verified table range. Request a quote.':f.note};
+   if((m.unpriced_areas||[]).indexOf(p.new_sqft)>=0||(m.unpriced_values||[]).indexOf(v)>=0)return {fee:f.id,unpriced:true,note:f.note};
    n=b.base+Math.max(0,(m.prorated?(v-b.over)/b.step:Math.ceil((v-b.over)/b.step)))*b.rate;
    var base=n, factor=p.new_dwelling?(m.new_dwelling_factor||1):1;
-   var plan=Math.max(base*m.plan_ratio,m.plan_min||0);
+   var adjustment=(m.plan_adjustments||[]).find(function(a){return a.project_types.indexOf(p.type)>=0&&p.new_sqft>0&&(a.exclusive_max?p.new_sqft<a.max_sqft:p.new_sqft<=a.max_sqft);});
+   var plan=Math.max(base*(adjustment?adjustment.ratio:m.plan_ratio),m.plan_min||0);
    if(m.round_components)n=Math.round(base*factor)+Math.round(plan*factor);
    else n=(base*(m.permit_factor==null?1:m.permit_factor)+plan)*factor;
    if(m.automation_ratio)n+=Math.max(m.automation_min,base*m.automation_ratio);
    n=n*(1+m.technology_ratio)+m.flat;
+  }else if(m.type==='valuation_lookup'){
+   var row=v>0&&m.rows.find(function(row){return v<=row.up_to;});
+   if(!row)return {fee:f.id,unpriced:true,note:'Enter a construction valuation within the published table range; otherwise request an agency quote.'};
+   n=(row.permit*m.permit_ratio+row.review*m.review_ratio)*(1+m.technology_ratio)+m.flat;
   }else if(m.type==='hourly_allowance'){return {fee:f.id,low:m.rate*m.hours_low,high:m.rate*m.hours_high,note:f.note};}
   else if(m.type==='area'){if(!(p.new_sqft>0))return {fee:f.id,unpriced:true};n=m.base+Math.min(m.cap==null?Infinity:m.cap,m.per_sqft*p.new_sqft);}
   else if(m.type==='area_table'){
@@ -34,7 +40,7 @@
  function matches(t,p,f){
   var structure=p.new_sqft>0,home=p.type==='new_sfr'||p.type==='rebuild';
   if(t.indexOf('conditional_')===0)t=t.slice('conditional_'.length);
-  return {structure:structure,home:home,new_home:p.type==='new_sfr',sewer_home:home&&p.wastewater==='sewer',adu:p.type==='adu',addition:p.type==='addition',other_structure:structure&&!home&&p.type!=='adu',new_structure:structure&&p.type!=='addition',development:p.disturbance_sqft>0,critical:critical(f),wetland:f.wetland.count>0,geohazard:f.geohazard.high||!!(f.regional&&f.regional.volcanic),flood:f.flood.sfha_on_parcel,shoreline:p.in_water||f.shoreline.in_jurisdiction}[t]||false;
+  return {structure:structure,home:home,new_home:p.type==='new_sfr',sewer_home:home&&p.wastewater==='sewer',public_water_home:home&&p.water==='public',adu:p.type==='adu',addition:p.type==='addition',other_structure:structure&&!home&&p.type!=='adu',new_structure:structure&&p.type!=='addition',development:p.disturbance_sqft>0,critical:critical(f),wetland:f.wetland.count>0,geohazard:f.geohazard.high||!!(f.regional&&f.regional.volcanic),flood:f.flood.sfha_on_parcel,shoreline:p.in_water||f.shoreline.in_jurisdiction}[t]||false;
  }
  function local(ctx){
   var f=ctx.facts,p=ctx.project,d=ctx.data,r=d.region,j=f.jurisdiction,land=ctx.helpers.landContext(f,p);
@@ -42,7 +48,7 @@
   var uncertain=j.status==='unknown'||land.mode==='unknown'||land.mode==='tribal'||land.mode==='federal'||land.conflict||(j.tribal_names||[]).length;
   var profile=uncertain?null:r.profiles[j.city||'County'];
   var tradeOnly=ctx.helpers.tradeWithoutSiteWork(p);
-  var out=tradeOnly?[]:[{agency:profile?profile.agency:r.id,level:uncertain?'unknown':'likely',basis:'confirm',title:uncertain?'Confirm local / tribal permitting authority':(j.city||r.county+' County')+' building, land-use and civil review',why:uncertain?'Boundary or land-status evidence does not establish an ordinary county/city fee route. County rates have been withheld.':profile?'Use this jurisdiction’s fee schedule. Building review, planning, site engineering and specialist permits are separate scopes; the priced lines below are a subtotal.':'The map identifies '+j.city+'. Its fees are not yet transcribed; county rates do not apply as a substitute.',confirm:'Confirm zoning, allowed use, lot legality, setbacks, agricultural/resource-land restrictions, critical areas, shoreline jurisdiction, drainage, fire access and utility service before fixing a bid.',citations:[r.id+'-gis'].concat(profile?profile.citations:[]),costs:profile?profile.fees.filter(function(x){return matches(x.trigger,p,f);}).map(function(x){var c=price(d.fees[x.fee],p);if(x.trigger.indexOf('conditional_')===0)c.bucket='contingent';return c;}):[{fee:r.fallback_fee,unpriced:true}]}];
+  var out=tradeOnly?[]:[{agency:profile?profile.agency:r.id,level:uncertain?'unknown':'likely',basis:'confirm',title:uncertain?'Confirm local / tribal permitting authority':(j.city||r.county+' County')+' building, land-use and civil review',why:uncertain?'Boundary or land-status evidence does not establish an ordinary county/city fee route. County rates have been withheld.':profile?'Use this jurisdiction’s fee schedule. Building review, planning, site engineering and specialist permits are separate scopes; the priced lines below are a subtotal.':'The map identifies '+j.city+'. Its fees are not yet transcribed; county rates do not apply as a substitute.',confirm:'Confirm zoning, allowed use, lot legality, setbacks, agricultural/resource-land restrictions, critical areas, shoreline jurisdiction, drainage, fire access and utility service before fixing a bid.',citations:[r.id+'-gis'].concat(r.land_citation?[r.land_citation]:[]).concat(profile?profile.citations:[]),costs:profile?profile.fees.filter(function(x){return matches(x.trigger,p,f);}).map(function(x){var c=price(d.fees[x.fee],p);if(x.trigger.indexOf('conditional_')===0)c.bucket='contingent';return c;}):[{fee:r.fallback_fee,unpriced:true}]}];
   if(profile&&!tradeOnly)(profile.checks||[]).filter(function(check){return matches(check.trigger,p,f);}).forEach(function(check){
    out.push({agency:profile.agency,level:check.level,basis:check.basis,title:check.title,why:check.why,citations:check.citations,costs:check.costs||[]});
   });
@@ -56,9 +62,18 @@
   if(f.geohazard.high||f.regional.volcanic)specialistCosts.push(price(d.fees[r.id+'-geotech'],p));
   out.push({agency:profile?profile.agency:r.id,level:critical(f)?(tradeOnly?'possible':'likely'):'unknown',basis:'confirm',title:'Siting constraints and specialist reports remain provisional',why:r.coverage_note,confirm:'Locate wetland and stream edges, verify geology and agricultural restrictions, and obtain the applicable city/county buffer requirements. Gray map cells are unresolved, not buildable. Prior permit validity and reuse require an agency records check.',citations:(profile?profile.citations:[]).concat([r.id+'-gis',r.id+'-consultants']).concat(d.citations[r.id+'-geotech-source']?[r.id+'-geotech-source']:[]),costs:tradeOnly?[]:specialistCosts});
   var septicFee=p.type==='adu'&&r.septic_adu_fee?r.septic_adu_fee:r.id+'-septic';
-  if(p.new_dwelling && p.wastewater!=='sewer')out.push({agency:r.id==='wa-snohomish'&&uncertain?(land.tribes[0]||r.id):r.health_agency,level:r.id==='wa-snohomish'&&uncertain?'unknown':p.wastewater==='unknown'?'possible':'likely',basis:'confirm',title:r.id==='wa-snohomish'&&uncertain?'Confirm local / tribal sewage authority':'On-site sewage feasibility and health approval',why:(r.id==='wa-snohomish'&&uncertain?'Confirm tribal versus local sewage review authority; ordinary county health fees are withheld. ':'')+'Health authority approval of new or modified septic systems is separate from building review. Existing-system capacity and reserve area must be checked; a permit history snapshot is not an approval for added bedrooms.',citations:[r.id+'-septic-fees'],costs:[{fee:septicFee,unpriced:p.wastewater!=='septic_new'||(r.id==='wa-snohomish'&&uncertain),note:p.wastewater==='septic_new'?d.fees[septicFee].note:'Existing system or wastewater route is unconfirmed; request a health-authority reuse/capacity review quote.'}]});
+  if(p.new_dwelling && p.wastewater!=='sewer')out.push({agency:(r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain?(land.tribes[0]||r.id):r.health_agency,level:(r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain?'unknown':p.wastewater==='unknown'?'possible':'likely',basis:'confirm',title:(r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain?'Confirm local / tribal sewage authority':'On-site sewage feasibility and health approval',why:((r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain?'Confirm tribal versus local sewage review authority; ordinary county health fees are withheld. ':'')+'Health authority approval of new or modified septic systems is separate from building review. Existing-system capacity and reserve area must be checked; a permit history snapshot is not an approval for added bedrooms.',citations:[r.id+'-septic-fees'],costs:[{fee:septicFee,unpriced:p.wastewater!=='septic_new'||((r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain),note:p.wastewater==='septic_new'?d.fees[septicFee].note:'Existing system or wastewater route is unconfirmed; request a health-authority reuse/capacity review quote.'}]});
   if(!j.city && !uncertain) out.push({agency:r.id,level:'possible',basis:'confirm',title:'County critical-area code and vesting check',why:r.critical_area_note,citations:[r.id+'-critical-code'],costs:[]});
   if(new Date().toISOString().slice(0,10)>r.valid_through) out.push({agency:r.id,level:'unknown',basis:'confirm',title:'County fee sources need a new schedule review',why:'This reference pack is past its review date. Displayed figures are historical allowances; confirm current agency fees before issuing a bid.',citations:[r.id+'-county-source'],costs:[]});
+  if(r.id==='wa-thurston'){
+   if(!tradeOnly&&p.disturbance_sqft>0){
+    var habitat=f.regional.habitat, habitatUnknown=f.regional.habitat_status==='unknown';
+    var habitatCosts=[{fee:r.id+'-habitat-mitigation',unpriced:true},{fee:r.id+'-ecology-full',unpriced:true}];
+    if(habitat&&!j.city&&!uncertain)habitatCosts.unshift({fee:r.id+'-habitat-review',bucket:'contingent'});
+    out.push({agency:'usfws',level:habitat?'likely':habitatUnknown?'unknown':'possible',basis:'confirm',title:'Prairie species, habitat conservation and federal take authorization',why:(habitat?'A habitat/soil screening inventory intersects this parcel. ':habitatUnknown?'Some habitat map requests failed; coverage is unresolved. ':'No inventory hit was returned; that does not establish absence of listed species. ')+'Confirm species surveys, actual impact area, avoidance and the applicable ESA authorization. County HCP participation is limited to eligible county projects; municipal HCP status and fees must be checked separately. Habitat polygons are review areas, not confirmed no-build boundaries.',citations:[r.id+'-hcp',r.id+'-hcp-federal',r.id+'-hcp-gis',r.id+'-county-planning'],costs:habitat||habitatUnknown?habitatCosts:[]});
+   }
+   if(p.new_dwelling&&p.water!=='public')out.push({agency:'ecology',level:'possible',basis:'confirm',title:'Watershed-specific water availability and well approval',why:'Confirm public service availability or lawful new well supply, the actual watershed, health approval and any mitigation charges. A well log or drilling notice does not establish legal water availability.',citations:[r.id+'-water',r.id+'-county-water'],costs:[]});
+  }
   if(r.id==='wa-pierce'){
    if(f.regional.volcanic||f.regional.volcanic_status==='unknown')out.push({agency:profile?profile.agency:r.id,level:f.regional.volcanic?'likely':'unknown',basis:'confirm',title:'Volcanic / lahar hazard and evacuation review',why:f.regional.volcanic?'The county volcanic-hazard inventory intersects this parcel. Confirm the applicable municipal or county development restrictions, evacuation route and geotechnical scope. A mapped lahar area is not itself a blanket construction prohibition.':'The volcanic-hazard request did not establish coverage. Lahar risk remains unresolved.',citations:[r.id+'-gis',r.id+'-critical-code'],costs:[]});
    if(f.regional.military_status==='unknown'||j.military)out.push({agency:'wa-pierce-military',level:j.military?'likely':'unknown',basis:'confirm',title:'Military land and installation coordination',why:'Verify installation boundaries, federal land status and authority with JBLM before using ordinary local permitting assumptions. Nearby land may also have airfield compatibility restrictions.',citations:[r.id+'-military'],costs:[]});
@@ -76,7 +91,7 @@
   return out;
  }
  function constraints(s){
-  return ['wetland','nwi','stream','geohazard','flood','volcanic','smp'].map(function(id){var l=s.layers[id],shapes=(l&&l.features||[]).map(function(f){return f.shape;}).filter(Boolean);return {id:id,short:id,label:'Mapped '+id+' footprint; buffers unconfirmed',tier:['geohazard','flood','volcanic'].indexOf(id)>=0?'review':'core',shapes:shapes,buffer_ft:0,basis:'Inventory geometry only. No regulatory buffer or approval is implied.'};}).filter(function(c){return c.shapes.length;});
+  return ['wetland','nwi','stream','geohazard','flood','volcanic','smp','gopher_soils','habitat_gopher','habitat_sparrow','habitat_butterfly','habitat_frog','habitat_species_screen'].map(function(id){var l=s.layers[id],shapes=(l&&l.features||[]).map(function(f){return f.shape;}).filter(Boolean);return {id:id,short:id,label:'Mapped '+id+' footprint; buffers unconfirmed',tier:(['geohazard','flood','volcanic','gopher_soils'].indexOf(id)>=0||id.indexOf('habitat_')===0)?'review':'core',shapes:shapes,buffer_ft:0,basis:'Inventory geometry only. No regulatory buffer or approval is implied.'};}).filter(function(c){return c.shapes.length;});
  }
  return {rules:[{id:'regional.local',agency:'water-purveyor',topic:'Local permitting and bidding',evaluate:local}],constraints:constraints,price:price,matches:matches};
 });

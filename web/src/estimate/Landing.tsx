@@ -58,6 +58,11 @@ export default function Landing({ audience, config, error, notice }: { audience:
       <EstimateFlow audience={audience} onFullReport={request => requireAccount(request, "report")}
         onEstimateLimit={request => requireAccount(request, "limit")} onPricing={() => setPricingOpen(true)} />
       <footer className="landing-footer">
+        <nav aria-label="Screening resources" className="screening-resources">
+          {pro && <a className="text-link" href="/homeowner">Start a homeowner estimate</a>}
+          <a className="text-link" href="/coverage/">County and project coverage</a>
+          <a className="text-link" href="/docs/mcp/">Connect your AI assistant</a>
+        </nav>
         <ShieldCheck size={16} />
         <span>Screening estimates from public maps and published fee schedules. Not an approval or a quote. We never ask for or show property owner names.</span>
         {pro && <button className="text-link" onClick={() => setCapture({ request: null })}>Join the founding pro directory</button>}

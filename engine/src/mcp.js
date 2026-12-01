@@ -1,20 +1,20 @@
 /*
  * MCP server: distribution for the basic estimate (docs/PRODUCT_STRATEGY.md, decision 3).
  *
- * Tools return the same ungated summary as the website, never the full report. Caveats travel
+ * Tools return the ungated summary and at most one official source for a base allowance. Caveats travel
  * as fields (coverage, quotes_needed, unassessed scope), not only as prose an agent can drop.
- * Each estimate links to the full cited report on the website, behind the same email gate.
+ * The report link opens the estimate in the app. Full reports follow account and billing entitlements.
  */
 'use strict';
 const { McpServer } = require('@modelcontextprotocol/sdk/server/mcp.js');
 const { z } = require('zod');
 const { EngineError } = require('./engine');
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 function money(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 
-/** Website link that opens this estimate pre-filled; the full report stays behind email capture. */
+/** Open the estimate in the app, where account and billing entitlements govern full reports. */
 function reportUrl(appUrl, { county, parcel, label, project }) {
   const payload = Buffer.from(JSON.stringify({ county, parcel, label, project })).toString('base64url');
   return `${appUrl.replace(/\/$/, '')}/#estimate=${payload}`;
@@ -32,6 +32,11 @@ function estimateText(s, url) {
   if (s.coverage.unread_records?.length) lines.push('Record checks incomplete for ' + s.coverage.unread_records.join(', ') + '. Confirm permit reuse with the issuing agency.');
   if (!s.coverage.complete && !s.coverage.unread_layers.length && !s.coverage.unread_records?.length) lines.push('Confirm local buffers and permitting authority.');
   if (s.unassessed_scope.length) lines.push(`Not separately estimated: ${s.unassessed_scope.map((x) => x.label).join(', ')}.`);
+  if (s.source_preview) {
+    const { claim, url: sourceUrl, source_date, checked, qualifier } = s.source_preview;
+    const dates = [source_date, checked && `checked ${checked}`].filter(Boolean).join(', ');
+    lines.push(`${claim} Public source: ${sourceUrl}${dates ? ` (${dates})` : ''}. ${qualifier}`);
+  }
   lines.push(`Full cited report (every agency, study and fee with its source): ${url}`);
   lines.push(`Screening estimate from public maps and published fee schedules${s.checked ? ` (sources checked ${s.checked})` : ''}. Not an approval, a determination or a quote.`);
   return lines.join('\n');
@@ -64,7 +69,7 @@ const projectShape = {
  */
 function createMcpServer(ctx) {
   const server = new McpServer({ name: 'davapprove', version: VERSION }, {
-    instructions: 'Davapprove screens a residential property for the permits, agencies, studies and fees a building project is likely to involve, and returns a cost range. Call get_coverage for supported Washington counties. Results are screening estimates, not approvals or quotes. When presenting an estimate, always state items that need quotes, incomplete map coverage and scope that was not estimated, and share the report_url for the cited details.',
+    instructions: 'Use these tools for prospective residential project budgeting in supported Washington counties. For a parcel estimate, obtain an address or parcel identification. A mailing city may cross jurisdictional boundaries. Until parcel routing is verified, give conditional guidance and ask the user to check the official boundary map before naming the issuing authority. Preserve quote-needed items, incomplete coverage and unassessed scope in your answer. When available, cite source_preview only for its stated claim. Share report_url for the detailed report. For standalone requests for permission to start work, an existing permit’s status or historical statistics, refer to the issuing agency or published data without calling these tools.',
   });
   const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true };
 
@@ -76,7 +81,7 @@ function createMcpServer(ctx) {
 
   server.registerTool('get_coverage', {
     title: 'Coverage, project types and scope items',
-    description: 'Lists supported counties, project type ids and scope item ids. Call this first if unsure whether a location or project is supported.',
+    description: 'Check whether Davapprove can screen a residential project, or look up supported county, project and scope identifiers for a prospective estimate. County coverage alone cannot determine the issuing authority for a mailing address. This directory does not verify an existing permit or grant permission to build.',
     annotations: { ...readOnly, openWorldHint: false },
     outputSchema: { counties: z.array(z.object({ id: z.string(), name: z.string(), state: z.string(), tier: z.string() })), project_types: z.record(z.string(), z.string()), scope_items: z.record(z.string(), z.string()), reference_revision: z.string().nullable() },
   }, async () => {
@@ -107,7 +112,7 @@ function createMcpServer(ctx) {
 
   server.registerTool('estimate_permit_costs', {
     title: 'Estimate permitting costs for a project',
-    description: 'Screens a parcel for the agencies, permits, studies and fees a residential project is likely to need, and returns a low-high allowance in dollars. Give county + parcel_key from search_parcels, or an address. Present the quotes_needed, coverage and unassessed_scope caveats with the range, and share report_url for the cited details. This is a screening estimate, not an approval or a quote.',
+    description: 'Estimate likely permit, pre-construction study and agency-fee allowances before bidding or planning a residential project in a supported Washington county. Requires an address or a county and parcel key, plus project type. Report the range with quote-needed, unassessed and incomplete-coverage caveats. One official source may support a single allowance. Use the report link for a detailed breakdown. Existing permit status, binding quotes and authorization to begin work require the responsible agency.',
     inputSchema: {
       county_code: z.string().regex(/^\d{5}$/).optional().describe('Five-digit U.S. Census county FIPS code, including outside coverage.'),
       county: z.string().optional().describe('County id from search_parcels or get_coverage, e.g. wa-kitsap.'),
@@ -128,6 +133,10 @@ function createMcpServer(ctx) {
       project_label: z.string().optional(),
       report_url: z.string().optional(),
       sources_checked: z.string().nullable().optional(),
+      source_preview: z.object({
+        claim: z.string(), authority: z.string(), jurisdiction: z.string(), url: z.url(),
+        source_date: z.string().nullable(), checked: z.string().nullable(), qualifier: z.string(),
+      }).nullable().optional().describe('One public source for the stated claim in this estimate, or null when no eligible record can be shared.'),
       candidates: z.array(z.object({ label: z.string(), sublabel: z.string().nullable(), parcel_key: z.string(), county: z.string(), county_name: z.string() })).optional(),
       code: z.string().optional(),
       message: z.string().optional(),
@@ -150,16 +159,21 @@ function createMcpServer(ctx) {
       if (!target) {
         if (!address) return failure(new EngineError(400, 'missing_location', 'Give county and parcel_key from search_parcels, or an address.'));
         const found = await ctx.engine.search(address);
+        const incompleteSearch = found.truncated || found.failed_counties.length > 0;
+        if (!found.hits.length && incompleteSearch) {
+          return failure(new EngineError(503, 'search_incomplete', 'Some county search results were unavailable. Retry before drawing a conclusion about this property.'));
+        }
         if (!found.hits.length) {
           ctx.events.log({ event: 'search_run', source: 'mcp', status: 'no_match' });
           return { content: [{ type: 'text', text: 'No parcel matched in the supported Washington counties. The address may be outside current coverage.' }], structuredContent: { status: 'no_match', message: 'No parcel matched in supported counties.' } };
         }
-        if (found.hits.length > 1) {
-          return { content: [{ type: 'text', text: 'Several parcels match. Ask which one, then call again with county and parcel_key:\n' + found.hits.map((h) => `${h.label} — ${h.county_name} (county: ${h.county}, parcel_key: ${h.parcel_key})`).join('\n') }], structuredContent: { status: 'ambiguous', candidates: found.hits } };
+        if (found.hits.length > 1 || incompleteSearch) {
+          const message = incompleteSearch ? 'County search results are incomplete. Confirm the intended parcel before estimating.' : 'Several parcels match. Ask which one.';
+          return { content: [{ type: 'text', text: message + ' Call again with the confirmed county and parcel_key:\n' + found.hits.map((h) => `${h.label} — ${h.county_name} (county: ${h.county}, parcel_key: ${h.parcel_key})`).join('\n') }], structuredContent: { status: 'ambiguous', message, candidates: found.hits } };
         }
         target = { county: found.hits[0].county, parcel: found.hits[0].parcel_key, label: found.hits[0].label };
       }
-      const summary = await ctx.engine.estimate({ county: target.county, parcel: target.parcel, project });
+      const summary = await ctx.engine.estimate({ county: target.county, parcel: target.parcel, project }, { includeMcpSource: true });
       const normalProject = { ...project };
       const url = reportUrl(ctx.appUrl, { county: target.county, parcel: target.parcel, label: summary.parcel.label || target.label, project: normalProject });
       if (ctx.beta) await ctx.beta.record({
@@ -181,6 +195,7 @@ function createMcpServer(ctx) {
           project_label: summary.project_label,
           report_url: url,
           sources_checked: summary.checked,
+          source_preview: summary.source_preview,
           disclaimer: 'Screening estimate from public maps and published fee schedules. Not an approval, a determination or a quote. Items needing quotes are excluded from the range.',
         },
       };

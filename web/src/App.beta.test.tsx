@@ -113,6 +113,32 @@ it("asks for sign-in or signup when a guest requests the full report and remembe
   expect(saved).toMatchObject({ county: "wa-kitsap", parcel: "123", project: { type: "new_sfr" }, audience: "pro" });
 });
 
+it("carries a public MCP fragment through confirmation and keeps the itemized report gated at checkout", async () => {
+  const user = userEvent.setup();
+  const { county, parcel, label, project } = pending;
+  const linked = { county, parcel, label, project };
+  const encoded = btoa(JSON.stringify(linked)).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  window.history.replaceState(null, "", "/#estimate=" + encoded);
+  mocks.estimator = fakeEstimator(summary());
+  await renderApp();
+  const address = await screen.findByRole("combobox", { name: "Property address or parcel number" });
+  await waitFor(() => expect(address).toHaveValue(label));
+  await user.click(screen.getByRole("button", { name: /Get estimate/ }));
+  await user.click(await screen.findByRole("button", { name: /Open the full report/ }));
+  expect(JSON.parse(window.localStorage.getItem("davapprove.pending-report")!)).toMatchObject(linked);
+  cleanup();
+  window.history.replaceState(null, "", "/?report=pending");
+  mocks.betaApi.mockRejectedValue(new BetaApiError("Choose report access", 402));
+  await renderApp();
+  await signIn();
+  const purchase = await screen.findByRole("dialog", { name: "Get the full report" });
+  expect(mocks.betaApi).toHaveBeenCalledWith("open-report", expect.objectContaining({
+    ...linked, project: expect.objectContaining(project),
+  }));
+  expect(within(purchase).getByRole("button", { name: /Buy this report/ })).toBeInTheDocument();
+  expect(screen.queryByTitle("Early bid assessment workspace")).not.toBeInTheDocument();
+});
+
 it("prompts a guest on the hourly estimate limit and keeps the attempted inputs", async () => {
   const user = userEvent.setup();
   mocks.estimator.estimate = async () => { throw new BetaApiError("Guest estimate limit reached", 429, "estimate_limit"); };

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.davapprove/residential-permit-screening",
+  "title": "Davapprove",
+  "description": "Estimate residential permitting costs and check supporting sources in covered Washington counties.",
+  "version": "1.1.0",
+  "websiteUrl": "https://davapprove.com/docs/mcp/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.davapprove.com/mcp"
+    }
+  ]
+}

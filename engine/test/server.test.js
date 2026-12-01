@@ -111,6 +111,10 @@ test('MCP: tools, caveats as data, address resolution and a link into the web re
   assert.deepEqual(out.unassessed_scope, [{ id: 'solar', label: 'Solar panels' }]);
   assert.match(r.content[0].text, /Map checks incomplete for FEMA/);
   assert.match(r.content[0].text, /Not an approval/);
+  assert.ok(out.source_preview);
+  assert.ok(r.content[0].text.includes(out.source_preview.url));
+  assert.ok(r.content[0].text.includes(out.source_preview.qualifier));
+  assert.ok(!/excerpt|fee_id|finding_id|unit_price/.test(JSON.stringify(out.source_preview)));
   const link = new URL(out.report_url);
   assert.equal(link.origin, 'https://davapprove.com');
   assert.deepEqual(JSON.parse(Buffer.from(new URLSearchParams(link.hash.slice(1)).get('estimate'), 'base64url').toString()), { county: 'wa-kitsap', parcel: PARCEL_KEY, label: ADDRESS, project: { type: 'adu', scope_items: ['solar'] } });
@@ -136,6 +140,21 @@ test('MCP: several matches are returned as candidates, not guessed', async (t) =
   const coverage = await client.callTool({ name: 'get_coverage', arguments: {} });
   assert(!('project_type_defaults' in coverage.structuredContent));
   assert.equal((await fetch(s.base + '/mcp')).status, 405);
+});
+
+test('incomplete county search asks for clarification or a retry before issuing an estimate', async t => {
+  const s = await start({ deps: { down: ['wa-skagit'], hits: { 'wa-kitsap': [HIT] } } });
+  t.after(s.close);
+  const client = new Client({ name: 'test', version: '1' });
+  await client.connect(new StreamableHTTPClientTransport(new URL(s.base + '/mcp')));
+  t.after(() => client.close());
+  for (const [address, expectedStatus] of [['1 synthetic', 'ambiguous'], ['no match', 'error']]) {
+    const response = await client.callTool({ name: 'estimate_permit_costs', arguments: { address, project: { type: 'adu' } } });
+    assert.equal(response.structuredContent.status, expectedStatus);
+    assert.equal(response.structuredContent.source_preview, undefined);
+    assert.equal(response.structuredContent.estimate, undefined);
+    assert.match(response.content[0].text, /incomplete|unavailable/);
+  }
 });
 
 test('hosted report API and the API hostname MCP alias require a beta session', async t => {

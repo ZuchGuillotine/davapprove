@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Davapprove MCP | Washington residential permit estimates for AI assistants</title>
+  <meta name="description" content="Connect an AI assistant to Davapprove for residential permit cost screening in Washington. Check coverage, find a parcel, and interpret sources and unpriced scope.">
+  <link rel="canonical" href="https://davapprove.com/docs/mcp/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Connect your assistant to Davapprove">
+  <meta property="og:description" content="Screen Washington residential projects for permitting costs, source evidence, and work that still needs a quote.">
+  <meta property="og:url" content="https://davapprove.com/docs/mcp/">
+  <meta name="theme-color" content="#173f3d">
+  <style>
+    *{box-sizing:border-box}html{scroll-padding-top:1.5rem}body{margin:0;background:#fbfcf8;color:#203b34;font:1rem/1.65 system-ui,-apple-system,sans-serif}
+    .wrap{max-width:72rem;margin:auto;padding:0 clamp(1.1rem,4vw,3rem)}a{color:#215e48;text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}
+    a:focus-visible,summary:focus-visible,pre:focus-visible{outline:3px solid #8c5425;outline-offset:4px}
+    .skip{position:absolute;left:.8rem;top:-6rem;background:white;padding:.5rem;z-index:2}.skip:focus{top:.6rem}
+    header{background:white;border-bottom:1px solid #d6ded3}header .wrap,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1rem}
+    nav{display:flex;align-items:center;gap:.65rem 1.25rem;flex-wrap:wrap}nav a{font-size:.9rem;font-weight:600}.brand{display:inline-flex;align-items:center;gap:.5rem;font-size:1.42rem;line-height:1;font-weight:800;letter-spacing:-.065em;color:#234a41;text-decoration:none}.brand b{color:#718054}
+    .brand svg{width:1.9rem;height:2rem;padding:.28rem;border-radius:.4rem;background:#285f50;color:#e9f3da}
+    .layout{display:grid;grid-template-columns:minmax(0,47rem) 12rem;gap:clamp(2rem,6vw,6rem);padding-block:clamp(2rem,5vw,4.5rem)}
+    main,aside{min-width:0}h1,h2,h3{line-height:1.15;letter-spacing:-.035em;color:#193a30;text-wrap:balance}h1{font-size:clamp(2.5rem,6vw,4.4rem);margin:0 0 1.1rem;max-width:11em}h2{font-size:clamp(1.6rem,3vw,2.15rem);margin:0 0 .8rem}h3{font-size:1.18rem;margin-bottom:.4rem}
+    section{border-top:1px solid #d6ded3;margin-top:2.4rem;padding-top:2.2rem}p{margin:.55rem 0 1rem}.lead{font-size:1.19rem;max-width:39em}
+    aside nav{display:grid;gap:.65rem;position:sticky;top:1.5rem;border-left:2px solid #cedac7;padding-left:1rem}.endpoint{border-radius:.55rem;background:#173f36;color:white;padding:1rem 1.2rem;margin:1.35rem 0}.endpoint span{display:block;font-size:.83rem;color:#d6e8ca}.endpoint code{display:block;background:none;color:white;font-size:1.03rem;padding:.25rem 0 0}
+    code{font: .91em/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;background:#e9eee5;padding:.1em .24em;border-radius:.2rem}
+    pre{background:#edf1e9;border:1px solid #d5ded0;border-radius:.45rem;overflow-x:auto;padding:.85rem 1rem;font-size:.88rem}pre code{background:transparent;padding:0;overflow-wrap:normal}
+    dt{font-weight:700;margin-top:1rem}dd{margin:.25rem 0 0}summary{cursor:pointer;font-weight:650;padding:.72rem 0}details{border-bottom:1px solid #d6ded3}details p{margin:.1rem 0 .85rem}
+    .example{border-left:.25rem solid #7b9868;background:#eff4eb;padding:.85rem 1.1rem}.example p:last-child{margin-bottom:.15rem}ul{padding-left:1.2rem}li+li{margin-top:.45rem}
+    footer{border-top:1px solid #d6ded3}footer .wrap{justify-content:flex-start}
+    @media(max-width:52rem){.layout{display:flex;flex-direction:column;gap:1.5rem}aside{order:-1}aside nav{position:static;display:flex;border-left:0;padding:0;gap:.5rem 1.1rem}header nav{gap:.5rem .85rem}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to guide</a>
+  <header><div class="wrap">
+    <a href="/" class="brand" aria-label="Davapprove home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>davapprove<b>.</b></span></a>
+    <nav aria-label="Main"><a href="/coverage/">Coverage</a><a href="https://research.davapprove.com/research/">Research</a><a href="/">Start an estimate</a></nav>
+  </div></header>
+  <div class="wrap layout">
+    <main id="main">
+      <h1>Connect your assistant to Davapprove</h1>
+      <p class="lead">Use the Model Context Protocol (MCP) to screen a residential project for permit and study costs in Washington. Start with a supported parcel and a project description. Davapprove returns a planning range and identifies costs that still need a quote.</p>
+      <div class="endpoint"><span>Remote MCP server · Streamable HTTP</span><code>https://mcp.davapprove.com/mcp</code></div>
+      <p>The screening tools accept anonymous connections. No API key is required. Check <a href="/coverage/">current county and project coverage</a> before starting a parcel estimate. The full itemized report is available for purchase through the Davapprove website.</p>
+      <section id="connect">
+        <h2>Connect a client</h2>
+        <p>Use <strong>Davapprove</strong> as the connection name and paste the full endpoint above, including <code>/mcp</code>. Availability depends on your account and workspace settings.</p>
+        <details open><summary>ChatGPT</summary><p>Open Plugins, choose the add button and select <strong>Add custom MCP server</strong>. Enter the endpoint, choose public access without authentication, review the discovered tools, and install the resulting plugin. In a new chat, select Davapprove to check the connection. <a href="https://developers.openai.com/plugins/deploy/connect-chatgpt">OpenAI setup guide</a></p></details>
+        <details><summary>Claude</summary><p>Open your plugins or <strong>Customize → Connectors</strong>. Add a custom web connector, paste the endpoint and choose <strong>No sign in</strong>. Enable it for a conversation. On a managed workspace, an owner may need to add it first. <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude setup guide</a></p></details>
+        <details><summary>Perplexity</summary><p>In Plugins or Customize, add a custom MCP connector, choose <strong>Remote</strong> and enter the endpoint. Select public network access, Streamable HTTP transport and authentication <strong>None</strong>. Enable the connector in the session. <a href="https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors">Perplexity setup guide</a></p></details>
+        <details><summary>Gemini CLI</summary><p>In the project where you use Gemini CLI, run the command below. Start a session and use <code>/mcp</code> to check whether Davapprove is connected. <a href="https://geminicli.com/docs/tools/mcp-server/">Gemini CLI setup guide</a></p>
+          <pre tabindex="0"><code>gemini mcp add --scope project --transport http davapprove https://mcp.davapprove.com/mcp</code></pre></details>
+        <details><summary>Microsoft Copilot Studio</summary><p>In your agent’s Tools section, choose <strong>Add a tool → New tool → Model Context Protocol</strong>. Use the endpoint, select authentication <strong>None</strong>, and add the connection to the agent. Describe the tool as residential permit cost screening in supported Washington counties. Try it in the agent’s test chat. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent">Copilot Studio setup guide</a></p></details>
+        <h3>Check the connection</h3>
+        <p>Ask “Which Washington counties can I screen, and what project type should I use for a detached backyard cottage?” Look for a completed <code>get_coverage</code> call in the client’s activity. This test requires no property address.</p>
+      </section>
+      <section id="tools">
+        <h2>From a question to an estimate</h2>
+        <dl>
+          <dt><code>get_coverage</code></dt><dd>Returns supported county IDs, project types, scope items and the reference revision. Takes no arguments. An unsupported area needs guidance from the local permitting authority.</dd>
+          <dt><code>search_parcels</code></dt><dd>Accepts a street address or parcel number in <code>query</code>. If several parcels match, ask the user to choose. A mailing city can span jurisdictional boundaries. Verify the parcel against the official boundary map before naming its issuing authority. A failed county lookup leaves that county unresolved.</dd>
+          <dt><code>estimate_permit_costs</code></dt><dd>Pass a project type plus either an address or the selected county ID and parcel key. Use scope details the user supplied. If a project input is missing, distinguish the estimate’s assumptions from known site conditions.</dd>
+        </dl>
+        <div class="example"><strong>Example conversation · fictional project</strong>
+          <p><b>Builder</b> “I’m bidding a detached backyard cottage near Silverdale. What should I allow for permits?”</p>
+          <p><b>Assistant</b> “What’s the project address or parcel number? I’ll use it to check which authority serves the property. If you know the cottage’s floor area and whether it uses septic, that will help narrow the estimate.”</p>
+        </div>
+      </section>
+      <section id="results">
+        <h2>Read the result</h2>
+        <p>Present the base allowance, any possible additional range, items needing quotes, and work left unassessed. Preserve the names of unread map layers or records. Only the issuing authority can confirm applicability, the final amount due and permission to build.</p>
+        <p>When the engine can substantiate a component of the base range, <code>source_preview</code> identifies a claim, its issuing authority, jurisdiction and an official link. A source date or check date appears when available. A null preview means the result offers no public source specimen for that estimate.</p>
+        <div class="example"><strong>Example result excerpt · synthetic Kitsap parcel</strong>
+          <p>The screen includes an agency-fee allowance payable to Kitsap County DCD for this unincorporated Kitsap example. The linked fee schedule supports that component. The county confirms the amount due. <a href="https://www.kitsap.gov/dcd/FormsandBrochures/Fee%20Schedule.pdf">Kitsap County DCD fee schedule</a></p>
+          <p>The county’s mapped wetlands layer was unavailable in this example. Wetland-related review or study costs remain unresolved.</p>
+        </div>
+        <p>Offer the returned <code>report_url</code> to the person who requested the estimate. It opens their project in Davapprove for sign-in and report access. It contains project details and should be shared privately. The paid report provides the itemized findings, fees and supporting sources.</p>
+        <h3>If a lookup cannot finish</h3>
+        <ul><li><strong>Multiple or missing matches.</strong> Confirm the candidate or ask for a corrected property location.</li><li><strong>Incomplete coverage.</strong> Name the missing check. Leave its permitting implications open.</li><li><strong>Rate or estimate limit.</strong> Pause requests, follow any retry time returned, or continue on the website. A limit or lookup failure supplies no cost estimate.</li></ul>
+      </section>
+      <section id="protocol">
+        <h2>Check the protocol directly</h2>
+        <p>Use an MCP client for normal operation. To diagnose a connection, this read-only request tests the initial HTTPS handshake. A successful response includes the negotiated protocol version and the Davapprove server name.</p>
+        <pre tabindex="0"><code>curl --fail-with-body https://mcp.davapprove.com/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{
+    "protocolVersion":"2025-03-26","capabilities":{},
+    "clientInfo":{"name":"davapprove-guide-check","version":"1"}
+  }}'</code></pre>
+        <p>A client completes initialization, lists tools, then calls <code>get_coverage</code> with an empty arguments object. Opening the transport endpoint as a regular browser page may return HTTP 405.</p>
+      </section>
+    </main>
+    <aside><nav aria-label="In this guide"><a href="#connect">Connect a client</a><a href="#tools">Screen a project</a><a href="#results">Read the result</a><a href="#protocol">Test the protocol</a></nav></aside>
+  </div>
+  <footer><nav class="wrap" aria-label="Footer"><a href="/">Davapprove</a><a href="/coverage/">Coverage</a><a href="/legal/privacy/">Privacy</a><a href="/legal/terms/">Terms</a></nav></footer>
+</body></html>

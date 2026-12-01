@@ -27,7 +27,13 @@ function validateMethod(f) {
       if (!b.step || b.over > previous + (i ? 1 : 0) || (b.up_to === null ? i !== m.brackets.length-1 : !number(b.up_to) || b.up_to <= previous)) throw new Error('Invalid valuation bands '+f.id);
       previous = b.up_to;
     });
+    for(const a of m.plan_adjustments||[]){requireNumbers(a,['max_sqft','ratio']);if(!Array.isArray(a.project_types)||!a.project_types.length||a.project_types.some(t=>!['new_sfr','rebuild','adu'].includes(t)))throw new Error('Invalid plan adjustment '+f.id);}
+    for(const area of (m.unpriced_areas||[]).concat(m.unpriced_values||[]))if(!number(area))throw new Error('Invalid unpriced area '+f.id);
     for (const k of ['permit_factor','new_dwelling_factor','automation_min','automation_ratio','plan_min']) if (m[k] != null) requireNumbers(m,[k]);
+  } else if(m.type==='valuation_lookup') {
+    requireNumbers(m,['technology_ratio','flat','permit_ratio','review_ratio']);
+    if(!Array.isArray(m.rows)||!m.rows.length)throw new Error('Missing valuation rows '+f.id);
+    let last=0;for(const row of m.rows){requireNumbers(row,['up_to','permit','review']);if(row.up_to<=last)throw new Error('Invalid valuation rows '+f.id);last=row.up_to;}
   } else if (m.type === 'area') { requireNumbers(m,['base','per_sqft']); if(m.cap!=null) requireNumbers(m,['cap']); }
   else if(m.type === 'area_table') {
     requireNumbers(m,['technology_ratio']);
@@ -109,7 +115,7 @@ function regionOutputs() {
       }
       for (const row of p.fees) {
         if (!full.fees[row.fee]) throw new Error('Missing fee '+row.fee);
-        if (!['structure','home','new_home','sewer_home','adu','addition','other_structure','new_structure','development','critical','wetland','geohazard','flood','shoreline'].includes(row.trigger.replace(/^conditional_/,''))) throw new Error('Unknown fee trigger '+row.trigger);
+        if (!['structure','home','new_home','sewer_home','public_water_home','adu','addition','other_structure','new_structure','development','critical','wetland','geohazard','flood','shoreline'].includes(row.trigger.replace(/^conditional_/,''))) throw new Error('Unknown fee trigger '+row.trigger);
       }
     }
     if (!full.fees[region.fallback_fee] || !full.agencies[region.health_agency]) throw new Error('Missing county fallback or health agency '+region.id);

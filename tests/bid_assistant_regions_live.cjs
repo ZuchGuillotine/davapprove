@@ -3,6 +3,10 @@ const assert = require('node:assert/strict');
 const Factory = require('../bid-assistant/packs/wa-regional.js');
 const Arc = require('../bid-assistant/lib/arcgis.js');
 const fixtures = [
+ ['wa-thurston','78200500100','Olympia'], ['wa-thurston','11816320200','Lacey'],
+ ['wa-thurston','82700200000','Tumwater'], ['wa-thurston','64400700102','Yelm'],
+ ['wa-thurston','54900800500','Tenino'], ['wa-thurston','70202302000','Rainier'],
+ ['wa-thurston','73000500100','Bucoda'], ['wa-thurston','13632330000',null],
  ['wa-king','0942000810','Seattle'], ['wa-king','3225059199','Bellevue'],
  ['wa-king','7202030010','Redmond'], ['wa-king','3885808355','Kirkland'],
  ['wa-king','9265000290','Federal Way'], ['wa-king','7816200060','Auburn'],
@@ -24,7 +28,7 @@ const fixtures = [
   const parcel = await pack.parcelById(key); assert(parcel,key);
   const response = await Arc.query(config.city.url,{geometry:{points:parcel.interior_points},geometryType:'esriGeometryMultipoint',outFields:config.city.fields.join(','),returnGeometry:false},{timeoutMs:8000});
   assert(!response.exceeded,'truncated boundary lookup');
-  const names = response.features.map(f=>f.attributes).filter(a=>!config.city.uninc_field||Number(a[config.city.uninc_field])!==1).map(a=>a[config.city.name_field||'NAME']);
+  const names = response.features.map(f=>f.attributes).filter(a=>!config.city.uninc_field||Number(a[config.city.uninc_field])!==1).map(a=>a[config.city.name_field||'NAME']).filter(n=>!(config.city.uninc_values||[]).includes(n));
   if(expected)assert.deepEqual(names.map(n=>n.toLowerCase()),[expected.toLowerCase()]);else assert.equal(names.length,0);
   console.log('PASS',id,key,expected||'unincorporated',Date.now()-start+'ms');
  }
