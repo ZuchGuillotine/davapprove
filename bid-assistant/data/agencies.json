@@ -536,7 +536,10 @@
  },
  {
   "id": "nisqually",
-  "region": "wa-pierce",
+  "region": [
+   "wa-pierce",
+   "wa-thurston"
+  ],
   "name": "Nisqually Indian Tribe",
   "tier": "tribal",
   "url": "https://www.nisqually-nsn.gov/tribal-services/building/permitting"
@@ -697,5 +700,89 @@
   "name": "Woodway permitting",
   "tier": "local",
   "url": "https://www.snohomishcountywa.gov/381/Cities"
+ },
+ {
+  "id": "wa-thurston",
+  "region": "wa-thurston",
+  "name": "Thurston County Community Planning and Economic Development",
+  "tier": "local",
+  "url": "https://www.thurstoncountywa.gov/media/31682"
+ },
+ {
+  "id": "wa-thurston-health",
+  "region": "wa-thurston",
+  "name": "Thurston County Environmental Health",
+  "tier": "local",
+  "url": "https://www.thurstoncountywa.gov/media/31502"
+ },
+ {
+  "id": "chehalis",
+  "region": "wa-thurston",
+  "name": "Confederated Tribes of the Chehalis Reservation",
+  "tier": "tribal",
+  "url": "https://www.chehalistribe.org/department/planning/"
+ },
+ {
+  "id": "squaxin",
+  "region": "wa-thurston",
+  "name": "Squaxin Island Tribe",
+  "tier": "tribal",
+  "url": "https://squaxinisland.org/government/departments/natural-resources/environmental-protection/"
+ },
+ {
+  "id": "wa-thurston-olympia",
+  "region": "wa-thurston",
+  "name": "Olympia permitting",
+  "tier": "local",
+  "url": "https://ci-olympia-wa.smartgovcommunity.com/Public/DocumentsView/Download/fa853138-1308-4a3a-9278-b1780107680c"
+ },
+ {
+  "id": "wa-thurston-lacey",
+  "region": "wa-thurston",
+  "name": "Lacey permitting",
+  "tier": "local",
+  "url": "https://cityoflacey.org/wp-content/uploads/sites/3/2026/07/July-1-2026-Building-Electrical-Fee-Schedule.pdf"
+ },
+ {
+  "id": "wa-thurston-tumwater",
+  "region": "wa-thurston",
+  "name": "Tumwater permitting",
+  "tier": "local",
+  "url": "https://www.ci.tumwater.wa.us/home/showpublisheddocument/26796/639027064494170000"
+ },
+ {
+  "id": "wa-thurston-yelm",
+  "region": "wa-thurston",
+  "name": "Yelm permitting",
+  "tier": "local",
+  "url": "https://www.yelmwa.gov/departments/planning_building/fees.php"
+ },
+ {
+  "id": "wa-thurston-tenino",
+  "region": "wa-thurston",
+  "name": "Tenino permitting",
+  "tier": "local",
+  "url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/tenino-meet-688eaaa7d2f14c539ff57a4e6bceca59/ITEM-Attachment-001-bb5dca983dba466391c5a431115e8247.pdf"
+ },
+ {
+  "id": "wa-thurston-rainier",
+  "region": "wa-thurston",
+  "name": "Rainier permitting",
+  "tier": "local",
+  "url": "https://www.cityofrainierwa.org/AgendaCenter/ViewFile/Minutes/_11102025-20"
+ },
+ {
+  "id": "wa-thurston-bucoda",
+  "region": "wa-thurston",
+  "name": "Bucoda permitting",
+  "tier": "local",
+  "url": "https://img1.wsimg.com/blobby/go/7ce58d6f-4331-47ec-a607-0bd2229da455/downloads/115bb8e0-3e41-4433-871a-c911a2ae84bf/Building%20permit%20application.pdf?ver=1790108954093"
+ },
+ {
+  "id": "usfws",
+  "region": "wa-thurston",
+  "name": "U.S. Fish and Wildlife Service — Washington Fish and Wildlife Office",
+  "tier": "federal",
+  "url": "https://www.fws.gov/office/washington-fish-and-wildlife"
  }
 ]

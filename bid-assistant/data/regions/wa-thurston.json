@@ -1,0 +1,673 @@
+{
+  "id": "wa-thurston",
+  "county": "Thurston",
+  "center": [
+    46.98,
+    -122.83
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-01",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-thurston-profile",
+      "name": "County",
+      "agency": "wa-thurston",
+      "citations": [
+        "wa-thurston-county-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-thurston-county-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-thurston-county-site",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-thurston-county-health-review",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-thurston-county-mechanical-plumbing",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-thurston-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Sourced fee components; conditional scope and quote gaps remain separate.",
+      "reviewed_on": "2026-12-01",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.thurstoncountywa.gov/media/31682"
+    },
+    "Olympia": {
+      "id": "wa-thurston-olympia-profile",
+      "name": "Olympia",
+      "agency": "wa-thurston-olympia",
+      "citations": [
+        "wa-thurston-olympia-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-thurston-olympia-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-thurston-olympia-design",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-thurston-olympia-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-thurston-olympia-transport",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-thurston-olympia-parks",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-thurston-olympia-sewer",
+          "trigger": "conditional_sewer_home"
+        },
+        {
+          "fee": "wa-thurston-olympia-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-thurston-olympia-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "olympia-siting",
+          "title": "Olympia zoning, tree and design review",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "City portal publishes residential setbacks, tree protection, design review and shoreline/critical-area handouts. Confirm current zone and application-specific standards; county zoning does not set city setbacks.",
+          "citations": [
+            "wa-thurston-olympia-code"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; conditional scope and quote gaps remain separate.",
+      "reviewed_on": "2026-12-01",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ci-olympia-wa.smartgovcommunity.com/Public/DocumentsView/Download/fa853138-1308-4a3a-9278-b1780107680c"
+    },
+    "Lacey": {
+      "id": "wa-thurston-lacey-profile",
+      "name": "Lacey",
+      "agency": "wa-thurston-lacey",
+      "citations": [
+        "wa-thurston-lacey-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-thurston-lacey-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-thurston-lacey-building-other_structure",
+          "trigger": "other_structure"
+        },
+        {
+          "fee": "wa-thurston-lacey-adu",
+          "trigger": "adu"
+        },
+        {
+          "fee": "wa-thurston-lacey-design",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-thurston-lacey-clearing",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-thurston-lacey-trades",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-thurston-lacey-energy",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-thurston-lacey-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "lacey-siting",
+          "title": "Lacey land-use and design prerequisites",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "LMC 14.04.015 prerequisites, complete site and structural/energy plans and city land-use/design review remain separate from building-fee calculation.",
+          "citations": [
+            "wa-thurston-lacey-code",
+            "wa-thurston-lacey-planning"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; conditional scope and quote gaps remain separate.",
+      "reviewed_on": "2026-12-01",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cityoflacey.org/wp-content/uploads/sites/3/2026/07/July-1-2026-Building-Electrical-Fee-Schedule.pdf"
+    },
+    "Tumwater": {
+      "id": "wa-thurston-tumwater-profile",
+      "name": "Tumwater",
+      "agency": "wa-thurston-tumwater",
+      "citations": [
+        "wa-thurston-tumwater-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-thurston-tumwater-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-thurston-tumwater-building-adu",
+          "trigger": "adu"
+        },
+        {
+          "fee": "wa-thurston-tumwater-energy",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-thurston-tumwater-site",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-thurston-tumwater-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "tumwater-siting",
+          "title": "Tumwater prairie habitat and airport compatibility",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Bush Prairie HCP is a distinct City/Port project. Do not assume the county HCP covers city land, or a draft supplies take authorization; confirm adopted coverage and airport compatibility.",
+          "citations": [
+            "wa-thurston-tumwater-hcp",
+            "wa-thurston-hcp-federal"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; conditional scope and quote gaps remain separate.",
+      "reviewed_on": "2026-12-01",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.ci.tumwater.wa.us/home/showpublisheddocument/26796/639027064494170000"
+    },
+    "Yelm": {
+      "id": "wa-thurston-yelm-profile",
+      "name": "Yelm",
+      "agency": "wa-thurston-yelm",
+      "citations": [
+        "wa-thurston-yelm-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-thurston-yelm-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-thurston-yelm-site",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-thurston-yelm-civil",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-thurston-yelm-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-thurston-yelm-impact",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-thurston-yelm-fire",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-thurston-yelm-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-thurston-yelm-sewer",
+          "trigger": "conditional_sewer_home"
+        },
+        {
+          "fee": "wa-thurston-yelm-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "yelm-habitat",
+          "title": "Yelm gopher habitat, trees and city HCP status",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "City public HCP page describes development of a separate HCP and says fees are not yet determined. Confirm adoption and ESA coverage; do not price county habitat mitigation as a city fee. City tree regulations and landscape review must be checked with zoning, critical-area and Mazama pocket-gopher requirements. No generic county buffer is applied.",
+          "citations": [
+            "wa-thurston-yelm-hcp",
+            "wa-thurston-yelm-code"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; conditional scope and quote gaps remain separate.",
+      "reviewed_on": "2026-12-01",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.yelmwa.gov/departments/planning_building/fees.php"
+    },
+    "Tenino": {
+      "id": "wa-thurston-tenino-profile",
+      "name": "Tenino",
+      "agency": "wa-thurston-tenino",
+      "citations": [
+        "wa-thurston-tenino-source",
+        "wa-thurston-county-table"
+      ],
+      "fees": [
+        {
+          "fee": "wa-thurston-tenino-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-thurston-tenino-design",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-thurston-tenino-site",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-thurston-tenino-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-thurston-tenino-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "tenino-design",
+          "title": "Tenino design standards and engineering deposits",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Resolution 2026-02 pp5–6: building 225 plus current Thurston building/review table; design review 264; site 198 plus initial engineering deposit450; critical-area report528 plus450 deposit. Planner technology2.5%; deposits are not cost caps.",
+          "citations": [
+            "wa-thurston-tenino-source"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; conditional scope and quote gaps remain separate.",
+      "reviewed_on": "2026-12-01",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/tenino-meet-688eaaa7d2f14c539ff57a4e6bceca59/ITEM-Attachment-001-bb5dca983dba466391c5a431115e8247.pdf"
+    },
+    "Rainier": {
+      "id": "wa-thurston-rainier-profile",
+      "name": "Rainier",
+      "agency": "wa-thurston-rainier",
+      "citations": [
+        "wa-thurston-rainier-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-thurston-rainier-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "rainier-siting",
+          "title": "Rainier prairie, critical-area and separate engineering review",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "City application checklist requires building/planning, critical-area review including prairie species and separate engineering; county health review remains separate. An application checklist is not a current fee schedule.",
+          "citations": [
+            "wa-thurston-rainier-code",
+            "wa-thurston-rainier-source"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; conditional scope and quote gaps remain separate.",
+      "reviewed_on": "2026-12-01",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofrainierwa.org/AgendaCenter/ViewFile/Minutes/_11102025-20"
+    },
+    "Bucoda": {
+      "id": "wa-thurston-bucoda-profile",
+      "name": "Bucoda",
+      "agency": "wa-thurston-bucoda",
+      "citations": [
+        "wa-thurston-bucoda-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-thurston-bucoda-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-thurston-bucoda-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "bucoda-flood",
+          "title": "Bucoda floodplain development and site review",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Town application separates floodplain review and zoning from building valuation. Confirm local floodplain development requirements and FEMA evidence independently; town parcels do not inherit county building fees.",
+          "citations": [
+            "wa-thurston-bucoda-code"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Sourced fee components; conditional scope and quote gaps remain separate.",
+      "reviewed_on": "2026-12-01",
+      "review_due": "2027-01-01",
+      "reference_url": "https://img1.wsimg.com/blobby/go/7ce58d6f-4331-47ec-a607-0bd2229da455/downloads/115bb8e0-3e41-4433-871a-c911a2ae84bf/Building%20permit%20application.pdf?ver=1790108954093"
+    }
+  },
+  "electrical_cities": [
+    "Olympia",
+    "Lacey"
+  ],
+  "health_agency": "wa-thurston-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-thurston-unpriced-local",
+  "coverage_note": "Early bid screening: wetland, stream, flood and habitat inventory footprints are provisional. Prairie/gopher polygons indicate review, not confirmed occupancy or a no-build boundary. Municipal zoning, geological hazards, groundwater and regulatory buffers remain unconfirmed; gray cells are unresolved. No permit-document ingestion or permit-reuse decisions.",
+  "critical_area_note": "County Title 24 critical areas and habitat program are distinct from city codes. Verify current adopted ordinance and vesting; proposed updates are not adopted requirements.",
+  "search_distance_note": "Search extents are not regulatory buffers.",
+  "parcel": {
+    "url": "https://map.co.thurston.wa.us/arcgis/rest/services/Thurston/Thurston_Parcels/FeatureServer/0",
+    "key": "PARCEL_NO",
+    "address": [
+      "SITUS_STRE"
+    ],
+    "fields": [
+      "PARCEL_NO",
+      "SITUS_STRE"
+    ]
+  },
+  "city": {
+    "url": "https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_Cities/FeatureServer/0",
+    "fields": [
+      "JurisdictionName"
+    ],
+    "name_field": "JurisdictionName",
+    "uninc_values": [
+      "COUNTY"
+    ],
+    "unknown_values": [
+      "STATE"
+    ],
+    "coverage_required": true
+  },
+  "zoning": {
+    "code_field": "ZoneCode",
+    "name_field": "Name",
+    "county_only": true
+  },
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Zoning inventory",
+      "url": "https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_ZoningOS/FeatureServer/0",
+      "fields": [
+        "ZoneCode",
+        "Name",
+        "AirportOverlayZoneCode"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Thurston County GeoData",
+      "caveat": "Screening inventory only; boundaries, applicability and regulatory buffers require confirmation."
+    },
+    {
+      "id": "wetland",
+      "label": "Wetland inventory",
+      "url": "https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_Wetlands/FeatureServer/0",
+      "fields": [
+        "NWI_Code",
+        "WetlandType"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Thurston County GeoData",
+      "caveat": "Screening inventory only; boundaries, applicability and regulatory buffers require confirmation.",
+      "search_ft": 400
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_Streams/FeatureServer/0",
+      "fields": [
+        "StreamClass",
+        "Name"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Thurston County GeoData",
+      "caveat": "Screening inventory only; boundaries, applicability and regulatory buffers require confirmation.",
+      "search_ft": 400
+    },
+    {
+      "id": "uga",
+      "label": "Uga inventory",
+      "url": "https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_UGA/FeatureServer/0",
+      "fields": [
+        "Name"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Thurston County GeoData",
+      "caveat": "Screening inventory only; boundaries, applicability and regulatory buffers require confirmation."
+    },
+    {
+      "id": "government_land",
+      "label": "Government Land inventory",
+      "url": "https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_GovernmentLands/FeatureServer/0",
+      "fields": [
+        "Name",
+        "SUBTYPE"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Thurston County GeoData",
+      "caveat": "Screening inventory only; boundaries, applicability and regulatory buffers require confirmation.",
+      "where": "SUBTYPE IN (2,3,4)"
+    },
+    {
+      "id": "gopher_soils",
+      "label": "Gopher Soils inventory",
+      "url": "https://tconline.co.thurston.wa.us/server/rest/services/ThurstonExt/Thurston_SoilsGopher_USDA/FeatureServer/0",
+      "fields": [
+        "GopherPreference",
+        "PreferenceType"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Thurston County GeoData",
+      "caveat": "Screening inventory only; boundaries, applicability and regulatory buffers require confirmation."
+    },
+    {
+      "id": "habitat_gopher",
+      "label": "Gopher habitat screening",
+      "url": "https://map.co.thurston.wa.us/arcgis/rest/services/HCP/HCP_PublicInterface/MapServer/2",
+      "fields": [
+        "CommonName"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Thurston County HCP",
+      "caveat": "Public species screening polygons and gopher soils are early screening evidence, not an occupancy determination, mitigation area, regulatory buffer or blanket no-build area."
+    },
+    {
+      "id": "habitat_sparrow",
+      "label": "Sparrow habitat screening",
+      "url": "https://map.co.thurston.wa.us/arcgis/rest/services/HCP/HCP_PublicInterface/MapServer/3",
+      "fields": [
+        "CommonName"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Thurston County HCP",
+      "caveat": "Public species screening polygons and gopher soils are early screening evidence, not an occupancy determination, mitigation area, regulatory buffer or blanket no-build area."
+    },
+    {
+      "id": "habitat_butterfly",
+      "label": "Butterfly habitat screening",
+      "url": "https://map.co.thurston.wa.us/arcgis/rest/services/HCP/HCP_PublicInterface/MapServer/4",
+      "fields": [
+        "CommonName"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Thurston County HCP",
+      "caveat": "Public species screening polygons and gopher soils are early screening evidence, not an occupancy determination, mitigation area, regulatory buffer or blanket no-build area."
+    },
+    {
+      "id": "habitat_frog",
+      "label": "Frog habitat screening",
+      "url": "https://map.co.thurston.wa.us/arcgis/rest/services/HCP/HCP_PublicInterface/MapServer/5",
+      "fields": [
+        "CommonName"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Thurston County HCP",
+      "caveat": "Public species screening polygons and gopher soils are early screening evidence, not an occupancy determination, mitigation area, regulatory buffer or blanket no-build area."
+    },
+    {
+      "id": "habitat_species_screen",
+      "label": "Species Screen habitat screening",
+      "url": "https://map.co.thurston.wa.us/arcgis/rest/services/HCP/HCP_PublicInterface/MapServer/6",
+      "fields": [
+        "CommonName"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Thurston County HCP",
+      "caveat": "Public species screening polygons and gopher soils are early screening evidence, not an occupancy determination, mitigation area, regulatory buffer or blanket no-build area."
+    }
+  ],
+  "routing": {
+    "checked": "2026-12-01",
+    "jurisdiction": "Thurston independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "nisqually",
+        "citation": "wa-thurston-nisqually",
+        "reason": "Starting contact; confirm land status, jurisdiction and affected treaty resources."
+      },
+      {
+        "agency": "chehalis",
+        "citation": "wa-thurston-chehalis",
+        "reason": "Starting contact; confirm land status, jurisdiction and affected treaty resources."
+      },
+      {
+        "agency": "squaxin",
+        "citation": "wa-thurston-squaxin",
+        "reason": "Starting contact; confirm land status, jurisdiction and affected treaty resources."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "nisqually",
+        "pattern": "nisqually"
+      },
+      {
+        "agency": "chehalis",
+        "pattern": "chehalis"
+      },
+      {
+        "agency": "squaxin",
+        "pattern": "squaxin"
+      }
+    ],
+    "tribal_contact_limit": "Nisqually, Chehalis and Squaxin Island are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine jurisdiction and treaty interests; contact does not imply every Tribe issues every permit."
+  },
+  "examples": [
+    {
+      "parcel_key": "78200500100",
+      "label": "Olympia civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "land_citation": "wa-thurston-tribal-gis"
+}

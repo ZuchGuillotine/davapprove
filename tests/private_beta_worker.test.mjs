@@ -72,7 +72,7 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
 
     const meta = await (await request('/beta-api/meta', 'invited')).json();
     assert.deepEqual(meta.counties.map(({ id, code }) => [id, code]).sort(), [
-      ['wa-king', '53033'], ['wa-kitsap', '53035'], ['wa-pierce', '53053'], ['wa-skagit', '53057'], ['wa-snohomish', '53061'],
+      ['wa-king', '53033'], ['wa-kitsap', '53035'], ['wa-pierce', '53053'], ['wa-skagit', '53057'], ['wa-snohomish', '53061'], ['wa-thurston', '53067'],
     ]);
     const pierce = await request('/beta-api/coverage', 'invited', { county_code: '53053' });
     assert.deepEqual(await pierce.json(), { state: 'WA', county: 'Pierce County', supported: true });
@@ -105,6 +105,8 @@ test('server reports retain county prices, cited evidence and provisional maps',
   for (const [county, city, fee, expected] of [
     ['wa-pierce', null, 'wa-pierce-county-building', 4733.47],
     ['wa-king', 'Kirkland', 'wa-king-kirkland-building', 9083.52],
+    ['wa-thurston', 'Olympia', 'wa-thurston-olympia-building', 10029.65],
+    ['wa-thurston', 'Bucoda', 'wa-thurston-bucoda-building', 5128.38],
     ['wa-snohomish', 'Everett', 'wa-snohomish-everett-building', 11009.63],
     ['wa-snohomish', 'Edmonds', 'wa-snohomish-edmonds-building', 11340.15],
     ['wa-snohomish', 'Sultan', 'wa-snohomish-sultan-building', 8310.26],

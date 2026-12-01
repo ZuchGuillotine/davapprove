@@ -1,0 +1,137 @@
+[
+  {
+    "citation": "wa-thurston-county-source",
+    "url": "https://www.thurstoncountywa.gov/media/31682",
+    "retrieved": "2026-12-01",
+    "sha256": "7f6a195422eb4115bb43e51278cc9ec481dbef9b23656d889b6412f41a188a0f",
+    "bytes": 209976,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-county-table",
+    "url": "https://www.thurstoncountywa.gov/media/25850",
+    "retrieved": "2026-12-01",
+    "sha256": "bba398482e2635234b4fb91a6b9122da99458eca031b7a67aed246f36f4d9664",
+    "bytes": 536344,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-county-planning",
+    "url": "https://www.thurstoncountywa.gov/media/31504",
+    "retrieved": "2026-12-01",
+    "sha256": "f956934c48c6be79d1b50b0805ca2b7555ce74412e0e6be493ada65137b71d02",
+    "bytes": 259043,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-septic-fees",
+    "url": "https://www.thurstoncountywa.gov/media/31502",
+    "retrieved": "2026-12-01",
+    "sha256": "dbfe16db0c4b9e5244b9d6b53c14e84c51cd91b0c143f319493ecea45af41049",
+    "bytes": 161296,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-olympia-source",
+    "url": "https://ci-olympia-wa.smartgovcommunity.com/Public/DocumentsView/Download/fa853138-1308-4a3a-9278-b1780107680c",
+    "retrieved": "2026-12-01",
+    "sha256": "d0912cbadc44ad8de4e2b6e9b40b7ce10bf2697521c358dcb2da4dd0455265ad",
+    "bytes": 282337,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-olympia-planning",
+    "url": "https://ci-olympia-wa.smartgovcommunity.com/Public/DocumentsView/Download/ccdaecd9-fe4f-4e62-85ea-b1780106b9cf",
+    "retrieved": "2026-12-01",
+    "sha256": "b2ab1e8e3505ba26118fc0dfb2e5c3a51dd5f0c4f03c6562ea77dcd3f685927f",
+    "bytes": 435362,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-olympia-impact",
+    "url": "https://ci-olympia-wa.smartgovcommunity.com/Public/DocumentsView/Download/5a951519-4159-4f9a-a370-b1780107c55b",
+    "retrieved": "2026-12-01",
+    "sha256": "6a8bbd0c286ee6eb9599bdcd12fa3a86e380e86b15ae294850172cef40a8634d",
+    "bytes": 524152,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-olympia-utility",
+    "url": "https://ci-olympia-wa.smartgovcommunity.com/Public/DocumentsView/Download/1e1d5dd1-ced2-4299-bf8a-b17801085aad",
+    "retrieved": "2026-12-01",
+    "sha256": "39ea184b2646b647a47720fb1b2af8cd29967ea6973b076c1d49a6383260aa9d",
+    "bytes": 444635,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-lacey-source",
+    "url": "https://cityoflacey.org/wp-content/uploads/sites/3/2026/07/July-1-2026-Building-Electrical-Fee-Schedule.pdf",
+    "retrieved": "2026-12-01",
+    "sha256": "6abe9806ce2a9c2f14e19174aa75939ebe9f20c964aea0c706592ef52bf91585",
+    "bytes": 167220,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-lacey-planning",
+    "url": "https://cityoflacey.org/wp-content/uploads/sites/3/2026/07/July-1-2026-Planning-Fee-Schedule.pdf",
+    "retrieved": "2026-12-01",
+    "sha256": "c0080f79b5f8a7f5016d47842fb5ce9ebd48929c517e7c022d902603a59038ab",
+    "bytes": 144040,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-tumwater-source",
+    "url": "https://www.ci.tumwater.wa.us/home/showpublisheddocument/26796/639027064494170000",
+    "retrieved": "2026-12-01",
+    "sha256": "9ea74baf8509ce90e5d6cd5aa6b5a3ba3596d2087bc5cbeb605149d7bc0b265e",
+    "bytes": 960525,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-yelm-source",
+    "url": "https://www.yelmwa.gov/departments/planning_building/fees.php",
+    "retrieved": "2026-12-01",
+    "sha256": "8395077c57b5e669c65a5b2aa5bef027cce28b3ee94bcf287f57e084de8d61a4",
+    "bytes": 88308,
+    "format": "html",
+    "verification": "Official page content reviewed."
+  },
+  {
+    "citation": "wa-thurston-yelm-hcp",
+    "url": "https://www.yelmwa.gov/departments/planning_building/habitat_conservation_plan.php",
+    "retrieved": "2026-12-01",
+    "sha256": "e1b2ef08717e48bb11caf793c47d5582e3f0e9132815e9189cc6d62c5e53d4ff",
+    "bytes": 112997,
+    "format": "html",
+    "verification": "Official page content reviewed."
+  },
+  {
+    "citation": "wa-thurston-tenino-source",
+    "url": "https://mccmeetingspublic.blob.core.usgovcloudapi.net/tenino-meet-688eaaa7d2f14c539ff57a4e6bceca59/ITEM-Attachment-001-bb5dca983dba466391c5a431115e8247.pdf",
+    "retrieved": "2026-12-01",
+    "sha256": "a9fd6cb0ecf2a503787c3fc798429869e10feb3f92e0dcbc268cdae158806c9e",
+    "bytes": 190927,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  },
+  {
+    "citation": "wa-thurston-bucoda-source",
+    "url": "https://img1.wsimg.com/blobby/go/7ce58d6f-4331-47ec-a607-0bd2229da455/downloads/115bb8e0-3e41-4433-871a-c911a2ae84bf/Building%20permit%20application.pdf?ver=1790108954093",
+    "retrieved": "2026-12-01",
+    "sha256": "db18abf8ea735c3bfcc71e7537c2377ba8f297a0591f5da3d7504b011d05454a",
+    "bytes": 1560005,
+    "format": "pdf",
+    "verification": "PDF text extraction and table/footnote visual checks; Bucoda is scanned and read visually."
+  }
+]

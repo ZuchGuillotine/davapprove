@@ -7,7 +7,7 @@
  function create(config){
   var shared=['tribal_lands','state_route','arch_risk','nwi','aquatic_own','flood'];
   var layers=[Object.assign({id:'city',label:'Municipal boundaries',kind:'attributes',group:'jurisdiction',publisher:config.county+' County GIS'},config.city)]
-   .concat(config.layers).concat(Base.layers.filter(function(l){return shared.indexOf(l.id)>=0;}))
+   .concat(config.layers).concat(Base.layers.filter(function(l){return shared.indexOf(l.id)>=0&&(config.exclude_shared_layers||[]).indexOf(l.id)<0;}))
    .map(function(l){return Object.assign({},l,{timeout_ms:8000});});
   var pc=config.parcel, fields=pc.fields.join(',');
   function from(features){
@@ -52,8 +52,9 @@
    // Reuse the established neutral fact shape for shared state/federal layers. Replace all
    // county-specific interpretations before rules can see them.
    var f=Base.deriveFacts(s),c=s.layers.city,attrs=(c&&c.features||[]).map(function(x){return x.attrs;}),names=[];
-   attrs.forEach(function(a){if(config.city.uninc_field&&Number(a[config.city.uninc_field])===1)return;var n=String(a[config.city.name_field||'NAME']||'').trim();n=Object.keys(config.profiles).find(function(k){return k.toLowerCase()===n.toLowerCase();})||n;if(names.indexOf(n)<0)names.push(n);});
-   var unknown=!c||c.status==='unknown'||c.truncated||names.length>1||names.indexOf('')>=0;
+   attrs.forEach(function(a){if(config.city.uninc_field&&Number(a[config.city.uninc_field])===1)return;var n=String(a[config.city.name_field||'NAME']||'').trim();if((config.city.uninc_values||[]).indexOf(n)>=0)return;n=Object.keys(config.profiles).find(function(k){return k.toLowerCase()===n.toLowerCase();})||n;if(names.indexOf(n)<0)names.push(n);});
+   var unknown=!c||c.status==='unknown'||c.truncated||names.length>1||names.indexOf('')>=0||names.some(function(n){return (config.city.unknown_values||[]).indexOf(n)>=0;});
+   if(config.city.coverage_required&&(!attrs.length||(names.length&&attrs.some(function(a){return (config.city.uninc_values||[]).indexOf(a[config.city.name_field])>=0;}))))unknown=true;
    // King's layer includes unincorporated polygons. No response cannot establish county authority.
    if(config.city.uninc_field&&(!attrs.length||attrs.some(function(a){return a.UNINC==null||(Number(a.UNINC)===1&&a.NAME!==config.county+' County');})))unknown=true;
    f.jurisdiction.county=config.county;f.jurisdiction.city=names.length===1?names[0]:null;f.jurisdiction.status=unknown?'unknown':names.length?'on_parcel':'none';
@@ -75,6 +76,30 @@
    var g=s.layers.geohazard;f.geohazard.status=g?g.status:'unknown';f.geohazard.high=!!(g&&g.features.some(function(x){return x.on_parcel;}));f.geohazard.classes=f.geohazard.high?['Potential landslide']:[];
    f.permits={status:'unknown',items:[],error:'Permit history is outside this lightweight regional screening.'};
    f.regional={id:config.id,unconfirmed_buffers:true,districts:['dike','drainage'].reduce(function(out,k){var l=s.layers[k];if(l&&l.features.length)out.push(k);return out;},[])};
+   if(config.id==='wa-thurston'){
+    var tribalSources=config.tribal_boundary_sources||[], tribalFailed=false;
+    f.jurisdiction.tribal_names=[];f.jurisdiction.off_reservation_trust=null;
+    tribalSources.forEach(function(id){
+     var l=s.layers[id];if(!l||l.status==='unknown'||l.truncated)tribalFailed=true;
+     (l&&l.features||[]).forEach(function(x){var name=x.attrs.NAME||'Unresolved tribal land';if(f.jurisdiction.tribal_names.indexOf(name)<0)f.jurisdiction.tribal_names.push(name);if(id==='census_trust')f.jurisdiction.off_reservation_trust=name;});
+    });
+    f.jurisdiction.trust_status=tribalFailed?'unknown':f.jurisdiction.tribal_names.length?'on_parcel':'none';
+    var land=s.layers.government_land;
+    if(!land||land.status==='unknown'||land.truncated)f.jurisdiction.status='unknown';
+    (land&&land.features||[]).forEach(function(x){
+     if(!x.on_parcel)return;
+     if(Number(x.attrs.SUBTYPE)===2)f.jurisdiction.military=true;
+     if([3,4].indexOf(Number(x.attrs.SUBTYPE))>=0){
+      var name=x.attrs.Name||'Unresolved tribal land';
+      if(f.jurisdiction.tribal_names.indexOf(name)<0)f.jurisdiction.tribal_names.push(name);
+     }
+    });
+    f.jurisdiction.uga=(s.layers.uga&&s.layers.uga.features||[]).map(function(x){return x.attrs.Name;}).filter(Boolean).join(' / ')||null;
+    var habitatIds=config.layers.filter(function(l){return l.id.indexOf('habitat_')===0||l.id==='gopher_soils';}).map(function(l){return l.id;});
+    f.regional.habitat=habitatIds.some(function(id){return (s.layers[id]&&s.layers[id].features||[]).some(function(x){return x.on_parcel;});});
+    f.regional.habitat_status=habitatIds.some(function(id){var l=s.layers[id];return !l||l.status==='unknown'||l.truncated;})?'unknown':'checked';
+    f.shoreline.status='unknown';f.shoreline.in_jurisdiction=false;f.shoreline.designations=[];f.shoreline.upland_designations=[];
+   }
    if(config.id==='wa-snohomish'){
     var reservation=s.layers.reservation,smp=s.layers.smp,ag=s.layers.agriculture_notice,uga=s.layers.uga;
     var reservations=(reservation&&reservation.features||[]).map(function(x){return x.attrs.name;}).filter(Boolean);
