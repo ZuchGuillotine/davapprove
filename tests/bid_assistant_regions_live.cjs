@@ -6,7 +6,7 @@ const fixtures = [
  ['wa-thurston','78200500100','Olympia'], ['wa-thurston','11816320200','Lacey'],
  ['wa-thurston','82700200000','Tumwater'], ['wa-thurston','64400700102','Yelm'],
  ['wa-thurston','54900800500','Tenino'], ['wa-thurston','70202302000','Rainier'],
- ['wa-thurston','73000500100','Bucoda'],
+ ['wa-thurston','73000500100','Bucoda'], ['wa-thurston','13632330000',null],
  ['wa-king','0942000810','Seattle'], ['wa-king','3225059199','Bellevue'],
  ['wa-king','7202030010','Redmond'], ['wa-king','3885808355','Kirkland'],
  ['wa-king','9265000290','Federal Way'], ['wa-king','7816200060','Auburn'],

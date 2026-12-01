@@ -39,6 +39,6 @@ County zoning is not presented as a city's regulatory zone. Municipal tree, desi
 - Exact county lookup rows, missing/out-of-range valuations, literal municipal brackets, small-home review rates, ambiguous thresholds and conditional impact/capacity costs.
 - Mixed/missing city polygons, county UGA, tribal/federal land, failed/truncated federal boundary services, municipal electrical routing and septic withholding.
 - Habitat failures, municipal HCP separation, trade-only scope, review-only map geometry, saved reports and private report access.
-- Live public civic parcel boundaries in all seven municipalities; full Olympia and Rainier screens completed without unread layers in approximately 6–10 seconds during this run. These checks establish retrieval/routing, not regulatory approval.
+- Live public civic parcel boundaries in all seven municipalities and unincorporated Rochester; full Olympia and Rainier screens completed without unread layers in approximately 6–10 seconds during this run. These checks establish retrieval/routing, not regulatory approval.
 
 Run `node tests/bid_assistant_thurston.test.cjs` offline and `node tests/bid_assistant_regions_live.cjs wa-thurston` for the opt-in public GIS smoke tests. The offline test is in CI. No new account, purchase or owner/applicant data is needed.
