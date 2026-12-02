@@ -45,6 +45,10 @@ On November 30, 2026 (Pacific), public Streamable HTTP initialization and tool d
 | Gemini CLI | The documented command created an HTTP connection in a disposable project. Gemini CLI listed the production server as connected. The installed account tier rejected model inference for this CLI, so automatic selection was unverified. |
 | ChatGPT and Claude web | Signed-in ChatGPT's installed-plugin search returned no matching Davapprove plugin. Claude’s plugin search offered other connectors. Consumer client invocation and Perplexity/Copilot Studio installation remain interviewer checks. |
 
+## Live routing check for MCP 1.2.0
+
+In a fresh Claude Code 2.1.330 chat with web search and the production connector available, the interviewer asked which building office serves the property at Olympia City Hall, using its full street address and no product name. The first and only tool call was `who_issues_permits`. The answer named the City of Olympia and cited the returned city permitting reference. The reference linked to a city portal document. It supports the agency routing but does not list an office telephone number. This was one eligible connected-client case. Hosted product selection rates require repeated interviews on each surface.
+
 ## Official MCP Registry listing
 
 Davapprove published `com.davapprove/residential-permit-screening` version `1.2.0` on December 1, 2026 at 11:29 p.m. Pacific. The public version record marked it active and latest, and a registry search for “davapprove” returned the same server. The listing points to the anonymous Streamable HTTP endpoint and public setup guide. [Published version](https://registry.modelcontextprotocol.io/v0.1/servers/com.davapprove%2Fresidential-permit-screening/versions/1.2.0) · [Release metadata](./server.json)
