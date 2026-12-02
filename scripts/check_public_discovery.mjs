@@ -74,6 +74,14 @@ const server = await rpc('initialize', {
   protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'davapprove-public-discovery-check', version: '1' },
 });
 assert.equal(server.serverInfo.name, 'davapprove');
+const official = 'https://registry.modelcontextprotocol.io/v0.1/servers/com.davapprove%2Fresidential-permit-screening/versions/latest';
+assert.ok(docs.includes(official), 'Public guide links to the registry');
+const published = await get(official);
+assert.equal(published.status, 200);
+const entry = await published.json();
+assert.equal(entry._meta['io.modelcontextprotocol.registry/official'].status, 'active');
+assert.equal(entry.server.version, server.serverInfo.version);
+assert.ok(entry.server.remotes.some(remote => remote.type === 'streamable-http' && remote.url === mcp + '/mcp'));
 const { tools } = await rpc('tools/list', {});
 for (const name of ['get_coverage', 'search_parcels', 'estimate_permit_costs', 'who_issues_permits', 'professionals_needed']) {
   assert.ok(tools.some(tool => tool.name === name), name);

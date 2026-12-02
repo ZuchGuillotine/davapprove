@@ -123,7 +123,7 @@ function createMcpServer(ctx) {
       if (!result.hits.length && (result.truncated || result.failed_counties.length)) throw new EngineError(503, 'search_incomplete', 'Some county searches are incomplete. Retry before treating this as no match.');
       ctx.events.log({ event: 'search_run', source: 'mcp', status: result.hits.length ? 'match' : 'no_match' });
       const status = result.hits.length ? 'ok' : 'no_match';
-      const exact = result.exact_match ? 'Unique normalized match: ' + describeHit(result.exact_match) + '\n' : '';
+      const exact = result.exact_match ? 'Unique normalized match: ' + describeHit(result.exact_match) + '\n' : 'Confirm the intended parcel before using a suggested parcel key.\n';
       const text = result.hits.length
         ? exact + result.hits.map(describeHit).join('\n')
         : 'No parcel matched in the supported Washington counties. The address may be outside current coverage, or try the house number and street name only.';
@@ -255,9 +255,9 @@ function createMcpServer(ctx) {
         }));
         const disclaimer = 'The scoped screening suggests disciplines for follow-up. Confirm needs, qualifications and scope with the responsible authority.';
         const text = professionals.length ? professionals.map(row => row.name + ' (' + row.level + ')' + (row.credential_reference ? ' — credential information: ' + row.credential_reference.url : '')).join('\n') : 'No professional categories surfaced in this screening.';
-        return brief({ status: 'ok', professionals, total_categories: summary.professionals.length, coverage_complete: summary.coverage.complete,
+        return brief({ status: 'ok', professionals, total_categories: summary.agencies.professionals, coverage_complete: summary.coverage.complete,
           unread_layers: summary.coverage.unread_layers, unread_records: summary.coverage.unread_records || [], unassessed_scope: summary.unassessed_scope, disclaimer },
-          [text, !summary.coverage.complete && 'Map or record coverage is incomplete.', summary.coverage.unread_records?.length && ('Unread records: ' + summary.coverage.unread_records.join(', ')), summary.unassessed_scope.length > 0 && 'Some project scope was not assessed.', disclaimer].filter(Boolean).join('\n'));
+          [text, summary.agencies.professionals > professionals.length && ('Showing ' + professionals.length + ' of ' + summary.agencies.professionals + ' professional categories.'), !summary.coverage.complete && 'Map or record coverage is incomplete.', summary.coverage.unread_records?.length && ('Unread records: ' + summary.coverage.unread_records.join(', ')), summary.unassessed_scope.length > 0 && 'Some project scope was not assessed.', disclaimer].filter(Boolean).join('\n'));
       });
     } catch (error) { return failure(error); }
   });

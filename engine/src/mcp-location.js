@@ -48,8 +48,7 @@ async function resolveTarget(ctx, input) {
   if (!input.address) throw new EngineError(400, 'missing_location', 'Give a county and parcel_key from search_parcels or a street address.');
   const results = await ctx.engine.search(input.address, area.county, { verifyExact: true });
   const incomplete = results.truncated || results.failed_counties.length > 0;
-  let hit = results.exact_match;
-  if (!hit && results.hits.length === 1 && !incomplete && !results.unverified_locality) hit = results.hits[0];
+  const hit = results.exact_match;
   if (hit) return { target: { county: hit.county, parcel: hit.parcel_key, label: hit.label } };
   if (!results.hits.length) {
     if (incomplete) throw new EngineError(503, 'search_incomplete', 'Some county search results were unavailable. Retry before drawing a conclusion about this property.');
