@@ -440,6 +440,7 @@
     "address": [
       "ADDR_FULL"
     ],
+    "situs_locality": {"city": "POSTALCTYNAME", "zip": "ZIP5"},
     "fields": [
       "PIN",
       "ADDR_FULL"

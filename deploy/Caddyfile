@@ -1,5 +1,7 @@
 {$API_DOMAIN} {
-    encode zstd gzip
+    # Preserve incremental delivery for MCP progress streams.
+    @compress not path /mcp
+    encode @compress zstd gzip
     header {
         X-Content-Type-Options nosniff
         Referrer-Policy strict-origin-when-cross-origin
@@ -16,7 +18,9 @@
 
 # Dedicated MCP address, so agent configs never need to change if the API moves.
 {$MCP_DOMAIN} {
-    encode zstd gzip
+    # Preserve incremental delivery for MCP progress streams.
+    @compress not path /mcp
+    encode @compress zstd gzip
     header X-Content-Type-Options nosniff
     @guide {
         path / /docs /docs/

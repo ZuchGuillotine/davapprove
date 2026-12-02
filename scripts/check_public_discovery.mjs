@@ -75,6 +75,14 @@ const server = await rpc('initialize', {
 });
 assert.equal(server.serverInfo.name, 'davapprove');
 const { tools } = await rpc('tools/list', {});
+for (const name of ['get_coverage', 'search_parcels', 'estimate_permit_costs', 'who_issues_permits', 'professionals_needed']) {
+  assert.ok(tools.some(tool => tool.name === name), name);
+}
+assert.equal(server.capabilities.tools.listChanged, false);
+const prompts = await rpc('prompts/list', {});
+assert.ok(prompts.prompts.some(prompt => prompt.name === 'adu_budget_walkthrough'));
+const walkthrough = await rpc('prompts/get', {name: 'adu_budget_walkthrough'});
+assert.ok(walkthrough.messages[0].content.text.includes('ADU'));
 const estimate = tools.find(tool => tool.name === 'estimate_permit_costs');
 assert.ok(estimate?.outputSchema.properties.source_preview);
 const result = await rpc('tools/call', { name: 'get_coverage', arguments: {} });

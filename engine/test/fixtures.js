@@ -34,6 +34,7 @@ function fakeDeps(options = {}) {
         const tables = Object.fromEntries((pack.tables || []).map((t) => [t.id, { id: t.id, table: t, status: 'none', rows: [] }]));
         if (tables.land) tables.land = { ...tables.land, status: 'found', rows: [{ ACRES: 2, TOT_IMPROV: 0, NUM_DWELL: 0 }] };
         if (tables.address) tables.address = { ...tables.address, status: 'found', rows: [{ SITUS_ADDR: ADDRESS, ACCT_NO: 'TEST-123' }] };
+        if (options.recordOutage && tables[options.recordOutage]) tables[options.recordOutage].status = 'unknown';
         return { pack_id: pack.id, parcel, layers, tables, screened_at: '2026-11-23T00:00:00Z' };
       },
     },

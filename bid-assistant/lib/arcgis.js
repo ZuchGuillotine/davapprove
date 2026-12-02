@@ -193,6 +193,25 @@
   function normalizeAddress(value) {
     return String(value || '').toUpperCase().split(',')[0].replace(/[^A-Z0-9 ]/g,' ').trim().split(/\s+/).map(function(w){return addressTerms[w]||w;}).join(' ');
   }
+  // Narrow a capped suggestion query with every normalized token, including directions
+  // and suffixes. LIKE wildcards admit provider punctuation/spacing; local equality
+  // still decides identity. Common prefixes cover the postal aliases above.
+  function exactAddressWhere(fields, address) {
+    var tokens = normalizeAddress(address).split(' '), house = tokens.shift();
+    if (!/^\d+$/.test(house) || !tokens.length) throw new Error('Complete street address required.');
+    var prefixes = tokens.map(function(token) {
+      var prefix = token;
+      Object.keys(addressTerms).forEach(function(alias) {
+        if (addressTerms[alias] === token) {
+          while (prefix && !alias.startsWith(prefix)) prefix = prefix.slice(0, -1);
+        }
+      });
+      return prefix;
+    });
+    var words = prefixes.join('%') + '%';
+    if (fields.length === 1) return "UPPER(" + fields[0] + ") LIKE '" + house + "%" + words + "'";
+    return fields[0] + " = '" + house + "' AND UPPER(" + fields[1] + ") LIKE '%" + words + "'";
+  }
   function addressScore(query, address) {
     var a=normalizeAddress(query), b=normalizeAddress(address);
     if (b.indexOf(a)===0) return 1;
@@ -205,5 +224,5 @@
     return 1-prev[b.length]/Math.max(a.length,b.length,1);
   }
 
-  return { normalizeAddress: normalizeAddress, addressScore: addressScore, setProxy: setProxy, getJson: getJson, query: query, pool: pool, probeCoverage: probeCoverage, sqlString: sqlString, hostOf: hostOf };
+  return { exactAddressWhere: exactAddressWhere, normalizeAddress: normalizeAddress, addressScore: addressScore, setProxy: setProxy, getJson: getJson, query: query, pool: pool, probeCoverage: probeCoverage, sqlString: sqlString, hostOf: hostOf };
 });

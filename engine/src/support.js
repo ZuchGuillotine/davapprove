@@ -74,7 +74,7 @@ function createRateLimiter({ now = Date.now } = {}) {
 
 /* ---------------------------------------------------------------- events */
 
-const EVENT_FIELDS = ['event', 'source', 'audience', 'user_id', 'session_id', 'state', 'county', 'jurisdiction', 'project_type', 'scope_items', 'coverage_complete', 'quotes_needed', 'status', 'detail'];
+const EVENT_FIELDS = ['event', 'source', 'audience', 'user_id', 'session_id', 'state', 'county', 'jurisdiction', 'project_type', 'scope_items', 'coverage_complete', 'quotes_needed', 'status', 'detail', 'tool', 'client_family', 'duration_ms', 'unread_layers', 'unread_records', 'attempted_layer_ids', 'layer_failures'];
 
 /**
  * Structured events for beta metrics and county-expansion demand. Default sink: one JSON line
