@@ -1,4 +1,6 @@
 const origin = 'https://davapprove.com';
+// Public verification key for the official MCP Registry's HTTP challenge.
+const registryProof = 'v=MCPv1; k=ed25519; p=KgkF/rBKPADKlVYxvmIqkMttB9z3y0SuF8pfpW8oxa4=';
 const research = 'https://research.davapprove.com';
 const publicAssets = new Map([
   ['/', '/public-home.html'],
@@ -23,6 +25,7 @@ export function servePage(request, env, privateResponse) {
   if (!['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
   }
+  if (canonicalHost && url.pathname === '/.well-known/mcp-registry-auth') return document(registryProof + '\n', 'text/plain');
   if (url.pathname === '/robots.txt') {
     // Let crawlers read the indexing exclusions on the preview deployment.
     return document(canonicalHost ? robots : 'User-agent: *\nAllow: /\n', 'text/plain');

@@ -23,3 +23,34 @@ test('uses a persistent rolling hour and shares a quota within an IPv6 network',
   assert(restarted.take(first).allowed);
   assert(!restarted.take(second).allowed);
 });
+
+test('MCP reservations are independent, concurrent, renewable and durable across connections', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'davapprove-mcp-quota-')), 'quota.sqlite3');
+  let t = 15_000;
+  const a = createGuestEstimateQuota(file, () => t);
+  const b = createGuestEstimateQuota(file, () => t);
+  const ip = '192.0.2.9';
+  for (let i = 0; i < 5; i++) assert(a.take(ip).allowed);
+  assert(!a.take(ip).allowed);
+
+  const running = a.reserveMcp(ip, 1, 4000);
+  assert(running.allowed);
+  assert.deepEqual(b.reserveMcp(ip, 1, 4000), { allowed: false, retryAfter: 4 });
+  t += 3000;
+  assert(running.renew());
+  t += 2000;
+  assert(!b.reserveMcp(ip, 1, 4000).allowed);
+  running.release();
+  const crashed = b.reserveMcp(ip, 1, 4000);
+  t += 4000;
+  const available = a.reserveMcp(ip, 1, 4000);
+  assert.equal(crashed.commit(), false);
+  assert(available.commit());
+  // A stale completion or release cannot remove a later caller's slot.
+  crashed.release();
+  t += 90_000;
+  const restarted = createGuestEstimateQuota(file, () => t);
+  assert.deepEqual(restarted.reserveMcp(ip, 1, 4000), { allowed: false, retryAfter: 3510 });
+  t += 3510_000;
+  assert(restarted.reserveMcp(ip, 1, 4000).allowed);
+});

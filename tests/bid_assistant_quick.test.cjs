@@ -57,6 +57,11 @@ function fakeScreen(options) {
   const text = JSON.stringify(s);
   assert(!/citation|excerpt|"fee"|https?:\/\//i.test(text), 'summary must not include granular report content');
   assert.equal(s.parcel.jurisdiction, 'Unincorporated Kitsap County');
+  assert.equal(s.checked, DATA.meta.municipal_fees_checked);
+  const withMeta = meta => Quick.summarize(result, project, { meta });
+  assert.equal(withMeta({ reference_revision: 'ae54737faa', research_date: '2026-11-12' }).checked, '2026-11-12');
+  assert.equal(withMeta({ reference_revision: 'ae54737faa' }).checked, null);
+
 
   // With every layer read, an unincorporated parcel can report complete coverage.
   const clean = Quick.summarize(await Quick.analyze({ ...deps, Screen: fakeScreen({}) }, parcel, project), project, DATA);

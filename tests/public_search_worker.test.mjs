@@ -106,3 +106,14 @@ test('built public pages publish real content, source-backed coverage and workin
   for (const [, asset] of modules) assert.ok((await html(asset.slice(1))).length);
   assert.match(await html('index.html'), /content="noindex,nofollow"/);
 });
+
+test('official MCP Registry can fetch the apex public-key challenge without redirects', async () => {
+  const path = '/.well-known/mcp-registry-auth';
+  const res = await request(path, { headers: { Accept: 'text/plain', 'User-Agent': 'mcp-registry/1.0' } });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /^text\/plain/);
+  const match = /^v=MCPv1; k=ed25519; p=([A-Za-z0-9+/]{43}=)\n$/.exec(await res.text());
+  assert.ok(match);
+  assert.equal(Buffer.from(match[1], 'base64').length, 32);
+  assert.equal((await request(path, {}, preview)).status, 404);
+});

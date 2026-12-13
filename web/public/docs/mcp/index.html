@@ -45,7 +45,7 @@
       <p>The screening tools accept anonymous connections. No API key is required. Check <a href="/coverage/">current county and project coverage</a> before starting a parcel estimate. The full itemized report is available for purchase through the Davapprove website.</p>
       <section id="connect">
         <h2>Connect a client</h2>
-        <p>Use <strong>Davapprove</strong> as the connection name and paste the full endpoint above, including <code>/mcp</code>. Availability depends on your account and workspace settings.</p>
+        <p>Use <strong>Davapprove</strong> as the connection name and paste the full endpoint above, including <code>/mcp</code>. Availability depends on your account and workspace settings. You can verify the transport and version in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers/com.davapprove%2Fresidential-permit-screening/versions/latest">official MCP Registry record</a>.</p>
         <details open><summary>ChatGPT</summary><p>Open Plugins, choose the add button and select <strong>Add custom MCP server</strong>. Enter the endpoint, choose public access without authentication, review the discovered tools, and install the resulting plugin. In a new chat, select Davapprove to check the connection. <a href="https://developers.openai.com/plugins/deploy/connect-chatgpt">OpenAI setup guide</a></p></details>
         <details><summary>Claude</summary><p>Open your plugins or <strong>Customize → Connectors</strong>. Add a custom web connector, paste the endpoint and choose <strong>No sign in</strong>. Enable it for a conversation. On a managed workspace, an owner may need to add it first. <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Claude setup guide</a></p></details>
         <details><summary>Perplexity</summary><p>In Plugins or Customize, add a custom MCP connector, choose <strong>Remote</strong> and enter the endpoint. Select public network access, Streamable HTTP transport and authentication <strong>None</strong>. Enable the connector in the session. <a href="https://www.perplexity.ai/help-center/en/articles/13915507-adding-custom-remote-connectors">Perplexity setup guide</a></p></details>
@@ -59,9 +59,12 @@
         <h2>From a question to an estimate</h2>
         <dl>
           <dt><code>get_coverage</code></dt><dd>Returns supported county IDs, project types, scope items and the reference revision. Takes no arguments. An unsupported area needs guidance from the local permitting authority.</dd>
-          <dt><code>search_parcels</code></dt><dd>Accepts a street address or parcel number in <code>query</code>. If several parcels match, ask the user to choose. A mailing city can span jurisdictional boundaries. Verify the parcel against the official boundary map before naming its issuing authority. A failed county lookup leaves that county unresolved.</dd>
+          <dt><code>search_parcels</code></dt><dd>Accepts a street address or parcel number in <code>query</code>. Use <code>exact_match</code> when present. Otherwise, ask the user to confirm a suggested parcel, even if the search returned only one. A mailing city can span jurisdictional boundaries. Verify the parcel against the official boundary map before naming its issuing authority. A failed county lookup leaves that county unresolved.</dd>
           <dt><code>estimate_permit_costs</code></dt><dd>Pass a project type plus either an address or the selected county ID and parcel key. Use scope details the user supplied. If a project input is missing, distinguish the estimate’s assumptions from known site conditions.</dd>
+          <dt><code>who_issues_permits</code></dt><dd>Checks parcel geometry and mapped authority boundaries to identify the local building or planning office. Overlapping land, boundary crossings or missing evidence require confirmation.</dd>
+          <dt><code>professionals_needed</code></dt><dd>Returns professional categories for a specific parcel and project, with qualifications and credentialing links where verified. This uses the same screening budget as an estimate.</dd>
         </dl>
+        <p>For an ADU budget interview, clients that support MCP prompts can open <code>adu_budget_walkthrough</code>. It guides the conversation from location and scope to a qualified range and sources.</p>
         <div class="example"><strong>Example conversation · fictional project</strong>
           <p><b>Builder</b> “I’m bidding a detached backyard cottage near Silverdale. What should I allow for permits?”</p>
           <p><b>Assistant</b> “What’s the project address or parcel number? I’ll use it to check which authority serves the property. If you know the cottage’s floor area and whether it uses septic, that will help narrow the estimate.”</p>
@@ -76,8 +79,15 @@
           <p>The county’s mapped wetlands layer was unavailable in this example. Wetland-related review or study costs remain unresolved.</p>
         </div>
         <p>Offer the returned <code>report_url</code> to the person who requested the estimate. It opens their project in Davapprove for sign-in and report access. It contains project details and should be shared privately. The paid report provides the itemized findings, fees and supporting sources.</p>
+        <p>Read <code>screened_at</code> for the map lookup time and <code>sources_checked</code> for the reference review date. The free result includes short lists of agencies, professionals, issues and quote categories. A category identifies a follow-up, and several unpriced items can share a category. Per-layer status reports whether each map check could be completed.</p>
+        <p>If FEMA’s effective flood layer is unavailable, the result may include a dated check of an Esri-hosted copy. A positive signal merits follow-up. The copy can lag FEMA, and an empty result leaves flood status unresolved. Confirm with the local floodplain administrator.</p>
         <h3>If a lookup cannot finish</h3>
         <ul><li><strong>Multiple or missing matches.</strong> Confirm the candidate or ask for a corrected property location.</li><li><strong>Incomplete coverage.</strong> Name the missing check. Leave its permitting implications open.</li><li><strong>Rate or estimate limit.</strong> Pause requests, follow any retry time returned, or continue on the website. A limit or lookup failure supplies no cost estimate.</li></ul>
+      </section>
+      <section id="capacity">
+        <h2>Screening limits and progress</h2>
+        <p>Anonymous MCP clients on one outgoing network share an hourly screening budget. Only completed estimates and professional screens consume it. Coverage, ambiguous matches, unsupported areas and validation errors consume no screening slot. Request-rate limits still apply. When the budget is full, use the returned retry interval.</p>
+        <p>Clients that supply an MCP progress token receive progress notifications on the request stream while the maps are checked. Clients using ordinary JSON receive the completed result. The server never interprets a slow or failed lookup as an empty map.</p>
       </section>
       <section id="protocol">
         <h2>Check the protocol directly</h2>

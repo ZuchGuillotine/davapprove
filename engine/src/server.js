@@ -13,16 +13,23 @@
 'use strict';
 const http = require('node:http');
 const { loadBeta } = require('./beta');
-const { StreamableHTTPServerTransport } = require('@modelcontextprotocol/sdk/server/streamableHttp.js');
 const { createEngine, EngineError } = require('./engine');
 const { createAuth, entitlement, createRateLimiter, createEvents } = require('./support');
 const { createMcpServer } = require('./mcp');
 const { createGuestEstimateQuota } = require('./guest-estimates');
 
+const { clientFamily, quotaError, createOperation, ScreeningTransport } = require('./mcp-operations');
+
+const MCP_LEASE_MS = 90_000;
 const MAX_BODY = 32 * 1024;
 
 function config(env = process.env) {
+  const mcpEstimatesPerHour = Number(env.MCP_ESTIMATES_PER_HOUR ?? 60);
+  if (!Number.isSafeInteger(mcpEstimatesPerHour) || mcpEstimatesPerHour < 1) {
+    throw new Error('MCP_ESTIMATES_PER_HOUR must be a positive integer.');
+  }
   return {
+    mcpEstimatesPerHour,
     port: Number(env.PORT || 8080),
     host: env.HOST || '0.0.0.0',
     corsOrigins: (env.CORS_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173').split(',').map((s) => s.trim()).filter(Boolean),
@@ -125,23 +132,56 @@ function createApp(options = {}) {
   }
 
   async function handleMcp(req, res) {
-    limit(req, 'mcp');
+    try {
+      limit(req, 'mcp');
+    } catch (error) {
+      // Enforce the burst limit before parsing the body, including for malformed clients.
+      events.log({ event: 'mcp_transport_limit', source: 'mcp', status: 'rate_limited', client_family: clientFamily(req.headers['user-agent']) });
+      throw error;
+    }
     const hostname = (req.headers.host || '').split(':', 1)[0].toLowerCase();
     const account = beta && hostname !== cfg.mcpHostname ? await betaUser(req) : await verifiedAccount(req);
     if (req.method !== 'POST') return send(res, 405, { jsonrpc: '2.0', error: { code: -32000, message: 'Method not allowed. This server is stateless: use POST.' }, id: null }, { Allow: 'POST' });
     const body = await readJson(req);
+    const operation = createOperation({ body, req, res, events, progressIntervalMs: options.progressIntervalMs });
     const toolLimit = (name) => {
       try {
-        if (name === 'estimate') limitEstimate(req, account);
-        else limit(req, name);
+        limit(req, name);
         return null;
       } catch (error) {
         if (!(error instanceof HttpError)) throw error;
         return { isError: true, content: [{ type: 'text', text: error.message }], structuredContent: { status: 'error', code: error.code, message: error.message } };
       }
     };
-    const server = createMcpServer({ engine, events, appUrl: cfg.appUrl, limit: toolLimit, beta });
-    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
+    async function withEstimateBudget(run) {
+      operation.setStage('Screening the parcel against agency records.');
+      if (account) return run();
+      const slot = guestQuota.reserveMcp(clientKey(req), cfg.mcpEstimatesPerHour, MCP_LEASE_MS);
+      if (!slot.allowed) return quotaError(slot.retryAfter);
+      const renewal = setInterval(() => {
+        try { slot.renew(); } catch { /* Completion checks ownership before returning a successful result. */ }
+      }, MCP_LEASE_MS / 3);
+      renewal.unref();
+      let pendingResponse = false;
+      try {
+        const result = await run();
+        if (!res.destroyed && !result?.isError && result?.structuredContent?.status === 'ok') {
+          operation.hold(slot);
+          pendingResponse = true;
+        }
+        return result;
+      } finally {
+        clearInterval(renewal);
+        if (!pendingResponse) slot.release();
+      }
+    }
+    const server = createMcpServer({ engine, events, appUrl: cfg.appUrl, limit: toolLimit, withEstimateBudget, operation, beta });
+    // The SDK advertises dynamic registries by default. This stateless server rebuilds
+    // a static registry per POST and never publishes change notifications.
+    for (const name of ['tools', 'prompts', 'resources']) {
+      if (server.server.getCapabilities()[name]) server.server.registerCapabilities({ [name]: { listChanged: false } });
+    }
+    const transport = new ScreeningTransport(body, operation);
     res.on('close', () => { transport.close(); server.close(); });
     await server.connect(transport);
     await transport.handleRequest(req, res, body);

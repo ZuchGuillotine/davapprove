@@ -25,7 +25,7 @@
    return Arc.query(pc.url,{where:pc.key+" = '"+Arc.sqlString(String(id).toUpperCase())+"'",outFields:fields}).then(function(r){if(r.exceeded)throw new Error('Parcel geometry was truncated');return from(r.features);});
   }
   function parcelAtPoint(lon,lat){return Arc.query(pc.url,{geometry:{x:lon,y:lat},outFields:pc.key,returnGeometry:false}).then(function(r){if(r.exceeded||r.features.length!==1)throw new Error('Select an unambiguous point inside the parcel');return parcelById(r.features[0].attributes[pc.key]);});}
-  function search(input){
+  function search(input,options){
    var raw=String(input||'').trim().toUpperCase(), s=Arc.normalizeAddress(raw);
    if(s.length<3)return Promise.resolve([]);
    var isId=/^(P\d+|\d[\d-]{5,})$/.test(raw), where;
@@ -38,14 +38,25 @@
     else if(house)where=pc.address[0]+" = '"+house[1]+"'"+(words.length?" AND UPPER("+pc.address[1]+") LIKE '"+street+"%'":"");
     else where="UPPER("+pc.address[1]+") LIKE '"+Arc.sqlString(s)+"%'";
    }
-   function query(w){return Arc.query(pc.url,{where:w,outFields:fields,returnGeometry:false,resultRecordCount:100},{timeoutMs:5000,noRetry:true});}
+   var precise=!!(options&&options.verifyExact);
+   if(precise)where=Arc.exactAddressWhere(pc.address,s);
+   function query(w){return Arc.query(pc.url,{where:w,outFields:pc.fields.concat(Object.values(pc.situs_locality||{})).join(','),returnGeometry:false,resultRecordCount:precise?250:100},{timeoutMs:5000,noRetry:true});}
    return query(where).then(function(r){
-    if(!isId && house && words.length && !r.features.length && !r.exceeded)return query(pc.address.length===1?"UPPER("+pc.address[0]+") LIKE '"+house[1]+" %'":pc.address[0]+" = '"+house[1]+"'");
+    if(!precise && !isId && house && words.length && !r.features.length && !r.exceeded)return query(pc.address.length===1?"UPPER("+pc.address[0]+") LIKE '"+house[1]+" %'":pc.address[0]+" = '"+house[1]+"'");
     return r;
    }).then(function(r){
-    var seen={},hits=r.features.map(function(f){var label=pc.address.map(function(k){return f.attributes[k];}).filter(Boolean).join(' ');return {parcel_key:String(f.attributes[pc.key]),label:label||'Parcel '+f.attributes[pc.key],sublabel:config.county+' parcel '+f.attributes[pc.key],score:isId?1:Arc.addressScore(s,label)};})
-     .filter(function(h){if(seen[h.parcel_key]||h.score<.65)return false;seen[h.parcel_key]=true;return true;}).sort(function(a,b){return b.score-a.score;});
-    var limited=r.exceeded||hits.length>12;hits=hits.slice(0,12);hits.truncated=limited;return hits;
+    var seen={},hits=r.features.map(function(f){var label=pc.address.map(function(k){return f.attributes[k];}).filter(Boolean).join(' ');var schema=pc.situs_locality||{}, a=f.attributes;
+     var city=String(a[schema.city]||'').trim(), zip=String(a[schema.zip]||'').trim();
+     if(schema.combined && a[schema.combined]){
+      var parts=String(a[schema.combined]).trim().match(/^(.+?)[, ]+WA(?:SHINGTON)?(?:[, ]+(\d{5})(?:-\d{4})?)?$/i);
+      if(parts){city=parts[1].trim();zip=parts[2]||'';}
+     }
+     var locality=[city,zip].filter(Boolean).join(' ');
+     return {parcel_key:String(a[pc.key]),label:label||'Parcel '+a[pc.key],street:label,city:city||null,zip:zip||null,sublabel:(locality?locality+' · ':'')+config.county+' parcel '+a[pc.key],score:isId?1:Arc.addressScore(s,label)};})
+     .filter(function(h){if((seen[h.parcel_key]&&!(options&&options.allCandidates))||h.score<.65)return false;seen[h.parcel_key]=true;return true;}).sort(function(a,b){return b.score-a.score;});
+    if(!options||!options.allCandidates){var limited=r.exceeded||hits.length>12;hits=hits.slice(0,12);hits.truncated=limited;}
+    else hits.truncated=r.exceeded||r.features.length>=(precise?250:100);
+    return hits;
    });
   }
   function deriveFacts(s){

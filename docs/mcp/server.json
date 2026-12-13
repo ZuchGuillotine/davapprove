@@ -3,7 +3,7 @@
   "name": "com.davapprove/residential-permit-screening",
   "title": "Davapprove",
   "description": "Estimate residential permitting costs and check supporting sources in covered Washington counties.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://davapprove.com/docs/mcp/",
   "remotes": [
     {

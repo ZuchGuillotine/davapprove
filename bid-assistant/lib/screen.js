@@ -131,13 +131,20 @@
 
   function runAttributeLayer(layer, parcel, opts) {
     if(!parcel.interior_points || !parcel.interior_points.length)return Promise.reject(new Error('Parcel interior is unresolved; jurisdiction cannot be established.'));
-    var geom = { points: parcel.interior_points, spatialReference: { wkid: 4326 } };
-    return Arc.query(layer.url, {
-      geometry: geom, geometryType: 'esriGeometryMultipoint',
-      where: layer.where || '1=1',
-      outFields: (layer.fields || ['*']).join(','),
-      returnGeometry: false
-    }, opts).then(function (r) {
+    // A routing-only request must establish parcel-wide authority, including multipart lots.
+    var full = layer.whole_parcel === true;
+    var params = {
+      geometry: full ? parcel.geometry : { points: parcel.interior_points, spatialReference: { wkid: 4326 } },
+      geometryType: full ? 'esriGeometryPolygon' : 'esriGeometryMultipoint',
+      where: layer.where || '1=1', outFields: (layer.fields || ['*']).join(','), returnGeometry: false
+    };
+    return Arc.query(layer.url, params, opts).then(async function (r) {
+      if (full && layer.id === 'city' && !r.exceeded && r.features.length) {
+        var inside = await Arc.query(layer.url, Object.assign({}, params, { spatialRel: 'esriSpatialRelWithin' }), opts);
+        var contained = new Set(inside.features.map(function (item) { return JSON.stringify(item.attributes); }));
+        if (inside.exceeded || r.features.some(function (item) { return !contained.has(JSON.stringify(item.attributes)); }))
+          throw new Error('Parcel crosses or touches an unresolved municipal boundary. Confirm the local office.');
+      }
       if (r.exceeded) throw new Error('Jurisdiction or district result truncated by the map service.');
       var seen = {}, feats = [];
       r.features.forEach(function (f) {
@@ -249,7 +256,21 @@
     var layerTasks = layers.map(function (layer) {
       return function () {
         var run = layer.kind === 'attributes' ? runAttributeLayer : layer.kind === 'probe' ? runProbeLayer : layer.kind === 'identify' ? runIdentifyLayer : runFeatureLayer;
-        return guard(layer.id, layer.kind, run(layer, parcel, { timeoutMs: layer.timeout_ms, signal: opts.signal })).then(function (res) {
+        var queryOptions = { timeoutMs: layer.timeout_ms, signal: opts.signal };
+        if (layer.fallback_url) {
+          queryOptions.noRetry = true;
+          queryOptions.timeoutMs = Math.min(layer.timeout_ms || 8000, 8000);
+        }
+        var primary = guard(layer.id, layer.kind, run(layer, parcel, queryOptions));
+        return primary.then(async function (res) {
+          if (layer.fallback_url && (res.status === 'unknown' || res.truncated) && !(opts.signal && opts.signal.aborted)) {
+            // The periodically refreshed copy can identify a reason for follow-up. Its
+            // geometry never replaces effective FEMA data in rules or cost calculations.
+            var copy = Object.assign({}, layer, { url: layer.fallback_url });
+            var mirror = await guard(layer.id, layer.kind, run(copy, parcel, queryOptions));
+            var observation = mirror.truncated || mirror.status === 'unknown' ? 'unresolved' : mirror.status;
+            res.secondary_check = { source: layer.fallback_url, observation: observation, checked_at: new Date().toISOString() };
+          }
           res.layer = layer;
           res.checked_at = new Date().toISOString();
           tick(layer.label);

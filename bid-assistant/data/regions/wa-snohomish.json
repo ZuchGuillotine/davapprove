@@ -942,6 +942,7 @@
     "address": [
       "situsline1"
     ],
+    "situs_locality": {"city": "situscity", "zip": "situszip"},
     "fields": [
       "parcel_id",
       "situsline1"

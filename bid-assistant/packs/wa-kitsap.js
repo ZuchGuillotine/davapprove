@@ -112,6 +112,7 @@
 
     // ---- flood ----------------------------------------------------------------------------
     { id: 'flood', group: 'flood', kind: 'features', label: 'FEMA special flood hazard areas', publisher: 'FEMA National Flood Hazard Layer',
+      fallback_url: 'https://services5.arcgis.com/7weheFjxuNkGGiZi/arcgis/rest/services/USA_Flood_Hazard_Areas_view/FeatureServer/0',
       url: NFHL + '28', where: "SFHA_TF = 'T'", fields: ['FLD_ZONE', 'ZONE_SUBTY', 'SFHA_TF', 'STATIC_BFE', 'DFIRM_ID'], search_ft: 100, max_offset_ft: 2, timeout_ms: 45000,
       caveat: 'Effective FIRM data. Letters of map change and preliminary maps are not reflected.',
       style: { color: '#0969da', fill: '#54aeff', fillOpacity: 0.35, weight: 1 } }
@@ -162,41 +163,45 @@
 
   var searchCache = new Map();
   /** Bounded identity-only search. Complete tax IDs also find parcels without situs addresses. */
-  function search(text) {
+  function search(text, options) {
     var raw=String(text||'').trim(), t=Arc.normalizeAddress(raw), digits=raw.replace(/[\s-]/g,'');
     if(t.length<3)return Promise.resolve([]);
-    var cached=searchCache.get(t);
+    var precise=!!(options&&options.verifyExact);
+    var cacheKey=(precise?"exact:":"")+(options&&options.allCandidates?"all:":"suggest:")+t;
+    var cached=searchCache.get(cacheKey);
     if(cached && Date.now()-cached.at<60000)return cached.promise;
     var byId=/^(\d{6,7}|\d{14})$/.test(digits), layer, fields, where;
     if(byId){
       layer=fs('Parcel_Address');
-      fields='RP_ACCT_ID,ACCT_NO,SITUS_ADDR,SITUS_CITY';
+      fields='RP_ACCT_ID,ACCT_NO,SITUS_ADDR,SITUS_CITY,SITUS_ZIP_CODE';
       var tax=digits.slice(0,6)+'-'+digits.slice(6,7)+'-'+digits.slice(7,10)+'-'+digits.slice(10);
       var platted=digits.slice(0,4)+'-'+digits.slice(4,7)+'-'+digits.slice(7,10)+'-'+digits.slice(10);
       where=digits.length<14?'RP_ACCT_ID = '+Number(digits):"ACCT_NO IN ('"+tax+"','"+platted+"','"+digits+"')";
     } else {
-      layer=fs('Parcel_Address'); fields='RP_ACCT_ID,ACCT_NO,SITUS_ADDR,SITUS_CITY';
+      layer=fs('Parcel_Address'); fields='RP_ACCT_ID,ACCT_NO,SITUS_ADDR,SITUS_CITY,SITUS_ZIP_CODE';
       var house=/^(\d+)\s/.exec(t), prefix=house?house[1]+' ':t;
       var terms=house?t.split(' ').slice(1).filter(function(w){return !/^(N|S|E|W|NE|NW|SE|SW|AVE|ST|RD|DR|CT|PL|BLVD|LN|HWY|PKWY|CIR|TER)$/.test(w);}):[];
       where="SITUS_ADDR LIKE '"+Arc.sqlString(prefix)+(terms.length?'%'+terms.join('%'):'')+"%'";
     }
-    function query(w){return Arc.query(layer,{where:w,outFields:fields,returnGeometry:false,resultRecordCount:100,
+    if(precise)where=Arc.exactAddressWhere(['SITUS_ADDR'],t);
+    function query(w){return Arc.query(layer,{where:w,outFields:fields,returnGeometry:false,resultRecordCount:precise?250:100,
       orderByFields:byId?'ACCT_NO':'SITUS_ADDR'}, {timeoutMs:5000,noRetry:true});}
     var promise=query(where).then(function(r){
-      if(!byId && house && terms.length && !r.features.length && !r.exceeded)return query("SITUS_ADDR LIKE '"+house[1]+" %'");
+      if(!precise && !byId && house && terms.length && !r.features.length && !r.exceeded)return query("SITUS_ADDR LIKE '"+house[1]+" %'");
       return r;
     }).then(function(r){
       var seen={}, hits=r.features.map(function(f){var a=f.attributes;return {
         parcel_key:String(a.RP_ACCT_ID),label:(a.SITUS_ADDR||'No situs address')+(a.SITUS_CITY?', '+a.SITUS_CITY:''),
-        sublabel:'Tax account '+a.ACCT_NO,score:byId?1:Arc.addressScore(t,a.SITUS_ADDR)
-      };}).filter(function(h){if(!/^\d+$/.test(h.parcel_key)||seen[h.parcel_key]||h.score<.65)return false;seen[h.parcel_key]=true;return true;})
+        street:a.SITUS_ADDR||'',city:a.SITUS_CITY||null,zip:a.SITUS_ZIP_CODE?String(a.SITUS_ZIP_CODE):null,
+        sublabel:[a.SITUS_ZIP_CODE,'Tax account '+a.ACCT_NO].filter(Boolean).join(' · '),score:byId?1:Arc.addressScore(t,a.SITUS_ADDR)
+      };}).filter(function(h){if(!/^\d+$/.test(h.parcel_key)||(seen[h.parcel_key]&&!(options&&options.allCandidates))||h.score<.65)return false;seen[h.parcel_key]=true;return true;})
         .sort(function(a,b){return b.score-a.score;});
-      var limited=r.exceeded||hits.length>12;
-      hits=hits.slice(0,12);hits.truncated=limited;
+      if(!options||!options.allCandidates){var limited=r.exceeded||hits.length>12;hits=hits.slice(0,12);hits.truncated=limited;}
+      else hits.truncated=r.exceeded||r.features.length>=(precise?250:100);
       return hits;
-    }).catch(function(e){searchCache.delete(t);throw e;});
+    }).catch(function(e){searchCache.delete(cacheKey);throw e;});
     if(searchCache.size>30)searchCache.delete(searchCache.keys().next().value);
-    searchCache.set(t,{at:Date.now(),promise:promise});return promise;
+    searchCache.set(cacheKey,{at:Date.now(),promise:promise});return promise;
   }
 
   var CITY_NAMES = { BI: 'Bainbridge Island', BR: 'Bremerton', PB: 'Poulsbo', PO: 'Port Orchard' };

@@ -100,6 +100,13 @@
     return { parcel: parcel, screening: screening, facts: facts, constraints: constraints, grid: grid, report: report };
   }
 
+  function sourcesChecked(meta) {
+    // A regional reference_revision is a bundle hash. Dates describe the published
+    // research pack; screened_at independently records when the maps were read.
+    return [meta && meta.municipal_fees_checked, meta && meta.research_date]
+      .find(function (value) { return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value); }) || null;
+  }
+
   /** The basic estimate. Safe to show without an account. */
   function summarize(result, project, data) {
     var report = result.report, facts = result.facts, screening = result.screening;
@@ -121,7 +128,7 @@
         key: parcel.key,
         label: parcel.situs || ('Parcel ' + (parcel.account_no || parcel.key || '')),
         jurisdiction: jurisdictionLabel(facts),
-        zoning: parcel.zone_code ? parcel.zone_code + (parcel.zone_name ? ' · ' + parcel.zone_name : '') : null
+        zoning: parcel.zone_code && parcel.zone_code !== 'CITY' && parcel.zone_name !== 'Incorporated City' ? parcel.zone_code + (parcel.zone_name ? ' · ' + parcel.zone_name : '') : null
       },
       project_label: report.project.label,
       estimate: { low: t.base.low, high: t.base.high },
@@ -134,10 +141,10 @@
         list: parties.map(function (a) { return { name: a.name, tier: a.tier, level: a.level, role: a.role || '' }; })
       },
       professionals: professionals.map(function (a) { return { name: a.name, level: a.level, role: a.role || '' }; }),
-      issues: issues.map(function (f) { return { title: f.title, level: f.level }; }),
+      issues: issues.map(function (f) { return { title: f.title, level: f.level, basis: f.basis || 'documented' }; }),
       coverage: { complete: !incomplete(facts, screening, project) && !unreadRecords.length, unread_layers: unreadLayers(screening), unread_records: unreadRecords },
       unassessed_scope: unassessed.map(function (id) { return { id: id, label: SCOPE_ITEMS[id].label }; }),
-      checked: (data && data.meta && (data.meta.reference_revision || data.meta.research_date)) || null,
+      checked: sourcesChecked(data && data.meta),
       screened_at: screening && screening.screened_at
     };
   }

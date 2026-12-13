@@ -7,6 +7,7 @@
  *   report({county, parcel, project})    full findings, costs, agencies and citations: signed-in only
  */
 'use strict';
+const { parseAddress, placeMatch } = require('./location');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 
@@ -34,19 +35,45 @@ function selectSourcePreview({ facts, screening, report }, summary, data) {
   if (boundaryLayers.some(id => screening.layers[id]?.truncated ||
       screening.layers[id]?.status === 'unknown')) return null;
 
-  const candidates = report.costs.items.filter(item => {
-    if (item.kind !== 'agency_fee' || item.basis !== 'published' || item.unpriced ||
-        item.bucket !== 'base' || !['required', 'likely'].includes(item.level) ||
-        !(item.high > 0) || !item.payee || !(item.source?.date || item.source?.checked) || !URL.canParse(item.source.url)) return false;
-    // The published fee catalog can also link to aggregators and shared hosting.
-    // Only government-hosted sources are exposed in this small public preview.
-    const url = new URL(item.source.url);
-    return url.protocol === 'https:' && url.hostname.endsWith('.gov') && !url.username && !url.password;
-  });
-  const item = candidates.find(row => data.fees[row.fee]?.region === summary.county) || candidates[0];
+  const profile = data.region?.profiles?.[jurisdiction.city || 'County'];
+  const profileFees = new Set((profile?.fees || []).map(entry => entry.fee));
+  // Authorize the exact publication curated on this jurisdiction's verified profile,
+  // including official city .us/.org sites and documents on municipal code hosts.
+  const profileUrls = new Set((profile?.citations || []).map(id => data.citations[id])
+    .filter(record => record?.verified).flatMap(record => [record.url, record.verified_against])
+    .filter(url => typeof url === 'string' && url.startsWith('https://')));
+  const localPayees = jurisdiction.city
+    ? [jurisdiction.city, `City of ${jurisdiction.city}`]
+    : [`${jurisdiction.county} County`, `${jurisdiction.county} County DCD`, `${jurisdiction.county} DCD`];
+
+  let item;
+  let bestRank = Infinity;
+  for (const row of report.costs.items) {
+    if (row.kind !== 'agency_fee' || row.basis !== 'published' || row.unpriced || row.excluded ||
+        row.bucket !== 'base' || !['required', 'likely'].includes(row.level) ||
+        !(row.high > 0) || !row.payee || !(row.source?.date || row.source?.checked) ||
+        !URL.canParse(row.source.url)) continue;
+    const url = new URL(row.source.url);
+    if (url.protocol !== 'https:' || url.username || url.password) continue;
+    const profileFee = profileFees.has(row.fee);
+    const curated = profileFee && profileUrls.has(row.source.url);
+    if (!url.hostname.endsWith('.gov') && !curated) continue;
+    let rank = 2;
+    if (profileFee || localPayees.includes(row.payee)) {
+      const label = data.fees[row.fee]?.label || '';
+      rank = /\b(building|plan review|plan check|planning|zoning)\b/i.test(label) ? 0 : 1;
+    }
+    if (rank < bestRank) {
+      item = row;
+      bestRank = rank;
+    }
+    if (rank === 0) break;
+  }
   if (!item) return null;
   return {
-    claim: `The base estimate includes an agency-fee allowance payable to ${item.payee}.`,
+    claim: bestRank === 0
+      ? `The base estimate includes a local building or planning allowance based on a fee payable to ${item.payee}.`
+      : `The base estimate includes an agency-fee allowance payable to ${item.payee}.`,
     authority: item.payee,
     jurisdiction: summary.parcel.jurisdiction,
     url: item.source.url,
@@ -54,6 +81,46 @@ function selectSourcePreview({ facts, screening, report }, summary, data) {
     checked: item.source.checked || null,
     qualifier: 'This source supports one component. The issuing authority confirms applicability and the amount due.',
   };
+}
+
+// Match the visible homeowner preview. Quote categories are drawn only from those
+// same labels, and only when an actually unpriced component is linked to that group.
+const PUBLIC_PREVIEW_LIMIT = 6;
+
+function estimatePreview(summary, result, data, pack) {
+  summary.agencies.list = summary.agencies.list.slice(0, PUBLIC_PREVIEW_LIMIT);
+  summary.professionals = summary.professionals.slice(0, PUBLIC_PREVIEW_LIMIT);
+  summary.issues = summary.issues.slice(0, PUBLIC_PREVIEW_LIMIT);
+  const quoteFindingIds = new Set(result.report.costs.items
+    .filter(item => item.unpriced && !item.excluded)
+    .flatMap(item => item.findings));
+  const quoteFindings = result.report.findings.filter(finding => quoteFindingIds.has(finding.id));
+  const quoteAgencies = new Set(quoteFindings.map(finding => data.agencies[finding.agency]?.name));
+  const quoteTitles = new Set(quoteFindings.map(finding => finding.title));
+  summary.quote_categories = [...new Set([
+    ...summary.professionals.filter(pro => quoteAgencies.has(pro.name)).map(pro => pro.name),
+    ...summary.issues.filter(issue => quoteTitles.has(issue.title)).map(issue => issue.title),
+  ])].slice(0, PUBLIC_PREVIEW_LIMIT);
+  summary.coverage.layers = pack.layers.map(layer => {
+    const read = result.screening.layers[layer.id];
+    let status = 'unavailable';
+    if (read && ['none', 'nearby', 'on_parcel'].includes(read.status)) {
+      status = read.truncated ? 'partial' : 'read';
+    }
+    const health = { id: layer.id, label: layer.label || layer.id, status };
+    if (layer.id === 'flood' && read?.secondary_check) health.secondary_check = read.secondary_check;
+    return health;
+  });
+  summary.coverage.unread_layers = summary.coverage.layers.filter(layer => layer.status !== 'read')
+    .map(layer => layer.label);
+  if (summary.coverage.unread_layers.length) summary.coverage.complete = false;
+  for (const range of [summary.estimate, summary.possible]) {
+    if (range) {
+      range.low = Math.round(range.low);
+      range.high = Math.round(range.high);
+    }
+  }
+  summary.source_preview = selectSourcePreview(result, summary, data);
 }
 
 /** A small FIFO-limited semaphore so a burst of estimates cannot flood county map servers. */
@@ -121,26 +188,66 @@ function createEngine(deps = {}) {
     return promise;
   }
 
-  async function search(query) {
-    const q = String(query || '').trim();
-    if (q.length < 3) throw new EngineError(400, 'query_too_short', 'Enter at least 3 characters of an address or parcel number.');
-    if (q.length > 120) throw new EngineError(400, 'query_too_long', 'Search text is too long.');
-    const settled = await Promise.allSettled(counties.map(async (county) => {
+  async function search(query, countyId, { verifyExact = false } = {}) {
+    const raw = String(query || '').trim();
+    if (raw.length < 3) throw new EngineError(400, 'query_too_short', 'Enter at least 3 characters of an address or parcel number.');
+    if (raw.length > 120) throw new EngineError(400, 'query_too_long', 'Search text is too long.');
+    const queryPlace = parseAddress(raw);
+    const wanted = countyId ? counties.filter(county => county.id === countyId) : counties;
+    if (!wanted.length) throw new EngineError(422, 'unsupported_county', 'This county is outside current coverage.');
+    if (queryPlace.outside) return { hits: [], failed_counties: [], truncated: false };
+    const parcelSearch = /^(?:P?\d[\d-]+)$/i.test(raw);
+    const matchesStreet = row => parcelSearch ? raw.toUpperCase() === String(row.parcel_key).toUpperCase()
+      : queryPlace.street === parseAddress(row.street || row.label).street;
+    const settled = await Promise.allSettled(wanted.map(async county => {
       const { pack } = await context(county.id);
-      const hits = await pack.search(q);
-      return { county, hits, truncated: !!hits.truncated };
+      const rows = await pack.search(parcelSearch ? raw : queryPlace.street, { allCandidates: true });
+      const source = { rows, fuzzyCapped: !!rows.truncated, exactVerified: !rows.truncated };
+      if (!rows.truncated || !verifyExact || parcelSearch || !/^\d+\s+\S/.test(queryPlace.street)) return source;
+      // A county may have many fuzzy suggestions for a house number. A second,
+      // bounded query includes the complete street and checks every candidate in
+      // that smaller result. An outage leaves the original suggestions intact.
+      let precise;
+      try { precise = await pack.search(queryPlace.street, { allCandidates: true, verifyExact: true }); }
+      catch { return source; }
+      const exactRows = precise.filter(matchesStreet);
+      const exactIds = new Set(exactRows.map(row => String(row.parcel_key)));
+      source.exactVerified = !precise.truncated && rows.filter(matchesStreet).every(row => exactIds.has(String(row.parcel_key)));
+      source.rows = [...exactRows, ...rows];
+      return source;
     }));
-    const failed = [];
-    const hits = [];
-    let truncated = false;
+    const failed = [], matches = [];
+    let incomplete = false, exactVerified = true;
     settled.forEach((result, index) => {
-      if (result.status === 'rejected') { failed.push(counties[index].id); return; }
-      truncated = truncated || result.value.truncated;
-      result.value.hits.slice(0, 6).forEach((h) => hits.push({ label: h.label, sublabel: h.sublabel || null, parcel_key: String(h.parcel_key), county: result.value.county.id, county_name: result.value.county.name, score: h.score || 0 }));
+      const county = wanted[index];
+      if (result.status === 'rejected') { failed.push(county.id); return; }
+      incomplete ||= result.value.fuzzyCapped;
+      exactVerified &&= result.value.exactVerified;
+      for (const row of result.value.rows) {
+        const place = placeMatch(queryPlace, row);
+        if (place === 'conflict') continue;
+        const exactStreet = matchesStreet(row);
+        const hit = { label: row.label, sublabel: row.sublabel || null, parcel_key: String(row.parcel_key), county: county.id, county_name: county.name };
+        if (row.city) hit.city = row.city;
+        if (row.zip) hit.zip = row.zip;
+        matches.push({ hit, exactStreet, localityKnown: place === 'match', score: row.score || 0 });
+      }
     });
-    if (failed.length === counties.length) throw new EngineError(503, 'search_unavailable', 'County parcel search is unavailable right now. Retry shortly.');
-    hits.sort((a, b) => b.score - a.score);
-    return { hits: hits.slice(0, 10).map(({ score, ...hit }) => hit), failed_counties: failed, truncated: truncated || hits.length > 10 };
+    if (failed.length === wanted.length) throw new EngineError(503, 'search_unavailable', 'County parcel search is unavailable right now. Retry shortly.');
+    matches.sort((a, b) => Number(b.exactStreet) - Number(a.exactStreet) || Number(b.localityKnown) - Number(a.localityKnown) || b.score - a.score);
+    // One assessor parcel may carry several situs rows. Keep the strongest
+    // compatible address for each parcel after exactness and locality ranking.
+    const byParcel = new Map();
+    for (const match of matches) {
+      const key = match.hit.county + ':' + match.hit.parcel_key;
+      if (!byParcel.has(key)) byParcel.set(key, match);
+    }
+    const distinct = [...byParcel.values()];
+    const exact = distinct.filter(match => match.exactStreet);
+    const unique = !failed.length && exactVerified && exact.length === 1 && exact[0].localityKnown;
+    return { hits: distinct.slice(0, 10).map(match => match.hit), failed_counties: failed,
+      truncated: incomplete || distinct.length > 10, ...(unique ? { exact_match: exact[0].hit } : {}),
+      ...(distinct.length && !distinct[0].localityKnown ? { unverified_locality: true } : {}) };
   }
 
   function checkProject(project) {
@@ -154,11 +261,9 @@ function createEngine(deps = {}) {
     return normal;
   }
 
-  async function analyze({ county, parcel, project }) {
-    const normal = checkProject(project);
+  async function resolveParcel(pack, parcel) {
     const key = String(parcel || '').trim();
     if (!key || key.length > 40) throw new EngineError(400, 'invalid_parcel', 'parcel must be a parcel key from search.');
-    const { pack, data } = await context(county);
     let parcelRecord;
     try {
       parcelRecord = await pack.parcelById(key);
@@ -169,14 +274,54 @@ function createEngine(deps = {}) {
       throw new EngineError(503, 'county_unavailable', `County parcel records are unavailable right now (${message.slice(0, 120)}). Retry shortly.`);
     }
     if (!parcelRecord) throw new EngineError(404, 'parcel_not_found', 'No tax parcel matched that key. It may be right-of-way, water or an untaxed tract.');
+    return parcelRecord;
+  }
+
+  async function jurisdiction({ county, parcel }) {
+    const { pack, data } = await context(county);
+    const record = await resolveParcel(pack, parcel);
+    const boundaryIds = new Set(['city', 'tribal_lands', 'reservation', 'military', 'zoning',
+      'census_state_reservation', 'census_trust', 'census_reservation', 'government_land']);
+    if (county === 'wa-kitsap') boundaryIds.add('smp');
+    const boundaryPack = { ...pack, tables: [], layers: pack.layers.filter(layer => boundaryIds.has(layer.id)).map(layer => ({ ...layer, whole_parcel: true })) };
+    const screening = await throttle(() => Screen.screenParcel(boundaryPack, record, { signal: AbortSignal.timeout(30000) }));
+    const facts = pack.deriveFacts(screening);
+    const j = facts.jurisdiction;
+    const missing = boundaryPack.layers.filter(layer => !screening.layers[layer.id] ||
+      screening.layers[layer.id].status === 'unknown' || screening.layers[layer.id].truncated).map(layer => layer.label);
+    const cityLayer = screening.layers.city;
+    const overlays = [];
+    if (j.reservation || j.tribal_zoning || j.off_reservation_trust || j.tribal_names?.length || j.trust_status === 'on_parcel' ||
+        screening.layers.reservation?.status === 'on_parcel') overlays.push('Tribal land or reservation boundary');
+    if (j.military) overlays.push('Military land');
+    const mixedCity = data.region?.city?.uninc_field && j.city &&
+      cityLayer?.features.some(feature => Number(feature.attrs[data.region.city.uninc_field]) === 1);
+    const unresolved = missing.length || j.status === 'unknown' || j.trust_status === 'unknown' || mixedCity || overlays.length;
+    const kitsapCityIds = { Poulsbo: 'city-poulsbo', Bremerton: 'city-bremerton', 'Port Orchard': 'city-port-orchard', 'Bainbridge Island': 'city-bainbridge' };
+    const agencyId = data.region ? data.region.profiles[j.city || 'County']?.agency : (j.city ? kitsapCityIds[j.city] : 'kitsap-dcd');
+    const agency = data.agencies[agencyId];
+    return {
+      status: unresolved ? 'confirm' : 'ok',
+      local_authority: unresolved ? null : { name: agency?.name || (j.city || j.county + ' County') + ' permitting office', url: agency?.url || null },
+      county: j.county, mapped_city: j.city || null, overlapping_land: overlays, unread_boundaries: missing,
+      boundary_source: cityLayer?.layer?.url || null, screened_at: screening.screened_at,
+      next_step: unresolved ? 'Confirm the parcel boundary and applicable authority with local planning and any affected tribal or federal jurisdiction.'
+        : 'Start with this local office for building and land-use review. Confirm the project scope directly; health, utility, trade and other agencies may have separate authority.',
+    };
+  }
+
+  async function analyze({ county, parcel, project }) {
+    const normal = checkProject(project);
+    const { pack, data } = await context(county);
+    const parcelRecord = await resolveParcel(pack, parcel);
     const result = await Quick.analyze({ pack, data, rulesets, Screen: { screenParcel: cachedScreen }, Geo, Engine }, parcelRecord, normal);
     return { result, project: normal, data, pack };
   }
 
   async function estimate(input, { includeMcpSource = false } = {}) {
-    const { result, project, data } = await analyze(input);
+    const { result, project, data, pack } = await analyze(input);
     const summary = { county: input.county, ...Quick.summarize(result, project, data) };
-    if (includeMcpSource) summary.source_preview = selectSourcePreview(result, summary, data);
+    if (includeMcpSource) estimatePreview(summary, result, data, pack);
     return summary;
   }
 
@@ -221,7 +366,7 @@ function createEngine(deps = {}) {
     };
   }
 
-  return { search, estimate, report, coverage, counties, projectTypes: Engine.PROJECT_TYPES, scopeItems: Quick.SCOPE_ITEMS };
+  return { search, jurisdiction, estimate, report, coverage, counties, projectTypes: Engine.PROJECT_TYPES, scopeItems: Quick.SCOPE_ITEMS };
 }
 
 module.exports = { createEngine, EngineError };

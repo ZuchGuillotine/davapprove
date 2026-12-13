@@ -16,7 +16,7 @@ const HIT = { label: ADDRESS, sublabel: 'Tax account TEST', parcel_key: PARCEL_K
 async function start(options = {}) {
   const lines = [];
   const events = createEvents({ sink: (line) => lines.push(JSON.parse(line)) });
-  const engine = createEngine(fakeDeps(options.deps || { hits: { 'wa-kitsap': [HIT] } }));
+  const engine = options.engine || createEngine(fakeDeps(options.deps || { hits: { 'wa-kitsap': [HIT] } }));
   const auth = options.auth || { configured: true, verify: async (token) => (token === 'good' ? { id: 'user-1' } : null), ownedReports: async () => options.used || 0 };
   const handler = createApp({ engine, events, auth, accountAuth: options.accountAuth || auth, beta: options.beta, accessLog: false, config: { corsOrigins: ['https://davapprove.com'], appUrl: 'https://davapprove.com', freeReports: 1, requirePayment: !!options.requirePayment, mcpHostname: options.mcpHostname || 'mcp.davapprove.com', limits: { report: { limit: 30, windowMs: 3600_000 }, search: { limit: 60, windowMs: 60_000 }, mcp: { limit: options.mcpLimit || 60, windowMs: 60_000 } } } });
   const server = http.createServer(handler);
@@ -102,9 +102,9 @@ test('MCP: tools, caveats as data, address resolution and a link into the web re
   const client = new Client({ name: 'test', version: '1' });
   await client.connect(new StreamableHTTPClientTransport(new URL(s.base + '/mcp')));
   t.after(() => client.close());
-  assert.deepEqual((await client.listTools()).tools.map((x) => x.name).sort(), ['estimate_permit_costs', 'get_coverage', 'search_parcels']);
+  assert.deepEqual((await client.listTools()).tools.map((x) => x.name).sort(), ['estimate_permit_costs', 'get_coverage', 'professionals_needed', 'search_parcels', 'who_issues_permits']);
 
-  const r = await client.callTool({ name: 'estimate_permit_costs', arguments: { address: '1 synthetic', project: { type: 'adu', scope_items: ['solar'] } } });
+  const r = await client.callTool({ name: 'estimate_permit_costs', arguments: { address: ADDRESS, project: { type: 'adu', scope_items: ['solar'] } } });
   const out = r.structuredContent;
   assert.equal(out.status, 'ok');
   assert.equal(out.coverage.complete, false);
@@ -122,8 +122,19 @@ test('MCP: tools, caveats as data, address resolution and a link into the web re
   assert.equal(s.lines.find((l) => l.event === 'estimate_run').source, 'mcp');
 
   const unsupported = await client.callTool({ name: 'estimate_permit_costs', arguments: { county: 'wa-unsupported', parcel_key: '1', project: { type: 'adu' } } });
-  assert.equal(unsupported.isError, true);
+  assert(!unsupported.isError);
+  assert.equal(unsupported.structuredContent.status, 'unsupported');
   assert.equal(unsupported.structuredContent.code, 'unsupported_county');
+
+  for (const address of ['1 Synthetic', '1 Synthetic Avenue']) {
+    for (const name of ['estimate_permit_costs', 'professionals_needed', 'who_issues_permits']) {
+      const args = name === 'who_issues_permits' ? { address } : { address, project: { type: 'adu' } };
+      const result = await client.callTool({ name, arguments: args });
+      assert.equal(result.structuredContent.status, 'ambiguous');
+      assert.equal(result.structuredContent.candidates.length, 1);
+      assert.equal(result.structuredContent.candidates[0].parcel_key, PARCEL_KEY);
+    }
+  }
 
   const none = await client.callTool({ name: 'estimate_permit_costs', arguments: { address: 'nowhere at all', project: { type: 'adu' } } });
   assert.equal(none.structuredContent.status, 'no_match');
@@ -228,4 +239,51 @@ test('the public MCP hostname still rate-limits requests', async t => {
   const limited = await fetch(server.base + '/mcp');
   assert.equal(limited.status, 429);
   assert.ok(Number(limited.headers.get('retry-after')) > 0);
+});
+
+test('purpose-specific tools return scoped routing and public disciplines without report data', async t => {
+  const service = await start({deps:{recordOutage:'permits'}});
+  t.after(service.close);
+  const client = new Client({ name:'civic-fixture',version:'1' });
+  await client.connect(new StreamableHTTPClientTransport(new URL(service.base+'/mcp')));
+  t.after(()=>client.close());
+  const {county, parcel:parcel_key,project} = estimateBody;
+  const issuer = await client.callTool({name:'who_issues_permits', arguments:{county,parcel_key}});
+  assert.equal(issuer.structuredContent.status,'ok');
+  assert.match(issuer.structuredContent.local_authority.name,/Kitsap/);
+  assert.match(issuer.structuredContent.boundary_source,/^https:/);
+  const result = await client.callTool({name:'professionals_needed', arguments:{county,parcel_key,project}});
+  assert.equal(result.structuredContent.status,'ok');
+  assert(Array.isArray(result.structuredContent.professionals));
+  assert(result.structuredContent.professionals.length<=6);
+  assert.equal(result.structuredContent.coverage_complete,false);
+  assert.deepEqual(result.structuredContent.unread_records,['County permit history']);
+  assert.match(result.content[0].text,/Unread records: County permit history/);
+  for(const key of ['estimate','findings','costs','geometry','citations','report_url'])
+    assert(!Object.hasOwn(result.structuredContent,key));
+  const unsupported = await client.callTool({name:'who_issues_permits',arguments:{county_code:'53011'}});
+  assert.equal(unsupported.structuredContent.status,'unsupported');
+  assert(!unsupported.isError);
+});
+
+test('professional preview preserves the full category count while limiting public rows', async t => {
+  const engine = createEngine(fakeDeps());
+  const estimate = engine.estimate;
+  engine.estimate = async (...args) => {
+    const summary = await estimate(...args);
+    summary.agencies.professionals = 8;
+    summary.professionals = Array.from({ length: 6 }, (_, i) => ({ name: 'Discipline ' + i, level: 'likely', role: 'Screening' }));
+    return summary;
+  };
+  const service = await start({ engine });
+  t.after(service.close);
+  const client = new Client({ name: 'professional-preview', version: '1' });
+  await client.connect(new StreamableHTTPClientTransport(new URL(service.base + '/mcp')));
+  t.after(() => client.close());
+  const result = await client.callTool({ name: 'professionals_needed', arguments: {
+    county: 'wa-kitsap', parcel_key: PARCEL_KEY, project: { type: 'adu' },
+  } });
+  assert.equal(result.structuredContent.professionals.length, 6);
+  assert.equal(result.structuredContent.total_categories, 8);
+  assert.match(result.content[0].text, /Showing 6 of 8 professional categories/);
 });

@@ -170,6 +170,7 @@
       "SitusStNo",
       "SitusStName"
     ],
+    "situs_locality": {"combined": "SitusCSZ"},
     "fields": [
       "PARCELID",
       "SitusStNo",
