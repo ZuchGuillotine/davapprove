@@ -69,3 +69,7 @@ Automated verification covers all 29 profiles across every supported project typ
 Live GIS checks verified configured fields and searched/screened public civic parcels: Yakima 129 N 2nd St, Bellingham 210 Lottie St, and Richland 625 Swift Blvd. All three resolved to the expected municipality with no tribal-boundary retrieval failures during those runs. This is a retrieval check, not a residential feasibility claim for those civic properties. GIS services can fail on later requests; unknown results remain visible.
 
 The 2026 schedules have a January 1, 2027 review date. Until updated, any expired references display the existing historical-allowance warning. No 2027 rates are asserted.
+
+## Production-host retrieval correction
+
+Benton’s county-hosted city-boundary service passed local checks but timed out from the production host. Municipal routing therefore uses the independently published WSDOT/OFM incorporated-boundary polygon layer, with the actual publisher and source attached. All five municipality names were verified; feature update dates extend into 2026, though the service description still refers to 2024. Recent annexations remain a confirmation item. This is a verified replacement source, not a successful response inferred from a timeout. County zoning remains separately queried and is unknown when its server cannot be reached.
