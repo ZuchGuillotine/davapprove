@@ -349,11 +349,13 @@
     "multiline_situs": true
   },
   "city": {
-    "url": "https://maps.co.benton.wa.us/server/rest/services/AdminBoundaries/City_Limits/FeatureServer/0",
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
     "fields": [
-      "City"
+      "CityName",
+      "LastUpdate"
     ],
-    "name_field": "City"
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
   },
   "zoning": {
     "code_field": "LandUseTyp",
