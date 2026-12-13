@@ -1,0 +1,429 @@
+{
+  "id": "wa-benton",
+  "county": "Benton",
+  "center": [
+    46.2,
+    -119.4
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-13",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-benton-county-profile",
+      "name": "County",
+      "agency": "wa-benton",
+      "citations": [
+        "wa-benton-county-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-benton-county-sewer",
+          "trigger": "conditional_sewer_home"
+        },
+        {
+          "fee": "wa-benton-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.bentoncountywa.gov/departments/community_development/building_division/fee_schedule.php"
+    },
+    "Kennewick": {
+      "id": "wa-benton-kennewick-profile",
+      "name": "Kennewick",
+      "agency": "wa-benton-kennewick",
+      "citations": [
+        "wa-benton-kennewick-source",
+        "rcw-19.27.085",
+        "wa-benton-kennewick-site-source",
+        "wa-benton-kennewick-sepa-source",
+        "wa-benton-kennewick-shoreline-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-benton-kennewick-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-benton-kennewick-site",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-benton-kennewick-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-benton-kennewick-shoreline",
+          "trigger": "conditional_shoreline"
+        },
+        {
+          "fee": "wa-benton-kennewick-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.go2kennewick.org/1630/Master-Fee-Schedule"
+    },
+    "Richland": {
+      "id": "wa-benton-richland-profile",
+      "name": "Richland",
+      "agency": "wa-benton-richland",
+      "citations": [
+        "wa-benton-richland-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-benton-richland-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-benton-richland-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "irrigation",
+          "title": "Richland critical areas and irrigation facilities",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "City critical-area rules distinguish maintenance of existing irrigation facilities from new construction. Confirm irrigation district easements, utility permissions and critical-area restrictions for new site work.",
+          "citations": [
+            "wa-benton-irrigation"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.richlandwa.gov/home/showpublisheddocument/17333/639033926029470000"
+    },
+    "West Richland": {
+      "id": "wa-benton-west-richland-profile",
+      "name": "West Richland",
+      "agency": "wa-benton-west-richland",
+      "citations": [
+        "wa-benton-west-richland-source",
+        "rcw-19.27.085",
+        "wa-benton-west-richland-critical-source",
+        "wa-benton-west-richland-flood-source",
+        "wa-benton-west-richland-sepa-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-benton-west-richland-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-benton-west-richland-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-benton-west-richland-flood",
+          "trigger": "conditional_flood"
+        },
+        {
+          "fee": "wa-benton-west-richland-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-benton-west-richland-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.westrichland.org/DocumentCenter/View/150/Master-Fee-Schedule-PDF"
+    },
+    "Prosser": {
+      "id": "wa-benton-prosser-profile",
+      "name": "Prosser",
+      "agency": "wa-benton-prosser",
+      "citations": [
+        "wa-benton-prosser-source",
+        "rcw-19.27.085",
+        "wa-benton-prosser-critical-source",
+        "wa-benton-prosser-sepa-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-benton-prosser-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-benton-prosser-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-benton-prosser-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-benton-prosser-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cityofprosser.com/ArchiveCenter/ViewFile/Item/604"
+    },
+    "Benton City": {
+      "id": "wa-benton-benton-city-profile",
+      "name": "Benton City",
+      "agency": "wa-benton-benton-city",
+      "citations": [
+        "wa-benton-benton-city-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-benton-benton-city-park",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-benton-benton-city-transport",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-benton-benton-city-park-adu",
+          "trigger": "conditional_adu"
+        },
+        {
+          "fee": "wa-benton-benton-city-transport-adu",
+          "trigger": "conditional_adu"
+        },
+        {
+          "fee": "wa-benton-benton-city-trades",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-benton-benton-city-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://bentoncitywa.municipalone.com/files/documents/CityFeeSchedule20261754043609031326PM.pdf"
+    }
+  },
+  "electrical_cities": [],
+  "health_agency": "wa-benton-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-benton-unpriced-local",
+  "coverage_note": "Early bid only. Mapped wetland, stream, flood and geology footprints are provisional; inventories do not confirm absence outside their coverage. City zoning, agricultural restrictions, shoreline rules, easements and regulatory buffers require confirmation. Gray cells are unresolved, not buildable. No permit-status document ingestion or automatic permit reuse.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "County zoning",
+      "url": "https://maps.co.benton.wa.us/server/rest/services/Zoning/FeatureServer/0",
+      "fields": [
+        "LandUseTyp"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Planning_CARA_GEOHAZARD/FeatureServer/2",
+      "fields": [
+        "WTRCRS_NM",
+        "PRIMARY_TY"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Historic landslide inventory",
+      "url": "https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Planning_CARA_GEOHAZARD/FeatureServer/6",
+      "fields": [
+        "GEOLOGIC_UNIT_LABEL"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "federal_land",
+      "label": "Hanford federal land screening",
+      "url": "https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/HanfordBoundary/FeatureServer/0",
+      "fields": [
+        "Name"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-benton-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "111982020629019",
+      "label": "Richland civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services7.arcgis.com/NURlY7V8UHl6XumF/arcgis/rest/services/Parcels_and_Assess/FeatureServer/0",
+    "key": "Parcel_ID",
+    "address": [
+      "situs_address"
+    ],
+    "fields": [
+      "Parcel_ID",
+      "situs_address"
+    ],
+    "multiline_situs": true
+  },
+  "city": {
+    "url": "https://maps.co.benton.wa.us/server/rest/services/AdminBoundaries/City_Limits/FeatureServer/0",
+    "fields": [
+      "City"
+    ],
+    "name_field": "City"
+  },
+  "zoning": {
+    "code_field": "LandUseTyp",
+    "name_field": "LandUseTyp",
+    "county_only": true
+  },
+  "routing": {
+    "checked": "2026-12-13",
+    "jurisdiction": "Benton independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "yakama",
+        "citation": "wa-benton-yakama",
+        "reason": "Confirm land status, authority and affected treaty resources independently of county records."
+      },
+      {
+        "agency": "umatilla",
+        "citation": "wa-benton-umatilla",
+        "reason": "Confirm land status, authority and affected treaty resources independently of county records."
+      },
+      {
+        "agency": "nez-perce",
+        "citation": "wa-benton-nez-perce",
+        "reason": "Confirm land status, authority and affected treaty resources independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "yakama",
+        "pattern": "yakama|yakima"
+      },
+      {
+        "agency": "umatilla",
+        "pattern": "umatilla"
+      },
+      {
+        "agency": "nez-perce",
+        "pattern": "nez perce"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "bcaa",
+  "air_citation": "wa-benton-air",
+  "air_fee": "wa-benton-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Benton lawful rural water supply and mitigation",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Check actual basin and program eligibility for rural groundwater mitigation; the county program does not establish availability everywhere. Irrigation supply does not establish lawful potable domestic supply.",
+      "citations": [
+        "wa-benton-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    },
+    {
+      "id": "federal",
+      "title": "Hanford federal land and tribal coordination",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Hanford land screening is independent of city boundaries. A hit or failed boundary request withholds ordinary local fees. Confirm federal land authorization and affected tribal consultation with DOE; a local permit is not permission to build on federal land.",
+      "citations": [
+        "wa-benton-federal"
+      ],
+      "costs": []
+    }
+  ]
+}

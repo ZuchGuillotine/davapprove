@@ -46,11 +46,26 @@
     "id": "wa-thurston",
     "name": "Thurston County, WA",
     "available": true
+   },
+   {
+    "id": "wa-yakima",
+    "name": "Yakima County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-whatcom",
+    "name": "Whatcom County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-benton",
+    "name": "Benton County, WA",
+    "available": true
    }
   ],
   "agency_routing_checked": "2026-11-14",
   "municipal_fees_checked": "2026-11-14",
-  "shared_revision": "d215a2ab26e4d569"
+  "shared_revision": "eb9d281548f211f4"
  },
  "citations": {
   "kcc-19.100.110": {

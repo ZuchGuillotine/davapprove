@@ -1,0 +1,510 @@
+{
+  "id": "wa-whatcom",
+  "county": "Whatcom",
+  "center": [
+    48.8,
+    -122.4
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-13",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-whatcom-county-profile",
+      "name": "County",
+      "agency": "wa-whatcom",
+      "citations": [
+        "wa-whatcom-county-source",
+        "rcw-19.27.085",
+        "wa-whatcom-county-critical-source",
+        "wa-whatcom-county-wetland-report-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-whatcom-county-site",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-whatcom-county-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-whatcom-county-wetland-report",
+          "trigger": "conditional_wetland"
+        },
+        {
+          "fee": "wa-whatcom-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "watershed",
+          "title": "Lake Whatcom watershed overlay and stormwater",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Check whether the parcel is within the watershed overlay. Special clearing, phosphorus treatment, native vegetation and stormwater design can materially change the usable layout and professional scope. These requirements are not represented by a generic wetland buffer.",
+          "citations": [
+            "wa-whatcom-watershed"
+          ],
+          "costs": []
+        },
+        {
+          "id": "agriculture",
+          "title": "Agricultural zoning and farmstead restrictions",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Verify agricultural parcel eligibility, resource-land restrictions and right-to-farm notices. An apparent open area is not automatically an eligible residential building site.",
+          "citations": [
+            "wa-whatcom-agriculture"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.whatcomcounty.us/DocumentCenter/View/92553/2025-2026-UFS-for-Planning-Health-PW-Eng-DevFlood"
+    },
+    "Bellingham": {
+      "id": "wa-whatcom-bellingham-profile",
+      "name": "Bellingham",
+      "agency": "wa-whatcom-bellingham",
+      "citations": [
+        "wa-whatcom-bellingham-source",
+        "rcw-19.27.085",
+        "wa-whatcom-bellingham-critical-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-whatcom-bellingham-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-whatcom-bellingham-planning",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-whatcom-bellingham-school",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-whatcom-bellingham-park",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-whatcom-bellingham-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-whatcom-bellingham-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "watershed-city",
+          "title": "Bellingham Lake Whatcom and city vegetation rules",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "City watershed protections are separate from county regulations. Check watershed basin, stormwater treatment, retained vegetation and city tree rules before estimating site development.",
+          "citations": [
+            "wa-whatcom-watershed-city"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cob.org/wp-content/uploads/064-permit-fee-worksheet.pdf?ver=1"
+    },
+    "Blaine": {
+      "id": "wa-whatcom-blaine-profile",
+      "name": "Blaine",
+      "agency": "wa-whatcom-blaine",
+      "citations": [
+        "wa-whatcom-blaine-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-whatcom-blaine-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-whatcom-blaine-site",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-whatcom-blaine-design",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-whatcom-blaine-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ci.blaine.wa.us/DocumentCenter/View/23622/2026-Unifed-Fee-Schedule?bidId="
+    },
+    "Ferndale": {
+      "id": "wa-whatcom-ferndale-profile",
+      "name": "Ferndale",
+      "agency": "wa-whatcom-ferndale",
+      "citations": [
+        "wa-whatcom-ferndale-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-whatcom-ferndale-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-whatcom-ferndale-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-whatcom-ferndale-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofferndale.org/finance/FeeCode.pdf"
+    },
+    "Lynden": {
+      "id": "wa-whatcom-lynden-profile",
+      "name": "Lynden",
+      "agency": "wa-whatcom-lynden",
+      "citations": [
+        "wa-whatcom-lynden-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-whatcom-lynden-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-whatcom-lynden-design",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-whatcom-lynden-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "environment",
+          "title": "Lynden shoreline, floodplain and clearing review",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "City Chapter16 regulates shoreline, critical areas, floodplain and clearing/grading. Confirm site-specific streams, buffers and approvals; county screening alone does not establish city clearance.",
+          "citations": [
+            "wa-whatcom-environment"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://lyndenwa.org/DocumentCenter/View/2946/2026-Unified-Fee-Rate-Schedule-V3-PDF---Effective-July-1-2026"
+    },
+    "Everson": {
+      "id": "wa-whatcom-everson-profile",
+      "name": "Everson",
+      "agency": "wa-whatcom-everson",
+      "citations": [
+        "wa-whatcom-everson-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-whatcom-everson-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-whatcom-everson-park",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-whatcom-everson-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "supplemental",
+          "title": "Everson supplemental review costs",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Public notice, third-party engineering/environmental review and hearing costs may be charged in addition to base applications. A published base fee is not a cap.",
+          "citations": [
+            "wa-whatcom-supplemental"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cieversonwa.civicweb.net/document/19861/"
+    },
+    "Nooksack": {
+      "id": "wa-whatcom-nooksack-profile",
+      "name": "Nooksack",
+      "agency": "wa-whatcom-nooksack",
+      "citations": [
+        "wa-whatcom-nooksack-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-whatcom-nooksack-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://webgen1files1.revize.com/nooksackwa/Documents/About%20Us/Public%20Works/Permits-Residential_Permit_Requirements.pdf"
+    },
+    "Sumas": {
+      "id": "wa-whatcom-sumas-profile",
+      "name": "Sumas",
+      "agency": "wa-whatcom-sumas",
+      "citations": [
+        "wa-whatcom-sumas-source",
+        "rcw-19.27.085",
+        "wa-whatcom-sumas-critical-source",
+        "wa-whatcom-sumas-flood-source",
+        "wa-whatcom-sumas-sepa-source"
+      ],
+      "fees": [
+        {
+          "fee": "wa-whatcom-sumas-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-whatcom-sumas-flood",
+          "trigger": "conditional_flood"
+        },
+        {
+          "fee": "wa-whatcom-sumas-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-whatcom-sumas-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/SU4662/laws/LF2906422.pdf"
+    }
+  },
+  "electrical_cities": [
+    "Bellingham"
+  ],
+  "health_agency": "wa-whatcom-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-whatcom-unpriced-local",
+  "coverage_note": "Early bid only. Mapped wetland, stream, flood and geology footprints are provisional; inventories do not confirm absence outside their coverage. City zoning, agricultural restrictions, shoreline rules, easements and regulatory buffers require confirmation. Gray cells are unresolved, not buildable. No permit-status document ingestion or automatic permit reuse.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "County zoning",
+      "url": "https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Planning/MapServer/0",
+      "fields": [
+        "ZONING",
+        "COMPREHENSIVE_PLAN"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Environmental/MapServer/0",
+      "fields": [
+        "GNIS_Name",
+        "BETA_WaterType_Comb"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "smp",
+      "label": "County shoreline designations",
+      "url": "https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Environmental/MapServer/5",
+      "fields": [
+        "Feature",
+        "SMPD_Descr"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-whatcom-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "3803301793760000",
+      "label": "Bellingham civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://wcgis.whatcomcounty.us/arcgis/rest/services/EnterprisePublishing/WhatcomCo_Property/MapServer/1",
+    "key": "geo_id",
+    "address": [
+      "situs_num",
+      "situs_street_prefix",
+      "situs_street"
+    ],
+    "search_street": "situs_street",
+    "fields": [
+      "geo_id",
+      "situs_num",
+      "situs_street_prefix",
+      "situs_street"
+    ],
+    "situs_locality": {
+      "city": "situs_city"
+    }
+  },
+  "city": {
+    "url": "https://services1.arcgis.com/6jEyBm2OMIBxuM1E/arcgis/rest/services/City_Limits_Public/FeatureServer/0",
+    "fields": [
+      "NAME"
+    ],
+    "name_field": "NAME"
+  },
+  "zoning": {
+    "code_field": "ZONING",
+    "name_field": "COMPREHENSIVE_PLAN",
+    "county_only": true
+  },
+  "shoreline": {
+    "name_field": "SMPD_Descr",
+    "county_only": true
+  },
+  "routing": {
+    "checked": "2026-12-13",
+    "jurisdiction": "Whatcom independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "lummi",
+        "citation": "wa-whatcom-lummi",
+        "reason": "Confirm land status, authority and affected treaty resources independently of county records."
+      },
+      {
+        "agency": "nooksack",
+        "citation": "wa-whatcom-nooksack",
+        "reason": "Confirm land status, authority and affected treaty resources independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "lummi",
+        "pattern": "lummi"
+      },
+      {
+        "agency": "nooksack",
+        "pattern": "nooksack"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "nwcaa",
+  "air_citation": "wa-whatcom-air",
+  "air_fee": "wa-whatcom-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Nooksack Basin water supply and adjudication",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Confirm basin-specific new-well rules, legal availability and health approval. Permit-exempt does not mean unrestricted water. Adjudication and water-right confirmation are separate from a building permit.",
+      "citations": [
+        "wa-whatcom-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "septic_professional_fee": "wa-whatcom-septic-design",
+  "septic_professional_citation": "wa-whatcom-septic-design-source"
+}

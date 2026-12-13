@@ -25397,5 +25397,3967 @@
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-unpriced-local",
+  "region": "wa-yakima",
+  "label": "Yakima: Unresolved local / tribal authority",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimacounty.us/378/Regulatory-Development",
+   "title": "Yakima: Unresolved local / tribal authority",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-impact",
+  "region": "wa-yakima",
+  "label": "Yakima: Remaining school, park and transport impact scope",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimacounty.us/378/Regulatory-Development",
+   "title": "Yakima: Remaining school, park and transport impact scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-utility",
+  "region": "wa-yakima",
+  "label": "Yakima: Remaining utility capacity / connection scope",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimacounty.us/378/Regulatory-Development",
+   "title": "Yakima: Remaining utility capacity / connection scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-trades",
+  "region": "wa-yakima",
+  "label": "Yakima: Separate mechanical, plumbing, civil and access scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimacounty.us/378/Regulatory-Development",
+   "title": "Yakima: Separate mechanical, plumbing, civil and access scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-electrical",
+  "region": "wa-yakima",
+  "label": "Yakima: Municipal or unresolved electrical authority",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimacounty.us/378/Regulatory-Development",
+   "title": "Yakima: Municipal or unresolved electrical authority",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-septic",
+  "region": "wa-yakima",
+  "label": "Yakima: On-site sewage application and design review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://yakimacounty.us/3115/Building-a-New-Septic-System",
+   "title": "Yakima: On-site sewage application and design review",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-geotech",
+  "region": "wa-yakima",
+  "label": "Yakima: Geotechnical site investigation",
+  "kind": "professional",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimacounty.us/378/Regulatory-Development",
+   "title": "Yakima: Geotechnical site investigation",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-ecologist",
+  "region": "wa-yakima",
+  "label": "Yakima: Wetland / habitat consultant scope",
+  "kind": "professional",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimacounty.us/378/Regulatory-Development",
+   "title": "Yakima: Wetland / habitat consultant scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-unpriced-local",
+  "region": "wa-whatcom",
+  "label": "Whatcom: Unresolved local / tribal authority",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Whatcom",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.whatcomcounty.us/4862/2026-Critical-Areas-Ordinance-Update",
+   "title": "Whatcom: Unresolved local / tribal authority",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-impact",
+  "region": "wa-whatcom",
+  "label": "Whatcom: Remaining school, park and transport impact scope",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Whatcom",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.whatcomcounty.us/4862/2026-Critical-Areas-Ordinance-Update",
+   "title": "Whatcom: Remaining school, park and transport impact scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-utility",
+  "region": "wa-whatcom",
+  "label": "Whatcom: Remaining utility capacity / connection scope",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Whatcom",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.whatcomcounty.us/4862/2026-Critical-Areas-Ordinance-Update",
+   "title": "Whatcom: Remaining utility capacity / connection scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-trades",
+  "region": "wa-whatcom",
+  "label": "Whatcom: Separate mechanical, plumbing, civil and access scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Whatcom",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.whatcomcounty.us/4862/2026-Critical-Areas-Ordinance-Update",
+   "title": "Whatcom: Separate mechanical, plumbing, civil and access scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-electrical",
+  "region": "wa-whatcom",
+  "label": "Whatcom: Municipal or unresolved electrical authority",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Whatcom",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.whatcomcounty.us/4862/2026-Critical-Areas-Ordinance-Update",
+   "title": "Whatcom: Municipal or unresolved electrical authority",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-septic",
+  "region": "wa-whatcom",
+  "label": "Whatcom: On-site sewage application and design review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Whatcom",
+  "low": 1099.35,
+  "high": 1099.35,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.whatcomcounty.us/DocumentCenter/View/111557/2025-2026-UFS",
+   "title": "Whatcom: On-site sewage application and design review",
+   "checked": "2026-12-13"
+  },
+  "note": "UFS 1489 application and permit 1047 plus health technology 5%. PDS verification, soils, professional design, installation and other health review are separate; not a complete septic-system budget.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-geotech",
+  "region": "wa-whatcom",
+  "label": "Whatcom: Geotechnical site investigation",
+  "kind": "professional",
+  "basis": "published",
+  "payee": "Whatcom",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.whatcomcounty.us/4862/2026-Critical-Areas-Ordinance-Update",
+   "title": "Whatcom: Geotechnical site investigation",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-ecologist",
+  "region": "wa-whatcom",
+  "label": "Whatcom: Wetland / habitat consultant scope",
+  "kind": "professional",
+  "basis": "published",
+  "payee": "Whatcom",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.whatcomcounty.us/4862/2026-Critical-Areas-Ordinance-Update",
+   "title": "Whatcom: Wetland / habitat consultant scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-unpriced-local",
+  "region": "wa-benton",
+  "label": "Benton: Unresolved local / tribal authority",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Benton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bentoncountywa.gov/government/elected_officials/commissioners/benton_county_code.php",
+   "title": "Benton: Unresolved local / tribal authority",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-impact",
+  "region": "wa-benton",
+  "label": "Benton: Remaining school, park and transport impact scope",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Benton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bentoncountywa.gov/government/elected_officials/commissioners/benton_county_code.php",
+   "title": "Benton: Remaining school, park and transport impact scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-utility",
+  "region": "wa-benton",
+  "label": "Benton: Remaining utility capacity / connection scope",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Benton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bentoncountywa.gov/government/elected_officials/commissioners/benton_county_code.php",
+   "title": "Benton: Remaining utility capacity / connection scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-trades",
+  "region": "wa-benton",
+  "label": "Benton: Separate mechanical, plumbing, civil and access scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Benton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bentoncountywa.gov/government/elected_officials/commissioners/benton_county_code.php",
+   "title": "Benton: Separate mechanical, plumbing, civil and access scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-electrical",
+  "region": "wa-benton",
+  "label": "Benton: Municipal or unresolved electrical authority",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Benton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bentoncountywa.gov/government/elected_officials/commissioners/benton_county_code.php",
+   "title": "Benton: Municipal or unresolved electrical authority",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-septic",
+  "region": "wa-benton",
+  "label": "Benton: On-site sewage application and design review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Benton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bfhd.wa.gov/cms/One.aspx?pageId=15074020&portalId=10766056",
+   "title": "Benton: On-site sewage application and design review",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-geotech",
+  "region": "wa-benton",
+  "label": "Benton: Geotechnical site investigation",
+  "kind": "professional",
+  "basis": "published",
+  "payee": "Benton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bentoncountywa.gov/government/elected_officials/commissioners/benton_county_code.php",
+   "title": "Benton: Geotechnical site investigation",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-ecologist",
+  "region": "wa-benton",
+  "label": "Benton: Wetland / habitat consultant scope",
+  "kind": "professional",
+  "basis": "published",
+  "payee": "Benton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bentoncountywa.gov/government/elected_officials/commissioners/benton_county_code.php",
+   "title": "Benton: Wetland / habitat consultant scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Scoped quote required; excluded from subtotal, not zero cost. Set your own professional or agency allowance when scope and authority are confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-county-building",
+  "region": "wa-yakima",
+  "label": "County: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "County",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.yakimacounty.us/DocumentCenter/View/45108/Building-and-Fire-Fees-2026-Schedule--Effective-4126",
+   "title": "County: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "Effective April 1, 2026 building/fire fee table; October valuation update is separate. Published upper bands contain discontinuous bases; literal rates retained and confirmation is needed at band transitions. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 27.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 27.75,
+     "step": 100,
+     "rate": 3.9
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 86.25,
+     "step": 1000,
+     "rate": 16.7
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 470.35,
+     "step": 1000,
+     "rate": 12.3
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 777.85,
+     "step": 1000,
+     "rate": 8.4
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1197.85,
+     "step": 1000,
+     "rate": 6.7
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3648.9,
+     "step": 1000,
+     "rate": 5.7
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 6348.9,
+     "step": 1000,
+     "rate": 3.9
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-yakima-county-remaining",
+  "region": "wa-yakima",
+  "label": "County: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "County",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimacounty.us/DocumentCenter/View/45108/Building-and-Fire-Fees-2026-Schedule--Effective-4126",
+   "title": "County: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Effective April 1, 2026 building/fire fee table; October valuation update is separate. Published upper bands contain discontinuous bases; literal rates retained and confirmation is needed at band transitions. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-yakima-building",
+  "region": "wa-yakima",
+  "label": "Yakima: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.yakimawa.gov/services/finance/files/26-Fee-Schedule-8.6.26.pdf",
+   "title": "Yakima: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "August 2026 master schedule, Table 1-2. Plan review 65%, building technology 4%. The table explicitly uses first-dollar thresholds within each band. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 4000,
+     "over": 0,
+     "base": 90.35,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 25000,
+     "over": 4001,
+     "base": 90.35,
+     "step": 1000,
+     "rate": 12.86
+    },
+    {
+     "up_to": 50000,
+     "over": 25001,
+     "base": 360.45,
+     "step": 1000,
+     "rate": 9.31
+    },
+    {
+     "up_to": 100000,
+     "over": 50001,
+     "base": 593.06,
+     "step": 1000,
+     "rate": 6.44
+    },
+    {
+     "up_to": 500000,
+     "over": 100001,
+     "base": 914.88,
+     "step": 1000,
+     "rate": 5.25
+    },
+    {
+     "up_to": 1000000,
+     "over": 500001,
+     "base": 2924.74,
+     "step": 1000,
+     "rate": 4.48
+    },
+    {
+     "up_to": null,
+     "over": 1000001,
+     "base": 5070.22,
+     "step": 1000,
+     "rate": 3.02
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0.04,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-yakima-yakima-remaining",
+  "region": "wa-yakima",
+  "label": "Yakima: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimawa.gov/services/finance/files/26-Fee-Schedule-8.6.26.pdf",
+   "title": "Yakima: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "August 2026 master schedule, Table 1-2. Plan review 65%, building technology 4%. The table explicitly uses first-dollar thresholds within each band. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-selah-remaining",
+  "region": "wa-yakima",
+  "label": "Selah: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Selah",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://selahwa.gov/193/Building-Permit-Fees",
+   "title": "Selah: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. City posts worked examples, not a complete valuation-to-fee table. The example total also includes water, sewer, fixtures and location-specific capital recovery. Do not extrapolate it as a universal building rate. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-union-gap-remaining",
+  "region": "wa-yakima",
+  "label": "Union Gap: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Union Gap",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://uniongapwa.gov/community-development/building/",
+   "title": "Union Gap: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. City building authority and application process verified; a complete current adopted building/review fee formula was not verified. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-moxee-building",
+  "region": "wa-yakima",
+  "label": "Moxee: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Moxee",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cityofmoxee.us/wp-content/uploads/2026/10/Ord-866-Amending-15.03.030-Building-Permit-Fees-1.pdf",
+   "title": "Moxee: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "Ordinance 866, October 2026; scanned adopted table transcribed and reviewed. Plan review 65%. Published upper-band bases are discontinuous; retain the source and confirm transitions. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 27.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 27.75,
+     "step": 100,
+     "rate": 3.9
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 86.25,
+     "step": 1000,
+     "rate": 16.7
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 470.35,
+     "step": 1000,
+     "rate": 12.3
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 777.85,
+     "step": 1000,
+     "rate": 8.4
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1197.85,
+     "step": 1000,
+     "rate": 6.7
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3648.9,
+     "step": 1000,
+     "rate": 5.7
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 6348.9,
+     "step": 1000,
+     "rate": 3.9
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-yakima-moxee-remaining",
+  "region": "wa-yakima",
+  "label": "Moxee: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Moxee",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://cityofmoxee.us/wp-content/uploads/2026/10/Ord-866-Amending-15.03.030-Building-Permit-Fees-1.pdf",
+   "title": "Moxee: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Ordinance 866, October 2026; scanned adopted table transcribed and reviewed. Plan review 65%. Published upper-band bases are discontinuous; retain the source and confirm transitions. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-tieton-remaining",
+  "region": "wa-yakima",
+  "label": "Tieton: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Tieton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.cityoftieton.gov/media/106",
+   "title": "Tieton: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. Official master land-use application publishes planning fees but does not supply a current building valuation table. Form is undated/older; reconfirm its planning charges before a fixed bid. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-naches-remaining",
+  "region": "wa-yakima",
+  "label": "Naches: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Naches",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.townofnaches.com/municipalcode/level2/TIT17ZO_CH17.08ADEN.html",
+   "title": "Naches: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. Town code directs applicants to the current fee schedule on file at the clerk; public documents and code did not establish a complete current building formula. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-granger-remaining",
+  "region": "wa-yakima",
+  "label": "Granger: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Granger",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.grangerwashington.org/DocumentCenter/View/301/City-of-Granger-Full-Municipal-Code-October-2023-PDF",
+   "title": "Granger: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. Official full municipal code reviewed; current building fee resolution and its applicable review percentage remain unverified. Do not substitute county rates. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-zillah-building",
+  "region": "wa-yakima",
+  "label": "Zillah: building permit only",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Zillah",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/46433862",
+   "title": "Zillah: building permit only",
+   "checked": "2026-12-13"
+  },
+  "note": "ZMC 15.20.020(J) expressly adopts 1997 UBC Table 1-A. Only building permit component priced; current plan review charge requires a quote. New construction is exempt from grading permit fees under subsection K; grading plan review may still apply. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 23.5,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 23.5,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ],
+   "plan_ratio": 0,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-yakima-zillah-remaining",
+  "region": "wa-yakima",
+  "label": "Zillah: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Zillah",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://ecode360.com/46433862",
+   "title": "Zillah: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. ZMC 15.20.020(J) expressly adopts 1997 UBC Table 1-A. Only building permit component priced; current plan review charge requires a quote. New construction is exempt from grading permit fees under subsection K; grading plan review may still apply. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-toppenish-building",
+  "region": "wa-yakima",
+  "label": "Toppenish: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Toppenish",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://mrsc.org/getmedia/2514ecd4-3cc0-4f4d-b813-d9a68a036b6e/t65masterfee.pdf",
+   "title": "Toppenish: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "City 2026 master fee schedule, Schedule A. City-published document retrieved from MRSC mirror; plan review 65%. Local/tribal authority must be resolved first. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 24,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 24,
+     "step": 100,
+     "rate": 3
+    },
+    {
+     "up_to": 40000,
+     "over": 2000,
+     "base": 69,
+     "step": 1000,
+     "rate": 11
+    },
+    {
+     "up_to": 100000,
+     "over": 40000,
+     "base": 487,
+     "step": 1000,
+     "rate": 9
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1027,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3827,
+     "step": 1000,
+     "rate": 5
+    },
+    {
+     "up_to": 5000000,
+     "over": 1000000,
+     "base": 6327,
+     "step": 1000,
+     "rate": 3
+    },
+    {
+     "up_to": null,
+     "over": 5000000,
+     "base": 18327,
+     "step": 1000,
+     "rate": 1
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-yakima-toppenish-remaining",
+  "region": "wa-yakima",
+  "label": "Toppenish: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Toppenish",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://mrsc.org/getmedia/2514ecd4-3cc0-4f4d-b813-d9a68a036b6e/t65masterfee.pdf",
+   "title": "Toppenish: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "City 2026 master fee schedule, Schedule A. City-published document retrieved from MRSC mirror; plan review 65%. Local/tribal authority must be resolved first. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-wapato-building",
+  "region": "wa-yakima",
+  "label": "Wapato: building permit only",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Wapato",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/46665483",
+   "title": "Wapato: building permit only",
+   "checked": "2026-12-13"
+  },
+  "note": "WMC 15.40, Ordinance 2024-6, amended Table 1-A. Building component only; a current plan-review percentage was not verified. Tribal jurisdiction must be resolved before using city fees. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 0,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 26.37,
+     "step": 100,
+     "rate": 3.54
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 79.49,
+     "step": 1000,
+     "rate": 15.81
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 443.33,
+     "step": 1000,
+     "rate": 11.44
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 729.43,
+     "step": 1000,
+     "rate": 7.91
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1125.23,
+     "step": 1000,
+     "rate": 6.18
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3599.03,
+     "step": 1000,
+     "rate": 5.28
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 6239.08,
+     "step": 1000,
+     "rate": 3.54
+    }
+   ],
+   "plan_ratio": 0,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-yakima-wapato-remaining",
+  "region": "wa-yakima",
+  "label": "Wapato: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Wapato",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://ecode360.com/46665483",
+   "title": "Wapato: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. WMC 15.40, Ordinance 2024-6, amended Table 1-A. Building component only; a current plan-review percentage was not verified. Tribal jurisdiction must be resolved before using city fees. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-harrah-remaining",
+  "region": "wa-yakima",
+  "label": "Harrah: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Harrah",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.harrahwa.us/",
+   "title": "Harrah: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. Washington town identified independently from Harrah, Oklahoma. Current building and planning fee schedules not verified; town and Yakama land authority require confirmation. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-mabton-remaining",
+  "region": "wa-yakima",
+  "label": "Mabton: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mabton",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.cityofmabton.com/sites/g/files/vyhlif16071/files/media/ordinances-and-resolutions/file/501/ordinance-2024-1186.pdf",
+   "title": "Mabton: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. Ordinance 2024-1186 fee schedule: building, mechanical and plumbing administration by Northwest Code Pros; building fee explicitly TBD. Zoning certificate and utility charges are separate. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-sunnyside-building",
+  "region": "wa-yakima",
+  "label": "Sunnyside: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Sunnyside",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.sunnyside-wa.gov/DocumentCenter/View/2120/Building-Department-Fee-Schedule",
+   "title": "Sunnyside: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "Official Building Department Fee Schedule, scanned Table 1-A and plan review paragraph. Plan review 65%; current ICC valuation is determined by city. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 23.5,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 23.5,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-yakima-sunnyside-remaining",
+  "region": "wa-yakima",
+  "label": "Sunnyside: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Sunnyside",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.sunnyside-wa.gov/DocumentCenter/View/2120/Building-Department-Fee-Schedule",
+   "title": "Sunnyside: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Official Building Department Fee Schedule, scanned Table 1-A and plan review paragraph. Plan review 65%; current ICC valuation is determined by city. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-grandview-building",
+  "region": "wa-yakima",
+  "label": "Grandview: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Grandview",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/46301308",
+   "title": "Grandview: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "GMC 15.70 Exhibit A building table, permit issuance 20 and review 65%. Old local state-surcharge text is superseded by current RCW residential surcharge. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 23.5,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 23.5,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 26.5
+  }
+ },
+ {
+  "id": "wa-yakima-grandview-remaining",
+  "region": "wa-yakima",
+  "label": "Grandview: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Grandview",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://ecode360.com/46301308",
+   "title": "Grandview: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "GMC 15.70 Exhibit A building table, permit issuance 20 and review 65%. Old local state-surcharge text is superseded by current RCW residential surcharge. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-county-flood",
+  "region": "wa-yakima",
+  "label": "County: Floodplain development review base",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "County",
+  "low": 201.2,
+  "high": 201.2,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.yakimacounty.us/DocumentCenter/View/45108/Building-and-Fire-Fees-2026-Schedule--Effective-4126",
+   "title": "County: Floodplain development review base",
+   "checked": "2026-12-13"
+  },
+  "note": "Published base; hourly work or supporting studies may add cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-yakima-class1",
+  "region": "wa-yakima",
+  "label": "Yakima: Class 1 land-use review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Yakima",
+  "low": 481,
+  "high": 481,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.yakimawa.gov/services/finance/files/26-Fee-Schedule-8.6.26.pdf",
+   "title": "Yakima: Class 1 land-use review",
+   "checked": "2026-12-13"
+  },
+  "note": "Conditional published land-use review; determine review class, exemptions and other land-use applications.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-tieton-sepa",
+  "region": "wa-yakima",
+  "label": "Tieton: SEPA checklist review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Tieton",
+  "low": 125,
+  "high": 125,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityoftieton.gov/media/106",
+   "title": "Tieton: SEPA checklist review",
+   "checked": "2026-12-13"
+  },
+  "note": "Older official application amount; confirm continuing rate and whether SEPA is required. Most individual homes may be exempt.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-wapato-flood",
+  "region": "wa-yakima",
+  "label": "Wapato: Floodplain development base",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Wapato",
+  "low": 189.65,
+  "high": 189.65,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/46665483",
+   "title": "Wapato: Floodplain development base",
+   "checked": "2026-12-13"
+  },
+  "note": "Published base or actual hourly cost, whichever is greater; not a cap.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-mabton-zoning",
+  "region": "wa-yakima",
+  "label": "Mabton: Zoning certificate",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mabton",
+  "low": 30,
+  "high": 30,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmabton.com/sites/g/files/vyhlif16071/files/media/ordinances-and-resolutions/file/501/ordinance-2024-1186.pdf",
+   "title": "Mabton: Zoning certificate",
+   "checked": "2026-12-13"
+  },
+  "note": "Published certificate charge; applicability requires city confirmation.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-county-remaining",
+  "region": "wa-whatcom",
+  "label": "County: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "County",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.whatcomcounty.us/DocumentCenter/View/92553/2025-2026-UFS-for-Planning-Health-PW-Eng-DevFlood",
+   "title": "County: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. 2025–2026 UFS, Ordinance 2024-063. Site-plan ratio is explicit; building schedule lists bases and per-valuation rates without a clear excess-valuation basis for every band. Building calculation withheld pending confirmation of the in-house formula. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-county-site",
+  "region": "wa-whatcom",
+  "label": "County: Residential site-plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "County",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.whatcomcounty.us/DocumentCenter/View/92553/2025-2026-UFS-for-Planning-Health-PW-Eng-DevFlood",
+   "title": "County: Residential site-plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "UFS 8370: 0.13% of accepted building valuation, minimum 70 and cap 3300, plus PDS technology 5%. Building and natural resource reviews separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation_ratio",
+   "ratio": 0.0013,
+   "minimum": 70,
+   "maximum": 3300,
+   "technology_ratio": 0.05,
+   "flat": 0
+  }
+ },
+ {
+  "id": "wa-whatcom-bellingham-building",
+  "region": "wa-whatcom",
+  "label": "Bellingham: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bellingham",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cob.org/wp-content/uploads/064-permit-fee-worksheet.pdf?ver=1",
+   "title": "Bellingham: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "August 27, 2026 worksheet. Building and review 65%; land-use planning billed separately. Worksheet does not include every civil, concurrency, utility or specialist charge. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 40,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 40,
+     "step": 100,
+     "rate": 2
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 70,
+     "step": 1000,
+     "rate": 10
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 300,
+     "step": 1000,
+     "rate": 8
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 500,
+     "step": 1000,
+     "rate": 5
+    },
+    {
+     "up_to": null,
+     "over": 100000,
+     "base": 750,
+     "step": 1000,
+     "rate": 4.13
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-whatcom-bellingham-remaining",
+  "region": "wa-whatcom",
+  "label": "Bellingham: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bellingham",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://cob.org/wp-content/uploads/064-permit-fee-worksheet.pdf?ver=1",
+   "title": "Bellingham: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "August 27, 2026 worksheet. Building and review 65%; land-use planning billed separately. Worksheet does not include every civil, concurrency, utility or specialist charge. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-blaine-building",
+  "region": "wa-whatcom",
+  "label": "Blaine: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Blaine",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ci.blaine.wa.us/DocumentCenter/View/23622/2026-Unifed-Fee-Schedule?bidId=",
+   "title": "Blaine: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "2026 UFS, 1997-style building table and review 65%. State surcharge corrected to current RCW. Technology surcharge has a separate capped building-fee basis and remains a quote line. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 23.5,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 23.5,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-whatcom-blaine-remaining",
+  "region": "wa-whatcom",
+  "label": "Blaine: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Blaine",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://ci.blaine.wa.us/DocumentCenter/View/23622/2026-Unifed-Fee-Schedule?bidId=",
+   "title": "Blaine: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "2026 UFS, 1997-style building table and review 65%. State surcharge corrected to current RCW. Technology surcharge has a separate capped building-fee basis and remains a quote line. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-ferndale-building",
+  "region": "wa-whatcom",
+  "label": "Ferndale: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Ferndale",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofferndale.org/finance/FeeCode.pdf",
+   "title": "Ferndale: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "2026 Unified Fee Schedule. Building table and review 65%; published final-band rate is 3.15. Application deposit is credited, not an additional fee. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 23.5,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 23.5,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.15
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-whatcom-ferndale-remaining",
+  "region": "wa-whatcom",
+  "label": "Ferndale: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Ferndale",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.cityofferndale.org/finance/FeeCode.pdf",
+   "title": "Ferndale: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "2026 Unified Fee Schedule. Building table and review 65%; published final-band rate is 3.15. Application deposit is credited, not an additional fee. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-lynden-building",
+  "region": "wa-whatcom",
+  "label": "Lynden: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lynden",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://lyndenwa.org/DocumentCenter/View/2946/2026-Unified-Fee-Rate-Schedule-V3-PDF---Effective-July-1-2026",
+   "title": "Lynden: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "Resolution 26-1149 effective July 1, 2026. Literal Table 1-A bases retained despite discontinuities. Review 65% only above 5000 valuation; confirm band transitions. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 25,
+     "step": 100,
+     "rate": 3.5
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 71.5,
+     "step": 1000,
+     "rate": 14.5
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 403,
+     "step": 1000,
+     "rate": 10.5
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 663.5,
+     "step": 1000,
+     "rate": 7.5
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1058,
+     "step": 1000,
+     "rate": 7.5
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3942,
+     "step": 1000,
+     "rate": 5.5
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 6517,
+     "step": 1000,
+     "rate": 4
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "plan_over": 5000
+  }
+ },
+ {
+  "id": "wa-whatcom-lynden-remaining",
+  "region": "wa-whatcom",
+  "label": "Lynden: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lynden",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://lyndenwa.org/DocumentCenter/View/2946/2026-Unified-Fee-Rate-Schedule-V3-PDF---Effective-July-1-2026",
+   "title": "Lynden: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Resolution 26-1149 effective July 1, 2026. Literal Table 1-A bases retained despite discontinuities. Review 65% only above 5000 valuation; confirm band transitions. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-everson-remaining",
+  "region": "wa-whatcom",
+  "label": "Everson: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Everson",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://cieversonwa.civicweb.net/document/19861/",
+   "title": "Everson: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. Signed Resolution 584-23: building row ambiguously says Uniform Building Code (IBC), per IBC fee schedule. No complete local valuation table verified; planning amounts retained as dated allowances, confirm amendments. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-nooksack-remaining",
+  "region": "wa-whatcom",
+  "label": "Nooksack: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Nooksack",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://webgen1files1.revize.com/nooksackwa/Documents/About%20Us/Public%20Works/Permits-Residential_Permit_Requirements.pdf",
+   "title": "Nooksack: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. City residential permit guide lists building, review, trades and utility fees and specifically instructs applicants to request an estimate. Current numerical building schedule not verified; Nooksack city and Nooksack Tribe are separate authorities. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-sumas-remaining",
+  "region": "wa-whatcom",
+  "label": "Sumas: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Sumas",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://ecode360.com/SU4662/laws/LF2906422.pdf",
+   "title": "Sumas: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Signed Ordinance 1838 adopted November 9, 2026, replaces SMC 3.30.010. Downloaded and visually checked; planning bases retained. Building valuation table and plan-review formula remain unverified. Additional staff, notice and outside review costs can apply. Obtain a scoped building/plan-review estimate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-bellingham-planning",
+  "region": "wa-whatcom",
+  "label": "Bellingham: Planning review allowance",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Bellingham",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cob.org/wp-content/uploads/064-permit-fee-worksheet.pdf?ver=1",
+   "title": "Bellingham: Planning review allowance",
+   "checked": "2026-12-13"
+  },
+  "note": "Published 107/hour, minimum half hour. Illustrative half-hour to two-hour allowance; additional review billed actual, not a cap.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "hourly_allowance",
+   "rate": 107,
+   "hours_low": 0.5,
+   "hours_high": 2
+  }
+ },
+ {
+  "id": "wa-whatcom-bellingham-school",
+  "region": "wa-whatcom",
+  "label": "Bellingham: School impact, one new SFR",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Bellingham",
+  "low": 4133,
+  "high": 4133,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cob.org/wp-content/uploads/064-permit-fee-worksheet.pdf?ver=1",
+   "title": "Bellingham: School impact, one new SFR",
+   "checked": "2026-12-13"
+  },
+  "note": "Worksheet amount per new SFR; confirm district, credits and adopted effective rate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-bellingham-park",
+  "region": "wa-whatcom",
+  "label": "Bellingham: Park impact, one new SFR",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Bellingham",
+  "low": 4014.57,
+  "high": 4014.57,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cob.org/wp-content/uploads/064-permit-fee-worksheet.pdf?ver=1",
+   "title": "Bellingham: Park impact, one new SFR",
+   "checked": "2026-12-13"
+  },
+  "note": "Worksheet SFR amount; confirm credits and current assessment.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-blaine-site",
+  "region": "wa-whatcom",
+  "label": "Blaine: Site plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Blaine",
+  "low": 300,
+  "high": 300,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ci.blaine.wa.us/DocumentCenter/View/23622/2026-Unifed-Fee-Schedule?bidId=",
+   "title": "Blaine: Site plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "UFS 111; additional revised-plan review 75/hour, applicability and waiver must be confirmed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-blaine-design",
+  "region": "wa-whatcom",
+  "label": "Blaine: Design review base",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Blaine",
+  "low": 200,
+  "high": 200,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ci.blaine.wa.us/DocumentCenter/View/23622/2026-Unifed-Fee-Schedule?bidId=",
+   "title": "Blaine: Design review base",
+   "checked": "2026-12-13"
+  },
+  "note": "UFS 110 plus third-party consulting fees, not a cap.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-ferndale-critical",
+  "region": "wa-whatcom",
+  "label": "Ferndale: Critical-area exemption application",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Ferndale",
+  "low": 391,
+  "high": 391,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofferndale.org/finance/FeeCode.pdf",
+   "title": "Ferndale: Critical-area exemption application",
+   "checked": "2026-12-13"
+  },
+  "note": "Exemption application only; eligibility not established. Full review and third-party actual costs are additional.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-lynden-design",
+  "region": "wa-whatcom",
+  "label": "Lynden: Design review base",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lynden",
+  "low": 309,
+  "high": 309,
+  "confidence": "medium",
+  "source": {
+   "url": "https://lyndenwa.org/DocumentCenter/View/2946/2026-Unified-Fee-Rate-Schedule-V3-PDF---Effective-July-1-2026",
+   "title": "Lynden: Design review base",
+   "checked": "2026-12-13"
+  },
+  "note": "Published base plus 103 per additional unit; single dwelling assumption.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-everson-critical",
+  "region": "wa-whatcom",
+  "label": "Everson: Critical-area review dated allowance",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Everson",
+  "low": 250,
+  "high": 250,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cieversonwa.civicweb.net/document/19861/",
+   "title": "Everson: Critical-area review dated allowance",
+   "checked": "2026-12-13"
+  },
+  "note": "Resolution 584-23 base; verify current rate and supplemental third-party/public-notice charges.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-everson-park",
+  "region": "wa-whatcom",
+  "label": "Everson: Park impact dated allowance",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Everson",
+  "low": 1200,
+  "high": 1200,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cieversonwa.civicweb.net/document/19861/",
+   "title": "Everson: Park impact dated allowance",
+   "checked": "2026-12-13"
+  },
+  "note": "Resolution 584-23 single-family amount; verify current rate and credits.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-county-remaining",
+  "region": "wa-benton",
+  "label": "County: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "County",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.bentoncountywa.gov/departments/community_development/building_division/fee_schedule.php",
+   "title": "County: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. County schedule effective March 26,2025 publishes valuation inputs and residential plan review 20% but omits the valuation-to-permit-fee table. The reference to IBC Section 109 does not supply a universal rate. Building/review calculation remains unpriced. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-kennewick-building",
+  "region": "wa-benton",
+  "label": "Kennewick: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kennewick",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.go2kennewick.org/1630/Master-Fee-Schedule",
+   "title": "Kennewick: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "Current city master schedule: adopted valuation Table 1-A and plan review 65%; separate planning, civil, impact and utility scope. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 23.5,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 23.5,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-benton-kennewick-remaining",
+  "region": "wa-benton",
+  "label": "Kennewick: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kennewick",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.go2kennewick.org/1630/Master-Fee-Schedule",
+   "title": "Kennewick: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Current city master schedule: adopted valuation Table 1-A and plan review 65%; separate planning, civil, impact and utility scope. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-richland-remaining",
+  "region": "wa-benton",
+  "label": "Richland: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Richland",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.richlandwa.gov/home/showpublisheddocument/17333/639033926029470000",
+   "title": "Richland: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. Official January 1,2026 Table 1-A retrieved with browser download, explicit upper-band formulas and plan review 65%. Published lower-band lookup rows control the calculation. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-richland-building",
+  "region": "wa-benton",
+  "label": "Richland: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Richland",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.richlandwa.gov/home/showpublisheddocument/17333/639033926029470000",
+   "title": "Richland: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator. Literal published lookup rows through 100000; explicit formulas above that amount.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 23.5,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 600,
+     "over": 500,
+     "base": 26.55,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 700,
+     "over": 600,
+     "base": 29.6,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 800,
+     "over": 700,
+     "base": 32.65,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 900,
+     "over": 800,
+     "base": 35.7,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1000,
+     "over": 900,
+     "base": 38.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1100,
+     "over": 1000,
+     "base": 41.8,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1200,
+     "over": 1100,
+     "base": 44.85,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1300,
+     "over": 1200,
+     "base": 47.9,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1400,
+     "over": 1300,
+     "base": 50.95,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1500,
+     "over": 1400,
+     "base": 54.0,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1600,
+     "over": 1500,
+     "base": 57.05,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1700,
+     "over": 1600,
+     "base": 60.1,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1800,
+     "over": 1700,
+     "base": 63.15,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 1900,
+     "over": 1800,
+     "base": 66.2,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 1900,
+     "base": 69.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 3000,
+     "over": 2000,
+     "base": 83.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 4000,
+     "over": 3000,
+     "base": 97.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 5000,
+     "over": 4000,
+     "base": 111.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 6000,
+     "over": 5000,
+     "base": 125.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 7000,
+     "over": 6000,
+     "base": 139.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 8000,
+     "over": 7000,
+     "base": 153.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 9000,
+     "over": 8000,
+     "base": 167.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 10000,
+     "over": 9000,
+     "base": 181.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 11000,
+     "over": 10000,
+     "base": 195.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 12000,
+     "over": 11000,
+     "base": 209.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 13000,
+     "over": 12000,
+     "base": 223.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 14000,
+     "over": 13000,
+     "base": 237.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 15000,
+     "over": 14000,
+     "base": 251.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 16000,
+     "over": 15000,
+     "base": 265.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 17000,
+     "over": 16000,
+     "base": 279.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 18000,
+     "over": 17000,
+     "base": 293.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 19000,
+     "over": 18000,
+     "base": 307.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 20000,
+     "over": 19000,
+     "base": 321.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 21000,
+     "over": 20000,
+     "base": 335.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 22000,
+     "over": 21000,
+     "base": 349.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 23000,
+     "over": 22000,
+     "base": 363.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 24000,
+     "over": 23000,
+     "base": 377.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 25000,
+     "over": 24000,
+     "base": 391.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 26000,
+     "over": 25000,
+     "base": 401.35,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 27000,
+     "over": 26000,
+     "base": 411.45,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 28000,
+     "over": 27000,
+     "base": 421.55,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 29000,
+     "over": 28000,
+     "base": 431.65,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 30000,
+     "over": 29000,
+     "base": 441.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 31000,
+     "over": 30000,
+     "base": 451.85,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 32000,
+     "over": 31000,
+     "base": 461.95,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 33000,
+     "over": 32000,
+     "base": 472.05,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 34000,
+     "over": 33000,
+     "base": 482.15,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 35000,
+     "over": 34000,
+     "base": 492.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 36000,
+     "over": 35000,
+     "base": 502.35,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 37000,
+     "over": 36000,
+     "base": 512.45,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 38000,
+     "over": 37000,
+     "base": 522.55,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 39000,
+     "over": 38000,
+     "base": 532.65,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 40000,
+     "over": 39000,
+     "base": 542.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 41000,
+     "over": 40000,
+     "base": 552.85,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 42000,
+     "over": 41000,
+     "base": 562.95,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 43000,
+     "over": 42000,
+     "base": 573.05,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 44000,
+     "over": 43000,
+     "base": 583.15,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 45000,
+     "over": 44000,
+     "base": 593.25,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 46000,
+     "over": 45000,
+     "base": 603.35,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 47000,
+     "over": 46000,
+     "base": 613.45,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 48000,
+     "over": 47000,
+     "base": 623.55,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 49000,
+     "over": 48000,
+     "base": 633.65,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 50000,
+     "over": 49000,
+     "base": 643.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 51000,
+     "over": 50000,
+     "base": 650.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 52000,
+     "over": 51000,
+     "base": 657.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 53000,
+     "over": 52000,
+     "base": 664.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 54000,
+     "over": 53000,
+     "base": 671.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 55000,
+     "over": 54000,
+     "base": 678.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 56000,
+     "over": 55000,
+     "base": 685.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 57000,
+     "over": 56000,
+     "base": 692.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 58000,
+     "over": 57000,
+     "base": 699.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 59000,
+     "over": 58000,
+     "base": 706.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 60000,
+     "over": 59000,
+     "base": 713.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 61000,
+     "over": 60000,
+     "base": 720.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 62000,
+     "over": 61000,
+     "base": 727.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 63000,
+     "over": 62000,
+     "base": 734.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 64000,
+     "over": 63000,
+     "base": 741.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 65000,
+     "over": 64000,
+     "base": 748.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 66000,
+     "over": 65000,
+     "base": 755.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 67000,
+     "over": 66000,
+     "base": 762.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 68000,
+     "over": 67000,
+     "base": 769.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 69000,
+     "over": 68000,
+     "base": 776.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 70000,
+     "over": 69000,
+     "base": 783.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 71000,
+     "over": 70000,
+     "base": 790.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 72000,
+     "over": 71000,
+     "base": 797.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 73000,
+     "over": 72000,
+     "base": 804.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 74000,
+     "over": 73000,
+     "base": 811.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 75000,
+     "over": 74000,
+     "base": 818.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 76000,
+     "over": 75000,
+     "base": 825.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 77000,
+     "over": 76000,
+     "base": 832.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 78000,
+     "over": 77000,
+     "base": 839.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 79000,
+     "over": 78000,
+     "base": 846.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 80000,
+     "over": 79000,
+     "base": 853.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 81000,
+     "over": 80000,
+     "base": 860.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 82000,
+     "over": 81000,
+     "base": 867.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 83000,
+     "over": 82000,
+     "base": 874.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 84000,
+     "over": 83000,
+     "base": 881.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 85000,
+     "over": 84000,
+     "base": 888.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 86000,
+     "over": 85000,
+     "base": 895.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 87000,
+     "over": 86000,
+     "base": 902.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 88000,
+     "over": 87000,
+     "base": 909.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 89000,
+     "over": 88000,
+     "base": 916.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 90000,
+     "over": 89000,
+     "base": 923.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 91000,
+     "over": 90000,
+     "base": 930.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 92000,
+     "over": 91000,
+     "base": 937.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 93000,
+     "over": 92000,
+     "base": 944.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 94000,
+     "over": 93000,
+     "base": 951.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 95000,
+     "over": 94000,
+     "base": 958.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 96000,
+     "over": 95000,
+     "base": 965.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 97000,
+     "over": 96000,
+     "base": 972.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 98000,
+     "over": 97000,
+     "base": 979.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 99000,
+     "over": 98000,
+     "base": 986.76,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 100000,
+     "over": 99000,
+     "base": 993.75,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-benton-west-richland-building",
+  "region": "wa-benton",
+  "label": "West Richland: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "West Richland",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.westrichland.org/DocumentCenter/View/150/Master-Fee-Schedule-PDF",
+   "title": "West Richland: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "Master schedule amended October 1,2026; building Table 1-A, plan review 60%, technology 2% minimum 2. Building valuation, planning and engineering are distinct. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 25.85,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 25.85,
+     "step": 100,
+     "rate": 3.35
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 76.1,
+     "step": 1000,
+     "rate": 15.4
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 430.3,
+     "step": 1000,
+     "rate": 11.11
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 708.05,
+     "step": 1000,
+     "rate": 7.7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 1093.05,
+     "step": 1000,
+     "rate": 6.15
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3553.05,
+     "step": 1000,
+     "rate": 5.25
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 6178.05,
+     "step": 1000,
+     "rate": 3.5
+    }
+   ],
+   "plan_ratio": 0.6,
+   "technology_ratio": 0.02,
+   "flat": 6.5,
+   "technology_min": 2
+  }
+ },
+ {
+  "id": "wa-benton-west-richland-remaining",
+  "region": "wa-benton",
+  "label": "West Richland: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "West Richland",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.westrichland.org/DocumentCenter/View/150/Master-Fee-Schedule-PDF",
+   "title": "West Richland: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Master schedule amended October 1,2026; building Table 1-A, plan review 60%, technology 2% minimum 2. Building valuation, planning and engineering are distinct. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-prosser-building",
+  "region": "wa-benton",
+  "label": "Prosser: building permit and plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Prosser",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cityofprosser.com/ArchiveCenter/ViewFile/Item/604",
+   "title": "Prosser: building permit and plan review",
+   "checked": "2026-12-13"
+  },
+  "note": "Ordinance 3303, February 10,2026 schedule. Express adoption of 1997UBC Table 1-A, plan review 65% and technology 5%. Separate planning, utility and park scope. Building and plan-review components only, using the entered permit valuation; the building official determines accepted valuation. Land use, civil, impact, utility and trade charges remain separate. State residential surcharge is included; this is not a commercial fee calculator.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "brackets": [
+    {
+     "up_to": 500,
+     "over": 0,
+     "base": 23.5,
+     "step": 1,
+     "rate": 0
+    },
+    {
+     "up_to": 2000,
+     "over": 500,
+     "base": 23.5,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "up_to": 25000,
+     "over": 2000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "up_to": 50000,
+     "over": 25000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "up_to": 100000,
+     "over": 50000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "up_to": 500000,
+     "over": 100000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "up_to": 1000000,
+     "over": 500000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "up_to": null,
+     "over": 1000000,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ],
+   "plan_ratio": 0.65,
+   "technology_ratio": 0.05,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-benton-prosser-remaining",
+  "region": "wa-benton",
+  "label": "Prosser: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Prosser",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://cityofprosser.com/ArchiveCenter/ViewFile/Item/604",
+   "title": "Prosser: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Ordinance 3303, February 10,2026 schedule. Express adoption of 1997UBC Table 1-A, plan review 65% and technology 5%. Separate planning, utility and park scope. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-benton-city-remaining",
+  "region": "wa-benton",
+  "label": "Benton City: remaining local permit / review quote",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Benton City",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://bentoncitywa.municipalone.com/files/documents/CityFeeSchedule20261754043609031326PM.pdf",
+   "title": "Benton City: remaining local permit / review quote",
+   "checked": "2026-12-13"
+  },
+  "note": "Building fee formula or current review charge is not verified. Resolution 2026-15 scanned fee schedule. Building row explicitly TBD and references an attached residential schedule not present in the downloaded document. Review 65% known but building basis remains unverified; impact rates and trades are separately published. Confirm planning, civil, fire, impact, utility and trade scope; this unpriced line is not zero cost.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-county-sewer",
+  "region": "wa-benton",
+  "label": "County: City sewer permit component",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "County",
+  "low": 60,
+  "high": 60,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.bentoncountywa.gov/departments/community_development/building_division/fee_schedule.php",
+   "title": "County: City sewer permit component",
+   "checked": "2026-12-13"
+  },
+  "note": "County building schedule sewer connection inspection only; provider capacity and installation are additional.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-benton-city-park",
+  "region": "wa-benton",
+  "label": "Benton City: Residential park impact",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Benton City",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://bentoncitywa.municipalone.com/files/documents/CityFeeSchedule20261754043609031326PM.pdf",
+   "title": "Benton City: Residential park impact",
+   "checked": "2026-12-13"
+  },
+  "note": "Published 1.77/square foot; confirm assessed floor area and credits.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "area",
+   "base": 0,
+   "per_sqft": 1.77
+  }
+ },
+ {
+  "id": "wa-benton-benton-city-transport",
+  "region": "wa-benton",
+  "label": "Benton City: Residential transport impact",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Benton City",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://bentoncitywa.municipalone.com/files/documents/CityFeeSchedule20261754043609031326PM.pdf",
+   "title": "Benton City: Residential transport impact",
+   "checked": "2026-12-13"
+  },
+  "note": "Published 0.75/square foot; confirm assessed floor area and credits.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "area",
+   "base": 0,
+   "per_sqft": 0.75
+  }
+ },
+ {
+  "id": "wa-benton-benton-city-park-adu",
+  "region": "wa-benton",
+  "label": "Benton City: ADU park impact",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Benton City",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://bentoncitywa.municipalone.com/files/documents/CityFeeSchedule20261754043609031326PM.pdf",
+   "title": "Benton City: ADU park impact",
+   "checked": "2026-12-13"
+  },
+  "note": "Published 0.89/square foot, confirm exemption/credit.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "area",
+   "base": 0,
+   "per_sqft": 0.89
+  }
+ },
+ {
+  "id": "wa-benton-benton-city-transport-adu",
+  "region": "wa-benton",
+  "label": "Benton City: ADU transport impact",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Benton City",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://bentoncitywa.municipalone.com/files/documents/CityFeeSchedule20261754043609031326PM.pdf",
+   "title": "Benton City: ADU transport impact",
+   "checked": "2026-12-13"
+  },
+  "note": "Published 0.45/square foot, confirm exemption/credit.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "area",
+   "base": 0,
+   "per_sqft": 0.45
+  }
+ },
+ {
+  "id": "wa-benton-benton-city-trades",
+  "region": "wa-benton",
+  "label": "Benton City: Residential mechanical and plumbing bases",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Benton City",
+  "low": 150,
+  "high": 150,
+  "confidence": "medium",
+  "source": {
+   "url": "https://bentoncitywa.municipalone.com/files/documents/CityFeeSchedule20261754043609031326PM.pdf",
+   "title": "Benton City: Residential mechanical and plumbing bases",
+   "checked": "2026-12-13"
+  },
+  "note": "Separate 75 mechanical and 75 plumbing bases; equipment, review and scope may add charges.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-yakima-demolition",
+  "region": "wa-yakima",
+  "label": "Yakima Regional Clean Air Agency: notification and asbestos scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Yakima Regional Clean Air Agency",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://www.yakimacleanair.org/resources/faq.html",
+   "title": "Yakima Regional Clean Air Agency: notification and asbestos scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Request current notification and survey/abatement quote based on actual work and authority.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-demolition",
+  "region": "wa-whatcom",
+  "label": "Northwest Clean Air Agency: notification and asbestos scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Northwest Clean Air Agency",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://nwcleanairwa.gov/resources/asbestos-demolition/",
+   "title": "Northwest Clean Air Agency: notification and asbestos scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Request current notification and survey/abatement quote based on actual work and authority.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-demolition",
+  "region": "wa-benton",
+  "label": "Benton Clean Air Agency: notification and asbestos scope",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Benton Clean Air Agency",
+  "low": 0,
+  "high": 0,
+  "confidence": "unsourced",
+  "source": {
+   "url": "https://bentoncleanair.org/asbestos/renovation-demolition-projects/",
+   "title": "Benton Clean Air Agency: notification and asbestos scope",
+   "checked": "2026-12-13"
+  },
+  "note": "Request current notification and survey/abatement quote based on actual work and authority.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-county-critical",
+  "region": "wa-whatcom",
+  "label": "County: Critical-area office review",
+  "payee": "County",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 294,
+  "high": 294,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.whatcomcounty.us/DocumentCenter/View/111557/2025-2026-UFS",
+   "title": "Critical-area office review",
+   "checked": "2026-12-13"
+  },
+  "note": "UFS 8245 base 280 plus PDS technology 5%; site inspection and technical report review are separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-county-wetland-report",
+  "region": "wa-whatcom",
+  "label": "County: Wetland technical report review base",
+  "payee": "County",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 441,
+  "high": 441,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.whatcomcounty.us/DocumentCenter/View/111557/2025-2026-UFS",
+   "title": "Wetland technical report review base",
+   "checked": "2026-12-13"
+  },
+  "note": "UFS 8247 base 420 covers three hours, plus technology 5%; additional hours 140 before technology. Not a cost cap.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-bellingham-critical",
+  "region": "wa-whatcom",
+  "label": "Bellingham: Critical areas permit base",
+  "payee": "Bellingham",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 1457,
+  "high": 1457,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cob.org/wp-content/uploads/land-use-fee-sheet.pdf",
+   "title": "Critical areas permit base",
+   "checked": "2026-12-13"
+  },
+  "note": "City land-use fee sheet: critical areas permit 1457; Type II notice adds 73, plus other scoped review. No assumption every mapped feature requires this application.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-sumas-critical",
+  "region": "wa-whatcom",
+  "label": "Sumas: Critical areas review base",
+  "payee": "Sumas",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 250,
+  "high": 250,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/SU4662/laws/LF2906422.pdf",
+   "title": "Critical areas review base",
+   "checked": "2026-12-13"
+  },
+  "note": "Ordinance 1838 p 2: includes up to three staff hours; further work billed actual.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-sumas-flood",
+  "region": "wa-whatcom",
+  "label": "Sumas: Flood area development permit",
+  "payee": "Sumas",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 300,
+  "high": 300,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/SU4662/laws/LF2906422.pdf",
+   "title": "Flood area development permit",
+   "checked": "2026-12-13"
+  },
+  "note": "Ordinance 1838 p 2. Local flood review is separate from FEMA map screening and any federal requirements.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-sumas-sepa",
+  "region": "wa-whatcom",
+  "label": "Sumas: SEPA checklist review",
+  "payee": "Sumas",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 350,
+  "high": 350,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/SU4662/laws/LF2906422.pdf",
+   "title": "SEPA checklist review",
+   "checked": "2026-12-13"
+  },
+  "note": "Ordinance 1838 p 2. Confirm SEPA applicability; amendments billed actual.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-whatcom-septic-design",
+  "region": "wa-whatcom",
+  "label": "Whatcom septic design: provider market allowance",
+  "kind": "professional",
+  "basis": "market",
+  "payee": "Septic designer",
+  "low": 1500,
+  "high": 2000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.septicsolutionsnw.com/septic-design",
+   "title": "Septic Solutions Northwest design pricing",
+   "checked": "2026-12-13"
+  },
+  "note": "Provider-published residential design range, not a binding quote. Confirm site complexity, soils work and revisions; installation and agency fees are separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-kennewick-site",
+  "region": "wa-benton",
+  "label": "Kennewick: Tier 1 site plan approval",
+  "payee": "Kennewick",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 641,
+  "high": 641,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.go2kennewick.org/1630/Master-Fee-Schedule",
+   "title": "Tier 1 site plan approval",
+   "checked": "2026-12-13"
+  },
+  "note": "Published Tier 1 base. Confirm whether this residential proposal requires separate site approval; Express and Tier 2/3 are different applications, not additional automatic charges.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-kennewick-sepa",
+  "region": "wa-benton",
+  "label": "Kennewick: SEPA environmental determination",
+  "payee": "Kennewick",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 320,
+  "high": 320,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.go2kennewick.org/1630/Master-Fee-Schedule",
+   "title": "SEPA environmental determination",
+   "checked": "2026-12-13"
+  },
+  "note": "Published addition to underlying permit fee only when environmental review is required.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-kennewick-shoreline",
+  "region": "wa-benton",
+  "label": "Kennewick: Shoreline substantial development",
+  "payee": "Kennewick",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 1920,
+  "high": 1920,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.go2kennewick.org/1630/Master-Fee-Schedule",
+   "title": "Shoreline substantial development",
+   "checked": "2026-12-13"
+  },
+  "note": "Scope the correct shoreline permit or exemption; this base is not automatically charged for every waterfront parcel.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-west-richland-critical",
+  "region": "wa-benton",
+  "label": "West Richland: Critical areas filing",
+  "payee": "West Richland",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 100,
+  "high": 100,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.westrichland.org/DocumentCenter/View/150/Master-Fee-Schedule-PDF",
+   "title": "Critical areas filing",
+   "checked": "2026-12-13"
+  },
+  "note": "Schedule D filing base; supporting report reviews, technology and professional scope may be additional.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-west-richland-flood",
+  "region": "wa-benton",
+  "label": "West Richland: Floodplain development permit",
+  "payee": "West Richland",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 40,
+  "high": 40,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.westrichland.org/DocumentCenter/View/150/Master-Fee-Schedule-PDF",
+   "title": "Floodplain development permit",
+   "checked": "2026-12-13"
+  },
+  "note": "Schedule D published base; variance, technology and studies separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-west-richland-sepa",
+  "region": "wa-benton",
+  "label": "West Richland: SEPA checklist review",
+  "payee": "West Richland",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 200,
+  "high": 200,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.westrichland.org/DocumentCenter/View/150/Master-Fee-Schedule-PDF",
+   "title": "SEPA checklist review",
+   "checked": "2026-12-13"
+  },
+  "note": "Schedule D DNS/MDNS review base when required; EIS, technology and outside studies separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-prosser-critical",
+  "region": "wa-benton",
+  "label": "Prosser: Other critical area review",
+  "payee": "Prosser",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 315,
+  "high": 315,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cityofprosser.com/ArchiveCenter/ViewFile/Item/604",
+   "title": "Other critical area review",
+   "checked": "2026-12-13"
+  },
+  "note": "Published 300 plus technology 5%; exemption and variance applications differ, consultant work separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-benton-prosser-sepa",
+  "region": "wa-benton",
+  "label": "Prosser: SEPA checklist review",
+  "payee": "Prosser",
+  "kind": "agency_fee",
+  "basis": "published",
+  "low": 210,
+  "high": 210,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cityofprosser.com/ArchiveCenter/ViewFile/Item/604",
+   "title": "SEPA checklist review",
+   "checked": "2026-12-13"
+  },
+  "note": "Published 200 plus technology 5%; applicability, EIS and additional professional scope require confirmation.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
  }
 ]

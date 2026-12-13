@@ -142,6 +142,11 @@
 
   rule('wa.demolition', 'pscaa', 'Demolition', function (ctx) {
     if (!ctx.project.demo) return null;
+    var region=ctx.data.region;
+    if(region&&region.air_agency){
+      var land=ctx.helpers.landContext(ctx.facts,ctx.project),unresolved=land.mode!=='state'||land.conflict||ctx.facts.jurisdiction.status==='unknown';
+      return {agency:unresolved?region.id:region.air_agency,level:unresolved?'unknown':'likely',basis:'confirm',title:'Regional demolition / asbestos review',why:unresolved?'Confirm tribal, federal or regional clean-air authority before demolition. Regional notification fees are withheld.':'Confirm asbestos survey, notification, waiting period and abatement scope with the regional clean-air agency. Building demolition approval is separate.',citations:[region.air_citation],costs:[{fee:region.air_fee,unpriced:true},{fee:'pro-asbestos-survey',unpriced:true}]};
+    }
     if (ctx.data.region && ctx.data.region.id === 'wa-skagit') return {agency:'nwcaa',level:'likely',basis:'confirm',title:'Northwest Clean Air Agency demolition / asbestos review',why:'Skagit is served by NWCAA. Confirm survey, notification, waiting period and asbestos scope before demolition; Puget Sound Clean Air Agency fees do not apply here.',citations:['wa-skagit-air'],costs:[{fee:'wa-skagit-demolition',unpriced:true}, {fee:'pro-asbestos-survey',unpriced:true}]};
     var yr = ctx.facts.parcel.oldest_year_built;
     return [{

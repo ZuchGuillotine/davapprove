@@ -115,7 +115,7 @@ test('full report has findings, sourced costs and only the citations it uses', a
 
 test('coverage lists the supported counties and the scope catalog', () => {
   const c = createEngine(fakeDeps()).coverage();
-  assert.deepEqual(c.counties.map((x) => x.id), ['wa-kitsap', 'wa-king', 'wa-skagit', 'wa-pierce', 'wa-snohomish', 'wa-thurston']);
+  assert.deepEqual(c.counties.map((x) => x.id), ['wa-kitsap', 'wa-king', 'wa-skagit', 'wa-pierce', 'wa-snohomish', 'wa-thurston', 'wa-yakima', 'wa-whatcom', 'wa-benton']);
   assert.equal(c.scope_items.solar, Quick.SCOPE_ITEMS.solar.label);
   assert.equal(c.project_type_defaults.adu.new_sqft, 800);
 });

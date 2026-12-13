@@ -1,5 +1,9 @@
 # Bid Assistant
 
+## Yakima, Whatcom and Benton — December 13, 2026
+
+The bid assistant now has nine county packs. The three new counties include 26 incorporated municipalities, independent authority checks and sourced fee components. Building/review formulas are verified for 14 of the 29 new profiles; two more have building-only calculations. Other profiles retain explicit building quote gaps and any separately verified charges. See [the audit](YAKIMA_WHATCOM_BENTON_COVERAGE.md). Lightweight screening, provisional maps and user price overrides are preserved.
+
 ## Municipal fee verification — November 30, 2026
 
 Residential building calculations now cover Snohomish County and fifteen of its cities, adding Edmonds, Sultan, Granite Falls and Woodway. Gold Bar and Index gain selected sourced components. Lake Stevens, Brier, Darrington, Gold Bar and Index retain precisely documented building-calculation gaps. See [source review and verification](SNOHOMISH_SOURCES.md) and [unsent fee-source requests](research/snohomish-fee-followups.md). This follow-up was deployed to the engine and website Worker on November 30, 2026; see the [release record](operations.md#snohomish-fee-follow-up--november-30-2026).
