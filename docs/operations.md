@@ -319,3 +319,17 @@ The application Worker is `e23cd561-bf3d-46ab-89f0-e0e42705cdaf`. The running im
 Live verification covered six counties, nine project types, five tools, the ADU prompt, registry/version/transport parity, public canonicals and anonymous full-report denial. A hypothetical ADU at Olympia City Hall resolved from a spelled-out address. The issuing-office call returned Olympia in 3.8 seconds. The estimate streamed its first progress notification after 0.6 seconds and finished in 9.1 seconds. Its 20 map statuses retained the unread FEMA layer and recorded that the secondary published copy returned no mapped feature. This left flood status unresolved. The professional screen took 20.8 seconds. These are single-call observations. At Port Orchard City Hall, a hypothetical scoped ADU returned [the city fee reference](https://www.portorchardwa.gov/DocumentCenter/View/550), a null city zoning designation and five quote-needed items. A partial street address asked for confirmation. The [interview scorecard](mcp/interview-scorecard.md) records an unbranded client selection.
 
 To roll back the full release, the prior application Worker is `4c749b10-0f2b-4ca8-9e80-05012eb05df2` and the prior engine tag is `davapprove-engine:before-mcp-beta-8a801c6`. The original runtime files, proxy configuration, source manifest and additions list are retained at `/opt/davapprove-releases/mcp-beta-8a801c6/`. The exact final engine build is under `/opt/davapprove-releases/mcp-beta-ed2d116/source/`. Retain account and quota volumes. Preserve the bind-mounted Caddyfile inode when restoring its content. Coordinate any service rollback with the public registry record and domain proof. Check for newer deployments before using these targets.
+
+## Estimate page motion — December 13, 2026
+
+Commit `d34bf1e` adds motion to the public estimate pages: view-transition hand-offs between the project brief, its summary and the result; cross-document transitions between `/`, `/homeowner` and `/coverage/`; scroll-linked survey contours, header and card motion; pointer spotlight and press feedback; and a tweened estimate range. All of it is off under `prefers-reduced-motion`. No copy, data, API, engine, database or billing change.
+
+The live Worker carried the unpushed `codex/mcp-beta-feedback` release (`19fde43`, MCP Registry proof and address confirmation), which was not on main. It was merged into main as `d03762c` before building, so this main-based deployment kept it. `/.well-known/mcp-registry-auth` still serves the proof.
+
+Build note: the current frontend is built **without** `VITE_ENGINE_API` or `VITE_API_URL`; estimates use the same-origin `/beta-api`. A rebuild of `19fde43` with no engine variables reproduced the live `main-CnQddlq5.js` and `main-Bs-T29Lq.css` byte for byte. The engine variables in the older Hetzner section produce a different bundle.
+
+Cloudflare application Worker version: `ae28b2e4-b818-4a5f-86ae-72fc012eaf6b`, on davapprove.com and preview. Live `main-DsUOejBF.js` matches the release build.
+
+Validation: 86 frontend tests, nine Worker tests, 46 engine tests, report logic and bid-assistant engine/geo/quick regressions, production build and Wrangler dry-run. After deployment, `scripts/check_public_discovery.mjs` verified public routes, account gates and MCP 1.2.0 coverage for six counties and nine project types.
+
+Rollback: Worker `e23cd561-bf3d-46ab-89f0-e0e42705cdaf`. Engine, API and data were not changed. Consider any newer deployment before rolling back.
