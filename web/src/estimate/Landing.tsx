@@ -37,6 +37,7 @@ export default function Landing({ audience, config, error, notice }: { audience:
   const closePricing = useCallback(() => setPricingOpen(false), []);
 
   return <div className={`landing ${pro ? "pro" : "plain"}`}>
+    <div className="landing-terrain" aria-hidden="true"><i /><i /></div>
     <header className="landing-header">
       <BrandMark suffix={pro ? undefined : "for homeowners"} />
       <nav aria-label="Public navigation">

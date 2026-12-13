@@ -12,6 +12,7 @@
   --line: #e1e6df;
   --paper: #fff;
   --amber: #956a29;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 * {
   box-sizing: border-box;
@@ -115,7 +116,11 @@ small,
   font-weight: 600;
   border-radius: 7px;
   min-height: 40px;
-  transition: 0.15s;
+  transition:
+    background-color 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 160ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .primary {
   background: var(--teal);

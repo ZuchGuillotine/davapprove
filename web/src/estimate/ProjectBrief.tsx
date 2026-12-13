@@ -139,7 +139,7 @@ function Stepper({ label, value, min, max, onChange }: { label: string; value: n
     <span className="brief-label">{label}</span>
     <div className="stepper">
       <button type="button" aria-label={`Fewer ${label.toLowerCase()}`} disabled={value <= min} onClick={() => onChange(value - 1)}><Minus size={16} /></button>
-      <output aria-live="polite" aria-label={label}>{value}</output>
+      <output aria-live="polite" aria-label={label}><span key={value} className="stepper-value">{value}</span></output>
       <button type="button" aria-label={`More ${label.toLowerCase()}`} disabled={value >= max} onClick={() => onChange(value + 1)}><Plus size={16} /></button>
     </div>
   </div>;

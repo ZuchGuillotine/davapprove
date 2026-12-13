@@ -8,7 +8,9 @@ import AddressSearch from "./AddressSearch";
 import CoverageRequest from "./CoverageRequest";
 import ProjectBrief, { briefFromProject, defaultBrief, toProject, type BriefState } from "./ProjectBrief";
 import { parseEstimateLink, stripEstimateLink } from "./deepLink";
+import { handOff, usePointerSpotlight, useTweenedRange } from "./motion";
 import "./estimate.css";
+import "./motion.css";
 
 const PLAIN_LEVEL: Record<string, string> = { required: "Will be involved", likely: "Probably involved", possible: "May be involved", unknown: "Couldn't check" };
 
@@ -36,6 +38,8 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
   const [editing, setEditing] = useState(true);
   const runVersion = useRef(0);
   const resultRef = useRef<HTMLDivElement>(null);
+  const flowRef = useRef<HTMLDivElement>(null);
+  usePointerSpotlight(flowRef);
   const plain = audience === "homeowner";
 
   useEffect(() => {
@@ -66,9 +70,11 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
     try {
       const result = await estimator.estimate(hit, project, (done, total) => { if (version === runVersion.current) setRunning({ done, total }); });
       if (version !== runVersion.current) return;
-      setSummary(result);
-      setRanFor(`${hit.county}:${hit.parcel_key}:${JSON.stringify(project)}`);
-      setEditing(false);
+      handOff(() => {
+        setSummary(result);
+        setRanFor(`${hit.county}:${hit.parcel_key}:${JSON.stringify(project)}`);
+        setEditing(false);
+      });
       setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 0);
     } catch (err) {
       if (version !== runVersion.current) return;
@@ -88,7 +94,7 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
 
   if (loadError) return <div className="estimate-card error-card" role="alert"><TriangleAlert size={18} /> {loadError} <button className="secondary" onClick={() => window.location.reload()}>Retry</button></div>;
 
-  return <div className={`estimate-flow ${plain ? "plain" : "pro"}`}>
+  return <div ref={flowRef} className={`estimate-flow ${plain ? "plain" : "pro"}`}>
     <div className="estimate-card search-card">
       <AddressSearch estimator={estimator}
         value={initial && hit?.county === initial.county && hit.parcel_key === initial.parcel ? hit.label : ""}
@@ -102,8 +108,8 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
       {summary && !editing ? <div className="estimate-card brief-summary">
         <div><span className="eyebrow">PROJECT</span><b>{summary.project_label}</b>
           <small>{[brief.new_sqft ? `${brief.new_sqft.toLocaleString()} sq ft` : "", brief.scope_items.length ? `${brief.scope_items.length} upgrade${brief.scope_items.length === 1 ? "" : "s"}` : ""].filter(Boolean).join(" · ")}</small></div>
-        <button className="secondary" onClick={() => setEditing(true)}><Pencil size={15} /> Change project details</button>
-      </div> : <div className="estimate-card">
+        <button className="secondary" onClick={() => handOff(() => setEditing(true))}><Pencil size={15} /> Change project details</button>
+      </div> : <div className="estimate-card brief-card">
         {hit && <div className="selected-parcel"><MapPin size={16} /><span><b>{hit.label}</b><small>{[hit.sublabel, hit.countyName].filter(Boolean).join(" · ")}</small></span></div>}
         <ProjectBrief estimator={estimator} variant={plain ? "plain" : "pro"} value={brief} onChange={setBrief} />
         <div className="run-row">
@@ -119,11 +125,16 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
       {error && <div className="estimate-card error-card" role="alert"><TriangleAlert size={18} /> Could not complete the estimate: {error}</div>}
     </>}
 
-    {summary && <div ref={resultRef}>
+    {summary && <div ref={resultRef} className="result-stage">
       {plain ? <PlainResult summary={summary} stale={stale} onFullReport={requestReport} onPricing={onPricing} />
         : <ProResult summary={summary} stale={stale} onFullReport={requestReport} onPricing={onPricing} />}
     </div>}
   </div>;
+}
+
+function RangeFigure({ low, high }: { low: number; high: number }) {
+  const text = useTweenedRange(low, high);
+  return <p className="result-range">{text}</p>;
 }
 
 function Coverage({ summary, plain }: { summary: EstimateSummary; plain: boolean }) {
@@ -146,7 +157,7 @@ function ProResult({ summary, stale, onFullReport, onPricing }: { summary: Estim
   return <section className="estimate-card result-card" aria-labelledby="estimate-range-title">
     <div className="result-parcel"><b>{summary.parcel.label}</b><span>{[summary.parcel.jurisdiction, summary.parcel.zoning, summary.project_label].filter(Boolean).join(" · ")}</span></div>
     <span className="eyebrow" id="estimate-range-title">PERMITTING AND PRE-CONSTRUCTION ALLOWANCE</span>
-    <p className="result-range">{range(summary.estimate.low, summary.estimate.high)}</p>
+    <RangeFigure low={summary.estimate.low} high={summary.estimate.high} />
     {summary.possible && <p className="result-possible">Plus up to {money(summary.possible.high)} in possible allowances if site conditions trigger them.</p>}
     <div className="stat-row">
       <span className="stat"><Users size={15} /> {summary.agencies.firm} agencies and districts{summary.agencies.possible ? ` · ${summary.agencies.possible} possible` : ""}</span>
@@ -169,7 +180,7 @@ function PlainResult({ summary, stale, onFullReport, onPricing }: { summary: Est
   return <section className="estimate-card result-card" aria-labelledby="estimate-range-title">
     <div className="result-parcel"><b>{summary.parcel.label}</b><span>{summary.parcel.jurisdiction}</span></div>
     <span className="eyebrow" id="estimate-range-title">PERMITS, FEES AND REQUIRED STUDIES</span>
-    <p className="result-range">{range(summary.estimate.low, summary.estimate.high)}</p>
+    <RangeFigure low={summary.estimate.low} high={summary.estimate.high} />
     <p className="result-possible">A typical range for a {summary.project_label.toLowerCase()} on this property{summary.possible ? `, and it could run up to ${money(summary.possible.high)} more if the site needs extra review` : ""}. This is not construction cost.</p>
     <div className="stat-row"><Coverage summary={summary} plain />
       {summary.quotes_needed > 0 && <span className="stat warn"><Tag size={15} /> {summary.quotes_needed} cost{summary.quotes_needed === 1 ? "" : "s"} need a quote and aren't included</span>}</div>
