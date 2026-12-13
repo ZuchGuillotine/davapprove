@@ -29,7 +29,7 @@
     var names = (j.tribal_names || []).concat(j.reservation ? [j.reservation.name] : [], j.off_reservation_trust ? [j.off_reservation_trust] : []);
     var tribal = project.land_status === 'tribal' || names.length > 0 || j.tribal_zoning;
     var conflict = tribal && ['state_local', 'exclusive_federal'].indexOf(project.land_status) >= 0;
-    var mode = conflict ? 'unknown' : tribal ? 'tribal' : project.land_status === 'exclusive_federal' ? 'federal' :
+    var mode = conflict ? 'unknown' : tribal ? 'tribal' : project.land_status === 'exclusive_federal' || j.federal_land ? 'federal' :
       j.military ? 'unknown' : project.land_status === 'state_local' || (j.trust_status === 'none' && j.status !== 'unknown') ? 'state' : 'unknown';
     var tribes = [];
     (data.routing.tribal_name_matches || []).forEach(function (match) {

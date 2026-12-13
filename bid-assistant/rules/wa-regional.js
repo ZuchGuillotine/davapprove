@@ -12,11 +12,14 @@
    n=b.base+Math.max(0,(m.prorated?(v-b.over)/b.step:Math.ceil((v-b.over)/b.step)))*b.rate;
    var base=n, factor=p.new_dwelling?(m.new_dwelling_factor||1):1;
    var adjustment=(m.plan_adjustments||[]).find(function(a){return a.project_types.indexOf(p.type)>=0&&p.new_sqft>0&&(a.exclusive_max?p.new_sqft<a.max_sqft:p.new_sqft<=a.max_sqft);});
-   var plan=Math.max(base*(adjustment?adjustment.ratio:m.plan_ratio),m.plan_min||0);
+   var plan=m.plan_over!=null&&v<=m.plan_over?0:Math.max(base*(adjustment?adjustment.ratio:m.plan_ratio),m.plan_min||0);
    if(m.round_components)n=Math.round(base*factor)+Math.round(plan*factor);
    else n=(base*(m.permit_factor==null?1:m.permit_factor)+plan)*factor;
    if(m.automation_ratio)n+=Math.max(m.automation_min,base*m.automation_ratio);
-   n=n*(1+m.technology_ratio)+m.flat;
+   n=n+Math.max(n*m.technology_ratio,m.technology_min||0)+m.flat;
+  }else if(m.type==='valuation_ratio'){
+   if(!(v>0))return {fee:f.id,unpriced:true,note:'Enter construction valuation to calculate this review component.'};
+   n=Math.max(m.minimum,Math.min(m.maximum==null?Infinity:m.maximum,v*m.ratio))*(1+m.technology_ratio)+m.flat;
   }else if(m.type==='valuation_lookup'){
    var row=v>0&&m.rows.find(function(row){return v<=row.up_to;});
    if(!row)return {fee:f.id,unpriced:true,note:'Enter a construction valuation within the published table range; otherwise request an agency quote.'};
@@ -34,7 +37,7 @@
    if(!row)return {fee:f.id,unpriced:true,note:'Site work exceeds verified fee bands; obtain a county estimate.'};
    n=row.fee||(p.hard_surface_sqft>0&&p.grading_cy>0?row.both:p.hard_surface_sqft>0?row.drainage:row.grading);n*=1+m.technology_ratio;
   }else return {fee:f.id,unpriced:true,note:'Unrecognized fee method; request a quote.'};
-  n=Math.round(n*100)/100;return {fee:f.id,low:n,high:n,note:f.note};
+  n=Math.round((n+Number.EPSILON*Math.abs(n))*100)/100;return {fee:f.id,low:n,high:n,note:f.note};
  }
  function critical(f){return f.wetland.count>0||f.stream.streams.length>0||f.geohazard.high;}
  function matches(t,p,f){
@@ -49,6 +52,9 @@
   var profile=uncertain?null:r.profiles[j.city||'County'];
   var tradeOnly=ctx.helpers.tradeWithoutSiteWork(p);
   var out=tradeOnly?[]:[{agency:profile?profile.agency:r.id,level:uncertain?'unknown':'likely',basis:'confirm',title:uncertain?'Confirm local / tribal permitting authority':(j.city||r.county+' County')+' building, land-use and civil review',why:uncertain?'Boundary or land-status evidence does not establish an ordinary county/city fee route. County rates have been withheld.':profile?'Use this jurisdiction’s fee schedule. Building review, planning, site engineering and specialist permits are separate scopes; the priced lines below are a subtotal.':'The map identifies '+j.city+'. Its fees are not yet transcribed; county rates do not apply as a substitute.',confirm:'Confirm zoning, allowed use, lot legality, setbacks, agricultural/resource-land restrictions, critical areas, shoreline jurisdiction, drainage, fire access and utility service before fixing a bid.',citations:[r.id+'-gis'].concat(r.land_citation?[r.land_citation]:[]).concat(profile?profile.citations:[]),costs:profile?profile.fees.filter(function(x){return matches(x.trigger,p,f);}).map(function(x){var c=price(d.fees[x.fee],p);if(x.trigger.indexOf('conditional_')===0)c.bucket='contingent';return c;}):[{fee:r.fallback_fee,unpriced:true}]}];
+  if(!tradeOnly)(r.checks||[]).filter(function(check){return matches(check.trigger,p,f);}).forEach(function(check){
+   out.push({agency:check.agency||r.id,level:check.level,basis:check.basis,title:check.title,why:check.why,citations:check.citations,costs:check.costs||[]});
+  });
   if(profile&&!tradeOnly)(profile.checks||[]).filter(function(check){return matches(check.trigger,p,f);}).forEach(function(check){
    out.push({agency:profile.agency,level:check.level,basis:check.basis,title:check.title,why:check.why,citations:check.citations,costs:check.costs||[]});
   });
@@ -62,6 +68,7 @@
   if(f.geohazard.high||f.regional.volcanic)specialistCosts.push(price(d.fees[r.id+'-geotech'],p));
   out.push({agency:profile?profile.agency:r.id,level:critical(f)?(tradeOnly?'possible':'likely'):'unknown',basis:'confirm',title:'Siting constraints and specialist reports remain provisional',why:r.coverage_note,confirm:'Locate wetland and stream edges, verify geology and agricultural restrictions, and obtain the applicable city/county buffer requirements. Gray map cells are unresolved, not buildable. Prior permit validity and reuse require an agency records check.',citations:(profile?profile.citations:[]).concat([r.id+'-gis',r.id+'-consultants']).concat(d.citations[r.id+'-geotech-source']?[r.id+'-geotech-source']:[]),costs:tradeOnly?[]:specialistCosts});
   var septicFee=p.type==='adu'&&r.septic_adu_fee?r.septic_adu_fee:r.id+'-septic';
+  if(p.new_dwelling&&p.wastewater==='septic_new'&&r.septic_professional_fee&&!uncertain)out.push({agency:r.health_agency,level:'likely',basis:'confirm',title:'Independent septic design allowance',why:'Professional design is separate from health-authority application fees and installation. Confirm site scope and replace the allowance with your designer’s quote.',citations:[r.septic_professional_citation],costs:[price(d.fees[r.septic_professional_fee],p)]});
   if(p.new_dwelling && p.wastewater!=='sewer')out.push({agency:(r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain?(land.tribes[0]||r.id):r.health_agency,level:(r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain?'unknown':p.wastewater==='unknown'?'possible':'likely',basis:'confirm',title:(r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain?'Confirm local / tribal sewage authority':'On-site sewage feasibility and health approval',why:((r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain?'Confirm tribal versus local sewage review authority; ordinary county health fees are withheld. ':'')+'Health authority approval of new or modified septic systems is separate from building review. Existing-system capacity and reserve area must be checked; a permit history snapshot is not an approval for added bedrooms.',citations:[r.id+'-septic-fees'],costs:[{fee:septicFee,unpriced:p.wastewater!=='septic_new'||((r.id==='wa-snohomish'||r.septic_authority_guard)&&uncertain),note:p.wastewater==='septic_new'?d.fees[septicFee].note:'Existing system or wastewater route is unconfirmed; request a health-authority reuse/capacity review quote.'}]});
   if(!j.city && !uncertain) out.push({agency:r.id,level:'possible',basis:'confirm',title:'County critical-area code and vesting check',why:r.critical_area_note,citations:[r.id+'-critical-code'],costs:[]});
   if(new Date().toISOString().slice(0,10)>r.valid_through) out.push({agency:r.id,level:'unknown',basis:'confirm',title:'County fee sources need a new schedule review',why:'This reference pack is past its review date. Displayed figures are historical allowances; confirm current agency fees before issuing a bid.',citations:[r.id+'-county-source'],costs:[]});

@@ -1,5 +1,7 @@
 # Davapprove project handoff
 
+December 13, 2026: [Yakima, Whatcom and Benton coverage audit](YAKIMA_WHATCOM_BENTON_COVERAGE.md) records nine-county bid screening, all 26 new municipalities, source retrieval methods and unresolved fees. County packs stay lazy-loaded; this does not expand the approval model.
+
 November 23 county expansion: [Pierce and Kirkland source review](PIERCE_KIRKLAND_SOURCES.md) records the fourth bid-screening county, shared cross-county city records, independent authority checks and Kirkland's sourced fee formulas. This release preserves the deployed address-first beta and keeps project management behind its existing feature flag.
 
 ## Product strategy — November 23, 2026

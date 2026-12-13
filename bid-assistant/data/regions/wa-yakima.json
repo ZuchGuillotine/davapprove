@@ -1,0 +1,586 @@
+{
+  "id": "wa-yakima",
+  "county": "Yakima",
+  "center": [
+    46.6,
+    -120.5
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-13",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-yakima-county-profile",
+      "name": "County",
+      "agency": "wa-yakima",
+      "citations": [
+        "wa-yakima-county-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-county-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-yakima-county-flood",
+          "trigger": "conditional_flood"
+        },
+        {
+          "fee": "wa-yakima-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "agriculture",
+          "title": "Agricultural land and critical-area siting",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Confirm agricultural/resource zoning, parcel eligibility and the applicable critical-area program before placing a dwelling. Existing agricultural exemptions do not automatically cover new residential development.",
+          "citations": [
+            "wa-yakima-agriculture"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.yakimacounty.us/DocumentCenter/View/45108/Building-and-Fire-Fees-2026-Schedule--Effective-4126"
+    },
+    "Yakima": {
+      "id": "wa-yakima-yakima-profile",
+      "name": "Yakima",
+      "agency": "wa-yakima-yakima",
+      "citations": [
+        "wa-yakima-yakima-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-yakima-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-yakima-yakima-class1",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-yakima-yakima-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "city-siting",
+          "title": "Yakima zoning and critical areas",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Verify city zoning setbacks, use review class and critical-area classification. City critical areas include flood hazards, habitat, wetlands, geology and aquifer recharge; county zoning does not establish city siting.",
+          "citations": [
+            "wa-yakima-city-siting"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.yakimawa.gov/services/finance/files/26-Fee-Schedule-8.6.26.pdf"
+    },
+    "Selah": {
+      "id": "wa-yakima-selah-profile",
+      "name": "Selah",
+      "agency": "wa-yakima-selah",
+      "citations": [
+        "wa-yakima-selah-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-selah-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://selahwa.gov/193/Building-Permit-Fees"
+    },
+    "Union Gap": {
+      "id": "wa-yakima-union-gap-profile",
+      "name": "Union Gap",
+      "agency": "wa-yakima-union-gap",
+      "citations": [
+        "wa-yakima-union-gap-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-union-gap-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://uniongapwa.gov/community-development/building/"
+    },
+    "Moxee": {
+      "id": "wa-yakima-moxee-profile",
+      "name": "Moxee",
+      "agency": "wa-yakima-moxee",
+      "citations": [
+        "wa-yakima-moxee-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-moxee-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-yakima-moxee-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cityofmoxee.us/wp-content/uploads/2026/10/Ord-866-Amending-15.03.030-Building-Permit-Fees-1.pdf"
+    },
+    "Tieton": {
+      "id": "wa-yakima-tieton-profile",
+      "name": "Tieton",
+      "agency": "wa-yakima-tieton",
+      "citations": [
+        "wa-yakima-tieton-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-tieton-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-yakima-tieton-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityoftieton.gov/media/106"
+    },
+    "Naches": {
+      "id": "wa-yakima-naches-profile",
+      "name": "Naches",
+      "agency": "wa-yakima-naches",
+      "citations": [
+        "wa-yakima-naches-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-naches-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.townofnaches.com/municipalcode/level2/TIT17ZO_CH17.08ADEN.html"
+    },
+    "Granger": {
+      "id": "wa-yakima-granger-profile",
+      "name": "Granger",
+      "agency": "wa-yakima-granger",
+      "citations": [
+        "wa-yakima-granger-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-granger-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.grangerwashington.org/DocumentCenter/View/301/City-of-Granger-Full-Municipal-Code-October-2023-PDF"
+    },
+    "Zillah": {
+      "id": "wa-yakima-zillah-profile",
+      "name": "Zillah",
+      "agency": "wa-yakima-zillah",
+      "citations": [
+        "wa-yakima-zillah-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-zillah-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-yakima-zillah-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "grading",
+          "title": "Zillah grading exception and plan review",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "New construction grading permit fee exemption does not waive grading standards or any applicable plan review; verify city review scope.",
+          "citations": [
+            "wa-yakima-grading"
+          ],
+          "costs": []
+        }
+      ],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/46433862"
+    },
+    "Toppenish": {
+      "id": "wa-yakima-toppenish-profile",
+      "name": "Toppenish",
+      "agency": "wa-yakima-toppenish",
+      "citations": [
+        "wa-yakima-toppenish-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-toppenish-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-yakima-toppenish-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mrsc.org/getmedia/2514ecd4-3cc0-4f4d-b813-d9a68a036b6e/t65masterfee.pdf"
+    },
+    "Wapato": {
+      "id": "wa-yakima-wapato-profile",
+      "name": "Wapato",
+      "agency": "wa-yakima-wapato",
+      "citations": [
+        "wa-yakima-wapato-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-wapato-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-yakima-wapato-flood",
+          "trigger": "conditional_flood"
+        },
+        {
+          "fee": "wa-yakima-wapato-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/46665483"
+    },
+    "Harrah": {
+      "id": "wa-yakima-harrah-profile",
+      "name": "Harrah",
+      "agency": "wa-yakima-harrah",
+      "citations": [
+        "wa-yakima-harrah-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-harrah-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.harrahwa.us/"
+    },
+    "Mabton": {
+      "id": "wa-yakima-mabton-profile",
+      "name": "Mabton",
+      "agency": "wa-yakima-mabton",
+      "citations": [
+        "wa-yakima-mabton-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-mabton-zoning",
+          "trigger": "conditional_structure"
+        },
+        {
+          "fee": "wa-yakima-mabton-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofmabton.com/sites/g/files/vyhlif16071/files/media/ordinances-and-resolutions/file/501/ordinance-2024-1186.pdf"
+    },
+    "Sunnyside": {
+      "id": "wa-yakima-sunnyside-profile",
+      "name": "Sunnyside",
+      "agency": "wa-yakima-sunnyside",
+      "citations": [
+        "wa-yakima-sunnyside-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-sunnyside-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-yakima-sunnyside-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.sunnyside-wa.gov/DocumentCenter/View/2120/Building-Department-Fee-Schedule"
+    },
+    "Grandview": {
+      "id": "wa-yakima-grandview-profile",
+      "name": "Grandview",
+      "agency": "wa-yakima-grandview",
+      "citations": [
+        "wa-yakima-grandview-source",
+        "rcw-19.27.085"
+      ],
+      "fees": [
+        {
+          "fee": "wa-yakima-grandview-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-yakima-grandview-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Published components where verified; remaining scopes and unresolved fee formulas require a quote.",
+      "reviewed_on": "2026-12-13",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/46301308"
+    }
+  },
+  "electrical_cities": [],
+  "health_agency": "wa-yakima-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-yakima-unpriced-local",
+  "coverage_note": "Early bid only. Mapped wetland, stream, flood and geology footprints are provisional; inventories do not confirm absence outside their coverage. City zoning, agricultural restrictions, shoreline rules, easements and regulatory buffers require confirmation. Gray cells are unresolved, not buildable. No permit-status document ingestion or automatic permit reuse.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "County zoning",
+      "url": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/CountyZoning/FeatureServer/0",
+      "fields": [
+        "ZONE",
+        "Descriptio"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "wetland",
+      "label": "Potential wetlands",
+      "url": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/CriticalAreas/FeatureServer/1",
+      "fields": [
+        "OBJECTID"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/CriticalAreas/FeatureServer/3",
+      "fields": [
+        "STRM_NAME",
+        "TYPE_2013"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Geologic hazard inventory",
+      "url": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/CriticalAreas/FeatureServer/0",
+      "fields": [
+        "HAZARD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Official county GIS",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-yakima-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "19131922483",
+      "label": "Yakima civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://gis.yakimawa.gov/arcgis/rest/services/Assessor/AssessorParcels/MapServer/1",
+    "key": "ASSESSOR_NO",
+    "address": [
+      "SITUS_ADDR"
+    ],
+    "fields": [
+      "ASSESSOR_NO",
+      "SITUS_ADDR"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY",
+      "zip": "SITUS_ZIP"
+    }
+  },
+  "city": {
+    "url": "https://services3.arcgis.com/9Qz94N8Zml9hnG84/arcgis/rest/services/CityLimits/FeatureServer/0",
+    "fields": [
+      "NAME"
+    ],
+    "name_field": "NAME",
+    "uninc_values": [
+      "County"
+    ],
+    "coverage_required": true
+  },
+  "zoning": {
+    "code_field": "ZONE",
+    "name_field": "Descriptio",
+    "county_only": true
+  },
+  "routing": {
+    "checked": "2026-12-13",
+    "jurisdiction": "Yakima independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "yakama",
+        "citation": "wa-yakima-yakama",
+        "reason": "Confirm land status, authority and affected treaty resources independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "yakama",
+        "pattern": "yakama|yakima"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "yrcaa",
+  "air_citation": "wa-yakima-air",
+  "air_fee": "wa-yakima-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Yakima Basin water availability and mitigation",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "For new or expanded well supply, identify the actual watershed, existing rights and mitigation eligibility with Ecology and the reviewing authority. A drilling notice, well log or irrigation share does not establish potable legal water. Public-water service must be confirmed.",
+      "citations": [
+        "wa-yakima-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ]
+}

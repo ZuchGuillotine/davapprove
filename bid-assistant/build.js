@@ -29,7 +29,10 @@ function validateMethod(f) {
     });
     for(const a of m.plan_adjustments||[]){requireNumbers(a,['max_sqft','ratio']);if(!Array.isArray(a.project_types)||!a.project_types.length||a.project_types.some(t=>!['new_sfr','rebuild','adu'].includes(t)))throw new Error('Invalid plan adjustment '+f.id);}
     for(const area of (m.unpriced_areas||[]).concat(m.unpriced_values||[]))if(!number(area))throw new Error('Invalid unpriced area '+f.id);
-    for (const k of ['permit_factor','new_dwelling_factor','automation_min','automation_ratio','plan_min']) if (m[k] != null) requireNumbers(m,[k]);
+    for (const k of ['permit_factor','new_dwelling_factor','automation_min','automation_ratio','plan_min','plan_over','technology_min']) if (m[k] != null) requireNumbers(m,[k]);
+  } else if(m.type==='valuation_ratio') {
+    requireNumbers(m,['ratio','minimum','technology_ratio','flat']);
+    if(m.maximum!=null){requireNumbers(m,['maximum']);if(m.maximum<m.minimum)throw new Error('Invalid valuation ratio cap '+f.id);}
   } else if(m.type==='valuation_lookup') {
     requireNumbers(m,['technology_ratio','flat','permit_ratio','review_ratio']);
     if(!Array.isArray(m.rows)||!m.rows.length)throw new Error('Missing valuation rows '+f.id);
@@ -104,6 +107,14 @@ function regionOutputs() {
     if (region.schema_version !== 1 || !region.id || !region.checked || !region.valid_through) throw new Error('Invalid county profile');
     const pack = { schema_version: 1, shared_revision: base.meta.shared_revision, region };
     for (const key of ['citations','fees','agencies']) pack[key] = Object.fromEntries(Object.entries(full[key]).filter(([id]) => !base[key][id]));
+    for(const check of region.checks||[]){
+      if(!check.id||!check.title||!check.why||!['structure','home','development','critical','flood','shoreline'].includes(check.trigger)||!['required','likely','possible','unknown'].includes(check.level)||!['documented','workflow','confirm'].includes(check.basis))throw new Error('Invalid regional check '+region.id);
+      if(check.agency&&!full.agencies[check.agency])throw new Error('Missing regional check agency '+check.agency);
+      if(!check.citations?.length||check.citations.some(id=>!full.citations[id]))throw new Error('Missing regional check citation '+check.id);
+      for(const cost of check.costs||[])if(!full.fees[cost.fee])throw new Error('Missing regional check fee '+check.id);
+    }
+    if(region.air_agency&&(!full.agencies[region.air_agency]||!full.citations[region.air_citation]||!full.fees[region.air_fee]))throw new Error('Missing regional air authority references '+region.id);
+    if(region.septic_professional_fee&&(!full.fees[region.septic_professional_fee]||!full.citations[region.septic_professional_citation]))throw new Error('Missing regional septic professional references '+region.id);
     for (const p of Object.values(region.profiles)) {
       if (!full.agencies[p.agency]) throw new Error('Missing profile agency '+p.id);
       for (const id of p.citations) if (!full.citations[id]) throw new Error('Missing citation '+id);

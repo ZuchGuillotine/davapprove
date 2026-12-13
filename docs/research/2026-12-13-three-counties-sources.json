@@ -1,0 +1,457 @@
+{
+  "checked": "2026-12-13",
+  "note": "Download audit, not a claim that every retrieved document was used or current. Source-level limitations are in the coverage audit and individual records. Failed attempts can be followed by successful official retrieval.",
+  "attempts": [
+    {
+      "id": "yakima-county-fees",
+      "url": "https://www.yakimacounty.us/DocumentCenter/View/45108/Building-and-Fire-Fees-2026-Schedule--Effective-4126",
+      "sha256": "b487f43d0148feb03d33ae647b4cc7a41ed2ba0673490f47af3efc79b075720c",
+      "bytes": 231519,
+      "file": "yakima-county-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "whatcom-fees",
+      "url": "https://www.whatcomcounty.us/DocumentCenter/View/111557/2025-2026-UFS",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "whatcom-appendix",
+      "url": "https://www.whatcomcounty.us/DocumentCenter/View/92553/2025-2026-UFS-for-Planning-Health-PW-Eng-DevFlood",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "benton-fees",
+      "url": "https://www.bentoncountywa.gov/departments/community_development/building_division/fee_schedule.php",
+      "sha256": "ddb87bdf585937255faad48fa15027ee67c425a521cecf4acc43deb3e67f4d62",
+      "bytes": 191896,
+      "file": "benton-fees.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "kennewick-fees",
+      "url": "https://www.go2kennewick.org/1630/Master-Fee-Schedule",
+      "sha256": "ad69638930b96abb47d101f96522c15a45fa02475187a913031f4208c2d18278",
+      "bytes": 664053,
+      "file": "kennewick-fees.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "richland-fees",
+      "url": "https://www.richlandwa.gov/home/showpublisheddocument/17333/639033926029470000",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "richland-master",
+      "url": "https://www.richlandwa.gov/home/showpublisheddocument/11826",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "benton-city-fees",
+      "url": "https://bentoncitywa.municipalone.com/files/documents/CityFeeSchedule20261754043609031326PM.pdf",
+      "sha256": "8df48dc4e804d4c88d281f63cd6ee221936f12a59b7f26179ed00523d078b0a1",
+      "bytes": 577658,
+      "file": "benton-city-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "west-richland-fees",
+      "url": "https://www.westrichland.org/DocumentCenter/View/150/Master-Fee-Schedule-PDF",
+      "sha256": "0d6e6932dfc0f88f5b357eea70fa79ec2b7d4b115aa230ea68d4b39e5ded5032",
+      "bytes": 499294,
+      "file": "west-richland-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "prosser-fees",
+      "url": "https://cityofprosser.com/ArchiveCenter/ViewFile/Item/604",
+      "sha256": "79d24713c442c0da5eedfe0a4fe0e69d4976466548442cc08648e22062b17c8e",
+      "bytes": 1608650,
+      "file": "prosser-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "lynden-fees",
+      "url": "https://lyndenwa.org/DocumentCenter/View/2946/2026-Unified-Fee-Rate-Schedule-V3-PDF---Effective-July-1-2026",
+      "sha256": "a322b6c7f7d5bdc158acbefd61a0af994b9f61921c2e86e009614a1b31be2949",
+      "bytes": 593177,
+      "file": "lynden-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "ferndale-fees",
+      "url": "https://www.cityofferndale.org/finance/FeeCode.pdf",
+      "error": "HTTP Error 404: Not Found",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "blaine-fees",
+      "url": "https://www.ci.blaine.wa.us/DocumentCenter/View/21474",
+      "sha256": "808b326c928b73f77bf5a0866d7354cae1139742372a7cebaa61e59ab9c11e97",
+      "bytes": 148073,
+      "file": "blaine-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "moxee-docs",
+      "url": "https://cityofmoxee.us/documents/",
+      "sha256": "2820a339b1b7c828996d979f7f38610808d6d5a12a5f24fdf4bc143d54cf6dad",
+      "bytes": 154208,
+      "file": "moxee-docs.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "yakima-fees-page",
+      "url": "https://www.yakimawa.gov/services/codes/schedule-of-fees/",
+      "sha256": "be2dbc0bb25c7d46d5b7ae7a19b0444741f492057c4a07df61b3c7144de54829",
+      "bytes": 78974,
+      "file": "yakima-fees-page.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "bellingham-fees-page",
+      "url": "https://cob.org/services/permits/fees",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch1-manifest.json"
+    },
+    {
+      "id": "yakima-fees",
+      "url": "https://www.yakimawa.gov/services/finance/files/26-Fee-Schedule-8.6.26.pdf",
+      "sha256": "1cf528e430b492e572547ea236d7883900c06a432499f4aae82eb2b412e72a01",
+      "bytes": 1446662,
+      "file": "yakima-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "moxee-fees",
+      "url": "https://cityofmoxee.us/wp-content/uploads/2026/10/Ord-866-Amending-15.03.030-Building-Permit-Fees-1.pdf",
+      "sha256": "d15d35fb4a39d0e9a5a1f45bb5c0da6bfe73b51b14e33fb338c37b9366ce0b10",
+      "bytes": 977401,
+      "file": "moxee-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "ferndale-fees",
+      "url": "https://www.cityofferndale.org/DocumentCenter/View/3027/2026-Unified-Fee-Schedule-",
+      "sha256": "d7f9d200019d2842a9853b063293a28f128c0481644e95006c55ec7e1147ccf4",
+      "bytes": 719081,
+      "file": "ferndale-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "toppenish-fees",
+      "url": "https://www.toppenish.gov/media/7226",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "selah-fees",
+      "url": "https://selahwa.gov/193/Building-Permit-Fees",
+      "sha256": "e0bced85bda60684366bba1275d9d4ecd4967c6433698e2278c3a3cb8a9876f8",
+      "bytes": 93677,
+      "file": "selah-fees.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "bellingham-building",
+      "url": "https://cob.org/wp-content/uploads/064-permit-fee-worksheet.pdf?ver=1",
+      "sha256": "08d70fb287a398130e0785974a9fe54a7fc582401b8c07fdf80f847ac3386a7c",
+      "bytes": 1022973,
+      "file": "bellingham-building.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "bellingham-planning",
+      "url": "https://cob.org/wp-content/uploads/land-use-fee-sheet.pdf",
+      "sha256": "d98998236fa297b12140feceb20adb79e4ea1e1d8ae4980d62c383cab3947a8f",
+      "bytes": 317943,
+      "file": "bellingham-planning.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "bellingham-works",
+      "url": "https://cob.org/wp-content/uploads/water-sewer-storm-trans-fee.pdf",
+      "sha256": "31b062ae376f1652b3d05efc691ba51fa7495eb2381a3707c213bfcc2956c105",
+      "bytes": 766464,
+      "file": "bellingham-works.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "wapato-fees",
+      "url": "https://ecode360.com/46665483",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "sumas-code",
+      "url": "https://ecode360.com/50378011",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "everson-fees",
+      "url": "https://ecode360.com/48437933",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "zillah-building",
+      "url": "https://ecode360.com/46433862",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "zillah-planning",
+      "url": "https://ecode360.com/46430404",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "grandview-fees",
+      "url": "https://ecode360.com/46301308",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "nooksack-home",
+      "url": "https://www.cityofnooksack.com/",
+      "sha256": "74d9d4972f08f25a8696ac3368758cc150cbe27b3aae5f51b20714b078bbd216",
+      "bytes": 48560,
+      "file": "nooksack-home.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "mabton-home",
+      "url": "https://www.cityofmabton.com/",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "harrah-home",
+      "url": "https://www.harrahwa.us/",
+      "sha256": "0cbeb12fc3f9031d2da2773e01344cb063ea01c5f6cac73a7b869ec351781c75",
+      "bytes": 85334,
+      "file": "harrah-home.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "tieton-home",
+      "url": "https://www.cityoftieton.gov/",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch2-manifest.json"
+    },
+    {
+      "id": "sunnyside-fees",
+      "url": "https://www.sunnyside-wa.gov/DocumentCenter/View/2120/Building-Department-Fee-Schedule",
+      "sha256": "e8912341fed0778cd62f95b4d4f76c466d8f264febeef82d3fc459085e9cceaa",
+      "bytes": 597113,
+      "file": "sunnyside-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch3-manifest.json"
+    },
+    {
+      "id": "blaine-2026",
+      "url": "https://ci.blaine.wa.us/DocumentCenter/View/23622/2026-Unifed-Fee-Schedule?bidId=",
+      "sha256": "02f7a8173af082388d992780d4d8b99e78bbad438e07a7784a650bb10bd0b384",
+      "bytes": 784826,
+      "file": "blaine-2026.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch3-manifest.json"
+    },
+    {
+      "id": "nooksack-works",
+      "url": "https://www.cityofnooksack.com/about_us/public_works.php",
+      "sha256": "7bfa88a68e20edfbcc2547db92adcaed13a6b99c462cdbfd2a145ea0985b6595",
+      "bytes": 60813,
+      "file": "nooksack-works.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch3-manifest.json"
+    },
+    {
+      "id": "everson-home",
+      "url": "https://www.ci.everson.wa.us/",
+      "sha256": "c334c9122d5d8f00b8921cacf589e12f5db082097f70b21e3f68b2791fe8dcec",
+      "bytes": 50725,
+      "file": "everson-home.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch3-manifest.json"
+    },
+    {
+      "id": "mabton-fees",
+      "url": "https://www.cityofmabton.com/sites/g/files/vyhlif16071/files/media/ordinances-and-resolutions/file/501/ordinance-2024-1186.pdf",
+      "sha256": "8449abdee80b5f3b6074099e13ec2db37a1dc51e6d5558a57907cf019065c86f",
+      "bytes": 945436,
+      "file": "mabton-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch3-manifest.json"
+    },
+    {
+      "id": "tieton-planning",
+      "url": "https://www.cityoftieton.gov/media/106",
+      "error": "HTTP Error 403: Forbidden",
+      "attempt_manifest": "batch3-manifest.json"
+    },
+    {
+      "id": "granger-code",
+      "url": "https://www.grangerwashington.org/DocumentCenter/View/301/City-of-Granger-Full-Municipal-Code-October-2023-PDF",
+      "sha256": "884f51661d02627645486309447c234a0ccd0da75e82784930971b0b09275aa4",
+      "bytes": 39967758,
+      "file": "granger-code.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch3-manifest.json"
+    },
+    {
+      "id": "naches-home",
+      "url": "https://www.townofnaches.com/",
+      "sha256": "20b60ba820c27c3db5f25d396d0debec288f53b9ec00042194ec3c4cadeb7361",
+      "bytes": 105789,
+      "file": "naches-home.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch3-manifest.json"
+    },
+    {
+      "id": "benton-planning",
+      "url": "https://www.bentoncountywa.gov/departments/community_development/planning_division/applications_and_fees.php",
+      "sha256": "a21ede4a23624e4b7548a3968e46c15d5f2c14d57151ec2dfa69027df01efc93",
+      "bytes": 200156,
+      "file": "benton-planning.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch3-manifest.json"
+    },
+    {
+      "id": "selah-ordinance",
+      "url": "https://selahwa.gov/DocumentCenter/View/369/Ordinance-Number-1675-PDF",
+      "sha256": "28f43f02a0704b447a7f9a75281c36fb018aca2fdb5bfb4d9706e99617d66484",
+      "bytes": 2526152,
+      "file": "selah-ordinance.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch4-manifest.json"
+    },
+    {
+      "id": "everson-forms",
+      "url": "https://www.ci.everson.wa.us/applications_forms_maps/apps_forms_permits.php",
+      "sha256": "f98574debfa55a06368932dcfa2badd728a90d6f2bcd9fc3020b608bd3355bed",
+      "bytes": 125513,
+      "file": "everson-forms.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch4-manifest.json"
+    },
+    {
+      "id": "everson-fees",
+      "url": "https://cieversonwa.civicweb.net/document/19861/",
+      "sha256": "9559486eca7369ceec82b4a660eeb0d4e8f409d602bc1294290c77eb4b66c813",
+      "bytes": 1065614,
+      "file": "everson-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch4-manifest.json"
+    },
+    {
+      "id": "naches-docs",
+      "url": "https://townofnaches.com/town-hall/public-documents/",
+      "sha256": "65c6fb5f96e3e66264a65c32132776fab254ed73464514d12c6e6c3c841bb40c",
+      "bytes": 141217,
+      "file": "naches-docs.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch4-manifest.json"
+    },
+    {
+      "id": "nooksack-requirements",
+      "url": "https://webgen1files1.revize.com/nooksackwa/Documents/About%20Us/Public%20Works/Permits-Residential_Permit_Requirements.pdf",
+      "sha256": "65cd57b07ab84806a2b2914a0c6945b40ce93c5a77ac58ad154f0309388dff31",
+      "bytes": 474453,
+      "file": "nooksack-requirements.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch4-manifest.json"
+    },
+    {
+      "id": "toppenish-fees",
+      "url": "https://mrsc.org/getmedia/2514ecd4-3cc0-4f4d-b813-d9a68a036b6e/t65masterfee.pdf",
+      "sha256": "1275461ef29d5636204e15fd8af7f63714410cbc00b706a342637df467b60bea",
+      "bytes": 287855,
+      "file": "toppenish-fees.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch4-manifest.json"
+    },
+    {
+      "id": "benton-health",
+      "url": "https://www.bfhd.wa.gov/programs_services/water___sewage/septic_systems",
+      "error": "HTTP Error 404: Not Found",
+      "attempt_manifest": "batch4-manifest.json"
+    },
+    {
+      "id": "yakima-health",
+      "url": "https://www.yakimacounty.us/DocumentCenter/View/41865/2026-Fee-Schedule",
+      "sha256": "11f5a2bed42c741fef033bc939258fa33418705d977fa9b942fea9d296477225",
+      "bytes": 247759,
+      "file": "yakima-health.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch4-manifest.json"
+    },
+    {
+      "id": "sumas-amendment",
+      "url": "https://ecode360.com/SU4662/laws/LF2906422.pdf",
+      "sha256": "a6ddabffea799b44eecbd07b7fc7a8f42b0dc6075ceb7b1a6e213698ef8614f1",
+      "bytes": 10290848,
+      "file": "sumas-amendment.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch5-manifest.json"
+    },
+    {
+      "id": "union-gap-2026-packet",
+      "url": "https://uniongapwa.gov/council/wp-content/uploads/sites/4/10-27-2025-Council-Packet.pdf",
+      "sha256": "1fc910a954b61630dcf94656f575c0d7121df1a8deda01b9836dd3777018f137",
+      "bytes": 3271643,
+      "file": "union-gap-2026-packet.pdf",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch5-manifest.json"
+    },
+    {
+      "id": "whatcom-septic-design",
+      "url": "https://www.septicsolutionsnw.com/septic-design",
+      "sha256": "cf6cd7e0a7c41092802656a22818f8fabbd26f134dcc03f7ec0f8424a12ee663",
+      "bytes": 340891,
+      "file": "whatcom-septic-design.html",
+      "checked": "2026-12-13",
+      "attempt_manifest": "batch5-manifest.json"
+    },
+    {
+      "file": "whatcom-appendix.pdf",
+      "url": "https://www.whatcomcounty.us/DocumentCenter/View/92553/2025-2026-UFS-for-Planning-Health-PW-Eng-DevFlood",
+      "checked": "2026-12-13",
+      "sha256": "1aa7cb7b57ce530179e0373abc64b1968a899d04c797115f0b9ff9da9c9ebfb5",
+      "bytes": 5670444,
+      "method": "official linked document; later successful retrieval"
+    },
+    {
+      "file": "richland-fees.pdf",
+      "url": "https://www.richlandwa.gov/home/showpublisheddocument/17333/639033926029470000",
+      "checked": "2026-12-13",
+      "sha256": "38d8020fb80732746ca9ba6bc4a04132fdafca0fcf8060f6ca13a821d6684b63",
+      "bytes": 159599,
+      "method": "official linked document; later successful retrieval"
+    }
+  ]
+}

@@ -10,13 +10,17 @@
    .concat(config.layers).concat(Base.layers.filter(function(l){return shared.indexOf(l.id)>=0&&(config.exclude_shared_layers||[]).indexOf(l.id)<0;}))
    .map(function(l){return Object.assign({},l,{timeout_ms:8000});});
   var pc=config.parcel, fields=pc.fields.join(',');
+  function situs(a){
+   var value=pc.address.map(function(k){return a[k];}).filter(Boolean).join(' ');
+   return pc.multiline_situs?value.split(/[\r\n]+/)[0].trim():value;
+  }
   function from(features){
    if(!features.length)return null;
    var a=features[0].attributes;
    // Some condominium tax IDs repeat the same ground polygon for stacked records.
    // Duplicate rings cancel under even/odd containment and would erase district probes.
    var seen={};features=features.filter(function(f){var key=JSON.stringify(f.geometry);if(seen[key])return false;seen[key]=true;return true;});
-   var parcel=Screen.buildParcel(features,{parcel_key:String(a[pc.key]),county:config.county,state:'WA',situs:pc.address.map(function(k){return a[k];}).filter(Boolean).join(' ')});
+   var parcel=Screen.buildParcel(features,{parcel_key:String(a[pc.key]),county:config.county,state:'WA',situs:situs(a)});
    if(!parcel.interior_points.length)throw new Error('Parcel geometry could not establish an interior location. Select another parcel or confirm the county geometry before estimating jurisdiction fees.');
    return parcel;
   }
@@ -35,18 +39,29 @@
     var words=house?s.split(' ').slice(1).filter(function(w){return !/^(N|S|E|W|NE|NW|SE|SW|AVE|ST|RD|DR|CT|PL|BLVD|LN|HWY|PKWY|CIR|TER)$/.test(w);}):[];
     var street=words.length?"%"+Arc.sqlString(words.join('%')):"";
     if(pc.address.length===1)where="UPPER("+pc.address[0]+") LIKE '"+Arc.sqlString(house?house[1]+' ':s)+street+"%'";
-    else if(house)where=pc.address[0]+" = '"+house[1]+"'"+(words.length?" AND UPPER("+pc.address[1]+") LIKE '"+street+"%'":"");
-    else where="UPPER("+pc.address[1]+") LIKE '"+Arc.sqlString(s)+"%'";
+    else if(house)where=pc.address[0]+" = '"+house[1]+"'"+(words.length?" AND UPPER("+(pc.search_street||pc.address[1])+") LIKE '"+street+"%'":"");
+    else where="UPPER("+(pc.search_street||pc.address[1])+") LIKE '"+Arc.sqlString(s)+"%'";
    }
    var precise=!!(options&&options.verifyExact);
-   if(precise)where=Arc.exactAddressWhere(pc.address,s);
+   if(precise){
+    // Split-address services can put direction in a third field. Query the real
+    // street field, then let exact local equality verify the complete address.
+    var exactFields=pc.search_street?[pc.address[0],pc.search_street]:pc.address;
+    var exactInput=pc.search_street?s.replace(/^(\d+) (N|S|E|W|NE|NW|SE|SW) /,'$1 '):s;
+    where=Arc.exactAddressWhere(exactFields,exactInput);
+   }
    function query(w){return Arc.query(pc.url,{where:w,outFields:pc.fields.concat(Object.values(pc.situs_locality||{})).join(','),returnGeometry:false,resultRecordCount:precise?250:100},{timeoutMs:5000,noRetry:true});}
    return query(where).then(function(r){
     if(!precise && !isId && house && words.length && !r.features.length && !r.exceeded)return query(pc.address.length===1?"UPPER("+pc.address[0]+") LIKE '"+house[1]+" %'":pc.address[0]+" = '"+house[1]+"'");
     return r;
    }).then(function(r){
-    var seen={},hits=r.features.map(function(f){var label=pc.address.map(function(k){return f.attributes[k];}).filter(Boolean).join(' ');var schema=pc.situs_locality||{}, a=f.attributes;
+    var seen={},hits=r.features.map(function(f){var label=situs(f.attributes);var schema=pc.situs_locality||{}, a=f.attributes;
      var city=String(a[schema.city]||'').trim(), zip=String(a[schema.zip]||'').trim();
+     if(pc.multiline_situs){
+      var tail=String(a[pc.address[0]]||'').split(/[\r\n]+/).slice(1).join(' ').trim();
+      var localityMatch=tail.match(/^(.+?),?\s+WA(?:SHINGTON)?\s+(\d{5})(?:-\d{4})?$/i);
+      if(localityMatch){city=localityMatch[1].replace(/,$/,'').trim();zip=localityMatch[2];}
+     }
      if(schema.combined && a[schema.combined]){
       var parts=String(a[schema.combined]).trim().match(/^(.+?)[, ]+WA(?:SHINGTON)?(?:[, ]+(\d{5})(?:-\d{4})?)?$/i);
       if(parts){city=parts[1].trim();zip=parts[2]||'';}
@@ -87,7 +102,7 @@
    var g=s.layers.geohazard;f.geohazard.status=g?g.status:'unknown';f.geohazard.high=!!(g&&g.features.some(function(x){return x.on_parcel;}));f.geohazard.classes=f.geohazard.high?['Potential landslide']:[];
    f.permits={status:'unknown',items:[],error:'Permit history is outside this lightweight regional screening.'};
    f.regional={id:config.id,unconfirmed_buffers:true,districts:['dike','drainage'].reduce(function(out,k){var l=s.layers[k];if(l&&l.features.length)out.push(k);return out;},[])};
-   if(config.id==='wa-thurston'){
+   if(config.tribal_boundary_sources){
     var tribalSources=config.tribal_boundary_sources||[], tribalFailed=false;
     f.jurisdiction.tribal_names=[];f.jurisdiction.off_reservation_trust=null;
     tribalSources.forEach(function(id){
@@ -95,6 +110,14 @@
      (l&&l.features||[]).forEach(function(x){var name=x.attrs.NAME||'Unresolved tribal land';if(f.jurisdiction.tribal_names.indexOf(name)<0)f.jurisdiction.tribal_names.push(name);if(id==='census_trust')f.jurisdiction.off_reservation_trust=name;});
     });
     f.jurisdiction.trust_status=tribalFailed?'unknown':f.jurisdiction.tribal_names.length?'on_parcel':'none';
+    if(tribalFailed&&config.strict_land_checks)f.jurisdiction.status='unknown';
+   }
+   if(config.layers.some(function(l){return l.id==='federal_land';})){
+    var federal=s.layers.federal_land;
+    f.jurisdiction.federal_land=!!(federal&&(federal.features||[]).some(function(x){return x.on_parcel;}));
+    if(!federal||federal.status==='unknown'||federal.truncated)f.jurisdiction.status='unknown';
+   }
+   if(config.id==='wa-thurston'){
     var land=s.layers.government_land;
     if(!land||land.status==='unknown'||land.truncated)f.jurisdiction.status='unknown';
     (land&&land.features||[]).forEach(function(x){
@@ -110,6 +133,16 @@
     f.regional.habitat=habitatIds.some(function(id){return (s.layers[id]&&s.layers[id].features||[]).some(function(x){return x.on_parcel;});});
     f.regional.habitat_status=habitatIds.some(function(id){var l=s.layers[id];return !l||l.status==='unknown'||l.truncated;})?'unknown':'checked';
     f.shoreline.status='unknown';f.shoreline.in_jurisdiction=false;f.shoreline.designations=[];f.shoreline.upland_designations=[];
+   }
+   if(config.shoreline){
+    var smp=s.layers.smp;
+    f.shoreline.designations=(smp&&smp.features||[]).filter(function(x){return x.on_parcel;}).map(function(x){return x.attrs[config.shoreline.name_field];}).filter(Boolean);
+    f.shoreline.in_jurisdiction=f.shoreline.designations.length>0;
+    f.shoreline.upland_designations=f.shoreline.designations.filter(function(x){return !/aquatic/i.test(x);});
+    f.shoreline.status=(!config.shoreline.county_only||!f.jurisdiction.city)&&smp&&!smp.truncated?smp.status:'unknown';
+    if(config.shoreline.county_only&&(unknown||f.jurisdiction.city)){
+     f.shoreline.in_jurisdiction=false;f.shoreline.designations=[];f.shoreline.upland_designations=[];f.shoreline.status='unknown';
+    }
    }
    if(config.id==='wa-snohomish'){
     var reservation=s.layers.reservation,smp=s.layers.smp,ag=s.layers.agriculture_notice,uga=s.layers.uga;
