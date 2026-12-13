@@ -24,7 +24,7 @@
 
 .address-search { position: relative; }
 .address-label { display: block; font-family: Manrope, sans-serif; font-weight: 700; font-size: 16px; margin-bottom: 10px; }
-.address-box { display: flex; align-items: center; gap: 12px; border: 2px solid #cfdcd2; border-radius: 12px; padding: 0 16px; background: #fbfcf9; transition: border-color 0.15s; }
+.address-box { display: flex; align-items: center; gap: 12px; border: 2px solid #cfdcd2; border-radius: 12px; padding: 0 16px; background: #fbfcf9; transition: border-color 200ms var(--ease), background-color 200ms var(--ease), box-shadow 240ms var(--ease); }
 .address-box:focus-within { border-color: var(--teal); background: #fff; }
 .address-box svg { color: var(--muted); flex: none; }
 .address-box input { flex: 1; border: 0; outline: 0; background: transparent; font-size: 17px; padding: 16px 0; min-width: 0; color: var(--ink); }
@@ -50,7 +50,7 @@
 .hint { font-size: 12px; color: var(--muted); line-height: 1.5; }
 
 .type-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
-.type-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; min-height: 96px; transition: 0.15s; }
+.type-tile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; min-height: 96px; transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease), transform 120ms var(--ease); }
 .type-tile svg { width: 24px; height: 24px; color: var(--teal); }
 .type-tile b { font-size: 14px; font-weight: 600; line-height: 1.25; }
 .type-tile small { font-size: 12px; color: var(--muted); }
@@ -58,13 +58,13 @@
 .type-tile.on { border-color: var(--teal); background: #eef5f0; box-shadow: inset 0 0 0 1px var(--teal); }
 
 .choice-row, .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.choice, .chip { min-height: 42px; padding: 9px 16px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 500; color: #33504a; transition: 0.15s; }
+.choice, .chip { min-height: 42px; padding: 9px 16px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 500; color: #33504a; transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease), transform 120ms var(--ease); }
 .choice:hover, .chip:hover { border-color: #b5cdbd; }
 .choice.on, .chip.on { border-color: var(--teal); background: var(--teal); color: #fff; }
 .chip.on::before { content: "✓ "; }
 
 .scope-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
-.scope-chip { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; text-align: left; font-size: 13px; font-weight: 500; transition: 0.15s; }
+.scope-chip { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; text-align: left; font-size: 13px; font-weight: 500; transition: border-color 160ms var(--ease), background-color 160ms var(--ease), color 160ms var(--ease), box-shadow 160ms var(--ease), transform 120ms var(--ease); }
 .scope-chip svg { width: 18px; height: 18px; color: var(--teal); flex: none; }
 .scope-chip.on { border-color: var(--teal); background: #eef5f0; box-shadow: inset 0 0 0 1px var(--teal); }
 

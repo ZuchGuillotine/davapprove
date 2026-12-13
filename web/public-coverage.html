@@ -19,6 +19,10 @@
       ul { padding-left: 1.4rem; }
       li { padding-bottom: .25rem; }
       footer { border-top: 1px solid #ccd8d3; }
+      @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; types: page; } }
+      .brand { view-transition-name: site-brand; }
+      header { view-transition-name: site-header; }
+      ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
     </style>
   </head>
   <body>
