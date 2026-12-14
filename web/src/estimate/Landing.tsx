@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
-import { Layers, LogIn, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Menu, X, ShieldCheck } from "lucide-react";
+import emblem from "./emblem.svg";
 import AuthPanel from "../AuthPanel";
 import type { ReportRequest } from "../bidEngine";
 import type { Audience } from "../pricing";
@@ -9,7 +10,7 @@ import { EmailCapture, Modal, PricingDialog } from "./Dialogs";
 
 export function BrandMark({ suffix }: { suffix?: string }) {
   return <a className="brand landing-brand" href="/">
-    <span className="brand-mark"><Layers size={21} /></span>
+    <img width="38" height="38" src={emblem} alt="" />
     davapprove<span className="brand-period">.</span>
     {suffix && <span className="brand-suffix">{suffix}</span>}
   </a>;
@@ -26,6 +27,7 @@ export default function Landing({ audience, config, error, notice }: { audience:
     audience === "pro" && new URLSearchParams(window.location.search).has("listing") ? { request: null } : null);
   const [signInReason, setSignInReason] = useState<"account" | "report" | "limit" | null>(null);
   const [pricingOpen, setPricingOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
   const pro = audience === "pro";
   const closeCapture = useCallback(() => setCapture(null), []);
   const closeSignIn = useCallback(() => setSignInReason(null), []);
@@ -37,26 +39,35 @@ export default function Landing({ audience, config, error, notice }: { audience:
   const closePricing = useCallback(() => setPricingOpen(false), []);
 
   return <div className={`landing ${pro ? "pro" : "plain"}`}>
-    <div className="landing-terrain" aria-hidden="true"><i /><i /></div>
-    <header className="landing-header">
+    <header className="landing-header" onKeyDown={event => {
+      if (event.key === "Escape" && menu) {
+        setMenu(false);
+        event.currentTarget.querySelector<HTMLButtonElement>(".nav-toggle")?.focus();
+      }
+    }} onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false); }}>
       <BrandMark suffix={pro ? undefined : "for homeowners"} />
-      <nav aria-label="Public navigation">
-        <a className="text-link research-link" href="https://research.davapprove.com/research/">Research &amp; Updates</a>
-        <button className="text-link" onClick={() => setPricingOpen(true)}>Pricing</button>
-        {!pro && <a className="text-link" href="/">For builders and architects</a>}
-        <button className="secondary" onClick={() => setSignInReason("account")}><LogIn size={16} /> Sign in</button>
+      <button className="nav-toggle" aria-expanded={menu} aria-controls="public-links"
+        aria-label="Navigation" onClick={() => setMenu(!menu)}>{menu ? <X /> : <Menu />}</button>
+      <nav id="public-links" className={menu ? "expanded" : ""} aria-label="Public navigation">
+        <a href="/coverage/">Coverage</a>
+        <a className="research-link" href="https://research.davapprove.com/research/">Research &amp; Updates <ArrowUpRight size={14} /></a>
+        <button onClick={() => { setPricingOpen(true); setMenu(false); }}>Pricing</button>
+        {!pro && <a href="/">For professionals</a>}
       </nav>
+      <button className="primary sign-in" onClick={() => { setSignInReason("account"); setMenu(false); }}>Sign in <ArrowRight size={16} /></button>
     </header>
     <main className="landing-main">
-      <section className="landing-hero">
-        <h1>{pro ? "Know the permits before you price the job." : "See what permits your project needs, and roughly what they cost."}</h1>
-        <p>{pro
-          ? "Enter an address and project details to estimate permits, fees and studies."
-          : "Enter your address and project details to see a preliminary cost range."}</p>
-      </section>
       {error && <p role="alert" className="error landing-alert">{error}</p>}
       {notice && <p className="notice landing-alert">{notice}</p>}
-      <EstimateFlow audience={audience} onFullReport={request => requireAccount(request, "report")}
+      <EstimateFlow audience={audience} introduction={
+        <div className="landing-hero">
+          <span className="kicker">Washington State · Residential permits</span>
+          <h1>{pro ? <>Know the permits <br />before you <em>price the job.</em></>
+            : <>What permits will <em>your project need?</em></>}</h1>
+          <p>{pro ? "Estimate permit fees, agency reviews and required studies for your next residential project."
+            : "Enter your address and describe your project to get a preliminary cost range."}</p>
+        </div>
+      } onFullReport={request => requireAccount(request, "report")}
         onEstimateLimit={request => requireAccount(request, "limit")} onPricing={() => setPricingOpen(true)} />
       <footer className="landing-footer">
         <nav aria-label="Screening resources" className="screening-resources">

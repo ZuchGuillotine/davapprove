@@ -6,8 +6,9 @@ import type { Estimator, ParcelHit } from "../bidEngine";
  * Address or parcel autocomplete over every supported county, using each county pack's own
  * fuzzy search (the same one the full report uses). Suggestions always require a choice.
  */
-export default function AddressSearch({ estimator, onSelect, label = "Property address or parcel number", placeholder = "Start typing an address, e.g. 1234 Main St", autoFocus = false, value = "" }: {
+export default function AddressSearch({ estimator, onEdit, onSelect, label = "Property address or parcel number", placeholder = "Start typing an address, e.g. 1234 Main St", autoFocus = false, value = "" }: {
   estimator: Estimator | null;
+  onEdit?: () => void;
   onSelect: (hit: ParcelHit) => void;
   label?: string;
   placeholder?: string;
@@ -16,6 +17,7 @@ export default function AddressSearch({ estimator, onSelect, label = "Property a
   value?: string;
 }) {
   const id = useId();
+  const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState(value);
   useEffect(() => { if (value) setQuery(value); }, [value]);
   const [hits, setHits] = useState<ParcelHit[]>([]);
@@ -36,7 +38,7 @@ export default function AddressSearch({ estimator, onSelect, label = "Property a
     pending.current = !estimator && value.trim().length >= 3 ? value : "";
     const current = ++version.current;
     clearTimeout(timer.current);
-    setActive(-1);
+    setActive(-1); setOpen(false); setHits([]); setMessage("");
     if (value.trim().length < 3 || !estimator) {
       setHits([]); setOpen(false); setBusy(false);
       setMessage(value.trim().length && !estimator ? "Loading county records…" : "");
@@ -72,7 +74,25 @@ export default function AddressSearch({ estimator, onSelect, label = "Property a
     onSelect(hit);
   }
 
+  function submitSearch() {
+    input.current?.focus();
+    if (busy) return;
+    if (query.trim().length < 3) {
+      setMessage("Enter at least three characters to search.");
+    } else if (hits.length) {
+      setOpen(true);
+      setActive(0);
+    } else search(query);
+  }
+
+  useEffect(() => {
+    if (active >= 0) document.getElementById(`${id}-option-${active}`)?.scrollIntoView?.({ block: "nearest" });
+  }, [active, id]);
+
   function onKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Enter" && (!open || active < 0)) {
+      event.preventDefault(); submitSearch(); return;
+    }
     if (!open || !hits.length) return;
     if (event.key === "ArrowDown") { event.preventDefault(); setActive(i => (i + 1) % hits.length); }
     else if (event.key === "ArrowUp") { event.preventDefault(); setActive(i => (i <= 0 ? hits.length - 1 : i - 1)); }
@@ -84,22 +104,25 @@ export default function AddressSearch({ estimator, onSelect, label = "Property a
   return <div className="address-search">
     <label htmlFor={`${id}-input`} className="address-label">{label}</label>
     <div className="address-box">
-      <Search size={20} aria-hidden="true" />
+      <MapPin size={21} aria-hidden="true" />
       <input
         id={`${id}-input`}
+        ref={input}
         role="combobox"
         aria-expanded={open && hits.length > 0}
         aria-controls={listId}
         aria-autocomplete="list"
-        aria-activedescendant={active >= 0 ? `${id}-option-${active}` : undefined}
+        aria-activedescendant={open && active >= 0 ? `${id}-option-${active}` : undefined}
         autoComplete="off"
         autoFocus={autoFocus}
         value={query}
         placeholder={placeholder}
-        onChange={event => { setQuery(event.target.value); search(event.target.value); }}
+        onChange={event => { onEdit?.(); setQuery(event.target.value); search(event.target.value); }}
         onKeyDown={onKeyDown}
       />
-      {busy && <LoaderCircle className="spin" size={18} aria-label="Searching" />}
+      <button type="button" className="address-submit" aria-label="Search properties" aria-busy={busy} onClick={submitSearch}>
+        {busy ? <LoaderCircle className="spin" size={19} aria-label="Searching" /> : <Search size={20} />}
+      </button>
     </div>
     {open && hits.length > 0 && <ul id={listId} role="listbox" className="address-options" aria-label="Matching parcels">
       {hits.map((hit, index) => <li key={`${hit.county}:${hit.parcel_key}`} id={`${id}-option-${index}`} role="option" aria-selected={index === active}

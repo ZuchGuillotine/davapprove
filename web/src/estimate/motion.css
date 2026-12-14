@@ -4,21 +4,11 @@
  * Nothing loops. Everything is switched off for prefers-reduced-motion at the end of this file.
  */
 
-/* Page transitions: "/", "/homeowner" and "/coverage/" share the header, so it stays put
-   while the page under it slides. The opt-in itself is in each HTML file's <head>. */
-.landing-brand { view-transition-name: site-brand; }
-.landing-header { view-transition-name: site-header; }
-::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease); }
-html:active-view-transition-type(page)::view-transition-old(root) { animation: 240ms var(--ease) both page-out; }
-html:active-view-transition-type(page)::view-transition-new(root) { animation: 420ms var(--ease) 60ms both page-in; }
-@keyframes page-out { to { opacity: 0; translate: 0 -8px; } }
-@keyframes page-in { from { opacity: 0; translate: 0 16px; } }
-
 /* Section hand-offs: the project brief collapses into its one-line summary, and the result
    unfolds out of it, instead of three cards blinking in and out. Driven by handOff() in motion.ts. */
 .brief-card, .brief-summary { view-transition-name: project-brief; }
 .result-stage { view-transition-name: estimate-result; }
-::view-transition-image-pair(project-brief) { overflow: clip; border-radius: 16px; }
+::view-transition-image-pair(project-brief) { overflow: clip; border-radius: 5px; }
 ::view-transition-old(project-brief),
 ::view-transition-new(project-brief) { height: 100%; object-fit: none; object-position: top left; }
 ::view-transition-old(project-brief) { animation: 180ms var(--ease) both fade-out; }
@@ -27,48 +17,9 @@ html:active-view-transition-type(page)::view-transition-new(root) { animation: 4
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes result-unfold {
-  from { clip-path: inset(0 0 100% 0 round 16px); translate: 0 -12px; opacity: 0.4; }
-  to { clip-path: inset(0 0 0 0 round 16px); }
+  from { clip-path: inset(0 0 100% 0 round 5px); translate: 0 -12px; opacity: 0.4; }
+  to { clip-path: inset(0 0 0 0 round 5px); }
 }
-
-/* Parallax: survey contours behind the hero drift slower than the page, so it has depth
-   without moving anything you read. */
-.landing { position: relative; isolation: isolate; overflow-x: clip; }
-.landing-terrain { position: absolute; inset: 0 0 auto; height: 1100px; z-index: -1; overflow: hidden; pointer-events: none; }
-.landing-terrain i {
-  position: absolute; border: 1px solid #d0dac6; border-radius: 42%;
-  box-shadow:
-    0 0 0 28px #f6f7f3, 0 0 0 29px #d5dfcb,
-    0 0 0 56px #f6f7f3, 0 0 0 57px #dae3d1,
-    0 0 0 84px #f6f7f3, 0 0 0 85px #e0e7d8,
-    0 0 0 112px #f6f7f3, 0 0 0 113px #e6ebdf;
-}
-.landing-terrain i:first-child { width: 620px; height: 560px; right: -300px; top: -260px; rotate: -25deg; }
-.landing-terrain i:last-child { width: 480px; height: 420px; left: -330px; top: 560px; rotate: 18deg; opacity: 0.7; }
-
-@supports (animation-timeline: scroll()) {
-  .landing-terrain i:first-child { animation: terrain-near linear both; animation-timeline: scroll(root); animation-range: 0 1400px; }
-  .landing-terrain i:last-child { animation: terrain-far linear both; animation-timeline: scroll(root); animation-range: 0 1400px; }
-}
-@keyframes terrain-near { to { translate: 0 300px; rotate: -19deg; } }
-@keyframes terrain-far { to { translate: 0 180px; rotate: 22deg; } }
-
-/* Scroll-linked motion. Each piece is tied to scroll progress and does a different job:
-   the header settles onto a surface, the hero recedes, cards below the fold rise into place. */
-.landing-header { position: sticky; top: 0; z-index: 30; background-color: rgb(246 247 243 / 0.94); box-shadow: 0 1px 0 rgb(35 60 57 / 0.08); }
-@supports (animation-timeline: scroll()) {
-  .landing-header { animation: header-settle linear both; animation-timeline: scroll(root); animation-range: 0 96px; }
-  .landing-hero { animation: hero-recede linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-  .estimate-flow > .estimate-card:not(.search-card), .result-stage {
-    animation: card-rise linear both; animation-timeline: view(); animation-range: entry 0px entry 220px;
-  }
-}
-@keyframes header-settle {
-  from { background-color: rgb(246 247 243 / 0); box-shadow: 0 1px 0 rgb(35 60 57 / 0); }
-  to { background-color: rgb(246 247 243 / 0.94); box-shadow: 0 1px 0 rgb(35 60 57 / 0.08); }
-}
-@keyframes hero-recede { to { opacity: 0.2; translate: 0 -32px; scale: 0.97; } }
-@keyframes card-rise { from { opacity: 0.5; translate: 0 40px; scale: 0.985; } }
 
 /* Cursor: controls light up where the pointer is, so the surface answers the hand. */
 @media (hover: hover) and (pointer: fine) {
@@ -82,15 +33,6 @@ html:active-view-transition-type(page)::view-transition-new(root) { animation: 4
   .result-range { cursor: default; }
 }
 
-/* The result is the main event: raised a step above the form, with the survey contours
-   from the page background tucked into its corner. */
-.result-card { position: relative; overflow: hidden; box-shadow: 0 1px 2px #183e390a, 0 24px 56px -20px #183e392e; }
-.result-card > * { position: relative; z-index: 1; }
-.result-card::after {
-  content: ""; position: absolute; z-index: 0; width: 380px; height: 340px; right: -210px; top: -210px;
-  border: 1px solid #e3ebe3; border-radius: 42%; rotate: -20deg; pointer-events: none;
-  box-shadow: 0 0 0 22px #fff, 0 0 0 23px #e7eee7, 0 0 0 44px #fff, 0 0 0 45px #ebf1eb, 0 0 0 66px #fff, 0 0 0 67px #eff3ef;
-}
 .result-range { font-variant-numeric: tabular-nums; }
 
 /* Micro interactions */
@@ -115,7 +57,6 @@ html:active-view-transition-type(page)::view-transition-new(root) { animation: 4
 @keyframes note-in { from { opacity: 0; translate: 0 -4px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .landing-terrain i, .landing-header, .landing-hero, .estimate-flow > .estimate-card, .result-stage,
   .stepper-value, .type-tile.on svg, .scope-chip.on svg, .choice.on, .chip.on,
   .selected-parcel, .stale-note, .error-card, .landing-alert { animation: none; }
   .primary:active, .secondary:active, .type-tile:active, .scope-chip:active, .choice:active, .chip:active, .stepper button:active { transform: none; }

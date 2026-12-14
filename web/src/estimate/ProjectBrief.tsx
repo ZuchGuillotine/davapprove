@@ -1,7 +1,8 @@
+import ProjectDrawing from "./ProjectDrawing";
 import type { ReactNode } from "react";
 import {
-  BatteryCharging, BrickWall, Droplets, Fan, Fence, Flame, Hammer, House, HousePlus, LayoutGrid,
-  Minus, Plus, PlugZap, RotateCcw, Sun, AppWindow, Trees, Warehouse, Waves, Zap, Grid2x2, Bath,
+  BatteryCharging, BrickWall, Droplets, Fan, Fence, Flame, LayoutGrid,
+  Minus, Plus, PlugZap, Sun, AppWindow, Zap, Grid2x2, Bath,
 } from "lucide-react";
 import type { Estimator, ProjectBrief as Brief } from "../bidEngine";
 
@@ -32,16 +33,16 @@ export type BriefState = {
   scope_items: string[];
 };
 
-const TYPES: Record<string, { icon: ReactNode; plain: string; hint: string; sizes?: number[]; rooms?: boolean }> = {
-  new_sfr: { icon: <House />, plain: "Build a new home", hint: "Single-family house", sizes: [1500, 2000, 2500, 3000, 4000], rooms: true },
-  adu: { icon: <HousePlus />, plain: "Add an ADU or backyard cottage", hint: "Detached accessory dwelling", sizes: [400, 600, 800, 1000], rooms: true },
-  addition: { icon: <Hammer />, plain: "Add on or remodel", hint: "Addition or major remodel", sizes: [0, 200, 400, 600, 1000], rooms: true },
-  accessory: { icon: <Warehouse />, plain: "Garage, shop or outbuilding", hint: "Accessory building", sizes: [400, 720, 1200, 2000] },
-  rebuild: { icon: <RotateCcw />, plain: "Tear down and rebuild", hint: "Demolish and build new", sizes: [1500, 2000, 2500, 3000, 4000], rooms: true },
-  shoreline_structure: { icon: <Waves />, plain: "Dock, bulkhead or shoreline work", hint: "In or beside the water" },
-  short_plat: { icon: <LayoutGrid />, plain: "Divide the lot", hint: "Short plat into new lots" },
-  clearing: { icon: <Trees />, plain: "Clear or grade land", hint: "Site work only" },
-  trade_only: { icon: <Fan />, plain: "Install HVAC or an EV charger", hint: "Trade work only" },
+const TYPES: Record<string, { plain: string; hint: string; sizes?: number[]; rooms?: boolean }> = {
+  new_sfr: { plain: "Build a new home", hint: "Single-family house", sizes: [1500, 2000, 2500, 3000, 4000], rooms: true },
+  adu: { plain: "Add an ADU or backyard cottage", hint: "Detached accessory dwelling", sizes: [400, 600, 800, 1000], rooms: true },
+  addition: { plain: "Add on or remodel", hint: "Addition or major remodel", sizes: [0, 200, 400, 600, 1000], rooms: true },
+  accessory: { plain: "Garage, shop or outbuilding", hint: "Accessory building", sizes: [400, 720, 1200, 2000] },
+  rebuild: { plain: "Tear down and rebuild", hint: "Demolish and build new", sizes: [1500, 2000, 2500, 3000, 4000], rooms: true },
+  shoreline_structure: { plain: "Dock, bulkhead or shoreline work", hint: "In or beside the water" },
+  short_plat: { plain: "Divide the lot", hint: "Short plat into new lots" },
+  clearing: { plain: "Clear or grade land", hint: "Site work only" },
+  trade_only: { plain: "Install HVAC or an EV charger", hint: "Trade work only" },
 };
 
 const SCOPE_ICONS: Record<string, ReactNode> = {
@@ -176,9 +177,10 @@ export default function ProjectBrief({ estimator, variant, value, onChange }: { 
       <div className="type-grid" role="radiogroup" aria-label="Project type">
         {Object.keys(TYPES).filter(key => estimator.projectTypes[key]).map(key => <button key={key} type="button" role="radio" aria-checked={value.type === key}
           className={`type-tile ${value.type === key ? "on" : ""}`} onClick={() => onChange(defaultBrief(estimator, key, value))}>
-          {TYPES[key].icon}
+          <ProjectDrawing type={key} />
+          <span>
           <b>{pro ? estimator.projectTypes[key].label : TYPES[key].plain}</b>
-          {!pro && <small>{TYPES[key].hint}</small>}
+          {!pro && <small>{TYPES[key].hint}</small>}</span>
         </button>)}
       </div>
     </section>

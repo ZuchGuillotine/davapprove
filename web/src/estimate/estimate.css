@@ -1,16 +1,5 @@
-/* Estimate pages: friendly, card-based, touch-sized controls. Uses the app's tokens from style.css. */
-.landing { min-height: 100vh; background: radial-gradient(1200px 500px at 15% -10%, #e4efe6 0%, transparent 60%), #f6f7f3; }
-.landing-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(16px, 4vw, 48px); }
-.landing-header nav { display: flex; align-items: center; gap: 14px; }
-.landing-brand { text-decoration: none; color: var(--ink); }
-.brand-suffix { margin-left: 8px; font-family: "DM Sans", sans-serif; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
-.landing-main { max-width: 860px; margin: 0 auto; padding: 8px clamp(16px, 4vw, 32px) 64px; }
-.landing-hero { text-align: center; padding: clamp(12px, 3vw, 28px) 0 16px; }
-.landing-hero h1 { font-family: Manrope, sans-serif; font-size: clamp(30px, 5vw, 46px); line-height: 1.08; letter-spacing: -1.4px; margin: 0 auto 8px; max-width: 720px; color: var(--ink); }
-.landing-hero p { font-size: 16px; line-height: 1.55; color: #50645d; max-width: 640px; margin: 0 auto; }
-.screening-resources { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
-.landing-alert { margin: 0 0 16px; }
-.landing-footer { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 32px; font-size: 12px; color: var(--muted); text-align: center; }
+@import "./surface.css";
+
 .text-link { color: var(--teal); font-weight: 600; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 4px 0; }
 
 .estimate-workspace { max-width: 860px; margin: 0 auto; }
@@ -36,7 +25,7 @@
 .address-options b { display: block; font-weight: 600; }
 .address-options small, .selected-parcel small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .address-message { font-size: 13px; color: #6b5422; margin: 10px 2px 0; }
-.estimate-coverage { display: flex; align-items: center; gap: 6px; margin: 12px 2px 0; font-size: 12px; color: var(--muted); }
+
 
 .selected-parcel { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #eef4ef; margin-bottom: 6px; }
 .selected-parcel svg { color: var(--teal); margin-top: 2px; flex: none; }
@@ -147,10 +136,6 @@
 .pricing-feedback .secondary { justify-self: start; }
 
 @media (max-width: 600px) {
-  .landing-header { flex-wrap: wrap; }
-  .landing-header nav { flex-wrap: wrap; }
-  .landing-header nav .text-link { display: none; }
-  .landing-header nav .research-link { display: inline-flex; }
   .type-grid { grid-template-columns: 1fr 1fr; }
   .type-tile { min-height: 84px; padding: 12px; }
   .scope-grid { grid-template-columns: 1fr 1fr; }
@@ -158,3 +143,134 @@
   .party-list small { grid-column: 1; }
   .run-button { width: 100%; }
 }
+/* Property lookup */
+.estimate-flow { grid-template-columns: minmax(0, 1fr); }
+.estimate-flow .estimate-card { border-radius: 6px; box-shadow: none; }
+.property-start .search-card {
+  margin: 28px 0 0; padding: 0; max-width: min(100%, 550px);
+  border: none; background: none; min-height: 104px;
+}
+.property-start .address-label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.address-box {
+  background: white; padding: 7px 7px 7px 19px; border: 1px solid #b7beb4;
+  border-radius: 7px; box-shadow: 0 3px 5px #23372506, 0 8px 20px #23372508;
+}
+.address-box:hover { border-color: var(--teal); }
+.address-box input { margin: 0; padding: 10px 0; font-size: 16px; scroll-margin: 120px; }
+.address-box input::placeholder { color: #657168; }
+.address-box > svg { color: var(--teal); }
+.address-submit {
+  display: grid; place-items: center; width: 49px; height: 48px; border-radius: 4px;
+  background: var(--teal); transition: background 180ms var(--ease), transform 120ms var(--ease);
+}
+.address-submit:hover { background: #103d2d; }
+.address-submit:active { transform: scale(.96); }
+.address-submit svg { color: white; }
+.address-options { border-radius: 6px; }
+.address-options li { border-radius: 4px; }
+.search-card { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; }
+.search-card > :is(.address-search,form) { width: 100%; }
+.search-card > .text-link, .estimate-coverage summary { color: var(--muted); font-size: 13px; font-weight: 500; padding: 6px 0; }
+.estimate-coverage summary { cursor: pointer; }
+.estimate-coverage p { font-size: 13px; color: var(--muted); }
+.search-card > .text-link:hover, .estimate-coverage summary:hover { color: var(--teal); }
+.search-card form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,180px), 1fr)); gap: 8px; align-items: start; }
+.search-card form label { color: var(--ink); font-size: 13px; }
+.search-card form select { min-width: 0; font-size: 14px; margin-bottom: 2px; }
+.search-card form p { grid-column: 1/-1; color: var(--muted); }
+
+/* A continuous project sheet with a column for section headings. */
+.landing .estimate-flow { gap: 0; }
+.landing .brief-card { border: 0; padding: 0; background: none; }
+.landing .brief { gap: 0; }
+.landing .brief-section, .landing .run-row {
+  position: relative; 
+  padding: 36px 0 36px 28%;
+}
+.landing .brief-section { border-top: 1px solid var(--line); border-bottom: 0; }
+.landing .brief-section:first-child { padding-left: 0; }
+.landing .brief-section h3, .estimate-workspace-heading h1, .estimate-modal h2 {
+  color: var(--ink); font: 460 clamp(29px, 2.35vw, 38px)/1.1 var(--display); letter-spacing: -.035em;
+}
+.landing .brief-section h3 { margin: 0 0 21px; }
+.landing .brief-section:not(:first-child) h3 { position: absolute; top: 39px; left: 0; width: 23%; font-size: clamp(25px, 2.1vw, 32px); }
+.landing .brief-section > :nth-child(2) { margin-top: 0; }
+.type-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.type-tile {
+  position: relative; background: #fffefa; border-radius: 6px; border: 1px solid #cfd4cb;
+  padding: 16px 34px 16px 18px; gap: 16px; align-items: center; flex-direction: row; min-height: 94px;
+}
+.type-tile > span { display: grid; gap: 4px; }
+.type-tile svg { flex-shrink: 0; width: clamp(46px, 4.6vw, 72px); height: auto; }
+.type-tile b { font-size: 15px; font-weight: 550; line-height: 1.32; }
+.type-tile::after {
+  content: ""; position: absolute; right: 12px; top: 12px; width: 14px; height: 14px;
+  border-radius: 50%; border: 1px solid #c4cbc0; transition: background-color 200ms var(--ease);
+}
+.type-tile.on::after { background: var(--teal); box-shadow: inset 0 0 0 3px white; border-color: var(--teal); }
+.type-tile.on, .scope-chip.on { background-color: #e7eee5; border-color: var(--teal); box-shadow: inset 0 0 0 .5px var(--teal); }
+.type-tile:hover, .scope-chip:hover, .choice:hover, .chip:hover { border-color: #658172; }
+.estimate-flow :is(.choice,.chip,.scope-chip,.brief-number input,.stepper,.selected-parcel,.stat,.unpriced-note) { border-radius: 5px; }
+.estimate-flow :is(.brief-label,.brief-number,.brief-details summary,.choice,.chip,.scope-chip,.stat) { font-size: 14px; }
+.estimate-flow :is(.hint,.fine-print) { color: var(--muted); font-size: 13px; }
+.estimate-flow :is(.scope-chip,.choice,.chip,.stepper,.brief-number input) { border-width: 1px; }
+.estimate-flow .brief-number input { margin: 0; font-size: 16px; }
+.brief-section .brief-field { margin: 20px 0 0; }
+.brief-section .brief-number + .chip-row { margin-top: 18px; }
+.scope-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 15px 0; }
+.estimate-flow .selected-parcel { margin: 6px 0 22px; border-left: 3px solid var(--teal); }
+.landing .run-row { border-top: 1px solid var(--line); padding-bottom: 0; }
+.estimate-flow .primary { border-radius: 5px; font-size: 15px; font-weight: 550; }
+.result-stage { scroll-margin-top: 104px; }
+.landing .brief-summary { margin-bottom: 18px; }
+.estimate-flow .result-card { padding: clamp(20px, 4.5vw, 58px); border-top: 3px solid var(--teal); }
+.result-card .result-range { font: 470 clamp(33px, 5vw, 68px)/1.12 var(--display); letter-spacing: -.035em; margin: 15px 0 4px; overflow-wrap: anywhere; }
+.result-card .eyebrow { color: var(--teal); font-size: 11px; }
+.stat svg { flex-shrink: 0; }
+.estimate-modal.modal { background: var(--stock); border-radius: 8px; }
+.estimate-modal.modal h2 { margin-right: 15px; font-size: 32px; }
+.estimate-modal.modal p { font-size: 14px; color: var(--muted); }
+.estimate-modal.modal p.error { color: #942d1d; }
+.estimate-modal .close { color: var(--ink); }
+.estimate-modal label { font-size: 13px; color: var(--ink); }
+@media (prefers-reduced-motion:no-preference) {
+  .estimate-modal { animation: arrive 260ms var(--ease); }
+  @keyframes arrive { from { translate: 0 14px; clip-path: inset(0 0 20%); } }
+  @supports (animation-timeline: view()) {
+    .landing .brief-section::before {
+      content: ""; position: absolute; top: -1px; left: 0; height: 1px; background: #8a9b88; width: 100%; transform-origin: left;
+      animation: rule-draw linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;
+    }
+    @keyframes rule-draw { from { scale: 0 1; } }
+  }
+}
+@media (max-width: 1100px) {
+  .type-tile { flex-direction: column; gap: 9px; align-items: start; padding: 14px 16px; }
+  .type-tile svg { width: 60px; }
+  .scope-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 800px) {
+  .property-start .search-card { margin-top: 22px; min-height: 0; }
+  .landing .brief-section, .landing .run-row { padding: 26px 0; }
+  .landing .brief-section:not(:first-child) h3 { position: static; width: auto; margin-bottom: 15px; }
+  .type-tile b { font-size: 14px; }
+}
+@media (max-width: 620px) {
+  .type-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .address-box { gap: 7px; padding: 5px 5px 5px 10px; }
+  .address-box input { letter-spacing: -.03em; }
+  .address-submit { width: 44px; height: 44px; }
+  .search-card { gap: 4px 12px; }
+  .search-card > .text-link, .estimate-coverage summary { font-size: 12px; }
+  .type-tile { padding: 12px; }
+  .type-tile:last-child:nth-child(odd) { grid-column: 1/-1; flex-direction: row; align-items: center; padding-right: 35px; }
+  .scope-chip { padding: 10px; gap: 7px; overflow-wrap: anywhere; }
+  .estimate-flow :is(.choice,.chip,.scope-chip) { font-size: 13px; }
+  .estimate-flow .choice { padding-inline: 12px; }
+  .stat-row { flex-direction: column; }
+}
+@media (max-width: 365px) {
+  .address-box > svg { display: none; }
+  .scope-grid { grid-template-columns: 1fr; }
+}
+

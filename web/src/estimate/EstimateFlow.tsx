@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, FileText, HardHat, Info, LoaderCircle, MapPin, Pencil, Tag, TriangleAlert, Users } from "lucide-react";
 import { loadEstimator, range, money, type EstimateSummary, type Estimator, type ParcelHit, type ReportRequest } from "../bidEngine";
 import type { Audience } from "../pricing";
 import { PLANS } from "../pricing";
 import { BetaApiError } from "../betaApi";
+import Perspective from "./Perspective";
 import AddressSearch from "./AddressSearch";
 import CoverageRequest from "./CoverageRequest";
 import ProjectBrief, { briefFromProject, defaultBrief, toProject, type BriefState } from "./ProjectBrief";
 import { parseEstimateLink, stripEstimateLink } from "./deepLink";
-import { handOff, usePointerSpotlight, useTweenedRange } from "./motion";
+import { handOff, motionAllowed, usePointerSpotlight, useTweenedRange } from "./motion";
 import "./estimate.css";
 import "./motion.css";
 
@@ -19,8 +20,9 @@ const PLAIN_LEVEL: Record<string, string> = { required: "Will be involved", like
  * The parent decides what "full report" means for the current visitor (email capture,
  * pricing prompt or straight to the report).
  */
-export default function EstimateFlow({ audience, onFullReport, onPricing, onEstimateLimit, loader = loadEstimator }: {
+export default function EstimateFlow({ audience, introduction, onFullReport, onPricing, onEstimateLimit, loader = loadEstimator }: {
   audience: Audience;
+  introduction?: ReactNode;
   onFullReport: (request: ReportRequest) => void;
   onPricing: () => void;
   onEstimateLimit?: (request: ReportRequest) => void;
@@ -59,6 +61,11 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
     return () => { active = false; };
   }, [loader, initial]);
 
+  // Wait for the result to mount, including when a native view transition defers the update.
+  useEffect(() => {
+    if (summary && !editing) resultRef.current?.scrollIntoView?.({ behavior: motionAllowed() ? "smooth" : "instant", block: "start" });
+  }, [summary, editing]);
+
   const briefKey = brief ? JSON.stringify(toProject(brief)) : "";
   const stale = !!summary && ranFor !== `${hit?.county}:${hit?.parcel_key}:${briefKey}`;
 
@@ -75,7 +82,7 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
         setRanFor(`${hit.county}:${hit.parcel_key}:${JSON.stringify(project)}`);
         setEditing(false);
       });
-      setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }), 0);
+
     } catch (err) {
       if (version !== runVersion.current) return;
       if (err instanceof BetaApiError && err.status === 429 && err.code === "estimate_limit") {
@@ -92,17 +99,29 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
     onFullReport({ estimateRef: summary.estimate_ref, county: hit.county, parcel: hit.parcel_key, label: summary.parcel.label, project: toProject(brief), audience });
   }
 
-  if (loadError) return <div className="estimate-card error-card" role="alert"><TriangleAlert size={18} /> {loadError} <button className="secondary" onClick={() => window.location.reload()}>Retry</button></div>;
-
-  return <div ref={flowRef} className={`estimate-flow ${plain ? "plain" : "pro"}`}>
+  const search = loadError ? <div className="estimate-card error-card" role="alert"><TriangleAlert size={18} /> {loadError} <button className="secondary" onClick={() => window.location.reload()}>Retry</button></div> :
     <div className="estimate-card search-card">
-      <AddressSearch estimator={estimator}
+      <AddressSearch estimator={estimator} placeholder="Street address or parcel number"
+        onEdit={() => {
+          if (!hit) return;
+          ++runVersion.current;
+          setHit(null); setSummary(null); setEditing(true); setRunning(null); setError("");
+        }}
         value={initial && hit?.county === initial.county && hit.parcel_key === initial.parcel ? hit.label : ""}
         onSelect={value => { setHit(value); setSummary(null); setEditing(true); setError(""); }}
         label={plain ? "Where is the property?" : "Property address or parcel number"} />
-      {estimator && <p className="estimate-coverage"><MapPin size={14} /> Washington coverage in {new Intl.ListFormat("en-US").format(estimator.counties.map(county => county.name.replace(/ County, (?:WA|Washington)$/, "")))} counties.</p>}
+      {estimator && <details className="estimate-coverage">
+        <summary>Supported counties</summary>
+        <p>Washington coverage in {new Intl.ListFormat("en-US").format(estimator.counties.map(county => county.name.replace(/ County, (?:WA|Washington)$/, "")))} counties.</p>
+      </details>}
       <CoverageRequest />
-    </div>
+    </div>;
+
+  return <div ref={flowRef} className={`estimate-flow ${plain ? "plain" : "pro"}`}>
+    {introduction ? <section className="frontispiece">
+      <div className="property-start">{introduction}{search}</div>
+      <Perspective />
+    </section> : search}
 
     {estimator && brief && <>
       {summary && !editing ? <div className="estimate-card brief-summary">
@@ -116,6 +135,9 @@ export default function EstimateFlow({ audience, onFullReport, onPricing, onEsti
           <button className="primary run-button" disabled={!hit || !!running} onClick={run}>
             {running ? <><LoaderCircle className="spin" size={17} /> Checking agencies and maps…</> : <>{summary ? "Update estimate" : plain ? "See what it might cost" : "Get estimate"} <ArrowRight size={17} /></>}
           </button>
+          {!hit && <button className="text-link" type="button" onClick={() => {
+            flowRef.current?.querySelector<HTMLInputElement>(".address-box input")?.focus();
+          }}>Select a property to continue</button>}
           {running && <div className="run-progress" role="status" aria-live="polite">
             <div className="bar"><span style={{ width: `${Math.round(100 * running.done / Math.max(1, running.total))}%` }} /></div>
             Reading public map layers {running.total > 1 ? `${running.done} of ${running.total}` : ""}
