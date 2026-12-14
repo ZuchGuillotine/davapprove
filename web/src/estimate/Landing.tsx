@@ -62,7 +62,7 @@ export default function Landing({ audience, config, error, notice }: { audience:
       <EstimateFlow audience={audience} introduction={
         <div className="landing-hero">
           <span className="kicker">Washington State · Residential permits</span>
-          <h1>{pro ? <>Know the permits <br />before you <em>price the job.</em></>
+          <h1>{pro ? <>Know the permits <br />before you price the job.</>
             : <>What permits will <em>your project need?</em></>}</h1>
           <p>{pro ? "Estimate permit fees, agency reviews and required studies for your next residential project."
             : "Enter your address and describe your project to get a preliminary cost range."}</p>
