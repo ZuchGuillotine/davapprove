@@ -1,0 +1,13 @@
+{
+  "name": "@davapprove/exchange-reports",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pretest": "node ../scripts/sync_bid_packs.mjs",
+    "test": "node --test report.test.mjs"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1"
+  }
+}
