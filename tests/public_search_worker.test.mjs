@@ -89,7 +89,7 @@ test('built public pages publish real content, source-backed coverage and workin
     assert.match(page, /<h1[ >]/);
     assert.doesNotMatch(page, /content="noindex/);
   }
-  assert.match(home, /Know the permits before you price the job/);
+  assert.match(home.replace(/<[^>]+>/g, ""), /Know the permits before you price the job/);
   assert.match(home, /href="\/docs\/mcp\/"/);
   assert.match(home, /href="\/coverage\/"/);
   assert.match(home, /href="\/homeowner"/);

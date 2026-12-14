@@ -154,6 +154,7 @@
   background: white; padding: 7px 7px 7px 19px; border: 1px solid #b7beb4;
   border-radius: 7px; box-shadow: 0 3px 5px #23372506, 0 8px 20px #23372508;
 }
+.initial-search .address-box { width: 100%; height: 64px; color: var(--muted); font-size: 16px; }
 .address-box:hover { border-color: var(--teal); }
 .address-box input { margin: 0; padding: 10px 0; font-size: 16px; scroll-margin: 120px; }
 .address-box input::placeholder { color: #657168; }
@@ -250,13 +251,14 @@
   .scope-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 800px) {
-  .property-start .search-card { margin-top: 22px; min-height: 0; }
+  .property-start .search-card { margin-top: 22px; min-height: 92px; }
   .landing .brief-section, .landing .run-row { padding: 26px 0; }
   .landing .brief-section:not(:first-child) h3 { position: static; width: auto; margin-bottom: 15px; }
   .type-tile b { font-size: 14px; }
 }
 @media (max-width: 620px) {
   .type-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .initial-search .address-box { height: 56px; }
   .address-box { gap: 7px; padding: 5px 5px 5px 10px; }
   .address-box input { letter-spacing: -.03em; }
   .address-submit { width: 44px; height: 44px; }
@@ -271,5 +273,6 @@
 }
 @media (max-width: 365px) {
   .address-box > svg { display: none; }
+  .search-card { gap: 2px 8px; }
   .scope-grid { grid-template-columns: 1fr; }
 }

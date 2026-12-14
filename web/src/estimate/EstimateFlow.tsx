@@ -78,11 +78,11 @@ export default function EstimateFlow({ audience, introduction, onFullReport, onP
       const result = await estimator.estimate(hit, project, (done, total) => { if (version === runVersion.current) setRunning({ done, total }); });
       if (version !== runVersion.current) return;
       handOff(() => {
+        if (version !== runVersion.current) return;
         setSummary(result);
         setRanFor(`${hit.county}:${hit.parcel_key}:${JSON.stringify(project)}`);
         setEditing(false);
       });
-
     } catch (err) {
       if (version !== runVersion.current) return;
       if (err instanceof BetaApiError && err.status === 429 && err.code === "estimate_limit") {
@@ -101,7 +101,7 @@ export default function EstimateFlow({ audience, introduction, onFullReport, onP
 
   const search = loadError ? <div className="estimate-card error-card" role="alert"><TriangleAlert size={18} /> {loadError} <button className="secondary" onClick={() => window.location.reload()}>Retry</button></div> :
     <div className="estimate-card search-card">
-      <AddressSearch estimator={estimator} placeholder="Street address or parcel number"
+      <AddressSearch estimator={estimator} placeholder="Address or parcel ID"
         onEdit={() => {
           if (!hit) return;
           ++runVersion.current;

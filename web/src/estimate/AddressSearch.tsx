@@ -40,7 +40,7 @@ export default function AddressSearch({ estimator, onEdit, onSelect, label = "Pr
     clearTimeout(timer.current);
     setActive(-1); setOpen(false); setHits([]); setMessage("");
     if (value.trim().length < 3 || !estimator) {
-      setHits([]); setOpen(false); setBusy(false);
+      setBusy(false);
       setMessage(value.trim().length && !estimator ? "Loading county records…" : "");
       return;
     }
@@ -70,7 +70,7 @@ export default function AddressSearch({ estimator, onEdit, onSelect, label = "Pr
     ++version.current;
     clearTimeout(timer.current);
     setQuery(hit.label);
-    setOpen(false); setHits([]); setMessage(""); setBusy(false);
+    setOpen(false); setHits([]); setMessage(""); setActive(-1); setBusy(false);
     onSelect(hit);
   }
 
