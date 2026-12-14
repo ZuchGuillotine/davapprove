@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#173f3d">
+    <meta name="theme-color" content="#f9f8f3">
+    <link rel="icon" type="image/svg+xml" href="/src/estimate/emblem.svg">
     <title>Davapprove – Residential Permit Estimates in Washington</title>
     <meta name="description" content="Screen Washington residential projects for likely permits, agencies, studies and fees. Explore supported counties or start an estimate with a property address.">
     <link rel="canonical" href="https://davapprove.com/">
@@ -12,19 +13,25 @@
     <meta property="og:title" content="Davapprove – Residential Permit Estimates in Washington">
     <meta property="og:url" content="https://davapprove.com/">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://davapprove.com/#website","name":"Davapprove","url":"https://davapprove.com/"}</script>
+    <link rel="preload" as="image" href="/src/estimate/cedar-house.webp">
     <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; types: page; } }</style>
   </head>
   <body>
     <div id="root">
       <div class="landing pro">
-        <header class="landing-header">
-          <a class="brand landing-brand" href="/">davapprove.</a>
-          <nav aria-label="Public navigation"><a class="text-link research-link" href="https://research.davapprove.com/research/">Research &amp; Updates</a></nav>
-        </header>
+    <header class="landing-header">
+      <a class="landing-brand" href="/"><img width="38" height="38" src="/src/estimate/emblem.svg" alt="">davapprove<span class="brand-period">.</span></a>
+      <nav aria-label="Public navigation"><a href="https://research.davapprove.com/research/">Research &amp; Updates</a><a href="/docs/mcp/">MCP guide</a></nav>
+
+    </header>
         <main class="landing-main">
-          <section class="landing-hero">
-            <h1>Know the permits before you price the job.</h1>
-            <p>Enter an address and project details to estimate permits, fees and studies.</p>
+          <section class="frontispiece">
+            <div class="landing-hero">
+              <span class="kicker">Washington State · Residential permits</span>
+              <h1>Know the permits before you price the job.</h1>
+              <p>Estimate permit fees, agency reviews and required studies for your next residential project.</p>
+            </div>
+            <figure class="perspective"><div class="drawing"><img src="/src/estimate/cedar-house.webp" alt="Sketch of a cedar and glass house" width="1536" height="1024"></div></figure>
           </section>
           <section class="estimate-card">
             <h2>Residential permit screening in Washington</h2>

@@ -8,7 +8,7 @@
 .estimate-workspace-heading p { color: #50645d; margin: 0; font-size: 14px; }
 
 .estimate-flow { display: grid; gap: 16px; }
-.estimate-card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px, 3vw, 28px); box-shadow: 0 1px 2px #183e3908, 0 8px 24px #183e3908; }
+.estimate-card { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: clamp(18px, 3vw, 28px); }
 .error-card { display: flex; align-items: center; gap: 10px; color: #8a2d22; border-color: #f1d4cf; background: #fff8f6; }
 
 .address-search { position: relative; }
@@ -145,7 +145,6 @@
 }
 /* Property lookup */
 .estimate-flow { grid-template-columns: minmax(0, 1fr); }
-.estimate-flow .estimate-card { border-radius: 6px; box-shadow: none; }
 .property-start .search-card {
   margin: 28px 0 0; padding: 0; max-width: min(100%, 550px);
   border: none; background: none; min-height: 104px;
@@ -184,7 +183,7 @@
 .landing .brief-card { border: 0; padding: 0; background: none; }
 .landing .brief { gap: 0; }
 .landing .brief-section, .landing .run-row {
-  position: relative; 
+  position: relative;
   padding: 36px 0 36px 28%;
 }
 .landing .brief-section { border-top: 1px solid var(--line); border-bottom: 0; }
@@ -196,6 +195,7 @@
 .landing .brief-section:not(:first-child) h3 { position: absolute; top: 39px; left: 0; width: 23%; font-size: clamp(25px, 2.1vw, 32px); }
 .landing .brief-section > :nth-child(2) { margin-top: 0; }
 .type-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.estimate-workspace .type-tile { flex-direction: column; align-items: start; gap: 9px; }
 .type-tile {
   position: relative; background: #fffefa; border-radius: 6px; border: 1px solid #cfd4cb;
   padding: 16px 34px 16px 18px; gap: 16px; align-items: center; flex-direction: row; min-height: 94px;
@@ -273,4 +273,3 @@
   .address-box > svg { display: none; }
   .scope-grid { grid-template-columns: 1fr; }
 }
-

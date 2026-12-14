@@ -186,7 +186,7 @@ details.checks > summary::-webkit-details-marker { display: none; }
 
 /* Bid workspace: a calm, source-led working surface. */
 [hidden] { display: none !important; }
-:root { --brand: #214e40; --brand-2: #81582c; --bg: #f5f6f1; --line: #dce2d9; --ink: #243a32; --muted: #61736a; }
+:root { --brand: #1f503f; --brand-2: #9a532c; --bg: #f9f8f3; --line: #d8dbd1; --ink: #192e26; --muted: #58665e; }
 .topbar { background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); padding: 16px 22px; }
 .logo { background: #214e40; box-shadow: none; border-radius: 50% 50% 8px 50%; width: 28px; height: 32px; transform: rotate(-12deg); }
 .topbar h1 { font-size: 17px; letter-spacing: -.3px; }
@@ -201,8 +201,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .stage { border-radius: 5px; background: #e9ddc6; color: #735018; padding: 5px 9px; font-size: 11px; font-weight: 700; letter-spacing: .4px; }
 .layout { grid-template-columns: minmax(510px, 51%) 1fr; }
 .panel { padding: 20px; gap: 16px; }
-.card { border-radius: 12px; padding: 18px; }
-.card h2 { font-size: 17px; letter-spacing: -.3px; }
+.card { border-radius: 6px; padding: 18px; }
+@media screen {
+  .card h2 { font: 500 22px/1.2 Georgia, serif; letter-spacing: -.03em; }
+  .tile b, .costs { font-variant-numeric: tabular-nums; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: filter 160ms, transform 120ms; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+}
 .search h2 { font-size: 26px; margin: 6px 0; font-weight: 600; }
 .eyebrow { color: #5c7767; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 700; }
 #bid-details label { display: block; margin: 8px 0 5px; font-size: 12px; font-weight: 600; }

@@ -141,3 +141,21 @@ it.each([
   await user.click(screen.getByRole("button", { name: /Open the full report/ }));
   expect(onFullReport).toHaveBeenCalledWith(expect.objectContaining({ county }));
 });
+
+it("requires a deliberate keyboard selection and clears a previous range when the address changes", async () => {
+  const user = userEvent.setup();
+  const estimator = fakeEstimator();
+  render(<EstimateFlow audience="pro" loader={async () => estimator} onFullReport={vi.fn()} onPricing={vi.fn()} />);
+  const input = await screen.findByRole("combobox");
+  await user.type(input, "1 synth");
+  await screen.findByRole("option");
+  await user.click(screen.getByRole("button", { name: "Search properties" }));
+  expect(screen.getByRole("button", { name: /Get estimate/ })).toBeDisabled();
+  await user.keyboard("{Enter}");
+  await user.click(screen.getByRole("button", { name: /Get estimate/ }));
+  await screen.findByText("$12,345 – $23,457");
+  await user.clear(input);
+  expect(screen.queryByText("$12,345 – $23,457")).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: /Open the full report/ })).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /Get estimate/ })).toBeDisabled();
+});

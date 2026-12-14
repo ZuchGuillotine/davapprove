@@ -198,6 +198,14 @@ small,
   color: #8da075;
   margin-left: -8px;
 }
+.sidebar .brand-mark {
+  background: url("./estimate/emblem.svg") center / contain no-repeat;
+  width: 34px;
+  height: 34px;
+}
+.sidebar .brand-mark svg { display: none; }
+.sidebar .brand { font-family: "DM Sans", sans-serif; letter-spacing: -.065em; color: #192e26; }
+.sidebar .brand-period { color: #9a532c; }
 .app {
   min-height: 100vh;
   display: flex;
@@ -208,7 +216,7 @@ small,
   inset: 0 auto 0 0;
   padding: 30px 20px 20px;
   border-right: 1px solid var(--line);
-  background: #fbfcf8;
+  background: #f9f8f3;
   display: flex;
   flex-direction: column;
   z-index: 15;

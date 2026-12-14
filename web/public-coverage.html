@@ -3,40 +3,56 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="/src/estimate/emblem.svg">
     <title>Washington Permit Screening Coverage | Davapprove</title>
     <meta name="description" content="See which Washington counties and project types Davapprove can screen for residential permitting costs, likely agencies and technical studies.">
     <link rel="canonical" href="https://davapprove.com/coverage/">
+    <link rel="stylesheet" href="/src/fonts.css">
+    <link rel="stylesheet" href="/src/estimate/surface.css">
     <style>
-      :root { font: 100%/1.55 system-ui,sans-serif; color: #173936; background: #f6f7f3; }
-      * { box-sizing: border-box; }
-      body { margin: 0; }
-      header, main, footer { max-width: 49rem; margin: auto; padding: 1.4rem clamp(1rem, 4vw, 2rem); }
-      header, nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-      .brand { font-size: 1.4rem; font-weight: 750; letter-spacing: -.06em; text-decoration: none; }
-      a { color: #105852; text-underline-offset: .18em; }
-      h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -.045em; }
-      h2 { font-size: 1.35rem; line-height: 1.3; margin-top: 2rem; }
-      ul { padding-left: 1.4rem; }
-      li { padding-bottom: .25rem; }
-      footer { border-top: 1px solid #ccd8d3; }
       @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; types: page; } }
-      .brand { view-transition-name: site-brand; }
-      header { view-transition-name: site-header; }
-      ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+      * { box-sizing: border-box; }
+      :root { --ease: cubic-bezier(.2,.7,.2,1); }
+      a { color: var(--teal); text-underline-offset: 4px; }
+      .landing-hero { padding: clamp(38px,6vw,86px) 0; }
+      .landing-hero h1 { max-width: 22ch; }
+      .landing-hero p { max-width: 68ch; margin: 0; }
+      section { display: grid; grid-template-columns: 28% 1fr; border-top: 1px solid var(--line); padding: 36px 0; }
+      section h2 { margin: 0; font: 450 31px/1.15 var(--display); letter-spacing: -.035em; }
+      section p { grid-column: 2; line-height: 1.65; color: var(--muted); max-width: 72ch; margin: 22px 0 0; }
+      ul { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px 28px; padding: 0; margin: 0; list-style: none; }
+      li { padding: 5px 0 14px; border-bottom: 1px solid var(--line); line-height: 1.45; font-weight: 500; }
+      footer { margin: 0 var(--gutter); }
+      @media (max-width: 900px) {
+        section { display: block; padding: 26px 0; }
+        ul { margin-top: 18px; grid-template-columns: repeat(2,1fr); gap: 8px 16px; font-size: 14px; }
+      }
+      @media (max-width: 360px) { .landing-header .sign-in { padding-inline: 8px; } }
     </style>
   </head>
-  <body>
-    <header><a class="brand" href="/">davapprove.</a><nav aria-label="Public navigation"><a href="https://research.davapprove.com/research/">Research &amp; Updates</a><a href="/docs/mcp/">MCP guide</a></nav></header>
-    <main>
-      <h1>Washington permit screening coverage</h1>
-      <p>Use a street address or parcel number in a supported county to screen a residential project for likely agencies, permits, studies and fees.</p>
-      <h2>Supported counties</h2>
-      <ul><!--county-rows--></ul>
-      <p>A county match establishes geographic coverage. City limits, utilities, project details and agency decisions determine which reviews apply. Unavailable map layers and unpriced items remain open questions in an estimate.</p>
-      <h2>Supported projects</h2>
-      <ul><!--project-rows--></ul>
-      <p><a href="/">Start a property estimate</a> or <a href="/docs/mcp/">use Davapprove with your AI assistant</a>.</p>
+  <body class="landing">
+    <header class="landing-header">
+      <a class="landing-brand" href="/"><img width="38" height="38" src="/src/estimate/emblem.svg" alt="">davapprove<span class="brand-period">.</span></a>
+      <nav aria-label="Public navigation"><a href="https://research.davapprove.com/research/">Research &amp; Updates</a><a href="/docs/mcp/">MCP guide</a></nav>
+      <a class="sign-in" href="/">Start estimate</a>
+    </header>
+    <main class="landing-main">
+      <div class="landing-hero">
+        <span class="kicker">Washington State · Residential permits</span>
+        <h1>Where can I get a <em>permit estimate?</em></h1>
+        <p>Search by street address or parcel number in a supported Washington county to see which agencies, permits and studies your project may need.</p>
+      </div>
+      <section>
+        <h2>Supported counties</h2>
+        <ul><!--county-rows--></ul>
+        <p>City boundaries, utility providers and the work you plan determine which reviews apply. Each estimate flags unavailable map layers and items that still need a quote.</p>
+      </section>
+      <section>
+        <h2>Supported projects</h2>
+        <ul><!--project-rows--></ul>
+        <p><a href="/">Start a property estimate</a> or <a href="/docs/mcp/">use Davapprove with your AI assistant</a>.</p>
+      </section>
     </main>
-    <footer><a href="https://research.davapprove.com/permit-statistics/">Compare statewide housing permit statistics</a></footer>
+    <footer class="landing-footer"><a href="https://research.davapprove.com/permit-statistics/">Compare statewide housing permit statistics</a></footer>
   </body>
 </html>
