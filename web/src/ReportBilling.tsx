@@ -21,8 +21,8 @@ export function PurchaseDialog({request, onClose, onRetry}: {
   return <Modal title="Get the full report" onClose={onClose}>
     <p>{request.label}</p>
     {new URLSearchParams(location.search).has("paid") && <p role="status">Your payment is being confirmed. <button onClick={onRetry}>Check report access</button></p>}
-    <button disabled={busy} className="primary full" onClick={() => buy("report")}>Buy this report · $39</button>
-    <button disabled={busy} className="secondary full" onClick={() => buy("monthly")}>Subscribe · $79 per month</button>
+    <button disabled={busy} className="primary full" onClick={() => buy("report")}>Buy this report · $19</button>
+    <button disabled={busy} className="secondary full" onClick={() => buy("monthly")}>Subscribe · $49 per month</button>
     <p>Monthly access includes unlimited reports. If you cancel, subscription access ends 30 days after your last subscription payment.</p>
     {error && <p role="alert">{error}</p>}
   </Modal>;

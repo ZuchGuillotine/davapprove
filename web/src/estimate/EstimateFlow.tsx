@@ -190,7 +190,7 @@ function ProResult({ summary, stale, onFullReport, onPricing }: { summary: Estim
     <StaleNote stale={stale} />
     <div className="result-actions">
       <button className="primary" onClick={onFullReport} disabled={stale}><FileText size={17} /> Open the full report</button>
-      <button className="text-link" onClick={onPricing}>Pricing: {price.price} {price.cadence}</button>
+      <button className="text-link" onClick={onPricing}>First report free, then {price.price} per report</button>
     </div>
     <p className="fine-print">The full report lists every agency, study and fee behind this range, with the code sections and fee schedules they come from. Screening estimate from public maps and published fee schedules{summary.checked ? ` (sources checked ${summary.checked})` : ""}. Not an approval, a determination or a quote.</p>
   </section>;
@@ -227,8 +227,8 @@ function PlainResult({ summary, stale, onFullReport, onPricing }: { summary: Est
     {summary.unassessed_scope.length > 0 && <p className="unpriced-note">We don't price these yet, so they aren't in the range: {summary.unassessed_scope.map(item => item.label.toLowerCase()).join(", ")}.</p>}
 
     <div className="result-actions">
-      <button className="primary" onClick={onFullReport} disabled={stale}><FileText size={17} /> Get the full report · {price.price}</button>
-      <button className="text-link" onClick={onPricing}>Report pricing</button>
+      <button className="primary" onClick={onFullReport} disabled={stale}><FileText size={17} /> Get the full report</button>
+      <button className="text-link" onClick={onPricing}>First report free, then {price.price} per report</button>
     </div>
 
     <div className="directory-teaser">

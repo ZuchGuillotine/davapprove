@@ -96,7 +96,7 @@ export function PricingDialog({ onContinue, onClose }: {
   onClose: () => void;
 }) {
   return <Modal title="Report pricing" onClose={onClose}>
-    <p>The basic estimate is free. A full report costs $39. A $79 monthly subscription includes unlimited full reports.</p>
+    <p>The basic estimate is free. Your first full report is free with a confirmed account. After that, pay $19 per report or $49 per month for unlimited reports.</p>
     {onContinue && <button className="primary" onClick={onContinue}>Open report</button>}
   </Modal>;
 }

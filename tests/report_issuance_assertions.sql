@@ -24,8 +24,19 @@ begin
     if not public.stage_beta_estimate(tester, first_ref, draft) then raise exception 'First stage failed'; end if;
     if public.issue_beta_report(outsider, first_ref, '', true)->>'status' <> 'missing'
     then raise exception 'Cross-account reference worked'; end if;
-    if public.issue_beta_report(uninvited, first_ref, '', true)->>'status' <> 'forbidden'
+    if public.issue_beta_report(uninvited, first_ref, '', true)->>'status' <> 'missing'
     then raise exception 'Uninvited account received access'; end if;
+
+    perform public.stage_beta_estimate(uninvited, second_ref, draft);
+    receipt := public.issue_beta_report(uninvited, second_ref, '', true);
+    if receipt->>'status' is distinct from 'issued'
+        or public.issue_beta_report(uninvited, second_ref, '', true) is distinct from receipt
+        or public.check_report_access(uninvited,first_ref::text)
+    then raise exception 'First report allowance failed'; end if;
+    delete from public.bids where owner_id=uninvited and id=(receipt->>'id')::uuid;
+    if public.issue_beta_report(uninvited, first_ref, '', true)->>'status' is distinct from 'forbidden'
+       or not public.check_report_access(uninvited,second_ref::text)
+    then raise exception 'Deleting a bid changed the free scope'; end if;
 
     receipt := public.issue_beta_report(tester, first_ref, ' Studio ', false);
     if receipt->>'status' is distinct from 'issued'
@@ -39,11 +50,8 @@ begin
     then raise exception 'Issuance was not idempotent'; end if;
 
     if not public.stage_beta_estimate(tester, second_ref, draft) then raise exception 'Second stage failed'; end if;
-    if public.issue_beta_report(tester, second_ref, '', false)->>'status' <> 'confirm'
-        or (select count(*) from public.bids where owner_id = tester) <> 1
-    then raise exception 'Pricing prompt must not issue a bid'; end if;
-    if public.issue_beta_report(tester, second_ref, '', true)->>'status' <> 'issued'
-    then raise exception 'Continue free did not issue the second bid'; end if;
+    if public.issue_beta_report(tester, second_ref, '', false)->>'status' <> 'issued'
+    then raise exception 'Existing invitation access lost'; end if;
     if (select count(*) from public.bids where owner_id = tester) <> 2 then raise exception 'Wrong saved bid count'; end if;
 
     if not public.stage_beta_estimate(tester, expired_ref, draft) then raise exception 'Expiry fixture failed'; end if;

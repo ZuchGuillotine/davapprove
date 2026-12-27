@@ -176,8 +176,8 @@ it("shows both purchase choices without a beta prompt after email confirmation",
   await estimate(user);
   await user.click(screen.getByRole("button", {name:/Open the full report/}));
   const dialog = await screen.findByRole("dialog",{name:"Get the full report"});
-  expect(within(dialog).getByRole("button",{name:/Buy this report · \$39/})).toBeInTheDocument();
-  expect(within(dialog).getByRole("button",{name:/Subscribe · \$79/})).toBeInTheDocument();
+  expect(within(dialog).getByRole("button",{name:/Buy this report · \$19/})).toBeInTheDocument();
+  expect(within(dialog).getByRole("button",{name:/Subscribe · \$49/})).toBeInTheDocument();
   expect(within(dialog).queryByText(/beta|invitation/i)).toBeNull();
 });
 
