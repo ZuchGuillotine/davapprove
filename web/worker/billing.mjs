@@ -3,7 +3,7 @@ import Stripe from 'stripe';
 import { ClientError } from './assessment.mjs';
 
 function api(env) {
-  if (!env.STRIPE_API_KEY) throw new ClientError('Checkout is temporarily unavailable.', 503);
+  if (!env.STRIPE_API_KEY || (env.STRIPE_REQUIRE_LIVE && !/^[rs]k_live_/.test(env.STRIPE_API_KEY))) throw new ClientError('Checkout is temporarily unavailable.', 503);
   return new Stripe(env.STRIPE_API_KEY, { httpClient: Stripe.createFetchHttpClient(), maxNetworkRetries: 2 });
 }
 
@@ -73,6 +73,7 @@ export async function webhook(request,env) {
     event = await Stripe.webhooks.constructEventAsync(await request.text(),request.headers.get('stripe-signature'),
       env.STRIPE_WEBHOOK_SECRET,undefined,Stripe.createSubtleCryptoProvider());
   } catch { throw new ClientError('Invalid Stripe signature.',400); }
+  if (env.STRIPE_REQUIRE_LIVE && event.livemode !== true) throw new ClientError('Live payment event required.',400);
   return applyEvent(env,event);
 }
 

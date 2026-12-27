@@ -199,7 +199,7 @@ describe("project workspace", () => {
     render(<App />);
     await waitFor(() => expect(screen.getByRole("button", { name: "Sign in to workspace" })).toBeEnabled());
     await user.click(screen.getByRole("button", { name: "Create account" }));
-    expect(screen.getByRole("button", { name: "Create beta account" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Create my account" })).toBeDisabled();
     expect(screen.getByText(/Email confirmation and recovery are being set up/)).toBeInTheDocument();
     await user.click(
       screen.getByRole("button", { name: /Explore the sample project/ }),

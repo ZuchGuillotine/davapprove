@@ -318,7 +318,7 @@ export default function App() {
             currentToken = null;
             openedUser = null;
             clearWorkspace();
-            setError(error instanceof Error ? error.message : "Beta access is unavailable.");
+            setError(error instanceof Error ? error.message : "Account access is unavailable.");
           });
         }
         const { data } = auth.auth.onAuthStateChange((event, session) => {
@@ -708,7 +708,7 @@ export default function App() {
           </div>
         </div>
         <div className="welcome-form">
-          <Badge tone="green">Private beta</Badge>
+          <Badge tone="green">Workspace</Badge>
           <h2>
             Welcome to your
             <br />
@@ -719,7 +719,7 @@ export default function App() {
             <PasswordForm onSaved={() => { finishRecovery(); enterLocal(); setNotice("Password updated."); }} />
             <button className="text-button" onClick={() => run("Signing out", leaveWorkspace)}>Cancel and sign out</button>
           </> : <>
-            <p>Sign in with your email and password, or create a beta account.</p>
+            <p>Sign in with your email and password, or create an account.</p>
             <AuthPanel available={!!config?.authAvailable} emailEnabled={!!config?.email_delivery_enabled} />
           </>}
           {notice && <p className="notice">{notice}</p>}
@@ -849,7 +849,7 @@ export default function App() {
                 ? "SAMPLE · SYNTHETIC DATA"
                 : config?.mode === "demo"
                   ? "LOCAL DEVELOPMENT"
-                  : "PRIVATE BETA"}
+                  : "WORKSPACE"}
             </Badge>
             <span className="user-avatar">{sample ? "DS" : "You"}</span>
           </div>
@@ -1796,7 +1796,7 @@ export default function App() {
           }}
         />
       )}
-      {purchase && <PurchaseDialog request={purchase} authOrigin={String(config?.supabase_url || "")} onClose={closePurchase}
+      {purchase && <PurchaseDialog request={purchase} onClose={closePurchase}
         onRetry={() => void openReport(purchase)} />}
       {pricing && <PricingDialog audience={pricing.audience} mode={pricing.mode} signedIn={!sample && !!accountEmail} onClose={closePricing}
         onContinue={pricing.request ? () => { const { request, agency } = pricing; setPricing(null); void openReport(request!, agency ?? accountAgencyName, true); } : undefined} />}

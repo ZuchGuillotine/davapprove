@@ -75,7 +75,7 @@ export function EmailCapture({ audience, request, emailEnabled, listingDefault =
   return <Modal title={title} onClose={onClose}>
     <p>{request
       ? (pro ? "Every agency, study and fee behind the range, with the code sections and fee schedules, plus a branded PDF. Confirm your email to choose report access." : "Every agency, study and fee behind the range, with links to the actual rules, as a PDF you can bring to builders.")
-      : "Builders and architects in the directory will be matched to homeowners by project type, jurisdiction and site conditions. Founding listings are free during the beta."}</p>
+      : "Builders and architects in the directory will be matched to homeowners by project type, jurisdiction and site conditions. Founding listings are free."}</p>
     {emailEnabled ? <form className="capture-form" onSubmit={submit}>
       <label>Email<input type="email" required autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="you@company.com" /></label>
       {pro && <label>Business name <span className="hint">(optional, shown on your reports)</span><input autoComplete="organization" maxLength={160} value={business} onChange={event => setBusiness(event.target.value)} /></label>}
@@ -84,7 +84,7 @@ export function EmailCapture({ audience, request, emailEnabled, listingDefault =
       <button className="primary full" disabled={busy}>{busy ? <LoaderCircle className="spin" size={17} /> : <Mail size={17} />} Email me the link</button>
     </form> : <p className="notice">Email links are not enabled on this deployment yet. Sign in with a password to open the full report.</p>}
     <button className="text-button" onClick={onPasswordSignIn}>Already have an account? Sign in with a password</button>
-    <p className="fine-print">We use your email to send the report and beta updates. We never ask for or show property owner names.</p>
+    <p className="fine-print">We use your email to send the report and product updates. We never ask for or show property owner names.</p>
   </Modal>;
 }
 
@@ -97,7 +97,6 @@ export function PricingDialog({ onContinue, onClose }: {
 }) {
   return <Modal title="Report pricing" onClose={onClose}>
     <p>The basic estimate is free. A full report costs $39. A $79 monthly subscription includes unlimited full reports.</p>
-    <p>Invited beta accounts can open reports for free.</p>
-    {onContinue && <button className="primary" onClick={onContinue}>Continue with beta access</button>}
+    {onContinue && <button className="primary" onClick={onContinue}>Open report</button>}
   </Modal>;
 }

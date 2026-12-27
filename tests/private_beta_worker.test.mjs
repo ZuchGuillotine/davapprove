@@ -238,14 +238,14 @@ test('only signed, paid report events grant a purchase to the matching account',
   const { createHmac } = await import('node:crypto');
   const original = globalThis.fetch;
   const writes = [];
-  const env = {SUPABASE_URL:'https://example.test',BETA_EVENTS_SERVICE_KEY:'test',STRIPE_WEBHOOK_SECRET:'whsec_fixture'};
+  const env = {SUPABASE_URL:'https://example.test',BETA_EVENTS_SERVICE_KEY:'test',STRIPE_WEBHOOK_SECRET:'whsec_fixture',STRIPE_REQUIRE_LIVE:true};
   globalThis.fetch = async (url, options) => {
     if (url.includes('/billing_accounts?')) return Response.json([{user_id:'buyer'}]);
     writes.push([url,JSON.parse(options.body)]);
     return new Response(null,{status:201});
   };
-  async function deliver(status, uid, signed) {
-    const body = JSON.stringify({id:'evt_test',object:'event',type:'checkout.session.completed',data:{object:{
+  async function deliver(status, uid, signed, livemode=true) {
+    const body = JSON.stringify({id:'evt_test',livemode,object:'event',type:'checkout.session.completed',data:{object:{
       customer:'cus_example',mode:'payment',payment_status:status,amount_total:3900,currency:'usd',
       metadata:{davapprove_user:uid,report_key:'scope'}}}});
     const t = Math.floor(Date.now()/1000);
@@ -255,6 +255,7 @@ test('only signed, paid report events grant a purchase to the matching account',
   }
   try {
     assert.equal((await deliver('paid','buyer',false)).status,400);
+    assert.equal((await deliver('paid','buyer',true,false)).status,400);
     assert.equal((await deliver('unpaid','buyer',true)).status,200);
     assert.equal((await deliver('paid','other',true)).status,200);
     assert.equal(writes.length,0);

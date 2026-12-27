@@ -29,7 +29,7 @@ async function issue(env, user, ref, publisher, confirmed) {
     publisher: typeof publisher === 'string' ? publisher.trim().slice(0, 160) : '',
     confirmed: confirmed === true,
   });
-  if (result.status === 'forbidden') throw new ClientError('This account needs a beta invitation.', 403);
+  if (result.status === 'forbidden') throw new ClientError('This account needs an invitation.', 403);
   return result;
 }
 

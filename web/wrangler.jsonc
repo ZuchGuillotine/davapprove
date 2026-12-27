@@ -16,8 +16,9 @@
     "html_handling": "none",
     "not_found_handling": "none"
   },
-  "secrets": { "required": ["SUPABASE_PUBLISHABLE_KEY", "BETA_EVENTS_SERVICE_KEY"] },
+  "secrets": { "required": ["SUPABASE_PUBLISHABLE_KEY", "BETA_EVENTS_SERVICE_KEY", "STRIPE_API_KEY", "STRIPE_WEBHOOK_SECRET"] },
   "vars": {
+    "STRIPE_REQUIRE_LIVE": true,
     "STRIPE_REPORT_PRICE_ID": "price_1UhOL4A6ktvpKM8HZ3ARWAc4",
     "STRIPE_MONTHLY_PRICE_ID": "price_1UhOL4A6ktvpKM8HLwL0n5jW",
     "STRIPE_PORTAL_CONFIG": "bpc_1UhOMMA6ktvpKM8HOOGwC4mC",

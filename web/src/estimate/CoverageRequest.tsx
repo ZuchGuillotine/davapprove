@@ -32,7 +32,7 @@ export default function CoverageRequest() {
     try {
       const result = await betaApi<{ supported: boolean }>("coverage", { county_code: code });
       setStatus(result.supported
-        ? "This county is in the beta. Try the street address or county parcel number above."
+        ? "We cover this county. Try the street address or county parcel number above."
         : "Thanks. We’ve recorded the county for future coverage.");
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Could not save the coverage request.");

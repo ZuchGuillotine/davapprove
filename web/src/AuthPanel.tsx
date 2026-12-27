@@ -19,7 +19,7 @@ function message(error: unknown) {
     code === "email_address_not_authorized" ||
     code === "email_provider_disabled"
   )
-    return "Email delivery is not ready for this address. Contact the project owner for beta access.";
+    return "Email delivery is not ready for this address. Contact the project owner for help signing in.";
   if (
     [
       "hook_timeout",
@@ -96,7 +96,7 @@ export default function AuthPanel({
           options: { shouldCreateUser: false, emailRedirectTo: window.location.origin + "/" },
         });
         if (error && error.code !== "otp_disabled" && error.code !== "signup_disabled") throw error;
-        setNotice("If this email has a beta account, you’ll receive a one-time sign-in link.");
+        setNotice("If this email has an account, you’ll receive a one-time sign-in link.");
       } else if (mode === "signup") {
         const { data, error } = await auth.auth.signUp({
           email: email.trim(),
@@ -272,7 +272,7 @@ export default function AuthPanel({
             : mode === "signin"
               ? "Sign in to workspace"
               : mode === "signup"
-                ? "Create beta account"
+                ? "Create my account"
                 : mode === "confirm"
                   ? "Resend confirmation link"
                   : mode === "magic" ? "Send one-time link" : "Send reset link"}
@@ -301,7 +301,7 @@ export default function AuthPanel({
             Check Spam and All Mail for “Davapprove” from davapprove@davapprove.com.
             Verify the email address above and wait a few minutes. Only the
             newest link will work. {inviteOnly
-              ? "Use the email address on your beta invitation."
+              ? "Use the email address on your invitation."
               : "A password reset requires an existing account. Choose Create account if you have not registered."}
           </p>
           <p>
@@ -314,7 +314,7 @@ export default function AuthPanel({
       {!emailEnabled && mode !== "signin" && (
         <p className="small muted">
           Email confirmation and recovery are being set up. Contact the project
-          owner for beta access; existing accounts can sign in with a password.
+          owner for help signing in; existing accounts can sign in with a password.
         </p>
       )}
       {!inviteOnly && <button

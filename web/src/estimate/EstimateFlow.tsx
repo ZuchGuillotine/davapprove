@@ -228,7 +228,7 @@ function PlainResult({ summary, stale, onFullReport, onPricing }: { summary: Est
 
     <div className="result-actions">
       <button className="primary" onClick={onFullReport} disabled={stale}><FileText size={17} /> Get the full report · {price.price}</button>
-      <button className="text-link" onClick={onPricing}>Free during the beta</button>
+      <button className="text-link" onClick={onPricing}>Report pricing</button>
     </div>
 
     <div className="directory-teaser">
