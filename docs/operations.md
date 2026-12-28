@@ -353,3 +353,13 @@ Rollback targets preceding this work: Worker `ae28b2e4-b818-4a5f-86ae-72fc012eaf
 Worker 99437dde-74ca-40da-a1f6-605d60536f58 uses Stripe Checkout inline USD prices on the existing Davapprove products. The report is $19 and unlimited monthly access is $49. The monthly price ID in Wrangler is retained for legacy invoices only. Existing signed $39 purchases are still honored. Two live Checkout sessions verified the amounts and were expired without payment. Fulfillment was tested with fixtures.
 
 The first_report migration records one free scope per confirmed account in private.first_reports when the saved report is issued under the account lock. Reopening that scope is free. Deletion does not reset the allowance. Prior purchases, paid subscriptions and operator-issued invitations retain their own access rules.
+
+## December 27, 2026 — ten more Washington counties
+
+The [coverage register](TEN_COUNTIES.md) lists 84 new local profiles, including both portions of Woodland. Of those, 31 include a base building component, six have a building contingency only, five include other local components alone, and 42 require a local quote. The fee year needs review on January 1, 2027.
+
+Runtime commit `df2812a` on `codex/next-ten-wa` extends the deployed checkout `e269cab`. [Push checks](https://github.com/ZuchGuillotine/davapprove/actions/runs/52227333098) passed. The Worker on davapprove.com and preview is `2b55b4f2-e379-4f13-91aa-eebfaf136847`. The engine uses `davapprove-engine:ten-df2812a`, image `sha256:a5c520d866dcd1785f48326c8aaabe5f694f9baee350ac8d4c26c746054621a0`. The deployment only recreated the engine and preserved the guest quota volume. Billing bindings were retained.
+
+All ten public civic parcel lookups passed on the site. Before and after promotion, the engine resolved each expected city, preliminary zone and address. The primary FEMA request failed on the host for all ten, although successful locally. Flood status stayed unknown. The public directory, MCP and preview reported 19 counties. Anonymous full reports returned 401 and private bundles returned 404. The application, engine and Worker suites passed 88, 46 and 11 tests respectively, in addition to the bid regression scripts.
+
+The previous Worker is `5d1ff21a-4ac0-426b-8325-7c29bfb876a1`. Engine rollback materials are under `/opt/davapprove-releases/ten-df2812a/`, including `previous-runtime.tar.gz`, image and volume identifiers, verification and build logs. The previous image has tag `davapprove-engine:before-ten-df2812a`. Check for later releases before restoring either service.
