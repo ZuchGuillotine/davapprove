@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { supportedCounties } from '../web/worker/assessment.mjs';
+import packs from '../web/worker/packs.generated.mjs';
+import kitsap from '../bid-assistant/packs/wa-kitsap.js';
 import worker from '../web/worker/index.mjs';
 
 const apex = 'https://davapprove.com';
@@ -97,9 +99,15 @@ test('built public pages publish real content, source-backed coverage and workin
   const schema = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
   assert.equal(schema['@type'], 'WebSite');
   assert.equal(schema.url, apex + '/');
-  for (const { name } of supportedCounties) {
+  for (const { id, name } of supportedCounties) {
     assert.ok(home.includes(name.replace(/, WA$/, '')));
-    assert.ok(coverage.includes('<li>' + name.replace(/, WA$/, '') + '</li>'));
+    const article = coverage.split('<article id="' + id + '">')[1]?.split('</article>')[0];
+    const county = name.replace(/, WA$/, '');
+    assert.ok(article?.includes('<h3>' + county + '</h3>'), county);
+    const cities = id === kitsap.id ? [...kitsap.municipalities]
+      : Object.keys(packs.find(pack => pack.region.id === id).region.profiles).filter(key => key !== 'County');
+    assert.ok(article.includes('<h4>Cities and towns</h4><p>' + cities.sort().join(', ') + '</p>'));
+    assert.ok(article.includes('<h4>Unincorporated areas</h4><p>' + county + ' screening</p>'));
   }
   const modules = [...home.matchAll(/src="(\/assets\/[^"]+\.js)"/g)];
   assert.ok(modules.length);
