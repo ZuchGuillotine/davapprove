@@ -1,0 +1,451 @@
+{
+  "id": "wa-grays-harbor",
+  "county": "Grays Harbor",
+  "center": [
+    47.06,
+    -123.8
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-grays-harbor-county-profile",
+      "name": "County",
+      "agency": "wa-grays-harbor",
+      "citations": [
+        "wa-grays-harbor-county-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides",
+        "wa-grays-harbor-county-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://co-graysharbor-wa.smartgovcommunity.com/Public/PortalDashboard",
+      "siting": "Ask Grays Harbor County planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+    },
+    "Aberdeen": {
+      "id": "wa-grays-harbor-aberdeen-profile",
+      "name": "Aberdeen",
+      "agency": "wa-grays-harbor-aberdeen",
+      "citations": [
+        "wa-grays-harbor-aberdeen-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides",
+        "wa-grays-harbor-aberdeen-code",
+        "wa-grays-harbor-aberdeen-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-aberdeen-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-grays-harbor-aberdeen-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "dated building only",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.aberdeenwa.gov/517/Fees",
+      "siting": "Ask Aberdeen planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+    },
+    "Cosmopolis": {
+      "id": "wa-grays-harbor-cosmopolis-profile",
+      "name": "Cosmopolis",
+      "agency": "wa-grays-harbor-cosmopolis",
+      "citations": [
+        "wa-grays-harbor-cosmopolis-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides",
+        "wa-grays-harbor-cosmopolis-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-cosmopolis-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cosmopoliswa.gov/assets/files/16/Handouts/Building_Permit_Requirements.pdf",
+      "siting": "Ask Cosmopolis planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+    },
+    "Elma": {
+      "id": "wa-grays-harbor-elma-profile",
+      "name": "Elma",
+      "agency": "wa-grays-harbor-elma",
+      "citations": [
+        "wa-grays-harbor-elma-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides",
+        "wa-grays-harbor-elma-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-elma-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofelma.com/255/Building-Community-Development",
+      "siting": "Ask Elma planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+    },
+    "Hoquiam": {
+      "id": "wa-grays-harbor-hoquiam-profile",
+      "name": "Hoquiam",
+      "agency": "wa-grays-harbor-hoquiam",
+      "citations": [
+        "wa-grays-harbor-hoquiam-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides",
+        "wa-grays-harbor-hoquiam-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-hoquiam-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofhoquiam.com/page/building-planning",
+      "siting": "Ask Hoquiam planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+    },
+    "McCleary": {
+      "id": "wa-grays-harbor-mccleary-profile",
+      "name": "McCleary",
+      "agency": "wa-grays-harbor-mccleary",
+      "citations": [
+        "wa-grays-harbor-mccleary-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides",
+        "wa-grays-harbor-mccleary-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-mccleary-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mcclearywa.govoffice2.com/vertical/sites/%7B6900A7D9-59CE-4612-823A-FA3E5F25F431%7D/uploads/Development_Fee_Schedule_2022.pdf",
+      "siting": "Ask McCleary planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+    },
+    "Montesano": {
+      "id": "wa-grays-harbor-montesano-profile",
+      "name": "Montesano",
+      "agency": "wa-grays-harbor-montesano",
+      "citations": [
+        "wa-grays-harbor-montesano-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-montesano-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/MO4546",
+      "siting": "Ask Montesano planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+    },
+    "Oakville": {
+      "id": "wa-grays-harbor-oakville-profile",
+      "name": "Oakville",
+      "agency": "wa-grays-harbor-oakville",
+      "citations": [
+        "wa-grays-harbor-oakville-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides",
+        "wa-grays-harbor-oakville-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-oakville-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.oakvillecityhall.com/city-hall/page/residential-permit",
+      "siting": "Ask Oakville planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+    },
+    "Ocean Shores": {
+      "id": "wa-grays-harbor-ocean-shores-profile",
+      "name": "Ocean Shores",
+      "agency": "wa-grays-harbor-ocean-shores",
+      "citations": [
+        "wa-grays-harbor-ocean-shores-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides",
+        "wa-grays-harbor-ocean-shores-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-ocean-shores-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/51232969",
+      "siting": "Ask Ocean Shores planning to check dune protection, flood elevation and shoreline access. Verify applicability at the actual building location."
+    },
+    "Westport": {
+      "id": "wa-grays-harbor-westport-profile",
+      "name": "Westport",
+      "agency": "wa-grays-harbor-westport",
+      "citations": [
+        "wa-grays-harbor-westport-source",
+        "rcw-19.27.085",
+        "wa-grays-harbor-parcels",
+        "wa-grays-harbor-hydro",
+        "wa-grays-harbor-slides",
+        "wa-grays-harbor-westport-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grays-harbor-westport-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/50303553",
+      "siting": "Ask Westport planning to check coastal high hazard zones and critical areas. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [
+    "Aberdeen"
+  ],
+  "health_agency": "wa-grays-harbor-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-grays-harbor-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-grays-harbor-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "029301000700",
+      "label": "Aberdeen civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "027"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Grays Harbor County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-grays-harbor-tribe-quinault",
+        "citation": "wa-grays-harbor-tribe-quinault",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-grays-harbor-tribe-chehalis",
+        "citation": "wa-grays-harbor-tribe-chehalis",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-grays-harbor-tribe-quinault",
+        "pattern": "Quinault"
+      },
+      {
+        "agency": "wa-grays-harbor-tribe-chehalis",
+        "pattern": "Chehalis"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-grays-harbor-air-office",
+  "air_citation": "wa-grays-harbor-air",
+  "air_fee": "wa-grays-harbor-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Verify actual watershed, including Chehalis basin eligibility, and coastal well quality. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-grays-harbor-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-grays-harbor-zoning"
+}

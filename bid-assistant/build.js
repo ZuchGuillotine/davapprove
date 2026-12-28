@@ -37,7 +37,7 @@ function validateMethod(f) {
     requireNumbers(m,['technology_ratio','flat','permit_ratio','review_ratio']);
     if(!Array.isArray(m.rows)||!m.rows.length)throw new Error('Missing valuation rows '+f.id);
     let last=0;for(const row of m.rows){requireNumbers(row,['up_to','permit','review']);if(row.up_to<=last)throw new Error('Invalid valuation rows '+f.id);last=row.up_to;}
-  } else if (m.type === 'area') { requireNumbers(m,['base','per_sqft']); if(m.cap!=null) requireNumbers(m,['cap']); }
+  } else if (m.type === 'area') { requireNumbers(m,['base','per_sqft']); if(m.cap!=null) requireNumbers(m,['cap']); if(m.minimum!=null) requireNumbers(m,['minimum']); }
   else if(m.type === 'area_table') {
     requireNumbers(m,['technology_ratio']);
     if(!Array.isArray(m.rows)||m.rows.length<2)throw new Error('Missing area examples '+f.id);
@@ -113,12 +113,16 @@ function regionOutputs() {
       if(!check.citations?.length||check.citations.some(id=>!full.citations[id]))throw new Error('Missing regional check citation '+check.id);
       for(const cost of check.costs||[])if(!full.fees[cost.fee])throw new Error('Missing regional check fee '+check.id);
     }
+    if (region.parcel?.fips && !/^\d{3}$/.test(region.parcel.fips)) throw new Error('Invalid parcel FIPS '+region.id);
+    if (region.zoning?.authority_field && (!full.citations[region.zoning_citation] || !region.layers.some(l=>l.id==='zoning' && l.fields.includes(region.zoning.authority_field)))) throw new Error('Missing zoning authority or source '+region.id);
     if(region.air_agency&&(!full.agencies[region.air_agency]||!full.citations[region.air_citation]||!full.fees[region.air_fee]))throw new Error('Missing regional air authority references '+region.id);
     if(region.septic_professional_fee&&(!full.fees[region.septic_professional_fee]||!full.citations[region.septic_professional_citation]))throw new Error('Missing regional septic professional references '+region.id);
     for (const p of Object.values(region.profiles)) {
+      if (region.zoning_citation && !p.siting) throw new Error('Missing local zoning check '+p.id);
       if (!full.agencies[p.agency]) throw new Error('Missing profile agency '+p.id);
       for (const id of p.citations) if (!full.citations[id]) throw new Error('Missing citation '+id);
       for (const check of p.checks || []) {
+        if(check.agency&&!full.agencies[check.agency])throw new Error("Missing local check agency "+check.agency);
         if (!check.id || !check.title || !check.why || !['required','likely','possible','unknown'].includes(check.level) || !['documented','workflow','confirm'].includes(check.basis)) throw new Error('Invalid local check '+p.id);
         if (!['structure','home','new_home','adu','addition','development','critical','flood','shoreline'].includes(check.trigger)) throw new Error('Invalid local check trigger '+check.id);
         if (!check.citations?.length || check.citations.some(id=>!full.citations[id])) throw new Error('Missing local check citation '+check.id);

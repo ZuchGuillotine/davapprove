@@ -1,0 +1,514 @@
+{
+  "id": "wa-lewis",
+  "county": "Lewis",
+  "center": [
+    46.57,
+    -122.56
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-lewis-county-profile",
+      "name": "County",
+      "agency": "wa-lewis",
+      "citations": [
+        "wa-lewis-county-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides",
+        "wa-lewis-county-code",
+        "wa-lewis-county-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-county-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-lewis-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf",
+      "siting": "Ask Lewis County planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+    },
+    "Centralia": {
+      "id": "wa-lewis-centralia-profile",
+      "name": "Centralia",
+      "agency": "wa-lewis-centralia",
+      "citations": [
+        "wa-lewis-centralia-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides",
+        "wa-lewis-centralia-code",
+        "wa-lewis-centralia-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-centralia-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-lewis-centralia-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "dated building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofcentralia.com/DocumentCenter/View/5331/Building-Permit-Application-2026",
+      "siting": "Ask Centralia planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+    },
+    "Chehalis": {
+      "id": "wa-lewis-chehalis-profile",
+      "name": "Chehalis",
+      "agency": "wa-lewis-chehalis",
+      "citations": [
+        "wa-lewis-chehalis-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides",
+        "wa-lewis-chehalis-code",
+        "wa-lewis-chehalis-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-chehalis-building",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-lewis-chehalis-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "historical contingency",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.ci.chehalis.wa.us/media/35386",
+      "siting": "Ask Chehalis planning to check flood storage and access elevations. Verify applicability at the actual building location."
+    },
+    "Morton": {
+      "id": "wa-lewis-morton-profile",
+      "name": "Morton",
+      "agency": "wa-lewis-morton",
+      "citations": [
+        "wa-lewis-morton-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides",
+        "wa-lewis-morton-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-morton-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared",
+          "title": "Town clearance and county building intake",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Lewis County directs applicants here to submit the City Approval Form in place of Master Site Review. Verify municipal approval and the county building review charge separately.",
+          "citations": [
+            "wa-lewis-morton-contract"
+          ],
+          "costs": [],
+          "agency": "wa-lewis"
+        }
+      ],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
+      "siting": "Ask Morton planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+    },
+    "Mossyrock": {
+      "id": "wa-lewis-mossyrock-profile",
+      "name": "Mossyrock",
+      "agency": "wa-lewis-mossyrock",
+      "citations": [
+        "wa-lewis-mossyrock-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-mossyrock-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared",
+          "title": "Town clearance and county building intake",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Lewis County directs applicants here to submit the City Approval Form in place of Master Site Review. Verify municipal approval and the county building review charge separately.",
+          "citations": [
+            "wa-lewis-mossyrock-contract"
+          ],
+          "costs": [],
+          "agency": "wa-lewis"
+        }
+      ],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
+      "siting": "Ask Mossyrock planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+    },
+    "Napavine": {
+      "id": "wa-lewis-napavine-profile",
+      "name": "Napavine",
+      "agency": "wa-lewis-napavine",
+      "citations": [
+        "wa-lewis-napavine-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides",
+        "wa-lewis-napavine-code",
+        "wa-lewis-napavine-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-napavine-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-lewis-napavine-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "dated building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofnapavine.com/sites/default/files/fileattachments/community_development/page/2335/copy_of_comdevfeeschedule_2024_final.pdf",
+      "siting": "Ask Napavine planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+    },
+    "Pe Ell": {
+      "id": "wa-lewis-pe-ell-profile",
+      "name": "Pe Ell",
+      "agency": "wa-lewis-pe-ell",
+      "citations": [
+        "wa-lewis-pe-ell-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides",
+        "wa-lewis-pe-ell-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-pe-ell-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared",
+          "title": "Town clearance and county building intake",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Lewis County directs applicants here to submit the City Approval Form in place of Master Site Review. Verify municipal approval and the county building review charge separately.",
+          "citations": [
+            "wa-lewis-pe-ell-contract"
+          ],
+          "costs": [],
+          "agency": "wa-lewis"
+        }
+      ],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
+      "siting": "Ask Pe Ell planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+    },
+    "Toledo": {
+      "id": "wa-lewis-toledo-profile",
+      "name": "Toledo",
+      "agency": "wa-lewis-toledo",
+      "citations": [
+        "wa-lewis-toledo-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-toledo-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.toledowa.us/1382/Ordinances-Agreements",
+      "siting": "Ask Toledo planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+    },
+    "Vader": {
+      "id": "wa-lewis-vader-profile",
+      "name": "Vader",
+      "agency": "wa-lewis-vader",
+      "citations": [
+        "wa-lewis-vader-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides",
+        "wa-lewis-vader-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-vader-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.vaderwa.org/home/permit-application-forms",
+      "siting": "Ask Vader planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+    },
+    "Winlock": {
+      "id": "wa-lewis-winlock-profile",
+      "name": "Winlock",
+      "agency": "wa-lewis-winlock",
+      "citations": [
+        "wa-lewis-winlock-source",
+        "rcw-19.27.085",
+        "wa-lewis-parcels",
+        "wa-lewis-hydro",
+        "wa-lewis-slides",
+        "wa-lewis-winlock-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-lewis-winlock-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofwinlock.com/187/Permit-Checklist-FAQs",
+      "siting": "Ask Winlock planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [],
+  "health_agency": "wa-lewis-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-lewis-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-lewis-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "004055000000",
+      "label": "Chehalis civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "041"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Lewis County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-lewis-tribe-chehalis",
+        "citation": "wa-lewis-tribe-chehalis",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-lewis-tribe-cowlitz",
+        "citation": "wa-lewis-tribe-cowlitz",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-lewis-tribe-nisqually",
+        "citation": "wa-lewis-tribe-nisqually",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-lewis-tribe-chehalis",
+        "pattern": "Chehalis"
+      },
+      {
+        "agency": "wa-lewis-tribe-cowlitz",
+        "pattern": "Cowlitz"
+      },
+      {
+        "agency": "wa-lewis-tribe-nisqually",
+        "pattern": "Nisqually"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-lewis-air-office",
+  "air_citation": "wa-lewis-air",
+  "air_fee": "wa-lewis-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Check Chehalis basin mitigation and public water service before drilling. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-lewis-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-lewis-zoning"
+}

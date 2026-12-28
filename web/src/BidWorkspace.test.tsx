@@ -15,6 +15,17 @@ function destination(link: HTMLElement) {
   return new URL(link.getAttribute("href")!, window.location.origin);
 }
 describe("opening the full bid workspace", () => {
+  it("opens a direct Grays Harbor report and drops unrelated fragment data", () => {
+    const previous = window.location.hash;
+    try {
+      window.location.hash = "#county=wa-grays-harbor&parcel=029301000700&access_token=do-not-copy";
+      const { frame } = setup("");
+      expect(frame.getAttribute("src")).toContain("#county=wa-grays-harbor&parcel=029301000700");
+      expect(frame.getAttribute("src")).not.toContain("access_token");
+    } finally {
+      window.location.hash = previous;
+    }
+  });
   it("reopens the selected saved draft without forwarding unrelated fragment data", () => {
     const { frame, link } = setup(`#draft=${draft}&access_token=do-not-copy&agency=Account`);
     fireEvent.click(link);

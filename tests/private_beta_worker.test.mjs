@@ -72,7 +72,25 @@ test('invitation gates and metrics are enforced at the Worker', async () => {
 
     const meta = await (await request('/beta-api/meta', 'invited')).json();
     assert.deepEqual(meta.counties.map(({ id, code }) => [id, code]).sort(), [
-      ['wa-benton', '53005'], ['wa-king', '53033'], ['wa-kitsap', '53035'], ['wa-pierce', '53053'], ['wa-skagit', '53057'], ['wa-snohomish', '53061'], ['wa-thurston', '53067'], ['wa-whatcom', '53073'], ['wa-yakima', '53077'],
+      ['wa-benton', '53005'],
+      ['wa-chelan', '53007'],
+      ['wa-clallam', '53009'],
+      ['wa-clark', '53011'],
+      ['wa-cowlitz', '53015'],
+      ['wa-franklin', '53021'],
+      ['wa-grant', '53025'],
+      ['wa-grays-harbor', '53027'],
+      ['wa-island', '53029'],
+      ['wa-king', '53033'],
+      ['wa-kitsap', '53035'],
+      ['wa-lewis', '53041'],
+      ['wa-pierce', '53053'],
+      ['wa-skagit', '53057'],
+      ['wa-snohomish', '53061'],
+      ['wa-spokane', '53063'],
+      ['wa-thurston', '53067'],
+      ['wa-whatcom', '53073'],
+      ['wa-yakima', '53077'],
     ]);
     const pierce = await request('/beta-api/coverage', 'invited', { county_code: '53053' });
     assert.deepEqual(await pierce.json(), { state: 'WA', county: 'Pierce County', supported: true });

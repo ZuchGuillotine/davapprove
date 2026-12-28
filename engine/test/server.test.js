@@ -261,7 +261,7 @@ test('purpose-specific tools return scoped routing and public disciplines withou
   assert.match(result.content[0].text,/Unread records: County permit history/);
   for(const key of ['estimate','findings','costs','geometry','citations','report_url'])
     assert(!Object.hasOwn(result.structuredContent,key));
-  const unsupported = await client.callTool({name:'who_issues_permits',arguments:{county_code:'53011'}});
+  const unsupported = await client.callTool({name:'who_issues_permits',arguments:{county_code:'53045'}});
   assert.equal(unsupported.structuredContent.status,'unsupported');
   assert(!unsupported.isError);
 });

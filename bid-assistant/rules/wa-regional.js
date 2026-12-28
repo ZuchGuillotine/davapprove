@@ -25,7 +25,7 @@
    if(!row)return {fee:f.id,unpriced:true,note:'Enter a construction valuation within the published table range; otherwise request an agency quote.'};
    n=(row.permit*m.permit_ratio+row.review*m.review_ratio)*(1+m.technology_ratio)+m.flat;
   }else if(m.type==='hourly_allowance'){return {fee:f.id,low:m.rate*m.hours_low,high:m.rate*m.hours_high,note:f.note};}
-  else if(m.type==='area'){if(!(p.new_sqft>0))return {fee:f.id,unpriced:true};n=m.base+Math.min(m.cap==null?Infinity:m.cap,m.per_sqft*p.new_sqft);}
+  else if(m.type==='area'){if(!(p.new_sqft>0))return {fee:f.id,unpriced:true};n=m.base+Math.min(m.cap==null?Infinity:m.cap,Math.max(m.minimum||0,m.per_sqft*p.new_sqft));}
   else if(m.type==='area_table'){
    var rows=m.rows,area=p.new_sqft;
    if(area<rows[0].sqft||area>rows[rows.length-1].sqft)return {fee:f.id,unpriced:true,note:'Floor area is outside the published example range. Request an agency estimate.'};
@@ -52,11 +52,12 @@
   var profile=uncertain?null:r.profiles[j.city||'County'];
   var tradeOnly=ctx.helpers.tradeWithoutSiteWork(p);
   var out=tradeOnly?[]:[{agency:profile?profile.agency:r.id,level:uncertain?'unknown':'likely',basis:'confirm',title:uncertain?'Confirm local / tribal permitting authority':(j.city||r.county+' County')+' building, land-use and civil review',why:uncertain?'Boundary or land-status evidence does not establish an ordinary county/city fee route. County rates have been withheld.':profile?'Use this jurisdiction’s fee schedule. Building review, planning, site engineering and specialist permits are separate scopes; the priced lines below are a subtotal.':'The map identifies '+j.city+'. Its fees are not yet transcribed; county rates do not apply as a substitute.',confirm:'Confirm zoning, allowed use, lot legality, setbacks, agricultural/resource-land restrictions, critical areas, shoreline jurisdiction, drainage, fire access and utility service before fixing a bid.',citations:[r.id+'-gis'].concat(r.land_citation?[r.land_citation]:[]).concat(profile?profile.citations:[]),costs:profile?profile.fees.filter(function(x){return matches(x.trigger,p,f);}).map(function(x){var c=price(d.fees[x.fee],p);if(x.trigger.indexOf('conditional_')===0)c.bucket='contingent';return c;}):[{fee:r.fallback_fee,unpriced:true}]}];
+  if(profile&&!tradeOnly&&r.zoning_citation)out.push({agency:profile.agency,level:f.parcel.zone_code?'possible':'unknown',basis:'confirm',title:'Local zoning and overlay check',why:(f.parcel.zone_code?'Preliminary zoning: '+f.parcel.zone_code+'. ':'No matching atlas designation was established. ')+profile.siting,confirm:'Verify the current zoning map, allowed uses, setbacks and overlay requirements with local planning.',citations:[r.zoning_citation].concat(profile.citations),costs:[]});
   if(!tradeOnly)(r.checks||[]).filter(function(check){return matches(check.trigger,p,f);}).forEach(function(check){
    out.push({agency:check.agency||r.id,level:check.level,basis:check.basis,title:check.title,why:check.why,citations:check.citations,costs:check.costs||[]});
   });
   if(profile&&!tradeOnly)(profile.checks||[]).filter(function(check){return matches(check.trigger,p,f);}).forEach(function(check){
-   out.push({agency:profile.agency,level:check.level,basis:check.basis,title:check.title,why:check.why,citations:check.citations,costs:check.costs||[]});
+   out.push({agency:check.agency||profile.agency,level:check.level,basis:check.basis,title:check.title,why:check.why,citations:check.citations,costs:check.costs||[]});
   });
   if(p.new_dwelling)out.push({agency:profile?profile.agency:r.id,level:'possible',basis:'confirm',title:'Impact fees, service connections and capacity charges',why:'School boundaries, utility districts, dwelling size, replacement credits and prior payments change these costs. Published allowances, where available, are listed separately. Remaining charges require scoping; a mailing city does not identify the utility provider.',citations:profile?profile.citations:[r.id+'-gis'],costs:[{fee:r.id+'-impact',unpriced:true},{fee:r.id+'-utility',unpriced:true}]});
   if(p.new_sqft>0)out.push({agency:profile?profile.agency:r.id,level:'likely',basis:'confirm',title:'Separate trade, civil and access permits',why:'Mechanical/plumbing scope, road access, drainage improvements and utility work can add separate permits and professional costs. Confirm which items are already included in the contractor bid.',citations:profile?profile.citations:[r.id+'-gis'],costs:[{fee:r.id+'-trades',unpriced:true}]});

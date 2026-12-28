@@ -1,0 +1,637 @@
+{
+  "id": "wa-spokane",
+  "county": "Spokane",
+  "center": [
+    47.66,
+    -117.43
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-spokane-county-profile",
+      "name": "County",
+      "agency": "wa-spokane",
+      "citations": [
+        "wa-spokane-county-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides",
+        "wa-spokane-county-code",
+        "wa-spokane-county-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-county-building",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-spokane-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mrsc.org/getmedia/01efca27-0085-4d0d-bfb5-9a38aaec3621/s72buildingPermitFee.pdf.aspx",
+      "siting": "Ask Spokane County planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    },
+    "Airway Heights": {
+      "id": "wa-spokane-airway-heights-profile",
+      "name": "Airway Heights",
+      "agency": "wa-spokane-airway-heights",
+      "citations": [
+        "wa-spokane-airway-heights-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides",
+        "wa-spokane-airway-heights-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-airway-heights-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cawh.org/building-department-information/",
+      "siting": "Ask Airway Heights planning to check airfield compatibility and any sound attenuation standards. Verify applicability at the actual building location."
+    },
+    "Cheney": {
+      "id": "wa-spokane-cheney-profile",
+      "name": "Cheney",
+      "agency": "wa-spokane-cheney",
+      "citations": [
+        "wa-spokane-cheney-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides",
+        "wa-spokane-cheney-code",
+        "wa-spokane-cheney-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-cheney-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-spokane-cheney-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-spokane-cheney-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofcheney.org/DocumentCenter/View/112/2026-Governmental-Charges-and-Fees---effective-January-1-2026?bidId=",
+      "siting": "Ask Cheney planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    },
+    "Deer Park": {
+      "id": "wa-spokane-deer-park-profile",
+      "name": "Deer Park",
+      "agency": "wa-spokane-deer-park",
+      "citations": [
+        "wa-spokane-deer-park-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides",
+        "wa-spokane-deer-park-code",
+        "wa-spokane-deer-park-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-deer-park-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-spokane-deer-park-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "dated building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofdeerparkwa.com/vertical/sites/%7B5711725D-ADD8-4687-A4C9-BFEFE3686970%7D/uploads/Signed_Resolution_2025-001.pdf",
+      "siting": "Ask Deer Park planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    },
+    "Fairfield": {
+      "id": "wa-spokane-fairfield-profile",
+      "name": "Fairfield",
+      "agency": "wa-spokane-fairfield",
+      "citations": [
+        "wa-spokane-fairfield-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-fairfield-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://fairfieldwa.com/contact-us/",
+      "siting": "Ask Fairfield planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    },
+    "Latah": {
+      "id": "wa-spokane-latah-profile",
+      "name": "Latah",
+      "agency": "wa-spokane-latah",
+      "citations": [
+        "wa-spokane-latah-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-latah-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+      "siting": "Ask Latah planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    },
+    "Liberty Lake": {
+      "id": "wa-spokane-liberty-lake-profile",
+      "name": "Liberty Lake",
+      "agency": "wa-spokane-liberty-lake",
+      "citations": [
+        "wa-spokane-liberty-lake-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides",
+        "wa-spokane-liberty-lake-code",
+        "wa-spokane-liberty-lake-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-liberty-lake-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-spokane-liberty-lake-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.libertylakewa.gov/DocumentCenter/View/9526/2026-Fee-Schedule",
+      "siting": "Ask Liberty Lake planning to check Harvard Road mitigation and utility availability. Verify applicability at the actual building location."
+    },
+    "Medical Lake": {
+      "id": "wa-spokane-medical-lake-profile",
+      "name": "Medical Lake",
+      "agency": "wa-spokane-medical-lake",
+      "citations": [
+        "wa-spokane-medical-lake-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides",
+        "wa-spokane-medical-lake-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-medical-lake-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://medical-lake.org/city-government/building-department/",
+      "siting": "Ask Medical Lake planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    },
+    "Millwood": {
+      "id": "wa-spokane-millwood-profile",
+      "name": "Millwood",
+      "agency": "wa-spokane-millwood",
+      "citations": [
+        "wa-spokane-millwood-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides",
+        "wa-spokane-millwood-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-millwood-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared",
+          "title": "Town clearance and county building intake",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Verify which permits Millwood delegates to Spokane County before applying.",
+          "citations": [
+            "wa-spokane-millwood-contract"
+          ],
+          "costs": [],
+          "agency": "wa-spokane"
+        }
+      ],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.millwoodwa.us/applications/page/building-permits",
+      "siting": "Ask Millwood planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    },
+    "Rockford": {
+      "id": "wa-spokane-rockford-profile",
+      "name": "Rockford",
+      "agency": "wa-spokane-rockford",
+      "citations": [
+        "wa-spokane-rockford-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-rockford-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared",
+          "title": "Town clearance and county building intake",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Spokane County accepts listed permit types for this town. Confirm eligibility and town approvals separately.",
+          "citations": [
+            "wa-spokane-rockford-contract"
+          ],
+          "costs": [],
+          "agency": "wa-spokane"
+        }
+      ],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.spokanecounty.gov/3201/Apply-for-a-Permit",
+      "siting": "Ask Rockford planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    },
+    "Spangle": {
+      "id": "wa-spokane-spangle-profile",
+      "name": "Spangle",
+      "agency": "wa-spokane-spangle",
+      "citations": [
+        "wa-spokane-spangle-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-spangle-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [
+        {
+          "id": "shared",
+          "title": "Town clearance and county building intake",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Spokane County accepts listed permit types for this town. Confirm eligibility and town approvals separately.",
+          "citations": [
+            "wa-spokane-spangle-contract"
+          ],
+          "costs": [],
+          "agency": "wa-spokane"
+        }
+      ],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.spanglewa.com/",
+      "siting": "Ask Spangle planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    },
+    "Spokane": {
+      "id": "wa-spokane-spokane-profile",
+      "name": "Spokane",
+      "agency": "wa-spokane-spokane",
+      "citations": [
+        "wa-spokane-spokane-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides",
+        "wa-spokane-spokane-code",
+        "wa-spokane-spokane-schedule",
+        "wa-spokane-spokane-review"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-spokane-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-spokane-spokane-review",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-spokane-spokane-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building only",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://my.spokanecity.org/smc/?Find=ation&Section=08.02.031",
+      "siting": "Ask Spokane planning to check residential development standards, historic designation and airport overlays. Verify applicability at the actual building location."
+    },
+    "Spokane Valley": {
+      "id": "wa-spokane-spokane-valley-profile",
+      "name": "Spokane Valley",
+      "agency": "wa-spokane-spokane-valley",
+      "citations": [
+        "wa-spokane-spokane-valley-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides",
+        "wa-spokane-spokane-valley-code",
+        "wa-spokane-spokane-valley-schedule",
+        "wa-spokane-spokane-valley-components"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-spokane-valley-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-spokane-spokane-valley-site",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-spokane-spokane-valley-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://spokanevalleyed.org/DocumentCenter/View/448/Permits-Master-Fee-Schedule-PDF?bidId=",
+      "siting": "Ask Spokane Valley planning to check site review, approach permits and stormwater design. Verify applicability at the actual building location."
+    },
+    "Waverly": {
+      "id": "wa-spokane-waverly-profile",
+      "name": "Waverly",
+      "agency": "wa-spokane-waverly",
+      "citations": [
+        "wa-spokane-waverly-source",
+        "rcw-19.27.085",
+        "wa-spokane-parcels",
+        "wa-spokane-hydro",
+        "wa-spokane-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-spokane-waverly-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+      "siting": "Ask Waverly planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [
+    "Spokane"
+  ],
+  "health_agency": "wa-spokane-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-spokane-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-spokane-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "35183.1501",
+      "label": "Spokane civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "063"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Spokane County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-spokane-tribe-spokane",
+        "citation": "wa-spokane-tribe-spokane",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-spokane-tribe-kalispel",
+        "citation": "wa-spokane-tribe-kalispel",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-spokane-tribe-coeur",
+        "citation": "wa-spokane-tribe-coeur",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-spokane-tribe-spokane",
+        "pattern": "Spokane"
+      },
+      {
+        "agency": "wa-spokane-tribe-kalispel",
+        "pattern": "Kalispel"
+      },
+      {
+        "agency": "wa-spokane-tribe-coeur",
+        "pattern": "Coeur"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-spokane-air-office",
+  "air_citation": "wa-spokane-air",
+  "air_fee": "wa-spokane-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Check the actual basin, especially Little Spokane, before relying on a new well. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-spokane-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-spokane-zoning"
+}

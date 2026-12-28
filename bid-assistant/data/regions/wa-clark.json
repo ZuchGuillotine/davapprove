@@ -1,0 +1,486 @@
+{
+  "id": "wa-clark",
+  "county": "Clark",
+  "center": [
+    45.77,
+    -122.5
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-clark-county-profile",
+      "name": "County",
+      "agency": "wa-clark",
+      "citations": [
+        "wa-clark-county-source",
+        "rcw-19.27.085",
+        "wa-clark-parcels",
+        "wa-clark-hydro",
+        "wa-clark-slides",
+        "wa-clark-county-code",
+        "wa-clark-county-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clark-county-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-clark-county-combo",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clark-county-erosion",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-clark-county-access",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clark-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://clark.wa.gov/community-development/permitting-faqs",
+      "siting": "Ask Clark County planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location."
+    },
+    "Battle Ground": {
+      "id": "wa-clark-battle-ground-profile",
+      "name": "Battle Ground",
+      "agency": "wa-clark-battle-ground",
+      "citations": [
+        "wa-clark-battle-ground-source",
+        "rcw-19.27.085",
+        "wa-clark-parcels",
+        "wa-clark-hydro",
+        "wa-clark-slides",
+        "wa-clark-battle-ground-code",
+        "wa-clark-battle-ground-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clark-battle-ground-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-clark-battle-ground-plot",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clark-battle-ground-parks",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clark-battle-ground-traffic",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clark-battle-ground-school",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clark-battle-ground-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofbg.org/DocumentCenter/View/562/2026-Fee-Schedule",
+      "siting": "Ask Battle Ground planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location."
+    },
+    "Camas": {
+      "id": "wa-clark-camas-profile",
+      "name": "Camas",
+      "agency": "wa-clark-camas",
+      "citations": [
+        "wa-clark-camas-source",
+        "rcw-19.27.085",
+        "wa-clark-parcels",
+        "wa-clark-hydro",
+        "wa-clark-slides",
+        "wa-clark-camas-code",
+        "wa-clark-camas-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clark-camas-building",
+          "trigger": "conditional_structure"
+        },
+        {
+          "fee": "wa-clark-camas-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "packet allowance",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mccmeetings.blob.core.usgovcloudapi.net/camaswa-pubu/MEET-Packet-d9dd8d5bf6694982ba2b1b3f77687778.pdf",
+      "siting": "Ask Camas planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location."
+    },
+    "La Center": {
+      "id": "wa-clark-la-center-profile",
+      "name": "La Center",
+      "agency": "wa-clark-la-center",
+      "citations": [
+        "wa-clark-la-center-source",
+        "rcw-19.27.085",
+        "wa-clark-parcels",
+        "wa-clark-hydro",
+        "wa-clark-slides",
+        "wa-clark-la-center-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clark-la-center-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/46860012",
+      "siting": "Ask La Center planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location."
+    },
+    "Ridgefield": {
+      "id": "wa-clark-ridgefield-profile",
+      "name": "Ridgefield",
+      "agency": "wa-clark-ridgefield",
+      "citations": [
+        "wa-clark-ridgefield-source",
+        "rcw-19.27.085",
+        "wa-clark-parcels",
+        "wa-clark-hydro",
+        "wa-clark-slides",
+        "wa-clark-ridgefield-code",
+        "wa-clark-ridgefield-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clark-ridgefield-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-clark-ridgefield-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ridgefieldwa.us/DocumentCenter/View/2575/2026-Master-Fee-Schedule-PDF?bidId=",
+      "siting": "Ask Ridgefield planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location."
+    },
+    "Vancouver": {
+      "id": "wa-clark-vancouver-profile",
+      "name": "Vancouver",
+      "agency": "wa-clark-vancouver",
+      "citations": [
+        "wa-clark-vancouver-source",
+        "rcw-19.27.085",
+        "wa-clark-parcels",
+        "wa-clark-hydro",
+        "wa-clark-slides",
+        "wa-clark-vancouver-code",
+        "wa-clark-vancouver-schedule",
+        "wa-clark-vancouver-review"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clark-vancouver-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-clark-vancouver-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofvancouver.us/business/permits-licenses-and-inspections/building-permit-fees/building-permit-fees-residential-and-commercial/",
+      "siting": "Ask Vancouver planning to check critical areas, tree protection, transportation districts and multi-trade permit scope. Verify applicability at the actual building location."
+    },
+    "Washougal": {
+      "id": "wa-clark-washougal-profile",
+      "name": "Washougal",
+      "agency": "wa-clark-washougal",
+      "citations": [
+        "wa-clark-washougal-source",
+        "rcw-19.27.085",
+        "wa-clark-parcels",
+        "wa-clark-hydro",
+        "wa-clark-slides",
+        "wa-clark-washougal-code",
+        "wa-clark-washougal-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clark-washougal-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-clark-washougal-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/49434677",
+      "siting": "Ask Washougal planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location."
+    },
+    "Woodland": {
+      "id": "wa-clark-woodland-profile",
+      "name": "Woodland",
+      "agency": "wa-clark-woodland",
+      "citations": [
+        "wa-clark-woodland-source",
+        "rcw-19.27.085",
+        "wa-clark-parcels",
+        "wa-clark-hydro",
+        "wa-clark-slides",
+        "wa-clark-woodland-code",
+        "wa-clark-woodland-components"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clark-woodland-park",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clark-woodland-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Park impact only",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.ci.woodland.wa.us/building/page/building-permit-and-impact-fees",
+      "siting": "Ask Woodland planning to check county line, floodplain and utility service boundary. Verify applicability at the actual building location."
+    },
+    "Yacolt": {
+      "id": "wa-clark-yacolt-profile",
+      "name": "Yacolt",
+      "agency": "wa-clark-yacolt",
+      "citations": [
+        "wa-clark-yacolt-source",
+        "rcw-19.27.085",
+        "wa-clark-parcels",
+        "wa-clark-hydro",
+        "wa-clark-slides",
+        "wa-clark-yacolt-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clark-yacolt-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.townofyacolt.com/sites/default/files/fileattachments/ordinance/17471/resolution_594.pdf",
+      "siting": "Ask Yacolt planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [
+    "Vancouver"
+  ],
+  "health_agency": "wa-clark-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-clark-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-clark-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "48620000",
+      "label": "Vancouver civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "011"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Clark County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-clark-tribe-cowlitz",
+        "citation": "wa-clark-tribe-cowlitz",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-clark-tribe-yakama",
+        "citation": "wa-clark-tribe-yakama",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-clark-tribe-cowlitz",
+        "pattern": "Cowlitz"
+      },
+      {
+        "agency": "wa-clark-tribe-yakama",
+        "pattern": "Yakama"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-clark-air-office",
+  "air_citation": "wa-clark-air",
+  "air_fee": "wa-clark-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Confirm public service, rural well eligibility and aquifer protections. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-clark-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-clark-zoning"
+}

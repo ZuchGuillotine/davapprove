@@ -1,0 +1,337 @@
+{
+  "id": "wa-island",
+  "county": "Island",
+  "center": [
+    48.16,
+    -122.58
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-island-county-profile",
+      "name": "County",
+      "agency": "wa-island",
+      "citations": [
+        "wa-island-county-source",
+        "rcw-19.27.085",
+        "wa-island-parcels",
+        "wa-island-hydro",
+        "wa-island-slides",
+        "wa-island-county-code",
+        "wa-island-county-schedule",
+        "wa-island-county-components"
+      ],
+      "fees": [
+        {
+          "fee": "wa-island-county-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-island-county-site",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-island-county-flood",
+          "trigger": "conditional_flood"
+        },
+        {
+          "fee": "wa-island-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building only",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://islandcountywa.gov/DocumentCenter/View/12246/C-65-25---REVISED-FEE-SCHEDULE-Public",
+      "siting": "Ask Island County planning to check bluff stability, shoreline jurisdiction, airfield noise zones and historic review. Verify applicability at the actual building location."
+    },
+    "Coupeville": {
+      "id": "wa-island-coupeville-profile",
+      "name": "Coupeville",
+      "agency": "wa-island-coupeville",
+      "citations": [
+        "wa-island-coupeville-source",
+        "rcw-19.27.085",
+        "wa-island-parcels",
+        "wa-island-hydro",
+        "wa-island-slides",
+        "wa-island-coupeville-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-island-coupeville-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://townofcoupeville.org/wp-content/uploads/2025/04/04.22.2025-Packet.pdf",
+      "siting": "Ask Coupeville planning to check historic district and Ebey’s Landing design review. Verify applicability at the actual building location."
+    },
+    "Langley": {
+      "id": "wa-island-langley-profile",
+      "name": "Langley",
+      "agency": "wa-island-langley",
+      "citations": [
+        "wa-island-langley-source",
+        "rcw-19.27.085",
+        "wa-island-parcels",
+        "wa-island-hydro",
+        "wa-island-slides",
+        "wa-island-langley-code",
+        "wa-island-langley-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-island-langley-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-island-langley-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cms4files1.revize.com/langleywa/Documents/Departments/Administration/Community%20Planning%20and%20Building/Forms%20and%20Permits/Building%20Permit%20Fees%202026%20approved.pdf",
+      "siting": "Ask Langley planning to check bluff stability, shoreline jurisdiction, airfield noise zones and historic review. Verify applicability at the actual building location."
+    },
+    "Oak Harbor": {
+      "id": "wa-island-oak-harbor-profile",
+      "name": "Oak Harbor",
+      "agency": "wa-island-oak-harbor",
+      "citations": [
+        "wa-island-oak-harbor-source",
+        "rcw-19.27.085",
+        "wa-island-parcels",
+        "wa-island-hydro",
+        "wa-island-slides",
+        "wa-island-oak-harbor-code",
+        "wa-island-oak-harbor-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-island-oak-harbor-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-island-oak-harbor-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building only",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://oakharbor.gov/173/Building-Division",
+      "siting": "Ask Oak Harbor planning to check airfield noise and accident potential zones. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [],
+  "health_agency": "wa-island-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-island-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-island-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "R13202-319-2800",
+      "label": "Oak Harbor civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "029"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Island County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-island-tribe-swinomish",
+        "citation": "wa-island-tribe-swinomish",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-island-tribe-tulalip",
+        "citation": "wa-island-tribe-tulalip",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-island-tribe-stillaguamish",
+        "citation": "wa-island-tribe-stillaguamish",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-island-tribe-upper-skagit",
+        "citation": "wa-island-tribe-upper-skagit",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-island-tribe-swinomish",
+        "pattern": "Swinomish"
+      },
+      {
+        "agency": "wa-island-tribe-tulalip",
+        "pattern": "Tulalip"
+      },
+      {
+        "agency": "wa-island-tribe-stillaguamish",
+        "pattern": "Stillaguamish"
+      },
+      {
+        "agency": "wa-island-tribe-upper-skagit",
+        "pattern": "Upper Skagit"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-island-air-office",
+  "air_citation": "wa-island-air",
+  "air_fee": "wa-island-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Ask about seawater intrusion testing, well yield and connection availability. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-island-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-island-zoning"
+}

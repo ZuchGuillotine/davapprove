@@ -1,0 +1,342 @@
+{
+  "id": "wa-franklin",
+  "county": "Franklin",
+  "center": [
+    46.43,
+    -118.96
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-franklin-county-profile",
+      "name": "County",
+      "agency": "wa-franklin",
+      "citations": [
+        "wa-franklin-county-source",
+        "rcw-19.27.085",
+        "wa-franklin-parcels",
+        "wa-franklin-hydro",
+        "wa-franklin-slides",
+        "wa-franklin-county-code",
+        "wa-franklin-county-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-franklin-county-building",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-franklin-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "dated building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.franklincountywa.gov/271/Building-Fees",
+      "siting": "Ask Franklin County planning to check farm buffers, canal rights-of-way, airport restrictions and floodplain grading. Verify applicability at the actual building location."
+    },
+    "Connell": {
+      "id": "wa-franklin-connell-profile",
+      "name": "Connell",
+      "agency": "wa-franklin-connell",
+      "citations": [
+        "wa-franklin-connell-source",
+        "rcw-19.27.085",
+        "wa-franklin-parcels",
+        "wa-franklin-hydro",
+        "wa-franklin-slides",
+        "wa-franklin-connell-code",
+        "wa-franklin-connell-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-franklin-connell-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-franklin-connell-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "dated building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofconnell.com/vertical/sites/%7B5EC177C6-8A65-48BE-BB20-78D21372A172%7D/uploads/Master_Fee_Schedule_-_Resolution_2025-05_Final%281%29.pdf",
+      "siting": "Ask Connell planning to check farm buffers, canal rights-of-way, airport restrictions and floodplain grading. Verify applicability at the actual building location."
+    },
+    "Kahlotus": {
+      "id": "wa-franklin-kahlotus-profile",
+      "name": "Kahlotus",
+      "agency": "wa-franklin-kahlotus",
+      "citations": [
+        "wa-franklin-kahlotus-source",
+        "rcw-19.27.085",
+        "wa-franklin-parcels",
+        "wa-franklin-hydro",
+        "wa-franklin-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-franklin-kahlotus-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+      "siting": "Ask Kahlotus planning to check farm buffers, canal rights-of-way, airport restrictions and floodplain grading. Verify applicability at the actual building location."
+    },
+    "Mesa": {
+      "id": "wa-franklin-mesa-profile",
+      "name": "Mesa",
+      "agency": "wa-franklin-mesa",
+      "citations": [
+        "wa-franklin-mesa-source",
+        "rcw-19.27.085",
+        "wa-franklin-parcels",
+        "wa-franklin-hydro",
+        "wa-franklin-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-franklin-mesa-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+      "siting": "Ask Mesa planning to check farm buffers, canal rights-of-way, airport restrictions and floodplain grading. Verify applicability at the actual building location."
+    },
+    "Pasco": {
+      "id": "wa-franklin-pasco-profile",
+      "name": "Pasco",
+      "agency": "wa-franklin-pasco",
+      "citations": [
+        "wa-franklin-pasco-source",
+        "rcw-19.27.085",
+        "wa-franklin-parcels",
+        "wa-franklin-hydro",
+        "wa-franklin-slides",
+        "wa-franklin-pasco-code",
+        "wa-franklin-pasco-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-franklin-pasco-building",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-franklin-pasco-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "dated building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.pasco-wa.gov/DocumentCenter/View/9/Building-Permit-Fee-Schedule-PDF",
+      "siting": "Ask Pasco planning to check district boundaries, school, park and traffic charges and utility extensions. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [],
+  "health_agency": "wa-franklin-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-franklin-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-franklin-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "112028298",
+      "label": "Pasco civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "021"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Franklin County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-franklin-tribe-yakama",
+        "citation": "wa-franklin-tribe-yakama",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-franklin-tribe-umatilla",
+        "citation": "wa-franklin-tribe-umatilla",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-franklin-tribe-nez-perce",
+        "citation": "wa-franklin-tribe-nez-perce",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-franklin-tribe-yakama",
+        "pattern": "Yakama"
+      },
+      {
+        "agency": "wa-franklin-tribe-umatilla",
+        "pattern": "Umatilla"
+      },
+      {
+        "agency": "wa-franklin-tribe-nez-perce",
+        "pattern": "Nez Perce"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-franklin-air-office",
+  "air_citation": "wa-franklin-air",
+  "air_fee": "wa-franklin-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Check well restrictions and irrigation district access independently. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-franklin-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-franklin-zoning"
+}

@@ -1,0 +1,351 @@
+{
+  "id": "wa-clallam",
+  "county": "Clallam",
+  "center": [
+    48.05,
+    -123.82
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-clallam-county-profile",
+      "name": "County",
+      "agency": "wa-clallam",
+      "citations": [
+        "wa-clallam-county-source",
+        "rcw-19.27.085",
+        "wa-clallam-parcels",
+        "wa-clallam-hydro",
+        "wa-clallam-slides",
+        "wa-clallam-county-code",
+        "wa-clallam-county-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clallam-county-building",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-clallam-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "formula contingency",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.clallamcountywa.gov/DocumentCenter/View/26183/Ord1036",
+      "siting": "Ask Clallam County planning to check coastal bluffs, tsunami evacuation, stream setbacks and drainage. Verify applicability at the actual building location."
+    },
+    "Forks": {
+      "id": "wa-clallam-forks-profile",
+      "name": "Forks",
+      "agency": "wa-clallam-forks",
+      "citations": [
+        "wa-clallam-forks-source",
+        "rcw-19.27.085",
+        "wa-clallam-parcels",
+        "wa-clallam-hydro",
+        "wa-clallam-slides",
+        "wa-clallam-forks-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clallam-forks-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://forkswashington.org/city-government/departments/building-permits/",
+      "siting": "Ask Forks planning to check coastal bluffs, tsunami evacuation, stream setbacks and drainage. Verify applicability at the actual building location."
+    },
+    "Port Angeles": {
+      "id": "wa-clallam-port-angeles-profile",
+      "name": "Port Angeles",
+      "agency": "wa-clallam-port-angeles",
+      "citations": [
+        "wa-clallam-port-angeles-source",
+        "rcw-19.27.085",
+        "wa-clallam-parcels",
+        "wa-clallam-hydro",
+        "wa-clallam-slides",
+        "wa-clallam-port-angeles-code",
+        "wa-clallam-port-angeles-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clallam-port-angeles-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-clallam-port-angeles-planning",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clallam-port-angeles-public-works",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clallam-port-angeles-fire",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clallam-port-angeles-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofpa.us/DocumentCenter/View/17994/Final-Master-Fee-Scehdule-Adopted-by-Council-12-2-25",
+      "siting": "Ask Port Angeles planning to check coastal bluffs, tsunami evacuation, stream setbacks and drainage. Verify applicability at the actual building location."
+    },
+    "Sequim": {
+      "id": "wa-clallam-sequim-profile",
+      "name": "Sequim",
+      "agency": "wa-clallam-sequim",
+      "citations": [
+        "wa-clallam-sequim-source",
+        "rcw-19.27.085",
+        "wa-clallam-parcels",
+        "wa-clallam-hydro",
+        "wa-clallam-slides",
+        "wa-clallam-sequim-code",
+        "wa-clallam-sequim-schedule",
+        "wa-clallam-sequim-components"
+      ],
+      "fees": [
+        {
+          "fee": "wa-clallam-sequim-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-clallam-sequim-planning",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-clallam-sequim-civil",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-clallam-sequim-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.sequimwa.gov/DocumentCenter/View/3449/2026-Building-Permit-Fees-",
+      "siting": "Ask Sequim planning to check Dungeness water availability and irrigation easements. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [
+    "Port Angeles"
+  ],
+  "health_agency": "wa-clallam-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-clallam-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-clallam-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "063000017040",
+      "label": "Port Angeles civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "009"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Clallam County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-clallam-tribe-makah",
+        "citation": "wa-clallam-tribe-makah",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-clallam-tribe-quileute",
+        "citation": "wa-clallam-tribe-quileute",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-clallam-tribe-lower-elwha",
+        "citation": "wa-clallam-tribe-lower-elwha",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-clallam-tribe-jamestown",
+        "citation": "wa-clallam-tribe-jamestown",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-clallam-tribe-makah",
+        "pattern": "Makah"
+      },
+      {
+        "agency": "wa-clallam-tribe-quileute",
+        "pattern": "Quileute"
+      },
+      {
+        "agency": "wa-clallam-tribe-lower-elwha",
+        "pattern": "Lower Elwha"
+      },
+      {
+        "agency": "wa-clallam-tribe-jamestown",
+        "pattern": "Jamestown"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-clallam-air-office",
+  "air_citation": "wa-clallam-air",
+  "air_fee": "wa-clallam-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Check whether the Dungeness rule area applies and confirm mitigation for a new withdrawal. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-clallam-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-clallam-zoning"
+}

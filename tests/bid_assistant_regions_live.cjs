@@ -3,6 +3,11 @@ const assert = require('node:assert/strict');
 const Factory = require('../bid-assistant/packs/wa-regional.js');
 const Arc = require('../bid-assistant/lib/arcgis.js');
 const fixtures = [
+ ['wa-spokane','35183.1501','Spokane'], ['wa-clark','48620000','Vancouver'],
+ ['wa-cowlitz','01690','Longview'], ['wa-grant','311023000','Moses Lake'],
+ ['wa-franklin','112028298','Pasco'], ['wa-island','R13202-319-2800','Oak Harbor'],
+ ['wa-lewis','004055000000','Chehalis'], ['wa-chelan','222010600080','Wenatchee'],
+ ['wa-clallam','063000017040','Port Angeles'], ['wa-grays-harbor','029301000700','Aberdeen'],
  ['wa-thurston','78200500100','Olympia'], ['wa-thurston','11816320200','Lacey'],
  ['wa-thurston','82700200000','Tumwater'], ['wa-thurston','64400700102','Yelm'],
  ['wa-thurston','54900800500','Tenino'], ['wa-thurston','70202302000','Rainier'],
@@ -26,6 +31,10 @@ const fixtures = [
  for (const [id,key,expected] of fixtures.filter(f=>!process.argv[2]||f[0]===process.argv[2])) {
   const config = require('../bid-assistant/data/regions/'+id+'.json'), pack = Factory.create(config), start = Date.now();
   const parcel = await pack.parcelById(key); assert(parcel,key);
+  if(config.parcel.fips){
+   assert.equal(parcel.parcel_key,key);
+   assert((await pack.search(parcel.situs)).some(hit=>hit.parcel_key===key),'county address lookup '+id);
+  }
   const response = await Arc.query(config.city.url,{geometry:{points:parcel.interior_points},geometryType:'esriGeometryMultipoint',outFields:config.city.fields.join(','),returnGeometry:false},{timeoutMs:8000});
   assert(!response.exceeded,'truncated boundary lookup');
   const names = response.features.map(f=>f.attributes).filter(a=>!config.city.uninc_field||Number(a[config.city.uninc_field])!==1).map(a=>a[config.city.name_field||'NAME']).filter(n=>!(config.city.uninc_values||[]).includes(n));

@@ -24,16 +24,28 @@
    if(!parcel.interior_points.length)throw new Error('Parcel geometry could not establish an interior location. Select another parcel or confirm the county geometry before estimating jurisdiction fees.');
    return parcel;
   }
-  function parcelById(id){
-   if(!/^[A-Za-z0-9-]+$/.test(String(id)))return Promise.reject(new Error('Invalid parcel identifier'));
-   return Arc.query(pc.url,{where:pc.key+" = '"+Arc.sqlString(String(id).toUpperCase())+"'",outFields:fields}).then(function(r){if(r.exceeded)throw new Error('Parcel geometry was truncated');return from(r.features);});
+  // The statewide layer indexes the FIPS-prefixed key. Keep the local assessor
+  // number on screen, including significant punctuation and leading zeroes.
+  function parcelWhere(id){
+   var key=String(id).toUpperCase();
+   if(pc.fips)return "PARCEL_ID_NR = '"+pc.fips+"-"+Arc.sqlString(key)+"'";
+   return pc.key+" = '"+Arc.sqlString(key)+"'";
   }
-  function parcelAtPoint(lon,lat){return Arc.query(pc.url,{geometry:{x:lon,y:lat},outFields:pc.key,returnGeometry:false}).then(function(r){if(r.exceeded||r.features.length!==1)throw new Error('Select an unambiguous point inside the parcel');return parcelById(r.features[0].attributes[pc.key]);});}
+  function scoped(where){
+   return pc.fips?"PARCEL_ID_NR LIKE '"+pc.fips+"-%' AND ("+where+")":where;
+  }
+  function parcelById(id){
+   if(!(pc.fips?/^[A-Za-z0-9.-]{1,20}$/:/^[A-Za-z0-9-]+$/).test(String(id)))return Promise.reject(new Error('Invalid parcel identifier'));
+   return Arc.query(pc.url,{where:parcelWhere(id),outFields:fields}).then(function(r){if(r.exceeded)throw new Error('Parcel geometry was truncated');return from(r.features);});
+  }
+  function parcelAtPoint(lon,lat){return Arc.query(pc.url,{geometry:{x:lon,y:lat},where:scoped("1=1"),outFields:pc.key,returnGeometry:false}).then(function(r){if(r.exceeded||r.features.length!==1)throw new Error('Select an unambiguous point inside the parcel');return parcelById(r.features[0].attributes[pc.key]);});}
   function search(input,options){
    var raw=String(input||'').trim().toUpperCase(), s=Arc.normalizeAddress(raw);
    if(s.length<3)return Promise.resolve([]);
    var isId=/^(P\d+|\d[\d-]{5,})$/.test(raw), where;
-   if(isId)where=pc.key+" = '"+Arc.sqlString(raw.replace(/-/g,''))+"'";
+   if(pc.fips)isId=/^(?=.*\d{3})[A-Z0-9.-]{3,20}$/.test(raw);
+   if(isId&&pc.fips)where=parcelWhere(raw);
+   else if(isId)where=pc.key+" = '"+Arc.sqlString(raw.replace(/-/g,''))+"'";
    else {
     var house=/^(\d+)\s/.exec(s);
     var words=house?s.split(' ').slice(1).filter(function(w){return !/^(N|S|E|W|NE|NW|SE|SW|AVE|ST|RD|DR|CT|PL|BLVD|LN|HWY|PKWY|CIR|TER)$/.test(w);}):[];
@@ -50,7 +62,10 @@
     var exactInput=pc.search_street?s.replace(/^(\d+) (N|S|E|W|NE|NW|SE|SW) /,'$1 '):s;
     where=Arc.exactAddressWhere(exactFields,exactInput);
    }
-   function query(w){return Arc.query(pc.url,{where:w,outFields:pc.fields.concat(Object.values(pc.situs_locality||{})).join(','),returnGeometry:false,resultRecordCount:precise?250:100},{timeoutMs:5000,noRetry:true});}
+   function query(w){
+    // Preserve the address index on statewide searches while matching mixed-case streets.
+    if(pc.fips&&house&&!precise)w=pc.address[0]+" LIKE '"+house[1]+" %' AND ("+w+")";
+    return Arc.query(pc.url,{where:pc.fips&&isId&&!precise?w:scoped(w),outFields:pc.fields.concat(Object.values(pc.situs_locality||{})).join(','),returnGeometry:false,resultRecordCount:precise?250:100},{timeoutMs:5000,noRetry:true});}
    return query(where).then(function(r){
     if(!precise && !isId && house && words.length && !r.features.length && !r.exceeded)return query(pc.address.length===1?"UPPER("+pc.address[0]+") LIKE '"+house[1]+" %'":pc.address[0]+" = '"+house[1]+"'");
     return r;
@@ -87,6 +102,19 @@
    f.jurisdiction.reservation=null;f.jurisdiction.tribal_zoning=false;f.jurisdiction.uga=null;
    f.jurisdiction.military=false;f.jurisdiction.fire_district=null;f.jurisdiction.water_district=null;
    var z=(s.layers.zoning&&s.layers.zoning.features||[]).map(function(x){return x.attrs;});
+   if(config.zoning&&config.zoning.authority_field){
+    var zone=s.layers.zoning,expected=f.jurisdiction.city||'Unincorporated '+config.county+' County';
+    var conflict=unknown||!zone||zone.status==='unknown'||zone.truncated||!z.length||z.some(function(a){
+     return a[config.zoning.authority_field]!==expected||!a[config.zoning.code_field];
+    });
+    if(conflict){
+     z=[];
+     if(zone&&zone.status!=='unknown'){
+      zone.status='unknown';
+      zone.error='No complete zoning designation matching the parcel jurisdiction. Confirm with local planning.';
+     }
+    }
+   }
    f.parcel.zone_code=z.map(function(a){return config.zoning?a[config.zoning.code_field]:a.CURRZONE||a.ZONING_CODE||a.LUD_ZONING||a.ZONING;}).filter(Boolean).join(' / ')||null;
    f.parcel.zone_name=z.map(function(a){return config.zoning?a[config.zoning.name_field]:a.ZONING_LABEL;}).filter(Boolean).join(' / ')||null;
    if(config.zoning&&config.zoning.county_only&&(unknown||f.jurisdiction.city)){f.parcel.zone_code=null;f.parcel.zone_name=null;}
@@ -95,7 +123,7 @@
    f.jurisdiction.military=!!(military&&military.features.some(function(x){return x.on_parcel;}))||z.some(function(a){return /military/i.test(String(a.ZONING_LABEL||''));});
    // A failed military boundary check cannot establish an ordinary local fee route.
    if(config.layers.some(function(l){return l.id==='military';})&&(!military||military.status==='unknown'||military.truncated))f.jurisdiction.status='unknown';
-   f.stream.streams=(s.layers.stream&&s.layers.stream.features||[]).map(function(x){return {type:x.attrs.StreamType||'unknown',on_parcel:x.on_parcel,distance_ft:x.distance_ft,bearing:x.bearing};});
+   f.stream.streams=(s.layers.stream&&s.layers.stream.features||[]).map(function(x){return {type:x.attrs.StreamType||x.attrs.FP_WTRTY_CD||'unknown',on_parcel:x.on_parcel,distance_ft:x.distance_ft,bearing:x.bearing};});
    f.stream.nearest=f.stream.streams[0]||null;f.stream.types=f.stream.streams.map(function(x){return x.type;});
    // No mapped waterbody/SMP/landslide source is not a negative result.
    f.stream.status=s.layers.stream?s.layers.stream.status:'unknown';

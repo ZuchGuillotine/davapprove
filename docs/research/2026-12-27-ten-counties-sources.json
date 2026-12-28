@@ -1,0 +1,289 @@
+{
+  "checked": "2026-12-27",
+  "scope": "Selected downloaded publications and reference pages used for the ten counties. Web-only readings are linked in the register. Hashes identify versions, not adoption.",
+  "population_source": "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/dataresearch/pop/april1/ofm_april1_population_final.pdf",
+  "files": [
+    {
+      "url": "https://cawh.org/building-department-information/",
+      "bytes": 348666,
+      "sha256": "24e6afcd5ad415c3d716a03942f325a3a623c0f03c92092e896182056dd4e777",
+      "type": "html"
+    },
+    {
+      "url": "https://cityofleavenworth.com/wp-content/uploads/2026/05/05.12.2026-CC_Packet.pdf",
+      "bytes": 7457726,
+      "sha256": "8ee402e5a0b0b95d7c9db4cf323dd88e057b32be8c9d0eb67e24ded3b82f33d2",
+      "type": "pdf"
+    },
+    {
+      "url": "https://cityofwarden.org/building-permits-and-inspections",
+      "bytes": 36007,
+      "sha256": "3d4b8580dac946a7ec3247e9649bf52728a016676430835c19a5c18f822e1ae7",
+      "type": "html"
+    },
+    {
+      "url": "https://clark.wa.gov/community-development/permitting-faqs",
+      "bytes": 165407,
+      "sha256": "58ca958db3812090363b8ec2c0b7f776bd91ee5d7c9bfa2656c29c8d322ff4c0",
+      "type": "html"
+    },
+    {
+      "url": "https://cms2.revize.com/revize/cityofentiat/RES%202026-540%2C%20Amending%202025-436%20Rate%20and%20Fee%20Schedule%20Fees%20to%20be%20charged%20for%20water%20and%20sewer%20rates%20%26%20utilities.pdf?t=202604011109110",
+      "bytes": 867944,
+      "sha256": "151789badee2546a82d4b4c485998139f5cb998191fc070987aa4ea7a459fa46",
+      "type": "pdf"
+    },
+    {
+      "url": "https://cms3.revize.com/revize/electriccity/Building%20Permit%20042024.pdf",
+      "bytes": 49677,
+      "sha256": "13ef798704e84a9b7c605eac8f782442d9c8d7cbd04390ec08387046c639ed65",
+      "type": "pdf"
+    },
+    {
+      "url": "https://cms4files1.revize.com/langleywa/Documents/Departments/Administration/Community%20Planning%20and%20Building/Forms%20and%20Permits/Building%20Permit%20Fees%202026%20approved.pdf",
+      "bytes": 153722,
+      "sha256": "8065504144163e1b81bf8140cc29f43d2add1951a63357472448867d6d49d132",
+      "type": "pdf"
+    },
+    {
+      "url": "https://content.franklincountywa.gov/commissioners/pdf/agenda/20210316/20210316-04%20Adoption%20of%20Building%20Code%20Ordinance%2002-2021.pdf",
+      "bytes": 937583,
+      "sha256": "cff98e73eafe8217afa8859c0621e8945282ce326ec60732efd59100763cbef5",
+      "type": "pdf"
+    },
+    {
+      "url": "https://ecode360.com/MA4530/laws/LF2588595.pdf",
+      "bytes": 192200,
+      "sha256": "adc010afae8e4ed3250d48532f9dca407661c92bdcdad2e81fcb2b739e743871",
+      "type": "pdf"
+    },
+    {
+      "url": "https://islandcountywa.gov/DocumentCenter/View/12246/C-65-25---REVISED-FEE-SCHEDULE-Public",
+      "bytes": 531181,
+      "sha256": "faeaa55ff7eb9a5ae39d8e089e68627a21b692aa1915c5c4d3a8f446a198ff42",
+      "type": "pdf"
+    },
+    {
+      "url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
+      "bytes": 104302,
+      "sha256": "819e6c907ad59f8e96caf84aa03e451689c48492052b699e1fa6e3ce8e7001e8",
+      "type": "html"
+    },
+    {
+      "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf",
+      "bytes": 257991,
+      "sha256": "fb6ab5c6f951064caa614294996d50a0e133c00f804aa828d89585779249c5a2",
+      "type": "pdf"
+    },
+    {
+      "url": "https://mccmeetings.blob.core.usgovcloudapi.net/camaswa-pubu/MEET-Packet-d9dd8d5bf6694982ba2b1b3f77687778.pdf",
+      "bytes": 23156144,
+      "sha256": "a1ba0e1f4a1645c87654d8e2c74f79b22a0de3a6906f9006d48bb03033ee35ce",
+      "type": "pdf"
+    },
+    {
+      "url": "https://mrsc.org/getmedia/01efca27-0085-4d0d-bfb5-9a38aaec3621/s72buildingPermitFee.pdf.aspx",
+      "bytes": 125288,
+      "sha256": "c7caa3a30df377be8f52c27f2b0c15fb906a44cdd43754e0eef37292a3427c55",
+      "type": "pdf"
+    },
+    {
+      "url": "https://ofm.wa.gov/wp-content/uploads/sites/default/files/public/dataresearch/pop/april1/ofm_april1_population_final.pdf",
+      "bytes": 222984,
+      "type": "pdf",
+      "sha256": "3d49d98426c738977c99222710dabda1f97e9d997b757d1e82ab1db698b42c6e"
+    },
+    {
+      "url": "https://quincywashington.us/DocumentCenter/View/1781/2026-Rate-Resolution-PDF",
+      "bytes": 1651885,
+      "sha256": "628ecfa9c10a2ffaa2ac948e10326937e0098812b3e8c861c7912c84a637568d",
+      "type": "pdf"
+    },
+    {
+      "url": "https://ridgefieldwa.us/DocumentCenter/View/2575/2026-Master-Fee-Schedule-PDF?bidId=",
+      "bytes": 310873,
+      "sha256": "a4689b18a3ce513b7e3a70d4c18ff04c8244b063a79d27baee40f82ffc8cd914",
+      "type": "pdf"
+    },
+    {
+      "url": "https://spokanevalleyed.org/DocumentCenter/View/448/Permits-Master-Fee-Schedule-PDF?bidId=",
+      "bytes": 13314686,
+      "sha256": "9b85ad7b77627bf05329d81c86cdf10987d3a3cc56ea757a3850b4ef4a30dd9d",
+      "type": "pdf"
+    },
+    {
+      "url": "https://townofcoupeville.org/wp-content/uploads/2025/04/04.22.2025-Packet.pdf",
+      "bytes": 4942544,
+      "sha256": "1879ed92394bb9c2f7e81a0978f5801991e8e7a1206f246a76cd1c960d6fee0b",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.aberdeenwa.gov/DocumentCenter/View/1593/Building-Permit-Fees-Schedule-PDF",
+      "bytes": 106710,
+      "sha256": "e1bfdf3f08a1e58239308546d71afcd78cd0c6fcbaea21030d5e04f0ada9b63b",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.ci.castle-rock.wa.us/download/Master-Fee-Schedule.pdf",
+      "bytes": 562913,
+      "sha256": "bd073f6f5c0dcf3bfbe28034be9b58217f4923c0c31c0198cccd4d065d1f1c28",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.cityofbg.org/DocumentCenter/View/562/2026-Fee-Schedule",
+      "bytes": 510436,
+      "sha256": "42a90168906d2b0c7d2906d5938ccbbb2b74781c52eb1d4e7f6c729c751e0830",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.cityofcentralia.com/DocumentCenter/View/4319/Master-Fee-Schedule",
+      "bytes": 271988,
+      "sha256": "7f0177aa82a61b2b1a5d007423ea68dffff53d38b1b9098b945d93576b864836",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.cityofcentralia.com/DocumentCenter/View/5331/Building-Permit-Application-2026",
+      "bytes": 271204,
+      "sha256": "e5e1ae1b7b5c8f5f9c6109edd6a5a8f1f5f06983f407530e2854516cce4650c0",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.cityofcheney.org/DocumentCenter/View/112/2026-Governmental-Charges-and-Fees---effective-January-1-2026?bidId=",
+      "bytes": 862872,
+      "sha256": "6583a28d8f3092153e7cfeffb1f67c27a5d892a40dab09286c19ced16ccf1ca3",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.cityofdeerparkwa.com/vertical/sites/%7B5711725D-ADD8-4687-A4C9-BFEFE3686970%7D/uploads/Signed_Resolution_2025-001.pdf",
+      "bytes": 629170,
+      "sha256": "40207ce6caa6467e96aedc312fa4772a28ae674181d5074c14a22c125750c3a9",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.cityofgeorge.org/wp-content/uploads/Bldg-Permit-application.pdf",
+      "bytes": 1499317,
+      "sha256": "eaf1e8677b96da32ccc3721b06fa330b474874d0d9220f6db1adf9a96ee4518d",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.cityofml.com/DocumentCenter/View/4898/2026-Fee-Schedule?bidId=",
+      "bytes": 2253971,
+      "sha256": "5bfc91efe2f1817f4892370007de0f1b25f6443579878e956b8488d69b4671ab",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.cityofpa.us/DocumentCenter/View/17994/Final-Master-Fee-Scehdule-Adopted-by-Council-12-2-25",
+      "bytes": 1043532,
+      "sha256": "77be53842b81b3657f9494be87fe8f25dc55815fe9569e962cae3ab8a5c5d6fa",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.cityofvancouver.us/business/permits-licenses-and-inspections/building-permit-fees/building-permit-fees-residential-and-commercial/",
+      "bytes": 204502,
+      "sha256": "89b8ae7905bebb51a73b0d7d68ac7c4a41b6d2369f44ba8da952f36283569c71",
+      "type": "html"
+    },
+    {
+      "url": "https://www.cityofvancouver.us/wp-content/uploads/2025/12/Building-Permit-Fees-2026.pdf",
+      "bytes": 135730,
+      "sha256": "c234b4fef2b6e99d30a083fe2ad2336a2784b6b732404d3deec0e9b8e47fe7e7",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.co.chelan.wa.us/files/community-development/documents/FEE%20SCHEDULE%20RESOLUTION%202025.pdf",
+      "bytes": 563188,
+      "sha256": "f7e3656ac1b405bdaa0318c95add84d1bc281d48dc9b9e0c4ce8d3c2a34c6e39",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.co.cowlitz.wa.us/DocumentCenter/View/38930/2026-Permit-Fee-Calculations_7126",
+      "bytes": 70656,
+      "sha256": "93711eb2f58edf0c96315694a66682e821fdf83f64104e1c79e5e4ce071c982e",
+      "type": "xls"
+    },
+    {
+      "url": "https://www.co.cowlitz.wa.us/DocumentCenter/View/38932/APPROVED-FEES---JULY-1-2026",
+      "bytes": 1183973,
+      "sha256": "e565e3777d9ae14054e8567104b65ba00a8535c17a5059c6e41162ee6effd82a",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.commerce.wa.gov/growth-management/data-research/waza/",
+      "bytes": 100743,
+      "sha256": "5b387a54a87b209bd74e1a4c125730f05e6939e9f9d862c2da2fe03176bdb4f9",
+      "type": "html"
+    },
+    {
+      "url": "https://www.cosmopoliswa.gov/assets/files/16/Handouts/Building_Permit_Requirements.pdf",
+      "bytes": 38071,
+      "sha256": "7a12bfa276184bb0fb15e0e70c1f892facfe43cdff3221c916026d92a89eef80",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.ephrata.org/DocumentCenter/View/532",
+      "bytes": 308621,
+      "sha256": "cc18e3473fbc3d5fad99a5a305eead7fcf8bb5c7a5a54622fc172b96885322c3",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.franklincountywa.gov/271/Building-Fees",
+      "bytes": 128426,
+      "sha256": "eff6252137495a94c4cbcd37bcf3e2b9b5bc04fc7d2296845136f71a8e381407",
+      "type": "html"
+    },
+    {
+      "url": "https://www.grantcountywa.gov/DocumentCenter/View/9741/2024-Adopted-Fee-Schedule-Building--Fire?bidId=",
+      "bytes": 1040362,
+      "sha256": "d64622700074014df4dd38b36bff8fc36868e004abc4a38eeb36540150aaa30a",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.kelso.gov/DocumentCenter/View/1851/Master-Fee-Schedule?bidId=",
+      "bytes": 683652,
+      "sha256": "9e7f15784a79867aa9ec058f1f218c09696343d9144c57ce6ae88fbedce09576",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.libertylakewa.gov/DocumentCenter/View/9526/2026-Fee-Schedule",
+      "bytes": 376770,
+      "sha256": "bbf12905a8c5710f79ec17c440ad7694f73aec8b8eab38bc934a42a5c4dbb0a9",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.mylongview.com/152/Building-Division",
+      "bytes": 125909,
+      "sha256": "577ba907dd0a658a2daf0ada5fc28509cc6666844d817d1c488b1e61f239323a",
+      "type": "html"
+    },
+    {
+      "url": "https://www.mylongview.com/DocumentCenter/View/4759/_Community-Development-Master-Fee-Schedule-COMPLETE",
+      "bytes": 851652,
+      "sha256": "dbf8e0564396065c9bd66241bba7cc500007ebe0ca65e4d99501ac9484a6bb18",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.oakharbor.gov/DocumentCenter/View/796/Master-Fee-Schedule-effective-1152025-PDF?bidId=",
+      "bytes": 3111528,
+      "sha256": "11e563a765f43c7cb67a3836a870b05fe781c7075a2f7ab82163f6ca0c5dda42",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.pasco-wa.gov/DocumentCenter/View/9/Building-Permit-Fee-Schedule-PDF",
+      "bytes": 238334,
+      "sha256": "59c05824e18cd2bc7fa831f367b6a14733897a0897c5a56bdd304020f45e2511",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.sequimwa.gov/DocumentCenter/View/3449/2026-Building-Permit-Fees-",
+      "bytes": 125364,
+      "sha256": "ae6bd6c6a3e6fadc34a761965eb4ead2686954534032c1cd1e5466dad40c6e3b",
+      "type": "pdf"
+    },
+    {
+      "url": "https://www.vaderwa.org/home/permit-application-forms",
+      "bytes": 129176,
+      "sha256": "0ee3e3a8d4e166bc3764c59888e859bd34cc43c11d7a275666782b04d5ec00c0",
+      "type": "html"
+    }
+  ]
+}

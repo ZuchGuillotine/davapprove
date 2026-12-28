@@ -1063,5 +1063,922 @@
   "url": "https://bentoncleanair.org/asbestos/renovation-demolition-projects/",
   "tier": "local",
   "region": "wa-benton"
+ },
+ {
+  "id": "wa-spokane-health",
+  "region": "wa-spokane",
+  "name": "Spokane Regional Health District",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-air-office",
+  "region": "wa-spokane",
+  "name": "Spokane Regional Clean Air Agency",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane",
+  "region": "wa-spokane",
+  "name": "Spokane County",
+  "url": "https://www.spokanecounty.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-tribe-spokane",
+  "region": "wa-spokane",
+  "name": "Spokane Tribe of Indians",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-spokane-tribe-kalispel",
+  "region": "wa-spokane",
+  "name": "Kalispel Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-spokane-tribe-coeur",
+  "region": "wa-spokane",
+  "name": "Coeur d’Alene Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-spokane-airway-heights",
+  "region": "wa-spokane",
+  "name": "Airway Heights",
+  "url": "https://cawh.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-cheney",
+  "region": "wa-spokane",
+  "name": "Cheney",
+  "url": "https://www.cityofcheney.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-deer-park",
+  "region": "wa-spokane",
+  "name": "Deer Park",
+  "url": "https://www.cityofdeerparkwa.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-fairfield",
+  "region": "wa-spokane",
+  "name": "Fairfield",
+  "url": "https://fairfieldwa.com/contact-us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-latah",
+  "region": "wa-spokane",
+  "name": "Latah",
+  "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-liberty-lake",
+  "region": "wa-spokane",
+  "name": "Liberty Lake",
+  "url": "https://www.libertylakewa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-medical-lake",
+  "region": "wa-spokane",
+  "name": "Medical Lake",
+  "url": "https://medical-lake.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-millwood",
+  "region": "wa-spokane",
+  "name": "Millwood",
+  "url": "https://www.millwoodwa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-rockford",
+  "region": "wa-spokane",
+  "name": "Rockford",
+  "url": "https://www.spokanecounty.gov/3201/Apply-for-a-Permit",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-spangle",
+  "region": "wa-spokane",
+  "name": "Spangle",
+  "url": "https://www.spanglewa.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-spokane",
+  "region": "wa-spokane",
+  "name": "Spokane",
+  "url": "https://my.spokanecity.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-spokane-valley",
+  "region": "wa-spokane",
+  "name": "Spokane Valley",
+  "url": "https://www.spokanevalleywa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-spokane-waverly",
+  "region": "wa-spokane",
+  "name": "Waverly",
+  "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-health",
+  "region": "wa-clark",
+  "name": "Clark County Public Health",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-air-office",
+  "region": "wa-clark",
+  "name": "Southwest Clean Air Agency",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark",
+  "region": "wa-clark",
+  "name": "Clark County",
+  "url": "https://clark.wa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-tribe-cowlitz",
+  "region": "wa-clark",
+  "name": "Cowlitz Indian Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-clark-tribe-yakama",
+  "region": "wa-clark",
+  "name": "Yakama Nation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-clark-battle-ground",
+  "region": "wa-clark",
+  "name": "Battle Ground",
+  "url": "https://www.cityofbg.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-camas",
+  "region": "wa-clark",
+  "name": "Camas",
+  "url": "https://www.cityofcamas.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-la-center",
+  "region": "wa-clark",
+  "name": "La Center",
+  "url": "https://ci.lacenter.wa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-ridgefield",
+  "region": "wa-clark",
+  "name": "Ridgefield",
+  "url": "https://ridgefieldwa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-vancouver",
+  "region": "wa-clark",
+  "name": "Vancouver",
+  "url": "https://www.cityofvancouver.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-washougal",
+  "region": "wa-clark",
+  "name": "Washougal",
+  "url": "https://www.cityofwashougal.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-woodland",
+  "region": "wa-clark",
+  "name": "Woodland",
+  "url": "https://www.ci.woodland.wa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clark-yacolt",
+  "region": "wa-clark",
+  "name": "Yacolt",
+  "url": "https://www.townofyacolt.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-cowlitz-health",
+  "region": "wa-cowlitz",
+  "name": "Cowlitz County Health and Human Services",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-cowlitz-air-office",
+  "region": "wa-cowlitz",
+  "name": "Southwest Clean Air Agency",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-cowlitz",
+  "region": "wa-cowlitz",
+  "name": "Cowlitz County",
+  "url": "https://www.co.cowlitz.wa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-cowlitz-tribe-cowlitz",
+  "region": "wa-cowlitz",
+  "name": "Cowlitz Indian Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-cowlitz-tribe-yakama",
+  "region": "wa-cowlitz",
+  "name": "Yakama Nation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-cowlitz-castle-rock",
+  "region": "wa-cowlitz",
+  "name": "Castle Rock",
+  "url": "https://ci.castle-rock.wa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-cowlitz-kalama",
+  "region": "wa-cowlitz",
+  "name": "Kalama",
+  "url": "https://www.cityofkalama.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-cowlitz-kelso",
+  "region": "wa-cowlitz",
+  "name": "Kelso",
+  "url": "https://www.kelso.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-cowlitz-longview",
+  "region": "wa-cowlitz",
+  "name": "Longview",
+  "url": "https://www.mylongview.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-cowlitz-woodland",
+  "region": "wa-cowlitz",
+  "name": "Woodland",
+  "url": "https://www.ci.woodland.wa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-health",
+  "region": "wa-grant",
+  "name": "Grant County Health District",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-air-office",
+  "region": "wa-grant",
+  "name": "Ecology Central Regional Office",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant",
+  "region": "wa-grant",
+  "name": "Grant County",
+  "url": "https://www.grantcountywa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-tribe-colville",
+  "region": "wa-grant",
+  "name": "Confederated Tribes of the Colville Reservation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-grant-tribe-yakama",
+  "region": "wa-grant",
+  "name": "Yakama Nation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-grant-coulee-city",
+  "region": "wa-grant",
+  "name": "Coulee City",
+  "url": "https://couleecitywa.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-coulee-dam",
+  "region": "wa-grant",
+  "name": "Coulee Dam",
+  "url": "https://townofcouleedam.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-electric-city",
+  "region": "wa-grant",
+  "name": "Electric City",
+  "url": "https://www.electriccity.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-ephrata",
+  "region": "wa-grant",
+  "name": "Ephrata",
+  "url": "https://www.ephrata.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-george",
+  "region": "wa-grant",
+  "name": "George",
+  "url": "https://www.cityofgeorge.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-grand-coulee",
+  "region": "wa-grant",
+  "name": "Grand Coulee",
+  "url": "https://gccitywa.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-hartline",
+  "region": "wa-grant",
+  "name": "Hartline",
+  "url": "https://www.grantcountywa.gov/1310/Hartline",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-krupp",
+  "region": "wa-grant",
+  "name": "Krupp",
+  "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-mattawa",
+  "region": "wa-grant",
+  "name": "Mattawa",
+  "url": "https://www.cityofmattawa.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-moses-lake",
+  "region": "wa-grant",
+  "name": "Moses Lake",
+  "url": "https://www.cityofml.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-quincy",
+  "region": "wa-grant",
+  "name": "Quincy",
+  "url": "https://www.quincywashington.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-royal-city",
+  "region": "wa-grant",
+  "name": "Royal City",
+  "url": "https://www.royalcitywa.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-soap-lake",
+  "region": "wa-grant",
+  "name": "Soap Lake",
+  "url": "https://www.soaplakewa.gov",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-warden",
+  "region": "wa-grant",
+  "name": "Warden",
+  "url": "https://cityofwarden.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grant-wilson-creek",
+  "region": "wa-grant",
+  "name": "Wilson Creek",
+  "url": "https://www.wilsoncreekwa.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-franklin-health",
+  "region": "wa-franklin",
+  "name": "Benton-Franklin Health District",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-franklin-air-office",
+  "region": "wa-franklin",
+  "name": "Ecology Eastern Regional Office",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-franklin",
+  "region": "wa-franklin",
+  "name": "Franklin County",
+  "url": "https://www.franklincountywa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-franklin-tribe-yakama",
+  "region": "wa-franklin",
+  "name": "Yakama Nation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-franklin-tribe-umatilla",
+  "region": "wa-franklin",
+  "name": "Confederated Tribes of the Umatilla Indian Reservation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-franklin-tribe-nez-perce",
+  "region": "wa-franklin",
+  "name": "Nez Perce Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-franklin-connell",
+  "region": "wa-franklin",
+  "name": "Connell",
+  "url": "https://www.cityofconnell.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-franklin-kahlotus",
+  "region": "wa-franklin",
+  "name": "Kahlotus",
+  "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-franklin-mesa",
+  "region": "wa-franklin",
+  "name": "Mesa",
+  "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-franklin-pasco",
+  "region": "wa-franklin",
+  "name": "Pasco",
+  "url": "https://www.pasco-wa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-island-health",
+  "region": "wa-island",
+  "name": "Island County Public Health",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-island-air-office",
+  "region": "wa-island",
+  "name": "Northwest Clean Air Agency",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-island",
+  "region": "wa-island",
+  "name": "Island County",
+  "url": "https://www.islandcountywa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-island-tribe-swinomish",
+  "region": "wa-island",
+  "name": "Swinomish Indian Tribal Community",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-island-tribe-tulalip",
+  "region": "wa-island",
+  "name": "Tulalip Tribes",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-island-tribe-stillaguamish",
+  "region": "wa-island",
+  "name": "Stillaguamish Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-island-tribe-upper-skagit",
+  "region": "wa-island",
+  "name": "Upper Skagit Indian Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-island-coupeville",
+  "region": "wa-island",
+  "name": "Coupeville",
+  "url": "https://townofcoupeville.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-island-langley",
+  "region": "wa-island",
+  "name": "Langley",
+  "url": "https://www.langleywa.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-island-oak-harbor",
+  "region": "wa-island",
+  "name": "Oak Harbor",
+  "url": "https://www.oakharbor.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-health",
+  "region": "wa-lewis",
+  "name": "Lewis County Public Health and Social Services",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-air-office",
+  "region": "wa-lewis",
+  "name": "Southwest Clean Air Agency",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis",
+  "region": "wa-lewis",
+  "name": "Lewis County",
+  "url": "https://lewiscountywa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-tribe-chehalis",
+  "region": "wa-lewis",
+  "name": "Confederated Tribes of the Chehalis Reservation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-lewis-tribe-cowlitz",
+  "region": "wa-lewis",
+  "name": "Cowlitz Indian Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-lewis-tribe-nisqually",
+  "region": "wa-lewis",
+  "name": "Nisqually Indian Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-lewis-centralia",
+  "region": "wa-lewis",
+  "name": "Centralia",
+  "url": "https://www.cityofcentralia.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-chehalis",
+  "region": "wa-lewis",
+  "name": "Chehalis",
+  "url": "https://www.ci.chehalis.wa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-morton",
+  "region": "wa-lewis",
+  "name": "Morton",
+  "url": "https://www.visitmorton.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-mossyrock",
+  "region": "wa-lewis",
+  "name": "Mossyrock",
+  "url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-napavine",
+  "region": "wa-lewis",
+  "name": "Napavine",
+  "url": "https://www.cityofnapavine.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-pe-ell",
+  "region": "wa-lewis",
+  "name": "Pe Ell",
+  "url": "https://www.townofpeell.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-toledo",
+  "region": "wa-lewis",
+  "name": "Toledo",
+  "url": "https://www.toledowa.us/1382/Ordinances-Agreements",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-vader",
+  "region": "wa-lewis",
+  "name": "Vader",
+  "url": "https://www.vaderwa.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-lewis-winlock",
+  "region": "wa-lewis",
+  "name": "Winlock",
+  "url": "https://cityofwinlock.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-chelan-health",
+  "region": "wa-chelan",
+  "name": "Chelan-Douglas Health District",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-chelan-air-office",
+  "region": "wa-chelan",
+  "name": "Ecology Central Regional Office",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-chelan",
+  "region": "wa-chelan",
+  "name": "Chelan County",
+  "url": "https://www.co.chelan.wa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-chelan-tribe-colville",
+  "region": "wa-chelan",
+  "name": "Confederated Tribes of the Colville Reservation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-chelan-tribe-yakama",
+  "region": "wa-chelan",
+  "name": "Yakama Nation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-chelan-cashmere",
+  "region": "wa-chelan",
+  "name": "Cashmere",
+  "url": "https://www.cityofcashmere.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-chelan-chelan",
+  "region": "wa-chelan",
+  "name": "Chelan",
+  "url": "https://cityofchelan.gov",
+  "tier": "local"
+ },
+ {
+  "id": "wa-chelan-entiat",
+  "region": "wa-chelan",
+  "name": "Entiat",
+  "url": "https://www.entiatwa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-chelan-leavenworth",
+  "region": "wa-chelan",
+  "name": "Leavenworth",
+  "url": "https://cityofleavenworth.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-chelan-wenatchee",
+  "region": "wa-chelan",
+  "name": "Wenatchee",
+  "url": "https://www.wenatcheewa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clallam-health",
+  "region": "wa-clallam",
+  "name": "Clallam County Environmental Health",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clallam-air-office",
+  "region": "wa-clallam",
+  "name": "Olympic Region Clean Air Agency",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clallam",
+  "region": "wa-clallam",
+  "name": "Clallam County",
+  "url": "https://www.clallamcountywa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clallam-tribe-makah",
+  "region": "wa-clallam",
+  "name": "Makah Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-clallam-tribe-quileute",
+  "region": "wa-clallam",
+  "name": "Quileute Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-clallam-tribe-lower-elwha",
+  "region": "wa-clallam",
+  "name": "Lower Elwha Klallam Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-clallam-tribe-jamestown",
+  "region": "wa-clallam",
+  "name": "Jamestown S’Klallam Tribe",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-clallam-forks",
+  "region": "wa-clallam",
+  "name": "Forks",
+  "url": "https://forkswashington.org/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clallam-port-angeles",
+  "region": "wa-clallam",
+  "name": "Port Angeles",
+  "url": "https://www.cityofpa.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-clallam-sequim",
+  "region": "wa-clallam",
+  "name": "Sequim",
+  "url": "https://www.sequimwa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-health",
+  "region": "wa-grays-harbor",
+  "name": "Grays Harbor County Environmental Health",
+  "url": "https://doh.wa.gov/community-and-environment/wastewater-management/site-sewage-systems-oss/management-strategy/management-roles",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-air-office",
+  "region": "wa-grays-harbor",
+  "name": "Olympic Region Clean Air Agency",
+  "url": "https://apps.ecology.wa.gov/publications/documents/1402010.pdf",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor",
+  "region": "wa-grays-harbor",
+  "name": "Grays Harbor County",
+  "url": "https://www.graysharbor.us/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-tribe-quinault",
+  "region": "wa-grays-harbor",
+  "name": "Quinault Indian Nation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-grays-harbor-tribe-chehalis",
+  "region": "wa-grays-harbor",
+  "name": "Confederated Tribes of the Chehalis Reservation",
+  "url": "https://goia.wa.gov/tribal-directory",
+  "tier": "tribal"
+ },
+ {
+  "id": "wa-grays-harbor-aberdeen",
+  "region": "wa-grays-harbor",
+  "name": "Aberdeen",
+  "url": "https://www.aberdeenwa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-cosmopolis",
+  "region": "wa-grays-harbor",
+  "name": "Cosmopolis",
+  "url": "https://www.cosmopoliswa.gov/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-elma",
+  "region": "wa-grays-harbor",
+  "name": "Elma",
+  "url": "https://cityofelma.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-hoquiam",
+  "region": "wa-grays-harbor",
+  "name": "Hoquiam",
+  "url": "https://cityofhoquiam.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-mccleary",
+  "region": "wa-grays-harbor",
+  "name": "McCleary",
+  "url": "https://www.cityofmccleary.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-montesano",
+  "region": "wa-grays-harbor",
+  "name": "Montesano",
+  "url": "https://cityofmontesano.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-oakville",
+  "region": "wa-grays-harbor",
+  "name": "Oakville",
+  "url": "https://www.oakvillecityhall.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-ocean-shores",
+  "region": "wa-grays-harbor",
+  "name": "Ocean Shores",
+  "url": "https://www.osgov.com/",
+  "tier": "local"
+ },
+ {
+  "id": "wa-grays-harbor-westport",
+  "region": "wa-grays-harbor",
+  "name": "Westport",
+  "url": "https://www.ci.westport.wa.us/",
+  "tier": "local"
  }
 ]

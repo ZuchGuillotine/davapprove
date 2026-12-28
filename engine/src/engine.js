@@ -196,7 +196,7 @@ function createEngine(deps = {}) {
     const wanted = countyId ? counties.filter(county => county.id === countyId) : counties;
     if (!wanted.length) throw new EngineError(422, 'unsupported_county', 'This county is outside current coverage.');
     if (queryPlace.outside) return { hits: [], failed_counties: [], truncated: false };
-    const parcelSearch = /^(?:P?\d[\d-]+)$/i.test(raw);
+    const parcelSearch = /^(?=.*\d{3})[A-Z0-9.-]{3,24}$/i.test(raw);
     const matchesStreet = row => parcelSearch ? raw.toUpperCase() === String(row.parcel_key).toUpperCase()
       : queryPlace.street === parseAddress(row.street || row.label).street;
     const settled = await Promise.allSettled(wanted.map(async county => {

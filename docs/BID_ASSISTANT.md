@@ -335,3 +335,7 @@ The legacy utility.arcgis.com parcel service returned “Error invoking service�
 ## December 1, 2026 — Thurston County
 
 Added the county and all seven municipal authority profiles, independently sourced tribal/state/federal screening, habitat review overlays and published fee components. See [source verification and limits](THURSTON_SOURCES.md). Rainier adopted rates, ambiguous published bands, actual habitat impact, geological constraints and remaining consultant/utility scope stay explicit quote gaps. No permit-history ingestion or approval-model change.
+
+## December 27, 2026 expansion
+
+The [ten-county register](TEN_COUNTIES.md) covers Spokane, Clark, Cowlitz, Grant, Franklin, Island, Lewis, Chelan, Clallam and Grays Harbor. The new routes use county-scoped statewide parcels, municipal boundaries, jurisdiction-matched preliminary zoning and shared regional screening. Coverage now spans 19 counties. Check the register for published building calculations, historical contingencies and quote-only authorities. The first schedule review is due January 1, 2027.

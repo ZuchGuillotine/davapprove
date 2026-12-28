@@ -1,5 +1,7 @@
 # davapprove
 
+December 27, 2026 — [Ten-county bidding coverage and source register](docs/TEN_COUNTIES.md) with all 73 municipalities, fee scopes and remaining quote requests.
+
 December 13, 2026: [Yakima, Whatcom and Benton source/coverage audit](docs/YAKIMA_WHATCOM_BENTON_COVERAGE.md), including all 26 municipalities, fee gaps and verification.
 
 Property-development feasibility and approval coordination, starting with Kitsap County, Washington.

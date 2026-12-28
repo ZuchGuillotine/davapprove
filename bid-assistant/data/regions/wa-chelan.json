@@ -1,0 +1,378 @@
+{
+  "id": "wa-chelan",
+  "county": "Chelan",
+  "center": [
+    47.68,
+    -120.42
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-chelan-county-profile",
+      "name": "County",
+      "agency": "wa-chelan",
+      "citations": [
+        "wa-chelan-county-source",
+        "rcw-19.27.085",
+        "wa-chelan-parcels",
+        "wa-chelan-hydro",
+        "wa-chelan-slides",
+        "wa-chelan-county-code",
+        "wa-chelan-county-components"
+      ],
+      "fees": [
+        {
+          "fee": "wa-chelan-county-zoning",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-chelan-county-flood",
+          "trigger": "conditional_flood"
+        },
+        {
+          "fee": "wa-chelan-county-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-chelan-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Zoning review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.co.chelan.wa.us/files/community-development/documents/FEE%20SCHEDULE%20RESOLUTION%202025.pdf",
+      "siting": "Ask Chelan County planning to check wildfire access, steep slopes, orchard conflicts and shoreline setbacks. Verify applicability at the actual building location."
+    },
+    "Cashmere": {
+      "id": "wa-chelan-cashmere-profile",
+      "name": "Cashmere",
+      "agency": "wa-chelan-cashmere",
+      "citations": [
+        "wa-chelan-cashmere-source",
+        "rcw-19.27.085",
+        "wa-chelan-parcels",
+        "wa-chelan-hydro",
+        "wa-chelan-slides",
+        "wa-chelan-cashmere-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-chelan-cashmere-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofcashmere.org/services/building/faq-s",
+      "siting": "Ask Cashmere planning to check wildfire access, steep slopes, orchard conflicts and shoreline setbacks. Verify applicability at the actual building location."
+    },
+    "Chelan": {
+      "id": "wa-chelan-chelan-profile",
+      "name": "Chelan",
+      "agency": "wa-chelan-chelan",
+      "citations": [
+        "wa-chelan-chelan-source",
+        "rcw-19.27.085",
+        "wa-chelan-parcels",
+        "wa-chelan-hydro",
+        "wa-chelan-slides",
+        "wa-chelan-chelan-code",
+        "wa-chelan-chelan-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-chelan-chelan-building",
+          "trigger": "conditional_home"
+        },
+        {
+          "fee": "wa-chelan-chelan-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "formula contingency",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofchelan.gov/DocumentCenter/View/1568/2026-Rate-and-Fee-Schedule",
+      "siting": "Ask Chelan planning to check wildfire access, steep slopes, orchard conflicts and shoreline setbacks. Verify applicability at the actual building location."
+    },
+    "Entiat": {
+      "id": "wa-chelan-entiat-profile",
+      "name": "Entiat",
+      "agency": "wa-chelan-entiat",
+      "citations": [
+        "wa-chelan-entiat-source",
+        "rcw-19.27.085",
+        "wa-chelan-parcels",
+        "wa-chelan-hydro",
+        "wa-chelan-slides",
+        "wa-chelan-entiat-code",
+        "wa-chelan-entiat-components"
+      ],
+      "fees": [
+        {
+          "fee": "wa-chelan-entiat-deposit",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-chelan-entiat-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Review deposit only",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cms2.revize.com/revize/cityofentiat/RES%202026-540%2C%20Amending%202025-436%20Rate%20and%20Fee%20Schedule%20Fees%20to%20be%20charged%20for%20water%20and%20sewer%20rates%20%26%20utilities.pdf?t=202604011109110",
+      "siting": "Ask Entiat planning to check wildfire access, steep slopes, orchard conflicts and shoreline setbacks. Verify applicability at the actual building location."
+    },
+    "Leavenworth": {
+      "id": "wa-chelan-leavenworth-profile",
+      "name": "Leavenworth",
+      "agency": "wa-chelan-leavenworth",
+      "citations": [
+        "wa-chelan-leavenworth-source",
+        "rcw-19.27.085",
+        "wa-chelan-parcels",
+        "wa-chelan-hydro",
+        "wa-chelan-slides",
+        "wa-chelan-leavenworth-code",
+        "wa-chelan-leavenworth-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-chelan-leavenworth-building",
+          "trigger": "conditional_structure"
+        },
+        {
+          "fee": "wa-chelan-leavenworth-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "packet allowance",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cityofleavenworth.com/wp-content/uploads/2026/05/05.12.2026-CC_Packet.pdf",
+      "siting": "Ask Leavenworth planning to check architectural review and wildfire access. Verify applicability at the actual building location."
+    },
+    "Wenatchee": {
+      "id": "wa-chelan-wenatchee-profile",
+      "name": "Wenatchee",
+      "agency": "wa-chelan-wenatchee",
+      "citations": [
+        "wa-chelan-wenatchee-source",
+        "rcw-19.27.085",
+        "wa-chelan-parcels",
+        "wa-chelan-hydro",
+        "wa-chelan-slides",
+        "wa-chelan-wenatchee-code",
+        "wa-chelan-wenatchee-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-chelan-wenatchee-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-chelan-wenatchee-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.wenatcheewa.gov/government/community-development/building",
+      "siting": "Ask Wenatchee planning to check wildfire access, steep slopes, orchard conflicts and shoreline setbacks. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [],
+  "health_agency": "wa-chelan-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-chelan-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-chelan-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "222010600080",
+      "label": "Wenatchee civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "007"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Chelan County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-chelan-tribe-colville",
+        "citation": "wa-chelan-tribe-colville",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-chelan-tribe-yakama",
+        "citation": "wa-chelan-tribe-yakama",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-chelan-tribe-colville",
+        "pattern": "Colville"
+      },
+      {
+        "agency": "wa-chelan-tribe-yakama",
+        "pattern": "Yakama"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-chelan-air-office",
+  "air_citation": "wa-chelan-air",
+  "air_fee": "wa-chelan-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Confirm basin-specific mitigation and water supply in the Wenatchee and Chelan watersheds. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-chelan-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-chelan-zoning"
+}

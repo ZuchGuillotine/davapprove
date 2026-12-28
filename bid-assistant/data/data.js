@@ -61,11 +61,61 @@
     "id": "wa-benton",
     "name": "Benton County, WA",
     "available": true
+   },
+   {
+    "id": "wa-spokane",
+    "name": "Spokane County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-clark",
+    "name": "Clark County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-cowlitz",
+    "name": "Cowlitz County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-grant",
+    "name": "Grant County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-franklin",
+    "name": "Franklin County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-island",
+    "name": "Island County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-lewis",
+    "name": "Lewis County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-chelan",
+    "name": "Chelan County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-clallam",
+    "name": "Clallam County, WA",
+    "available": true
+   },
+   {
+    "id": "wa-grays-harbor",
+    "name": "Grays Harbor County, WA",
+    "available": true
    }
   ],
   "agency_routing_checked": "2026-11-14",
   "municipal_fees_checked": "2026-11-14",
-  "shared_revision": "eb9d281548f211f4"
+  "shared_revision": "d98639b18fa4b48c"
  },
  "citations": {
   "kcc-19.100.110": {

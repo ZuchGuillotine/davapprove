@@ -1,0 +1,626 @@
+{
+  "id": "wa-grant",
+  "county": "Grant",
+  "center": [
+    47.2,
+    -119.48
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-grant-county-profile",
+      "name": "County",
+      "agency": "wa-grant",
+      "citations": [
+        "wa-grant-county-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-county-code",
+        "wa-grant-county-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-county-building",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-grant-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "dated building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.grantcountywa.gov/DocumentCenter/View/9741/2024-Adopted-Fee-Schedule-Building--Fire?bidId=",
+      "siting": "Ask Grant County planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Coulee City": {
+      "id": "wa-grant-coulee-city-profile",
+      "name": "Coulee City",
+      "agency": "wa-grant-coulee-city",
+      "citations": [
+        "wa-grant-coulee-city-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-coulee-city-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-coulee-city-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://couleecitywa.org/building-permits-and-inspections",
+      "siting": "Ask Coulee City planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Coulee Dam": {
+      "id": "wa-grant-coulee-dam-profile",
+      "name": "Coulee Dam",
+      "agency": "wa-grant-coulee-dam",
+      "citations": [
+        "wa-grant-coulee-dam-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-coulee-dam-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-coulee-dam-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://townofcouleedam.org/forms",
+      "siting": "Ask Coulee Dam planning to check county line, federal project lands and tribal jurisdiction. Verify applicability at the actual building location."
+    },
+    "Electric City": {
+      "id": "wa-grant-electric-city-profile",
+      "name": "Electric City",
+      "agency": "wa-grant-electric-city",
+      "citations": [
+        "wa-grant-electric-city-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-electric-city-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-electric-city-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cms3.revize.com/revize/electriccity/Building%20Permit%20042024.pdf",
+      "siting": "Ask Electric City planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Ephrata": {
+      "id": "wa-grant-ephrata-profile",
+      "name": "Ephrata",
+      "agency": "wa-grant-ephrata",
+      "citations": [
+        "wa-grant-ephrata-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-ephrata-code",
+        "wa-grant-ephrata-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-ephrata-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-grant-ephrata-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-grant-ephrata-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "dated building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.ephrata.org/DocumentCenter/View/532",
+      "siting": "Ask Ephrata planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "George": {
+      "id": "wa-grant-george-profile",
+      "name": "George",
+      "agency": "wa-grant-george",
+      "citations": [
+        "wa-grant-george-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-george-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-george-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofgeorge.org/wp-content/uploads/Bldg-Permit-application.pdf",
+      "siting": "Ask George planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Grand Coulee": {
+      "id": "wa-grant-grand-coulee-profile",
+      "name": "Grand Coulee",
+      "agency": "wa-grant-grand-coulee",
+      "citations": [
+        "wa-grant-grand-coulee-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-grand-coulee-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-grand-coulee-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://gccitywa.org/",
+      "siting": "Ask Grand Coulee planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Hartline": {
+      "id": "wa-grant-hartline-profile",
+      "name": "Hartline",
+      "agency": "wa-grant-hartline",
+      "citations": [
+        "wa-grant-hartline-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-hartline-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.grantcountywa.gov/1310/Hartline",
+      "siting": "Ask Hartline planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Krupp": {
+      "id": "wa-grant-krupp-profile",
+      "name": "Krupp",
+      "agency": "wa-grant-krupp",
+      "citations": [
+        "wa-grant-krupp-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-krupp-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
+      "siting": "Ask Krupp planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Mattawa": {
+      "id": "wa-grant-mattawa-profile",
+      "name": "Mattawa",
+      "agency": "wa-grant-mattawa",
+      "citations": [
+        "wa-grant-mattawa-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-mattawa-code",
+        "wa-grant-mattawa-components"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-mattawa-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-grant-mattawa-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-grant-mattawa-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Planning only",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/MA4530/laws/LF2588595.pdf",
+      "siting": "Ask Mattawa planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Moses Lake": {
+      "id": "wa-grant-moses-lake-profile",
+      "name": "Moses Lake",
+      "agency": "wa-grant-moses-lake",
+      "citations": [
+        "wa-grant-moses-lake-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-moses-lake-code",
+        "wa-grant-moses-lake-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-grant-moses-lake-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.cityofml.com/DocumentCenter/View/4898/2026-Fee-Schedule?bidId=",
+      "siting": "Ask Moses Lake planning to check lake setbacks, flood zones and irrigation access. Verify applicability at the actual building location."
+    },
+    "Quincy": {
+      "id": "wa-grant-quincy-profile",
+      "name": "Quincy",
+      "agency": "wa-grant-quincy",
+      "citations": [
+        "wa-grant-quincy-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-quincy-code",
+        "wa-grant-quincy-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-grant-quincy-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://quincywashington.us/DocumentCenter/View/1781/2026-Rate-Resolution-PDF",
+      "siting": "Ask Quincy planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Royal City": {
+      "id": "wa-grant-royal-city-profile",
+      "name": "Royal City",
+      "agency": "wa-grant-royal-city",
+      "citations": [
+        "wa-grant-royal-city-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-royal-city-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-royal-city-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://royalcitywa.org/contact-us",
+      "siting": "Ask Royal City planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Soap Lake": {
+      "id": "wa-grant-soap-lake-profile",
+      "name": "Soap Lake",
+      "agency": "wa-grant-soap-lake",
+      "citations": [
+        "wa-grant-soap-lake-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-soap-lake-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-soap-lake-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.soaplakewa.gov/planning",
+      "siting": "Ask Soap Lake planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Warden": {
+      "id": "wa-grant-warden-profile",
+      "name": "Warden",
+      "agency": "wa-grant-warden",
+      "citations": [
+        "wa-grant-warden-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-warden-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-warden-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://cityofwarden.org/building-permits-and-inspections",
+      "siting": "Ask Warden planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    },
+    "Wilson Creek": {
+      "id": "wa-grant-wilson-creek-profile",
+      "name": "Wilson Creek",
+      "agency": "wa-grant-wilson-creek",
+      "citations": [
+        "wa-grant-wilson-creek-source",
+        "rcw-19.27.085",
+        "wa-grant-parcels",
+        "wa-grant-hydro",
+        "wa-grant-slides",
+        "wa-grant-wilson-creek-code"
+      ],
+      "fees": [
+        {
+          "fee": "wa-grant-wilson-creek-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://ecode360.com/52080163",
+      "siting": "Ask Wilson Creek planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [],
+  "health_agency": "wa-grant-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-grant-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-grant-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "311023000",
+      "label": "Moses Lake civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "025"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Grant County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-grant-tribe-colville",
+        "citation": "wa-grant-tribe-colville",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-grant-tribe-yakama",
+        "citation": "wa-grant-tribe-yakama",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-grant-tribe-colville",
+        "pattern": "Colville"
+      },
+      {
+        "agency": "wa-grant-tribe-yakama",
+        "pattern": "Yakama"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-grant-air-office",
+  "air_citation": "wa-grant-air",
+  "air_fee": "wa-grant-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Check groundwater restrictions and delivery rights separately from irrigation district service. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-grant-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-grant-zoning"
+}

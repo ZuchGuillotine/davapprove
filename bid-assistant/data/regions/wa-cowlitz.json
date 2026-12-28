@@ -1,0 +1,370 @@
+{
+  "id": "wa-cowlitz",
+  "county": "Cowlitz",
+  "center": [
+    46.18,
+    -122.79
+  ],
+  "zoom": 10,
+  "schema_version": 1,
+  "checked": "2026-12-27",
+  "valid_through": "2026-12-31",
+  "profiles": {
+    "County": {
+      "id": "wa-cowlitz-county-profile",
+      "name": "County",
+      "agency": "wa-cowlitz",
+      "citations": [
+        "wa-cowlitz-county-source",
+        "rcw-19.27.085",
+        "wa-cowlitz-parcels",
+        "wa-cowlitz-hydro",
+        "wa-cowlitz-slides",
+        "wa-cowlitz-county-code",
+        "wa-cowlitz-county-schedule",
+        "wa-cowlitz-county-worksheet"
+      ],
+      "fees": [
+        {
+          "fee": "wa-cowlitz-county-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-cowlitz-county-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.co.cowlitz.wa.us/DocumentCenter/View/38932/APPROVED-FEES---JULY-1-2026",
+      "siting": "Ask Cowlitz County planning to check riverbank setbacks, floodway limits, channel migration and steep slopes. Verify applicability at the actual building location."
+    },
+    "Castle Rock": {
+      "id": "wa-cowlitz-castle-rock-profile",
+      "name": "Castle Rock",
+      "agency": "wa-cowlitz-castle-rock",
+      "citations": [
+        "wa-cowlitz-castle-rock-source",
+        "rcw-19.27.085",
+        "wa-cowlitz-parcels",
+        "wa-cowlitz-hydro",
+        "wa-cowlitz-slides",
+        "wa-cowlitz-castle-rock-code",
+        "wa-cowlitz-castle-rock-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-cowlitz-castle-rock-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-cowlitz-castle-rock-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.ci.castle-rock.wa.us/download/Master-Fee-Schedule.pdf",
+      "siting": "Ask Castle Rock planning to check riverbank setbacks, floodway limits, channel migration and steep slopes. Verify applicability at the actual building location."
+    },
+    "Kalama": {
+      "id": "wa-cowlitz-kalama-profile",
+      "name": "Kalama",
+      "agency": "wa-cowlitz-kalama",
+      "citations": [
+        "wa-cowlitz-kalama-source",
+        "rcw-19.27.085",
+        "wa-cowlitz-parcels",
+        "wa-cowlitz-hydro",
+        "wa-cowlitz-slides"
+      ],
+      "fees": [
+        {
+          "fee": "wa-cowlitz-kalama-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Quote required",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://library.municode.com/wa/kalama/codes/municipal_code",
+      "siting": "Ask Kalama planning to check riverbank setbacks, floodway limits, channel migration and steep slopes. Verify applicability at the actual building location."
+    },
+    "Kelso": {
+      "id": "wa-cowlitz-kelso-profile",
+      "name": "Kelso",
+      "agency": "wa-cowlitz-kelso",
+      "citations": [
+        "wa-cowlitz-kelso-source",
+        "rcw-19.27.085",
+        "wa-cowlitz-parcels",
+        "wa-cowlitz-hydro",
+        "wa-cowlitz-slides",
+        "wa-cowlitz-kelso-code",
+        "wa-cowlitz-kelso-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-cowlitz-kelso-building",
+          "trigger": "structure"
+        },
+        {
+          "fee": "wa-cowlitz-kelso-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.kelso.gov/DocumentCenter/View/1851/Master-Fee-Schedule?bidId=",
+      "siting": "Ask Kelso planning to check riverbank setbacks, floodway limits, channel migration and steep slopes. Verify applicability at the actual building location."
+    },
+    "Longview": {
+      "id": "wa-cowlitz-longview-profile",
+      "name": "Longview",
+      "agency": "wa-cowlitz-longview",
+      "citations": [
+        "wa-cowlitz-longview-source",
+        "rcw-19.27.085",
+        "wa-cowlitz-parcels",
+        "wa-cowlitz-hydro",
+        "wa-cowlitz-slides",
+        "wa-cowlitz-longview-code",
+        "wa-cowlitz-longview-schedule"
+      ],
+      "fees": [
+        {
+          "fee": "wa-cowlitz-longview-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-cowlitz-longview-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "building + review",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.mylongview.com/152/Building-Division",
+      "siting": "Ask Longview planning to check riverbank setbacks, floodway limits, channel migration and steep slopes. Verify applicability at the actual building location."
+    },
+    "Woodland": {
+      "id": "wa-cowlitz-woodland-profile",
+      "name": "Woodland",
+      "agency": "wa-cowlitz-woodland",
+      "citations": [
+        "wa-cowlitz-woodland-source",
+        "rcw-19.27.085",
+        "wa-cowlitz-parcels",
+        "wa-cowlitz-hydro",
+        "wa-cowlitz-slides",
+        "wa-cowlitz-woodland-code",
+        "wa-cowlitz-woodland-components"
+      ],
+      "fees": [
+        {
+          "fee": "wa-cowlitz-woodland-park",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-cowlitz-woodland-remaining",
+          "trigger": "development"
+        }
+      ],
+      "checks": [],
+      "coverage": "Park impact only",
+      "reviewed_on": "2026-12-27",
+      "review_due": "2027-01-01",
+      "reference_url": "https://www.ci.woodland.wa.us/building/page/building-permit-and-impact-fees",
+      "siting": "Ask Woodland planning to check county line, floodplain and utility service boundary. Verify applicability at the actual building location."
+    }
+  },
+  "electrical_cities": [],
+  "health_agency": "wa-cowlitz-health",
+  "septic_authority_guard": true,
+  "fallback_fee": "wa-cowlitz-unpriced-local",
+  "coverage_note": "Early bid only. Confirm mapped stream, wetland and flood footprints, geologic hazards and regulatory buffers with the local authority. Unmapped features may still constrain the site. Check prior approvals separately.",
+  "critical_area_note": "County critical-area rules apply to county jurisdiction; municipal codes and tribal authority are separate. Verify adopted ordinance, site classification and vesting before applying a buffer. Proposed updates are not adopted requirements.",
+  "search_distance_note": "Map search distances are evidence search extents, not regulatory buffers.",
+  "layers": [
+    {
+      "id": "census_state_reservation",
+      "label": "State American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/4",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_trust",
+      "label": "Off-reservation trust lands",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/3",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "census_reservation",
+      "label": "Federal American Indian reservations",
+      "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/AIANNHA/MapServer/2",
+      "fields": [
+        "NAME"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "U.S. Census Bureau",
+      "caveat": "Current TIGERweb reference boundaries, not parcel title or a determination of tribal jurisdiction. Confirm land status with the Tribe."
+    },
+    {
+      "id": "zoning",
+      "label": "Preliminary zoning",
+      "url": "https://services6.arcgis.com/tboeqGwETr5ppr5Q/arcgis/rest/services/WAZA_Prototype_Layers/FeatureServer/0",
+      "fields": [
+        "ZoneID",
+        "ZoneName",
+        "Jurisdiction"
+      ],
+      "kind": "attributes",
+      "group": "jurisdiction",
+      "publisher": "Washington Department of Commerce",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved."
+    },
+    {
+      "id": "stream",
+      "label": "Stream inventory",
+      "url": "https://gis.dnr.wa.gov/site2/rest/services/Public_Forest_Practices/WADNR_PUBLIC_FP_Hydro/MapServer/0",
+      "fields": [
+        "WC_GNIS_NM",
+        "FP_WTRTY_CD"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    },
+    {
+      "id": "geohazard",
+      "label": "Compiled landslide inventory",
+      "url": "https://gis.dnr.wa.gov/site3/rest/services/Geology/Landslide_Inventory_Database/MapServer/131",
+      "fields": [
+        "LANDSLIDE_ID",
+        "LANDSLIDE_TYPE"
+      ],
+      "kind": "features",
+      "group": "critical",
+      "publisher": "Washington Department of Natural Resources",
+      "caveat": "Screening inventory, not a delineation, title determination or regulatory buffer. Missing coverage remains unresolved.",
+      "search_ft": 400
+    }
+  ],
+  "exclude_shared_layers": [
+    "tribal_lands"
+  ],
+  "tribal_boundary_sources": [
+    "census_reservation",
+    "census_trust",
+    "census_state_reservation"
+  ],
+  "strict_land_checks": true,
+  "land_citation": "wa-cowlitz-tribal-gis",
+  "examples": [
+    {
+      "parcel_key": "01690",
+      "label": "Longview civic site",
+      "type": "new_sfr"
+    }
+  ],
+  "parcel": {
+    "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+    "key": "ORIG_PARCEL_ID",
+    "fields": [
+      "ORIG_PARCEL_ID",
+      "SITUS_ADDRESS"
+    ],
+    "address": [
+      "SITUS_ADDRESS"
+    ],
+    "situs_locality": {
+      "city": "SITUS_CITY_NM",
+      "zip": "SITUS_ZIP_NR"
+    },
+    "multiline_situs": true,
+    "fips": "015"
+  },
+  "city": {
+    "url": "https://data.wsdot.wa.gov/arcgis/rest/services/Shared/CityLimits/MapServer/2",
+    "fields": [
+      "CityName",
+      "LastUpdate"
+    ],
+    "name_field": "CityName",
+    "publisher": "WSDOT / Washington Office of Financial Management"
+  },
+  "zoning": {
+    "code_field": "ZoneID",
+    "name_field": "ZoneName",
+    "authority_field": "Jurisdiction"
+  },
+  "routing": {
+    "checked": "2026-12-27",
+    "jurisdiction": "Cowlitz County independent tribal/state/federal screening",
+    "tribal_contacts": [
+      {
+        "agency": "wa-cowlitz-tribe-cowlitz",
+        "citation": "wa-cowlitz-tribe-cowlitz",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      },
+      {
+        "agency": "wa-cowlitz-tribe-yakama",
+        "citation": "wa-cowlitz-tribe-yakama",
+        "reason": "Confirm actual land status, affected treaty resources and consultation independently of county records."
+      }
+    ],
+    "tribal_name_matches": [
+      {
+        "agency": "wa-cowlitz-tribe-cowlitz",
+        "pattern": "Cowlitz"
+      },
+      {
+        "agency": "wa-cowlitz-tribe-yakama",
+        "pattern": "Yakama"
+      }
+    ],
+    "tribal_contact_limit": "Listed Tribes are starting contacts, not an exhaustive affected-Tribe list. Lead agencies and Tribes determine treaty interests, consultation and permitting authority; proximity alone does not establish a tribal permit requirement."
+  },
+  "air_agency": "wa-cowlitz-air-office",
+  "air_citation": "wa-cowlitz-air",
+  "air_fee": "wa-cowlitz-demolition",
+  "checks": [
+    {
+      "id": "water",
+      "title": "Water source and watershed review",
+      "trigger": "structure",
+      "level": "possible",
+      "basis": "confirm",
+      "why": "Verify basin closures and service availability near the Cowlitz and lower Columbia. Verify lawful domestic supply and any mitigation independently of the building permit.",
+      "citations": [
+        "wa-cowlitz-water"
+      ],
+      "costs": [],
+      "agency": "ecology"
+    }
+  ],
+  "zoning_citation": "wa-cowlitz-zoning"
+}
