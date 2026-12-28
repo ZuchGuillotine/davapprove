@@ -99,6 +99,8 @@ test('built public pages publish real content, source-backed coverage and workin
   const schema = JSON.parse(home.match(/<script type="application\/ld\+json">([^<]+)<\/script>/)[1]);
   assert.equal(schema['@type'], 'WebSite');
   assert.equal(schema.url, apex + '/');
+  const municipalities = new Set();
+  const population = JSON.parse(await readFile(new URL('../web/county-populations-2026.json', import.meta.url), 'utf8'));
   for (const { id, name } of supportedCounties) {
     assert.ok(home.includes(name.replace(/, WA$/, '')));
     const article = coverage.split('<article id="' + id + '">')[1]?.split('</article>')[0];
@@ -106,9 +108,12 @@ test('built public pages publish real content, source-backed coverage and workin
     assert.ok(article?.includes('<h3>' + county + '</h3>'), county);
     const cities = id === kitsap.id ? [...kitsap.municipalities]
       : Object.keys(packs.find(pack => pack.region.id === id).region.profiles).filter(key => key !== 'County');
-    assert.ok(article.includes('<h4>Cities and towns</h4><p>' + cities.sort().join(', ') + '</p>'));
+    cities.forEach(city => municipalities.add(city));
+    if (population[id]) assert.ok(article.includes('Population: ' + population[id].toLocaleString('en-US')));
+    assert.ok(article.includes('<h4>Supported cities and towns (' + cities.length + ')</h4><p>' + cities.sort().join(', ') + '</p>'));
     assert.ok(article.includes('<h4>Unincorporated areas</h4><p>' + county + ' screening</p>'));
   }
+  assert.ok(coverage.includes(supportedCounties.length + ' Washington counties and ' + municipalities.size + ' cities and towns'));
   const modules = [...home.matchAll(/src="(\/assets\/[^"]+\.js)"/g)];
   assert.ok(modules.length);
   for (const [, asset] of modules) assert.ok((await html(asset.slice(1))).length);
