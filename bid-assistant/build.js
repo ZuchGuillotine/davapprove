@@ -38,6 +38,16 @@ function validateMethod(f) {
     if(!Array.isArray(m.rows)||!m.rows.length)throw new Error('Missing valuation rows '+f.id);
     let last=0;for(const row of m.rows){requireNumbers(row,['up_to','permit','review']);if(row.up_to<=last)throw new Error('Invalid valuation rows '+f.id);last=row.up_to;}
   } else if (m.type === 'area') { requireNumbers(m,['base','per_sqft']); if(m.cap!=null) requireNumbers(m,['cap']); if(m.minimum!=null) requireNumbers(m,['minimum']); }
+  else if(m.type === 'area_tiers') {
+    if(!Array.isArray(m.rows)||!m.rows.length)throw new Error('Missing area tiers '+f.id);
+    let previous=0;
+    m.rows.forEach((row,i)=>{
+      requireNumbers(row,['fee']);
+      if(i===m.rows.length-1 ? row.up_to!==null : !number(row.up_to)||row.up_to<=previous)
+        throw new Error('Invalid area tiers '+f.id);
+      previous=row.up_to;
+    });
+  }
   else if(m.type === 'area_table') {
     requireNumbers(m,['technology_ratio']);
     if(!Array.isArray(m.rows)||m.rows.length<2)throw new Error('Missing area examples '+f.id);
@@ -121,6 +131,15 @@ function regionOutputs() {
       if (region.zoning_citation && !p.siting) throw new Error('Missing local zoning check '+p.id);
       if (!full.agencies[p.agency]) throw new Error('Missing profile agency '+p.id);
       for (const id of p.citations) if (!full.citations[id]) throw new Error('Missing citation '+id);
+      for (const example of p.comparison_fees || []) {
+        const fee = pack.fees[example.fee], source = pack.citations[example.citation];
+        const other = Object.values(region.profiles).some(q => q !== p &&
+          q.fees.some(row => row.fee === example.fee && ['structure','home','new_home'].includes(row.trigger)));
+        if (!other || !example.fee.endsWith('-building') || !source?.url || source.url !== fee?.source?.url ||
+            !['valuation','valuation_ratio'].includes(fee.method?.type) || p.fees.some(row => row.fee.endsWith('-building'))) {
+          throw new Error('Invalid local building comparison '+p.id+' '+example.fee);
+        }
+      }
       for (const check of p.checks || []) {
         if(check.agency&&!full.agencies[check.agency])throw new Error("Missing local check agency "+check.agency);
         if (!check.id || !check.title || !check.why || !['required','likely','possible','unknown'].includes(check.level) || !['documented','workflow','confirm'].includes(check.basis)) throw new Error('Invalid local check '+p.id);

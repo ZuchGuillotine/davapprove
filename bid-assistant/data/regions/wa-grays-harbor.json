@@ -20,20 +20,59 @@
         "wa-grays-harbor-parcels",
         "wa-grays-harbor-hydro",
         "wa-grays-harbor-slides",
-        "wa-grays-harbor-county-code"
+        "wa-grays-harbor-county-code",
+        "wa-grays-harbor-county-brochure"
       ],
       "fees": [
+        {
+          "fee": "wa-grays-harbor-county-site",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-county-road",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-county-address",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-county-flood",
+          "trigger": "conditional_flood"
+        },
+        {
+          "fee": "wa-grays-harbor-county-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-grays-harbor-county-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-grays-harbor-county-shoreline",
+          "trigger": "conditional_shoreline"
+        },
         {
           "fee": "wa-grays-harbor-county-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Site, road, flood and environmental review",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://co-graysharbor-wa.smartgovcommunity.com/Public/PortalDashboard",
-      "siting": "Ask Grays Harbor County planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+      "reference_url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+      "siting": "Ask Grays Harbor County planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grays-harbor-mccleary-building",
+          "citation": "wa-grays-harbor-mccleary-res-fees"
+        },
+        {
+          "fee": "wa-grays-harbor-westport-building",
+          "citation": "wa-grays-harbor-westport-res-fees"
+        }
+      ]
     },
     "Aberdeen": {
       "id": "wa-grays-harbor-aberdeen-profile",
@@ -75,20 +114,36 @@
         "wa-grays-harbor-parcels",
         "wa-grays-harbor-hydro",
         "wa-grays-harbor-slides",
-        "wa-grays-harbor-cosmopolis-code"
+        "wa-grays-harbor-cosmopolis-code",
+        "wa-grays-harbor-cosmopolis-account",
+        "wa-grays-harbor-cosmopolis-review-terms"
       ],
       "fees": [
+        {
+          "fee": "wa-grays-harbor-cosmopolis-water-account",
+          "trigger": "conditional_public_water_home"
+        },
         {
           "fee": "wa-grays-harbor-cosmopolis-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Plan check terms and new utility account",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.cosmopoliswa.gov/assets/files/16/Handouts/Building_Permit_Requirements.pdf",
-      "siting": "Ask Cosmopolis planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+      "reference_url": "https://www.cosmopoliswa.gov/assets/files/20/2023-13-utility-rates-and-fees.docx",
+      "siting": "Ask Cosmopolis planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grays-harbor-mccleary-building",
+          "citation": "wa-grays-harbor-mccleary-res-fees"
+        },
+        {
+          "fee": "wa-grays-harbor-westport-building",
+          "citation": "wa-grays-harbor-westport-res-fees"
+        }
+      ]
     },
     "Elma": {
       "id": "wa-grays-harbor-elma-profile",
@@ -100,19 +155,56 @@
         "wa-grays-harbor-parcels",
         "wa-grays-harbor-hydro",
         "wa-grays-harbor-slides",
-        "wa-grays-harbor-elma-code"
+        "wa-grays-harbor-elma-code",
+        "wa-grays-harbor-elma-res-fees"
       ],
       "fees": [
+        {
+          "fee": "wa-grays-harbor-elma-building",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-elma-address",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-elma-trades",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-elma-shoreline",
+          "trigger": "conditional_shoreline"
+        },
+        {
+          "fee": "wa-grays-harbor-elma-site",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-elma-road",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-elma-storm",
+          "trigger": "conditional_geohazard"
+        },
+        {
+          "fee": "wa-grays-harbor-elma-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-grays-harbor-elma-flood",
+          "trigger": "conditional_flood"
+        },
         {
           "fee": "wa-grays-harbor-elma-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Building, review and site components",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.cityofelma.com/255/Building-Community-Development",
+      "reference_url": "https://www.cityofelma.com/media/2871",
       "siting": "Ask Elma planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
     },
     "Hoquiam": {
@@ -138,7 +230,17 @@
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://www.cityofhoquiam.com/page/building-planning",
-      "siting": "Ask Hoquiam planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+      "siting": "Ask Hoquiam planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grays-harbor-mccleary-building",
+          "citation": "wa-grays-harbor-mccleary-res-fees"
+        },
+        {
+          "fee": "wa-grays-harbor-westport-building",
+          "citation": "wa-grays-harbor-westport-res-fees"
+        }
+      ]
     },
     "McCleary": {
       "id": "wa-grays-harbor-mccleary-profile",
@@ -150,19 +252,56 @@
         "wa-grays-harbor-parcels",
         "wa-grays-harbor-hydro",
         "wa-grays-harbor-slides",
-        "wa-grays-harbor-mccleary-code"
+        "wa-grays-harbor-mccleary-code",
+        "wa-grays-harbor-mccleary-res-fees"
       ],
       "fees": [
+        {
+          "fee": "wa-grays-harbor-mccleary-building",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-mccleary-address",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-mccleary-trades",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-mccleary-shoreline",
+          "trigger": "conditional_shoreline"
+        },
+        {
+          "fee": "wa-grays-harbor-mccleary-site",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-mccleary-road",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-grays-harbor-mccleary-storm",
+          "trigger": "conditional_geohazard"
+        },
+        {
+          "fee": "wa-grays-harbor-mccleary-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-grays-harbor-mccleary-flood",
+          "trigger": "conditional_flood"
+        },
         {
           "fee": "wa-grays-harbor-mccleary-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Building, review and site components",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://mcclearywa.govoffice2.com/vertical/sites/%7B6900A7D9-59CE-4612-823A-FA3E5F25F431%7D/uploads/Development_Fee_Schedule_2022.pdf",
+      "reference_url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
       "siting": "Ask McCleary planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
     },
     "Montesano": {
@@ -187,7 +326,17 @@
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://ecode360.com/MO4546",
-      "siting": "Ask Montesano planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+      "siting": "Ask Montesano planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grays-harbor-mccleary-building",
+          "citation": "wa-grays-harbor-mccleary-res-fees"
+        },
+        {
+          "fee": "wa-grays-harbor-westport-building",
+          "citation": "wa-grays-harbor-westport-res-fees"
+        }
+      ]
     },
     "Oakville": {
       "id": "wa-grays-harbor-oakville-profile",
@@ -212,7 +361,17 @@
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://www.oakvillecityhall.com/city-hall/page/residential-permit",
-      "siting": "Ask Oakville planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location."
+      "siting": "Ask Oakville planning to check coastal erosion, flood elevation, tsunami evacuation and wetland boundaries. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grays-harbor-mccleary-building",
+          "citation": "wa-grays-harbor-mccleary-res-fees"
+        },
+        {
+          "fee": "wa-grays-harbor-westport-building",
+          "citation": "wa-grays-harbor-westport-res-fees"
+        }
+      ]
     },
     "Ocean Shores": {
       "id": "wa-grays-harbor-ocean-shores-profile",
@@ -224,19 +383,25 @@
         "wa-grays-harbor-parcels",
         "wa-grays-harbor-hydro",
         "wa-grays-harbor-slides",
-        "wa-grays-harbor-ocean-shores-code"
+        "wa-grays-harbor-ocean-shores-code",
+        "wa-grays-harbor-ocean-shores-residential-code",
+        "wa-grays-harbor-ocean-shores-ubc-table"
       ],
       "fees": [
+        {
+          "fee": "wa-grays-harbor-ocean-shores-building",
+          "trigger": "conditional_new_home"
+        },
         {
           "fee": "wa-grays-harbor-ocean-shores-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Residential Table 1-A contingency",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://ecode360.com/51232969",
+      "reference_url": "https://ecode360.com/51232971",
       "siting": "Ask Ocean Shores planning to check dune protection, flood elevation and shoreline access. Verify applicability at the actual building location."
     },
     "Westport": {
@@ -249,19 +414,24 @@
         "wa-grays-harbor-parcels",
         "wa-grays-harbor-hydro",
         "wa-grays-harbor-slides",
-        "wa-grays-harbor-westport-code"
+        "wa-grays-harbor-westport-code",
+        "wa-grays-harbor-westport-res-fees"
       ],
       "fees": [
+        {
+          "fee": "wa-grays-harbor-westport-building",
+          "trigger": "home"
+        },
         {
           "fee": "wa-grays-harbor-westport-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Building and review",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://ecode360.com/50303553",
+      "reference_url": "https://www.ci.westport.wa.us/Westport%20Fee%20Schedule%20-2025%20with%20additions.pdf?t=202512021749400",
       "siting": "Ask Westport planning to check coastal high hazard zones and critical areas. Verify applicability at the actual building location."
     }
   },

@@ -45,7 +45,7 @@ for(const d of all){
   assert.equal(home.costs.items.some(x=>x.fee.endsWith('-building')),p.fees.some(row=>row.fee.endsWith('-building')),name);
   assert(home.findings.some(f=>f.agency===p.agency&&f.title==='Local zoning and overlay check'&&f.level==='unknown'));
   assert(!city||!home.costs.items.some(x=>x.fee.startsWith(id+'-county-')),name);
-  for(const check of p.checks)assert(home.findings.some(f=>f.title===check.title&&f.agency===id));
+  for(const check of p.checks)assert(home.findings.some(f=>f.title===check.title&&f.agency===(check.agency||p.agency)));
   const zone=authority=>sample(d,city,l=>Object.assign(l.zoning,{status:'on_parcel',features:[
    {attrs:{Jurisdiction:authority,ZoneID:'TEST',ZoneName:'Synthetic'}}]}));
   assert.equal(zone(city||'Unincorporated '+d.region.county+' County').facts.parcel.zone_code,'TEST');
@@ -77,12 +77,84 @@ for(const d of all){
  for(const f of Object.values(d.fees).filter(f=>f.region===d.region.id))assert(f.source?.url&&f.source.checked==='2026-12-27'&&f.work_stage==='early_bid');
  for(const p of Object.values(d.region.profiles))for(const entry of p.fees){const f=d.fees[entry.fee];if(f.method&&['valuation','valuation_ratio'].includes(f.method.type))assert.equal(Regional.price(f,{construction_value:0}).unpriced,true);}
 }
-// Historical exhibits and ambiguous schedules must stay outside the base bid.
-for(const d of all)for(const [name,p] of Object.entries(d.region.profiles)){
- if(!/packet|contingency/.test(p.coverage)&&p.id!=='wa-franklin-county-profile')continue;
- const bid=report(d,name==='County'?null:name);
- assert.equal(bid.costs.items.find(row=>row.fee.endsWith('-building')).bucket,'contingent');
+// Verify each local fee in the evidence register against the pack shipped to that county.
+const audit=require('../docs/research/2026-12-27-local-fees.json');
+assert.equal(audit.profiles.length,42);
+assert.equal(audit.profiles.filter(q=>q.new_fees.length).length,29);
+assert.equal(new Set(audit.profiles.flatMap(q=>q.new_fees)).size,100);
+for(const record of audit.profiles){
+ const d=all.find(d=>Object.values(d.region.profiles).some(p=>p.id===record.profile));
+ const p=Object.values(d.region.profiles).find(p=>p.id===record.profile);
+ assert.equal(p.coverage,record.coverage);
+ for(const key of record.new_fees){
+  const fee=d.fees[key],row=p.fees.find(x=>x.fee===key);
+  assert(row&&fee.note&&fee.source.checked===audit.researched_on,key);
+  assert(record.sources.some(s=>s.url===fee.source.url),key);
+  assert(p.citations.some(id=>d.citations[id].url===fee.source.url),key);
+  if(/conditional_/.test(row.trigger))continue;
+  assert(key.endsWith('-building')||key.endsWith('-city-application'),key);
+ }
 }
+// Historical exhibits and ambiguous schedules must stay outside the base bid.
+const conditionalBuildings = new Set([
+ 'wa-franklin-county','wa-clallam-county','wa-clark-camas','wa-lewis-chehalis',
+ 'wa-chelan-chelan','wa-chelan-leavenworth','wa-spokane-spangle','wa-lewis-morton',
+ 'wa-lewis-mossyrock','wa-lewis-pe-ell','wa-lewis-toledo','wa-grays-harbor-ocean-shores'
+]);
+const quoteOnly=[],counts=[0,0,0,0];
+for(const d of all)for(const [name,p] of Object.entries(d.region.profiles)){
+ const city=name==='County'?null:name;
+ const bid=report(d,city),items=bid.costs.items;
+ const row=items.find(x=>x.fee.endsWith('-building'));
+ const conditional=conditionalBuildings.has(p.id.replace(/-profile$/,''));
+ if(conditional)assert.equal(row?.bucket,'contingent',p.id);
+ if(row&&!conditional)assert.equal(row.bucket,'base',p.id);
+ counts[row?Number(conditional):p.fees.length>1?2:3]++;
+ if(p.fees.length===1)quoteOnly.push(name);
+ if(!p.comparison_fees)continue;
+ const quote=items.find(x=>x.fee.endsWith('-remaining'));
+ assert(quote.unpriced&&quote.note.includes('For comparison only'),p.id);
+ for(const example of p.comparison_fees){
+  assert(quote.note.includes(d.fees[example.fee].payee+' $'));
+  assert(!items.some(x=>x.fee===example.fee));
+  assert(bid.findings.some(f=>f.agency===p.agency&&f.citations.includes(example.citation)));
+ }
+ const plain={...d,region:{...d.region,profiles:{...d.region.profiles,[name]:{...p,comparison_fees:[]}}}};
+ const without=report(plain,city);
+ for(const k of ['base','contingent'])assert.deepEqual(bid.costs.totals[k],without.costs.totals[k]);
+ for(const project of [{type:'addition'},{construction_value:0},{type:'rebuild'}])
+  assert(!JSON.stringify(report(d,city,project).costs).includes('For comparison only'));
+ assert(!JSON.stringify(report(d,city,{},l=>{l.census_trust.status='unknown';}).costs).includes('For comparison only'));
+}
+assert.deepEqual(counts,[38,12,21,13]);
+assert.deepEqual(quoteOnly.sort(),['Cashmere','Coulee Dam','Grand Coulee','Hartline','Hoquiam','Kahlotus','Krupp','Latah','Mesa','Montesano','Oakville','Warden','Waverly']);
+for(const [region,city,amount] of [
+ ['spokane','millwood',4866.25],['spokane','spangle',1171.37],['cowlitz','kalama',8219.38],
+ ['island','coupeville',9228.84],['lewis','morton',7524.46],['lewis','mossyrock',7524.46],
+ ['lewis','pe-ell',7524.46],['lewis','toledo',8219.38],['clallam','forks',4083.50],
+ ['grays-harbor','elma',5095.43],['grays-harbor','mccleary',9081.50],
+ ['grays-harbor','westport',10244.75],['grays-harbor','ocean-shores',3477.75]
+]) assert.equal(price('wa-'+region,city+'-building',550000,{new_sqft:1824}).low,amount,city);
+assert.equal(price('wa-cowlitz','kalama-building',500000).low,7641.88);
+assert.equal(price('wa-cowlitz','kalama-building',500001).low,7653.43);
+assert.equal(price('wa-lewis','mossyrock-city-application',5000).unpriced,true);
+assert.equal(price('wa-lewis','mossyrock-city-application',5001).low,100);
+assert.equal(price('wa-lewis','toledo-building',1000000).unpriced,true);
+for(const [key,before,after] of [['kalama-combination',300,400],['kalama-mechanical',200,300]]){
+ assert.equal(price('wa-cowlitz',key,550000,{new_sqft:3000}).low,before);
+ assert.equal(price('wa-cowlitz',key,550000,{new_sqft:3001}).low,after);
+ assert(Regional.price(all.find(d=>d.region.id==='wa-cowlitz').fees['wa-cowlitz-'+key],{new_sqft:0}).unpriced);
+}
+const spokane=all.find(d=>d.region.id==='wa-spokane');
+assert(report(spokane,'Millwood').findings.some(x=>x.agency==='wa-spokane-spokane-valley'&&x.citations.includes('wa-spokane-millwood-contract')));
+assert.equal(spokane.fees['wa-spokane-airway-heights-traffic'].low,3346);
+assert.equal(spokane.fees['wa-spokane-fairfield-application'].low,45);
+assert.match(spokane.fees['wa-spokane-fairfield-application'].source.url,/^https:\/\/fairfieldwa\.com\//);
+const noService=report(spokane,'Fairfield',{water:'well',wastewater:'septic_new'});
+assert(!noService.costs.items.some(x=>/^wa-spokane-fairfield-(sewer|water)$/.test(x.fee)));
+const connected=report(spokane,'Fairfield',{water:'public',wastewater:'sewer'});
+assert.equal(connected.costs.items.find(x=>x.fee==='wa-spokane-fairfield-water').low,2000);
+assert.equal(connected.costs.items.find(x=>x.fee==='wa-spokane-fairfield-sewer').low,3500);
 assert.equal(price('wa-clark','county-building',550000).low,2868.38);
 assert.equal(price('wa-clark','county-combo',550000).low,671);
 assert.equal(price('wa-clallam','county-building',99999).unpriced,true);

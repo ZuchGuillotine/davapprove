@@ -59,19 +59,36 @@
         "wa-island-parcels",
         "wa-island-hydro",
         "wa-island-slides",
-        "wa-island-coupeville-code"
+        "wa-island-coupeville-code",
+        "wa-island-coupeville-res-fees"
       ],
       "fees": [
+        {
+          "fee": "wa-island-coupeville-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-island-coupeville-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-island-coupeville-shoreline",
+          "trigger": "conditional_shoreline"
+        },
+        {
+          "fee": "wa-island-coupeville-flood",
+          "trigger": "conditional_flood"
+        },
         {
           "fee": "wa-island-coupeville-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Building and review",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://townofcoupeville.org/wp-content/uploads/2025/04/04.22.2025-Packet.pdf",
+      "reference_url": "https://townofcoupeville.org/wp-content/uploads/2025/05/2025-Fee-Schedule.pdf",
       "siting": "Ask Coupeville planning to check historic district and Ebey’s Landing design review. Verify applicability at the actual building location."
     },
     "Langley": {

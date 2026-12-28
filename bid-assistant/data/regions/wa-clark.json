@@ -138,20 +138,48 @@
         "wa-clark-parcels",
         "wa-clark-hydro",
         "wa-clark-slides",
-        "wa-clark-la-center-code"
+        "wa-clark-la-center-code",
+        "wa-clark-la-center-planning",
+        "wa-clark-la-center-traffic-study"
       ],
       "fees": [
+        {
+          "fee": "wa-clark-la-center-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-clark-la-center-shoreline",
+          "trigger": "conditional_shoreline"
+        },
+        {
+          "fee": "wa-clark-la-center-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-clark-la-center-traffic",
+          "trigger": "conditional_new_home"
+        },
         {
           "fee": "wa-clark-la-center-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Critical areas, shoreline and SEPA review",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://ecode360.com/46860012",
-      "siting": "Ask La Center planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location."
+      "reference_url": "https://ci.lacenter.wa.us/wp-content/uploads/Fee-Schedule-2022.pdf",
+      "siting": "Ask La Center planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-clark-ridgefield-building",
+          "citation": "wa-clark-ridgefield-schedule"
+        },
+        {
+          "fee": "wa-clark-battle-ground-building",
+          "citation": "wa-clark-battle-ground-schedule"
+        }
+      ]
     },
     "Ridgefield": {
       "id": "wa-clark-ridgefield-profile",
@@ -284,20 +312,44 @@
         "wa-clark-parcels",
         "wa-clark-hydro",
         "wa-clark-slides",
-        "wa-clark-yacolt-code"
+        "wa-clark-yacolt-code",
+        "wa-clark-yacolt-impact-history",
+        "wa-clark-yacolt-recovery"
       ],
       "fees": [
+        {
+          "fee": "wa-clark-yacolt-traffic",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clark-yacolt-school",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-clark-yacolt-park",
+          "trigger": "conditional_new_home"
+        },
         {
           "fee": "wa-clark-yacolt-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Historical impact contingencies",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://www.townofyacolt.com/sites/default/files/fileattachments/ordinance/17471/resolution_594.pdf",
-      "siting": "Ask Yacolt planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location."
+      "siting": "Ask Yacolt planning to check wetlands and habitat, airport overlays and Columbia Gorge review. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-clark-ridgefield-building",
+          "citation": "wa-clark-ridgefield-schedule"
+        },
+        {
+          "fee": "wa-clark-battle-ground-building",
+          "citation": "wa-clark-battle-ground-schedule"
+        }
+      ]
     }
   },
   "electrical_cities": [

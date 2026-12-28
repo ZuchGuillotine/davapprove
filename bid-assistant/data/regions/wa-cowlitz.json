@@ -80,19 +80,58 @@
         "rcw-19.27.085",
         "wa-cowlitz-parcels",
         "wa-cowlitz-hydro",
-        "wa-cowlitz-slides"
+        "wa-cowlitz-slides",
+        "wa-cowlitz-kalama-res-fees",
+        "wa-cowlitz-kalama-service",
+        "wa-cowlitz-kalama-planning"
       ],
       "fees": [
+        {
+          "fee": "wa-cowlitz-kalama-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-cowlitz-kalama-combination",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-cowlitz-kalama-mechanical",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-cowlitz-kalama-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-cowlitz-kalama-sewer",
+          "trigger": "conditional_sewer_home"
+        },
+        {
+          "fee": "wa-cowlitz-kalama-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-cowlitz-kalama-critical-permit",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-cowlitz-kalama-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-cowlitz-kalama-shoreline",
+          "trigger": "conditional_shoreline"
+        },
         {
           "fee": "wa-cowlitz-kalama-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Building, review, plumbing and connections",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://library.municode.com/wa/kalama/codes/municipal_code",
+      "reference_url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/4bfa684b-f112-485a-8135-a8c03cdb98f0/Resolution-759---2026-Building-Permit-Fees.pdf?disposition=inline",
       "siting": "Ask Kalama planning to check riverbank setbacks, floodway limits, channel migration and steep slopes. Verify applicability at the actual building location."
     },
     "Kelso": {

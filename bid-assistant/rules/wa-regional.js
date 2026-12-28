@@ -26,6 +26,10 @@
    n=(row.permit*m.permit_ratio+row.review*m.review_ratio)*(1+m.technology_ratio)+m.flat;
   }else if(m.type==='hourly_allowance'){return {fee:f.id,low:m.rate*m.hours_low,high:m.rate*m.hours_high,note:f.note};}
   else if(m.type==='area'){if(!(p.new_sqft>0))return {fee:f.id,unpriced:true};n=m.base+Math.min(m.cap==null?Infinity:m.cap,Math.max(m.minimum||0,m.per_sqft*p.new_sqft));}
+  else if(m.type==='area_tiers'){
+   if(!(p.new_sqft>0))return {fee:f.id,unpriced:true,note:'Enter floor area to select the applicable fee tier.'};
+   n=m.rows.find(function(row){return row.up_to===null||p.new_sqft<=row.up_to;}).fee;
+  }
   else if(m.type==='area_table'){
    var rows=m.rows,area=p.new_sqft;
    if(area<rows[0].sqft||area>rows[rows.length-1].sqft)return {fee:f.id,unpriced:true,note:'Floor area is outside the published example range. Request an agency estimate.'};
@@ -45,6 +49,22 @@
   if(t.indexOf('conditional_')===0)t=t.slice('conditional_'.length);
   return {structure:structure,home:home,new_home:p.type==='new_sfr',sewer_home:home&&p.wastewater==='sewer',public_water_home:home&&p.water==='public',adu:p.type==='adu',addition:p.type==='addition',other_structure:structure&&!home&&p.type!=='adu',new_structure:structure&&p.type!=='addition',development:p.disturbance_sqft>0,critical:critical(f),wetland:f.wetland.count>0,geohazard:f.geohazard.high||!!(f.regional&&f.regional.volcanic),flood:f.flood.sfha_on_parcel,shoreline:p.in_water||f.shoreline.in_jurisdiction}[t]||false;
  }
+ // Same-valuation examples inform an editable quote without becoming cost rows.
+ function showComparisons(finding,profile,p,data){
+  if(!profile.comparison_fees||p.type!=='new_sfr'||!(p.construction_value>0))return;
+  var quote=finding.costs.find(function(c){return c.unpriced&&c.fee.endsWith('-remaining');});
+  if(!quote)return;
+  var examples=[],sources=[];
+  profile.comparison_fees.forEach(function(row){
+   var fee=data.fees[row.fee],amount=price(fee,p);
+   if(amount.unpriced||!Number.isFinite(amount.low)||amount.low!==amount.high)return;
+   examples.push(fee.payee+' $'+Math.round(amount.low).toLocaleString('en-US'));
+   sources.push(row.citation);
+  });
+  if(!examples.length)return;
+  finding.citations=finding.citations.concat(sources);
+  quote.note=data.fees[quote.fee].note+' For comparison only, building and plan review at your valuation under other published schedules would be about '+examples.join(' and ')+'. These examples may use older rates and different valuation rules. They are excluded from totals. Enter your own local allowance.';
+ }
  function local(ctx){
   var f=ctx.facts,p=ctx.project,d=ctx.data,r=d.region,j=f.jurisdiction,land=ctx.helpers.landContext(f,p);
   if(!r)return [];
@@ -52,6 +72,7 @@
   var profile=uncertain?null:r.profiles[j.city||'County'];
   var tradeOnly=ctx.helpers.tradeWithoutSiteWork(p);
   var out=tradeOnly?[]:[{agency:profile?profile.agency:r.id,level:uncertain?'unknown':'likely',basis:'confirm',title:uncertain?'Confirm local / tribal permitting authority':(j.city||r.county+' County')+' building, land-use and civil review',why:uncertain?'Boundary or land-status evidence does not establish an ordinary county/city fee route. County rates have been withheld.':profile?'Use this jurisdiction’s fee schedule. Building review, planning, site engineering and specialist permits are separate scopes; the priced lines below are a subtotal.':'The map identifies '+j.city+'. Its fees are not yet transcribed; county rates do not apply as a substitute.',confirm:'Confirm zoning, allowed use, lot legality, setbacks, agricultural/resource-land restrictions, critical areas, shoreline jurisdiction, drainage, fire access and utility service before fixing a bid.',citations:[r.id+'-gis'].concat(r.land_citation?[r.land_citation]:[]).concat(profile?profile.citations:[]),costs:profile?profile.fees.filter(function(x){return matches(x.trigger,p,f);}).map(function(x){var c=price(d.fees[x.fee],p);if(x.trigger.indexOf('conditional_')===0)c.bucket='contingent';return c;}):[{fee:r.fallback_fee,unpriced:true}]}];
+  if(profile&&!tradeOnly)showComparisons(out[0],profile,p,d);
   if(profile&&!tradeOnly&&r.zoning_citation)out.push({agency:profile.agency,level:f.parcel.zone_code?'possible':'unknown',basis:'confirm',title:'Local zoning and overlay check',why:(f.parcel.zone_code?'Preliminary zoning: '+f.parcel.zone_code+'. ':'No matching atlas designation was established. ')+profile.siting,confirm:'Verify the current zoning map, allowed uses, setbacks and overlay requirements with local planning.',citations:[r.zoning_citation].concat(profile.citations),costs:[]});
   if(!tradeOnly)(r.checks||[]).filter(function(check){return matches(check.trigger,p,f);}).forEach(function(check){
    out.push({agency:check.agency||r.id,level:check.level,basis:check.basis,title:check.title,why:check.why,citations:check.citations,costs:check.costs||[]});

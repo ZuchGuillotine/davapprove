@@ -29601,7 +29601,7 @@
    "title": "Airway Heights — Confirm building, plan review, land use and other outstanding fees",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Request building, review, utility and park charges from Airway Heights. Do not add interagency hourly reimbursement as an applicant charge. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -29838,11 +29838,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://fairfieldwa.com/contact-us/",
-   "title": "Fairfield — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://fairfieldwa.com/wp-content/uploads/2022/06/Fee-schedule_03142022134258-3.pdf",
+   "title": "Fairfield • Resolution 2022-01, Titles 13 and 14",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm building, plan check and current utility charges with Fairfield. Exclude any application amount already applied. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -29975,11 +29975,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://medical-lake.org/city-government/building-department/",
-   "title": "Medical Lake — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+   "title": "Medical Lake • 2026 administrative and utility fee exhibits",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Request building and plan-check amounts. Check fire, park and school mitigation under MLMC chapters 16.06, 16.07 and 16.09. Confirm adopted utility rates. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -29987,7 +29987,7 @@
  {
   "id": "wa-spokane-millwood-remaining",
   "region": "wa-spokane",
-  "label": "Millwood: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Millwood: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Millwood",
@@ -29995,11 +29995,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://www.millwoodwa.us/applications/page/building-permits",
-   "title": "Millwood — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://spokanevalleyed.org/DocumentCenter/View/448/Permits-Master-Fee-Schedule-PDF?bidId=",
+   "title": "Spokane Valley • Resolution 25-013 Schedule B",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm remaining fees, including planning, civil work and any scope outside this residential calculation. Do not re-add amounts already priced. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -30027,7 +30027,7 @@
  {
   "id": "wa-spokane-spangle-remaining",
   "region": "wa-spokane",
-  "label": "Spangle: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Spangle: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Spangle",
@@ -30035,11 +30035,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://www.spanglewa.com/",
-   "title": "Spangle — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://mrsc.org/getmedia/01efca27-0085-4d0d-bfb5-9a38aaec3621/s72buildingPermitFee.pdf.aspx",
+   "title": "Spokane County • New residence schedule",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm remaining fees, including planning, civil work and any scope outside this residential calculation. Do not re-add amounts already priced. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -31474,7 +31474,7 @@
    "title": "Yacolt — Confirm building, plan review, land use and other outstanding fees",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm actual building review cost and current impact rates. Resolution 607 addresses discretionary adjustments to the older schedule. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -31870,7 +31870,7 @@
  {
   "id": "wa-cowlitz-kalama-remaining",
   "region": "wa-cowlitz",
-  "label": "Kalama: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Kalama: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Kalama",
@@ -31878,11 +31878,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://library.municode.com/wa/kalama/codes/municipal_code",
-   "title": "Kalama — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/4bfa684b-f112-485a-8135-a8c03cdb98f0/Resolution-759---2026-Building-Permit-Fees.pdf?disposition=inline",
+   "title": "Kalama • Resolution 759 §§1–6",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm remaining fees, including planning, civil work and any scope outside this residential calculation. Do not re-add amounts already priced. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -32479,10 +32479,10 @@
   "confidence": "unsourced",
   "source": {
    "url": "https://townofcouleedam.org/forms",
-   "title": "Coulee Dam — Confirm building, plan review, land use and other outstanding fees",
+   "title": "Town of Coulee Dam • East and west side building forms",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Verify the permit authority and applicable form with the town. The reservation application names other counties. Do not apply that schedule automatically to Grant County. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -32499,10 +32499,10 @@
   "confidence": "unsourced",
   "source": {
    "url": "https://cms3.revize.com/revize/electriccity/Building%20Permit%20042024.pdf",
-   "title": "Electric City — Confirm building, plan review, land use and other outstanding fees",
+   "title": "Electric City • Building permit application",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm the $300 review retainer and whether it reduces the final bill. Enter the complete building charge once. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -32662,11 +32662,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://gccitywa.org/",
-   "title": "Grand Coulee — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://gccitywa.org/wp-content/uploads/2026/05/Building-Permit-Application.pdf",
+   "title": "Grand Coulee • Building application",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Ask Grand Coulee which review costs The Building Department Inc. handles and whether they are included in the permit quote. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -33034,7 +33034,7 @@
    "title": "Warden — Confirm building, plan review, land use and other outstanding fees",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Request permit and review charges from Northwest Code Professionals through Warden. Confirm city planning fees separately. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -33451,11 +33451,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
-   "title": "Kahlotus — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://content.franklincountywa.gov/commissioners/pdf/agenda/20260311/20260311%20Draft%20Agenda.pdf",
+   "title": "Franklin County • Agenda item 2026-098",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Ask Kahlotus and Franklin County whether the agreement listed under 2026-098 took effect. Verify who performs review, which schedule applies and who collects applicant payments. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -33471,11 +33471,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
-   "title": "Mesa — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://content.franklincountywa.gov/commissioners/pdf/agenda/20260218/20260218%20Draft%20Agenda.pdf",
+   "title": "Franklin County • Agenda item 2026-078",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Ask Mesa and Franklin County whether the agreement listed under 2026-078 took effect. Verify who performs review, which schedule applies and who collects applicant payments. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -34002,7 +34002,7 @@
  {
   "id": "wa-island-coupeville-remaining",
   "region": "wa-island",
-  "label": "Coupeville: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Coupeville: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Coupeville",
@@ -34010,11 +34010,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://townofcoupeville.org/wp-content/uploads/2025/04/04.22.2025-Packet.pdf",
-   "title": "Coupeville — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://townofcoupeville.org/wp-content/uploads/2025/05/2025-Fee-Schedule.pdf",
+   "title": "Coupeville • Resolution 25-03 Exhibit A",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm remaining fees, including planning, civil work and any scope outside this residential calculation. Do not re-add amounts already priced. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -34729,7 +34729,7 @@
  {
   "id": "wa-lewis-morton-remaining",
   "region": "wa-lewis",
-  "label": "Morton: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Morton: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Morton",
@@ -34737,11 +34737,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
-   "title": "Morton — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf",
+   "title": "Lewis County • 2026 residential building table",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Obtain city pre-approval and price any municipal fees independently. Do not include both a replacement building quote and the conditional county amount. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -34749,7 +34749,7 @@
  {
   "id": "wa-lewis-mossyrock-remaining",
   "region": "wa-lewis",
-  "label": "Mossyrock: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Mossyrock: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Mossyrock",
@@ -34757,11 +34757,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
-   "title": "Mossyrock — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf",
+   "title": "Lewis County • 2026 residential building table",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Obtain city pre-approval and price any municipal fees independently. Do not include both a replacement building quote and the conditional county amount. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -34873,7 +34873,7 @@
  {
   "id": "wa-lewis-pe-ell-remaining",
   "region": "wa-lewis",
-  "label": "Pe Ell: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Pe Ell: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Pe Ell",
@@ -34881,11 +34881,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
-   "title": "Pe Ell — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf",
+   "title": "Lewis County • 2026 residential building table",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Obtain city pre-approval and price any municipal fees independently. Do not include both a replacement building quote and the conditional county amount. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -34893,7 +34893,7 @@
  {
   "id": "wa-lewis-toledo-remaining",
   "region": "wa-lewis",
-  "label": "Toledo: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Toledo: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Toledo",
@@ -34901,11 +34901,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://www.toledowa.us/1382/Ordinances-Agreements",
-   "title": "Toledo — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://toledowa.us/wp-content/uploads/2023/12/2024_Fee_Schedule_ORD796_corrected.pdf",
+   "title": "Toledo • Ordinance 796, Attachment A",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm remaining fees, including planning, civil work and any scope outside this residential calculation. Do not re-add amounts already priced. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -34925,7 +34925,7 @@
    "title": "Vader — Confirm building, plan review, land use and other outstanding fees",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Request city building, planning and sewer pricing. Verify water service with Lewis County Public Works. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -34941,11 +34941,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://www.cityofwinlock.com/187/Permit-Checklist-FAQs",
-   "title": "Winlock — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://www.cityofwinlock.com/DocumentCenter/View/340/July-28-2025-Fee-Schedule-Update-PDF",
+   "title": "Winlock • Resolution 2025-08 exhibits",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Request the full standardized valuation calculation. Confirm inclusion of the base amount before substituting the quote. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -35221,11 +35221,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://www.cityofcashmere.org/services/building/faq-s",
-   "title": "Cashmere — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://ecode360.com/47168701",
+   "title": "Cashmere • Municipal Code §13.01.150",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Ask Cashmere for building and planning fees plus separate development charges for water, wastewater and storm drains. Confirm service units and credits. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -35785,7 +35785,7 @@
  {
   "id": "wa-clallam-forks-remaining",
   "region": "wa-clallam",
-  "label": "Forks: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Forks: Plan check and remaining local review",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Forks",
@@ -35794,10 +35794,10 @@
   "confidence": "unsourced",
   "source": {
    "url": "https://forkswashington.org/city-government/departments/building-permits/",
-   "title": "Forks — Confirm building, plan review, land use and other outstanding fees",
+   "title": "Forks • Residential building permit fee schedule",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Ask the city for separate plan check, land-use and site charges. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -36524,11 +36524,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://co-graysharbor-wa.smartgovcommunity.com/Public/PortalDashboard",
-   "title": "Grays Harbor County — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+   "title": "Grays Harbor County • Fee brochure updated February 2026",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Request a structural permit and plan check quote. Confirm road ownership and environmental review scope. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -36648,11 +36648,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://www.cosmopoliswa.gov/assets/files/16/Handouts/Building_Permit_Requirements.pdf",
-   "title": "Cosmopolis — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://www.cosmopoliswa.gov/assets/files/16/Handouts/Residential_Building_Permit_Guidelines.pdf",
+   "title": "Cosmopolis • Building Permit Requirements, Fees and Table 1",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "For residential work request the permit amount from City Hall. Plan check at application is 65% of that permit fee, not construction value. Confirm rates and enter the combined amount once. Trades are separate. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -36660,7 +36660,7 @@
  {
   "id": "wa-grays-harbor-elma-remaining",
   "region": "wa-grays-harbor",
-  "label": "Elma: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Elma: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Elma",
@@ -36668,11 +36668,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://www.cityofelma.com/255/Building-Community-Development",
-   "title": "Elma — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm remaining fees, including planning, civil work and any scope outside this residential calculation. Do not re-add amounts already priced. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -36700,7 +36700,7 @@
  {
   "id": "wa-grays-harbor-mccleary-remaining",
   "region": "wa-grays-harbor",
-  "label": "McCleary: Confirm building, plan review, land use and other outstanding fees",
+  "label": "McCleary: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "McCleary",
@@ -36708,11 +36708,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://mcclearywa.govoffice2.com/vertical/sites/%7B6900A7D9-59CE-4612-823A-FA3E5F25F431%7D/uploads/Development_Fee_Schedule_2022.pdf",
-   "title": "McCleary — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm remaining fees, including planning, civil work and any scope outside this residential calculation. Do not re-add amounts already priced. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -36760,7 +36760,7 @@
  {
   "id": "wa-grays-harbor-ocean-shores-remaining",
   "region": "wa-grays-harbor",
-  "label": "Ocean Shores: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Ocean Shores: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Ocean Shores",
@@ -36768,11 +36768,11 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://ecode360.com/51232969",
-   "title": "Ocean Shores — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://ecode360.com/51232971",
+   "title": "Ocean Shores • Municipal Code §15.09.030",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm the current residential permit and separate plan check. Replace the historical contingency if entering the full quote. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
@@ -36780,7 +36780,7 @@
  {
   "id": "wa-grays-harbor-westport-remaining",
   "region": "wa-grays-harbor",
-  "label": "Westport: Confirm building, plan review, land use and other outstanding fees",
+  "label": "Westport: Other building, planning and site charges",
   "kind": "agency_fee",
   "basis": "published",
   "payee": "Westport",
@@ -36788,13 +36788,2780 @@
   "high": 0,
   "confidence": "unsourced",
   "source": {
-   "url": "https://ecode360.com/50303553",
-   "title": "Westport — Confirm building, plan review, land use and other outstanding fees",
+   "url": "https://www.ci.westport.wa.us/Westport%20Fee%20Schedule%20-2025%20with%20additions.pdf?t=202512021749400",
+   "title": "Westport • 2025 fee schedule, Table 1-A",
    "checked": "2026-12-27"
   },
-  "note": "Request a scoped quote. Excluded from subtotal until priced. Confirm the authority and replace with your own allowance.",
+  "note": "Confirm remaining fees, including planning, civil work and any scope outside this residential calculation. Do not re-add amounts already priced. Excluded until quoted.",
   "work_stage": "early_bid",
   "approved_design_revision": null,
   "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-airway-heights-traffic",
+  "region": "wa-spokane",
+  "label": "Airway Heights: Detached home traffic impact",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Airway Heights",
+  "low": 3346,
+  "high": 3346,
+  "confidence": "low",
+  "source": {
+   "url": "https://mrsc.org/getmedia/7b937ea4-f666-4b86-b21d-fd21f43115e3/b45impactFeeCompare.pdf.aspx",
+   "title": "Transpo Group • 2026 Washington transportation impact comparison, note 1",
+   "checked": "2026-12-27"
+  },
+  "note": "Per home in the summer survey. Confirm adopted rates, site eligibility, prior payments and credits with the city.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-fairfield-application",
+  "region": "wa-spokane",
+  "label": "Fairfield: Building permit application",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Fairfield",
+  "low": 45,
+  "high": 45,
+  "confidence": "low",
+  "source": {
+   "url": "https://fairfieldwa.com/wp-content/uploads/2022/06/Fee-schedule_03142022134258-3.pdf",
+   "title": "Fairfield • Resolution 2022-01, Titles 13 and 14",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical application only. Confirm the current rate and any credit toward the full bill.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-fairfield-critical",
+  "region": "wa-spokane",
+  "label": "Fairfield: Critical area permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Fairfield",
+  "low": 52.5,
+  "high": 52.5,
+  "confidence": "low",
+  "source": {
+   "url": "https://fairfieldwa.com/wp-content/uploads/2022/06/Fee-schedule_03142022134258-3.pdf",
+   "title": "Fairfield • Resolution 2022-01, Titles 13 and 14",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical charge. Actual engineering extra.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-fairfield-water",
+  "region": "wa-spokane",
+  "label": "Fairfield: Water connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Fairfield",
+  "low": 2000,
+  "high": 2000,
+  "confidence": "low",
+  "source": {
+   "url": "https://fairfieldwa.com/wp-content/uploads/2022/06/Fee-schedule_03142022134258-3.pdf",
+   "title": "Fairfield • Resolution 2022-01, Titles 13 and 14",
+   "checked": "2026-12-27"
+  },
+  "note": "One-inch line to property up to 100 feet under the 2022 schedule. Verify inspection and additional extension costs. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-fairfield-sewer",
+  "region": "wa-spokane",
+  "label": "Fairfield: Sewer connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Fairfield",
+  "low": 3500,
+  "high": 3500,
+  "confidence": "low",
+  "source": {
+   "url": "https://fairfieldwa.com/wp-content/uploads/2022/06/Fee-schedule_03142022134258-3.pdf",
+   "title": "Fairfield • Resolution 2022-01, Titles 13 and 14",
+   "checked": "2026-12-27"
+  },
+  "note": "Four-inch line to property up to 100 feet under the 2022 schedule. Verify inspection and additional extension costs. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-medical-lake-water",
+  "region": "wa-spokane",
+  "label": "Medical Lake: Water connection minimum",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Medical Lake",
+  "low": 3000,
+  "high": 3000,
+  "confidence": "low",
+  "source": {
+   "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+   "title": "Medical Lake • 2026 administrative and utility fee exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Council packet allowance only. Assumes a one-inch meter. Actual installation plus overhead can exceed the minimum. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-medical-lake-water-capital",
+  "region": "wa-spokane",
+  "label": "Medical Lake: Water capital improvement",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Medical Lake",
+  "low": 5000,
+  "high": 5000,
+  "confidence": "low",
+  "source": {
+   "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+   "title": "Medical Lake • 2026 administrative and utility fee exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Council packet allowance only. Assumes one dwelling. Confirm adoption. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-medical-lake-sewer",
+  "region": "wa-spokane",
+  "label": "Medical Lake: Sewer connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Medical Lake",
+  "low": 4000,
+  "high": 4000,
+  "confidence": "low",
+  "source": {
+   "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+   "title": "Medical Lake • 2026 administrative and utility fee exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Council packet allowance only. Assumes one dwelling. Confirm adoption. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-medical-lake-sewer-capital",
+  "region": "wa-spokane",
+  "label": "Medical Lake: Sewer capital improvement",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Medical Lake",
+  "low": 7000,
+  "high": 7000,
+  "confidence": "low",
+  "source": {
+   "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+   "title": "Medical Lake • 2026 administrative and utility fee exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Council packet allowance only. Assumes one dwelling. Confirm adoption. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-medical-lake-sepa",
+  "region": "wa-spokane",
+  "label": "Medical Lake: SEPA review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Medical Lake",
+  "low": 150,
+  "high": 225,
+  "confidence": "low",
+  "source": {
+   "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+   "title": "Medical Lake • 2026 administrative and utility fee exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Concurrent to standalone review in council exhibit. Exclude exempt work.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-medical-lake-res-review",
+  "region": "wa-spokane",
+  "label": "Medical Lake: Residential planning review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Medical Lake",
+  "low": 45,
+  "high": 45,
+  "confidence": "low",
+  "source": {
+   "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+   "title": "Medical Lake • 2026 administrative and utility fee exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Planning section, building permit review only. Excludes structural plan check. Confirm adopted rate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-medical-lake-addition-review",
+  "region": "wa-spokane",
+  "label": "Medical Lake: Residential addition planning review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Medical Lake",
+  "low": 30,
+  "high": 30,
+  "confidence": "low",
+  "source": {
+   "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+   "title": "Medical Lake • 2026 administrative and utility fee exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Planning section only. Confirm adopted rate and existing home type.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-medical-lake-shoreline",
+  "region": "wa-spokane",
+  "label": "Medical Lake: Shoreline substantial development, variance or conditional use",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Medical Lake",
+  "low": 0,
+  "high": 0,
+  "confidence": "low",
+  "source": {
+   "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+   "title": "Medical Lake • 2026 administrative and utility fee exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "One application at project valuation. Verify adopted rate and permit type. Exclude exemptions.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0,
+   "technology_ratio": 0,
+   "flat": 0,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 50000,
+     "base": 1100,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 50000,
+     "up_to": null,
+     "base": 1650,
+     "step": 1000,
+     "rate": 0
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-spokane-millwood-building",
+  "region": "wa-spokane",
+  "label": "Millwood: Residential building permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Spokane Valley",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://spokanevalleyed.org/DocumentCenter/View/448/Permits-Master-Fee-Schedule-PDF?bidId=",
+   "title": "Spokane Valley • Resolution 25-013 Schedule B",
+   "checked": "2026-12-27"
+  },
+  "note": "Resolution 25-013 pp. 7–8. R-3 review reduction below 7,999 sf. Published gap at exactly 7,999 sf needs confirmation. General rate for other work. Confirm occupancy and ICC valuation. Pay Spokane Valley for this scope. Confirm whether any separate partner charges apply.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 2000,
+     "base": 69.25,
+     "step": 100,
+     "rate": 0
+    },
+    {
+     "over": 2000,
+     "up_to": 25000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "over": 25000,
+     "up_to": 50000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "over": 50000,
+     "up_to": 100000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "over": 1000000,
+     "up_to": null,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.15
+    }
+   ],
+   "plan_adjustments": [
+    {
+     "project_types": [
+      "new_sfr",
+      "rebuild"
+     ],
+     "max_sqft": 7999,
+     "exclusive_max": true,
+     "ratio": 0.4
+    }
+   ],
+   "unpriced_areas": [
+    7999
+   ]
+  }
+ },
+ {
+  "id": "wa-spokane-millwood-site",
+  "region": "wa-spokane",
+  "label": "Millwood: Residential site plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Millwood",
+  "low": 50,
+  "high": 50,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.millwoodwa.us/media/466",
+   "title": "Millwood • Building and planning fee schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm Millwood site review. Do not assume a separate Spokane Valley site charge.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-millwood-sepa",
+  "region": "wa-spokane",
+  "label": "Millwood: SEPA review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Millwood",
+  "low": 350,
+  "high": 350,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.millwoodwa.us/media/466",
+   "title": "Millwood • Building and planning fee schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if environmental review is needed.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-millwood-shoreline",
+  "region": "wa-spokane",
+  "label": "Millwood: Shoreline exemption or substantial development",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Millwood",
+  "low": 250,
+  "high": 400,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.millwoodwa.us/media/466",
+   "title": "Millwood • Building and planning fee schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "Verify which shoreline path applies.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-millwood-adu",
+  "region": "wa-spokane",
+  "label": "Millwood: Accessory dwelling permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Millwood",
+  "low": 75,
+  "high": 75,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.millwoodwa.us/media/466",
+   "title": "Millwood • Building and planning fee schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "City planning only. Confirm separate structural review.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-rockford-intake",
+  "region": "wa-spokane",
+  "label": "Rockford: Historical town permit line",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Rockford",
+  "low": 90,
+  "high": 90,
+  "confidence": "low",
+  "source": {
+   "url": "https://nebula.wsimg.com/324050957d9aa6fc4437e94ad79ade40?AccessKeyId=3D73FB9DE9BEF5D82B80&alloworigin=1&disposition=0",
+   "title": "Rockford • Resolution 17-03",
+   "checked": "2026-12-27"
+  },
+  "note": "2017 amount only. Verify current charges and whether included in the county bill before adding.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-rockford-environmental",
+  "region": "wa-spokane",
+  "label": "Rockford: Historical environmental review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Rockford",
+  "low": 350,
+  "high": 350,
+  "confidence": "low",
+  "source": {
+   "url": "https://nebula.wsimg.com/324050957d9aa6fc4437e94ad79ade40?AccessKeyId=3D73FB9DE9BEF5D82B80&alloworigin=1&disposition=0",
+   "title": "Rockford • Resolution 17-03",
+   "checked": "2026-12-27"
+  },
+  "note": "2017 amount. Confirm separate town review and current rate before adding.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-rockford-approach",
+  "region": "wa-spokane",
+  "label": "Rockford: Historical approach permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Rockford",
+  "low": 50,
+  "high": 50,
+  "confidence": "low",
+  "source": {
+   "url": "https://nebula.wsimg.com/324050957d9aa6fc4437e94ad79ade40?AccessKeyId=3D73FB9DE9BEF5D82B80&alloworigin=1&disposition=0",
+   "title": "Rockford • Resolution 17-03",
+   "checked": "2026-12-27"
+  },
+  "note": "2017 amount. Confirm town road frontage and new approach.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-spangle-building",
+  "region": "wa-spokane",
+  "label": "Spangle: Possible county residential fee",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Spokane County",
+  "low": 0,
+  "high": 0,
+  "confidence": "low",
+  "source": {
+   "url": "https://mrsc.org/getmedia/01efca27-0085-4d0d-bfb5-9a38aaec3621/s72buildingPermitFee.pdf.aspx",
+   "title": "Spokane County • New residence schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm current interlocal terms and county intake for this new dwelling. 2026 Residential Permits, new single-family example. Processing, plan review, inspection minimum and state surcharge. Include basement, garage and decks in gross area. Trades separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "area",
+   "base": 234.49,
+   "per_sqft": 0.23,
+   "minimum": 936.88
+  }
+ },
+ {
+  "id": "wa-spokane-spangle-water",
+  "region": "wa-spokane",
+  "label": "Spangle: Water connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Spangle",
+  "low": 4000,
+  "high": 4000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.spanglewa.com/utilities/",
+   "title": "Spangle utilities • new connections",
+   "checked": "2026-12-27"
+  },
+  "note": "New town service only. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-spokane-spangle-sewer",
+  "region": "wa-spokane",
+  "label": "Spangle: Sewer connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Spangle",
+  "low": 4000,
+  "high": 4000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.spanglewa.com/utilities/",
+   "title": "Spangle utilities • new connections",
+   "checked": "2026-12-27"
+  },
+  "note": "New town service only. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-clark-la-center-critical",
+  "region": "wa-clark",
+  "label": "La Center: Critical area staff review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "La Center",
+  "low": 340,
+  "high": 340,
+  "confidence": "low",
+  "source": {
+   "url": "https://ci.lacenter.wa.us/wp-content/uploads/Fee-Schedule-2022.pdf",
+   "title": "La Center • Chapter 3.40, planning schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "2022 allowance for one review. Confirm requirement, number of critical area types, updated rates and cost recovery.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-clark-la-center-shoreline",
+  "region": "wa-clark",
+  "label": "La Center: Shoreline substantial development or exemption",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "La Center",
+  "low": 340,
+  "high": 340,
+  "confidence": "low",
+  "source": {
+   "url": "https://ci.lacenter.wa.us/wp-content/uploads/Fee-Schedule-2022.pdf",
+   "title": "La Center • Chapter 3.40, planning schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "2022 allowance for one review. Confirm requirement, number of critical area types, updated rates and cost recovery.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-clark-la-center-sepa",
+  "region": "wa-clark",
+  "label": "La Center: Environmental checklist",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "La Center",
+  "low": 340,
+  "high": 340,
+  "confidence": "low",
+  "source": {
+   "url": "https://ci.lacenter.wa.us/wp-content/uploads/Fee-Schedule-2022.pdf",
+   "title": "La Center • Chapter 3.40, planning schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "2022 allowance for one review. Confirm requirement, number of critical area types, updated rates and cost recovery.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-clark-la-center-traffic",
+  "region": "wa-clark",
+  "label": "La Center: Traffic impact benchmark for one peak-hour trip",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "La Center",
+  "low": 10081,
+  "high": 10081,
+  "confidence": "low",
+  "source": {
+   "url": "https://mrsc.org/getmedia/7b937ea4-f666-4b86-b21d-fd21f43115e3/b45impactFeeCompare.pdf.aspx",
+   "title": "Transpo Group • 2026 Washington traffic impact comparison, La Center",
+   "checked": "2026-12-27"
+  },
+  "note": "Illustrative single trip only. Confirm city trip calculation, adopted rate, prior payments and credits.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-clark-yacolt-traffic",
+  "region": "wa-clark",
+  "label": "Yacolt: Traffic impact, historical",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Yacolt",
+  "low": 2700,
+  "high": 2700,
+  "confidence": "low",
+  "source": {
+   "url": "https://www.townofyacolt.com/sites/default/files/fileattachments/ordinance/17471/resolution_594.pdf",
+   "title": "Yacolt • Resolution 594, impact fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical amount from the schedule effective in 2019. Verify adjustments and current applicability.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-clark-yacolt-school",
+  "region": "wa-clark",
+  "label": "Yacolt: School impact, historical",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Yacolt",
+  "low": 5000,
+  "high": 5000,
+  "confidence": "low",
+  "source": {
+   "url": "https://www.townofyacolt.com/sites/default/files/fileattachments/ordinance/17471/resolution_594.pdf",
+   "title": "Yacolt • Resolution 594, impact fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical amount from the schedule effective in 2019. Verify adjustments and current applicability.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-clark-yacolt-park",
+  "region": "wa-clark",
+  "label": "Yacolt: Park impact, historical",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Yacolt",
+  "low": 2300,
+  "high": 2300,
+  "confidence": "low",
+  "source": {
+   "url": "https://www.townofyacolt.com/sites/default/files/fileattachments/ordinance/17471/resolution_594.pdf",
+   "title": "Yacolt • Resolution 594, impact fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical amount from the schedule effective in 2019. Verify adjustments and current applicability.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-cowlitz-kalama-building",
+  "region": "wa-cowlitz",
+  "label": "Kalama: Residential building permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kalama",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/4bfa684b-f112-485a-8135-a8c03cdb98f0/Resolution-759---2026-Building-Permit-Fees.pdf?disposition=inline",
+   "title": "Kalama • Resolution 759 §§1–6",
+   "checked": "2026-12-27"
+  },
+  "note": "2026 residential table. Assumes one original plan, city ICC value, started increments and residential surcharge. Confirm rounding and repeat-plan credits.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 500,
+     "base": 37,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 500,
+     "up_to": 2000,
+     "base": 37,
+     "step": 100,
+     "rate": 5
+    },
+    {
+     "over": 2000,
+     "up_to": 25000,
+     "base": 112,
+     "step": 1000,
+     "rate": 18.5
+    },
+    {
+     "over": 25000,
+     "up_to": 50000,
+     "base": 537.5,
+     "step": 1000,
+     "rate": 13
+    },
+    {
+     "over": 50000,
+     "up_to": 100000,
+     "base": 862.5,
+     "step": 1000,
+     "rate": 10.5
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 1387.5,
+     "step": 1000,
+     "rate": 8.1
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 4627.5,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "over": 1000000,
+     "up_to": null,
+     "base": 8127.5,
+     "step": 1000,
+     "rate": 5.5
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-cowlitz-kalama-combination",
+  "region": "wa-cowlitz",
+  "label": "Kalama: Plumbing combination permit base",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kalama",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/4bfa684b-f112-485a-8135-a8c03cdb98f0/Resolution-759---2026-Building-Permit-Fees.pdf?disposition=inline",
+   "title": "Kalama • Resolution 759 §§1–6",
+   "checked": "2026-12-27"
+  },
+  "note": "Area tier only. Add fixtures separately. Check for trade inclusions before adding.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "area_tiers",
+   "rows": [
+    {
+     "up_to": 3000,
+     "fee": 300
+    },
+    {
+     "up_to": null,
+     "fee": 400
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-cowlitz-kalama-mechanical",
+  "region": "wa-cowlitz",
+  "label": "Kalama: Mechanical combination permit base",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kalama",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/4bfa684b-f112-485a-8135-a8c03cdb98f0/Resolution-759---2026-Building-Permit-Fees.pdf?disposition=inline",
+   "title": "Kalama • Resolution 759 §§1–6",
+   "checked": "2026-12-27"
+  },
+  "note": "Area tier only. Add unit fees separately. Check for trade inclusions before adding.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "area_tiers",
+   "rows": [
+    {
+     "up_to": 3000,
+     "fee": 200
+    },
+    {
+     "up_to": null,
+     "fee": 300
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-cowlitz-kalama-water",
+  "region": "wa-cowlitz",
+  "label": "Kalama: Water connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Kalama",
+  "low": 4500,
+  "high": 6000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/48d2cb6c-d007-4e73-a455-01a610c609b7/Resolution-760--2026-Fee-Resolution.pdf?disposition=inline",
+   "title": "Kalama • Resolution 760, utility connections",
+   "checked": "2026-12-27"
+  },
+  "note": "In-city small residential meter through one inch. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-cowlitz-kalama-sewer",
+  "region": "wa-cowlitz",
+  "label": "Kalama: Residential sewer connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Kalama",
+  "low": 10000,
+  "high": 10000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/48d2cb6c-d007-4e73-a455-01a610c609b7/Resolution-760--2026-Fee-Resolution.pdf?disposition=inline",
+   "title": "Kalama • Resolution 760, utility connections",
+   "checked": "2026-12-27"
+  },
+  "note": "One new residential connection. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-cowlitz-kalama-critical",
+  "region": "wa-cowlitz",
+  "label": "Kalama: Critical area determination",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kalama",
+  "low": 100,
+  "high": 100,
+  "confidence": "medium",
+  "source": {
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/48d2cb6c-d007-4e73-a455-01a610c609b7/Resolution-760--2026-Fee-Resolution.pdf?disposition=inline",
+   "title": "Kalama • Resolution 760 §7, application fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm the specific review required and any actual expenses. A determination alone does not establish a permit requirement.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-cowlitz-kalama-critical-permit",
+  "region": "wa-cowlitz",
+  "label": "Kalama: Critical area permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kalama",
+  "low": 1000,
+  "high": 1000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/48d2cb6c-d007-4e73-a455-01a610c609b7/Resolution-760--2026-Fee-Resolution.pdf?disposition=inline",
+   "title": "Kalama • Resolution 760 §7, application fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm the specific review required and any actual expenses. A determination alone does not establish a permit requirement.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-cowlitz-kalama-sepa",
+  "region": "wa-cowlitz",
+  "label": "Kalama: SEPA review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kalama",
+  "low": 1000,
+  "high": 1000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/48d2cb6c-d007-4e73-a455-01a610c609b7/Resolution-760--2026-Fee-Resolution.pdf?disposition=inline",
+   "title": "Kalama • Resolution 760 §7, application fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm the specific review required and any actual expenses. A determination alone does not establish a permit requirement.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-cowlitz-kalama-shoreline",
+  "region": "wa-cowlitz",
+  "label": "Kalama: Shoreline application",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Kalama",
+  "low": 4000,
+  "high": 4000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/48d2cb6c-d007-4e73-a455-01a610c609b7/Resolution-760--2026-Fee-Resolution.pdf?disposition=inline",
+   "title": "Kalama • Resolution 760 §7, application fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm the specific review required and any actual expenses. A determination alone does not establish a permit requirement.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-coulee-city-water",
+  "region": "wa-grant",
+  "label": "Coulee City: Water service including meter",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Coulee City",
+  "low": 2000,
+  "high": 2500,
+  "confidence": "low",
+  "source": {
+   "url": "https://mrsc.org/getmedia/28710be8-1d4f-470d-98b5-45e370c4715e/c68municode2019.pdf",
+   "title": "Coulee City • Municipal Code 13.04.060",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical code compilation. Verify current charges for a three-quarter to one-inch connection. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-electric-city-sewer",
+  "region": "wa-grant",
+  "label": "Electric City: Sewer connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Electric City",
+  "low": 1750,
+  "high": 1750,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.electriccity.us/Sewer%20Connect%20Application%20form.pdf?t=202511041132590",
+   "title": "Electric City • Public sewer connection application",
+   "checked": "2026-12-27"
+  },
+  "note": "Assumes up to a four-inch connection. Extra costs for larger lines and inspection time. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-george-water",
+  "region": "wa-grant",
+  "label": "George: Development charge for water",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "George",
+  "low": 3500,
+  "high": 3500,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofgeorge.org/wp-content/uploads/Water-Rates-2026-Resolution-2022-321-2.pdf",
+   "title": "George • 2026 water system development charges",
+   "checked": "2026-12-27"
+  },
+  "note": "Standard three-quarter-inch meter outside industrial park service. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-george-sewer",
+  "region": "wa-grant",
+  "label": "George: Development charge for sewer",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "George",
+  "low": 500,
+  "high": 4000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofgeorge.org/wp-content/uploads/Sewer-Rates-2026-Resolution-2022-321-2.pdf",
+   "title": "George • 2026 sewer system development charges",
+   "checked": "2026-12-27"
+  },
+  "note": "One equivalent unit. Verify sewer ULID inclusion for the lower rate and separate inspection charges. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-royal-city-water",
+  "region": "wa-grant",
+  "label": "Royal City: Water development charge",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Royal City",
+  "low": 2700,
+  "high": 2700,
+  "confidence": "medium",
+  "source": {
+   "url": "https://royalcitywa.org/documents/186/25-03_Ordinance_5__Water_Rate_Increase.pdf",
+   "title": "Royal City • December 2025 water rate appendix",
+   "checked": "2026-12-27"
+  },
+  "note": "Standard three-quarter or one-inch meter. Installation extra. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-royal-city-sewer",
+  "region": "wa-grant",
+  "label": "Royal City: Sewer development charge",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Royal City",
+  "low": 1950,
+  "high": 1950,
+  "confidence": "medium",
+  "source": {
+   "url": "https://royalcitywa.org/documents/186/25-04_Ordinance_5__Sewer_Rate_Increase.pdf",
+   "title": "Royal City • December 2025 sewer rate appendix",
+   "checked": "2026-12-27"
+  },
+  "note": "One equivalent residential unit. Confirm installation separately. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-soap-lake-water",
+  "region": "wa-grant",
+  "label": "Soap Lake: Water connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Soap Lake",
+  "low": 1996.35,
+  "high": 1996.35,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/SO4646/laws/LF2604244.pdf",
+   "title": "Soap Lake • Resolution 2026-1034, water and sewer appendices",
+   "checked": "2026-12-27"
+  },
+  "note": "Standard small service. Construction and repair costs may be extra. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-soap-lake-water-admin",
+  "region": "wa-grant",
+  "label": "Soap Lake: Water administration",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Soap Lake",
+  "low": 700,
+  "high": 700,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/SO4646/laws/LF2604244.pdf",
+   "title": "Soap Lake • Resolution 2026-1034, water and sewer appendices",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm separate administration for each connection. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-soap-lake-water-facility",
+  "region": "wa-grant",
+  "label": "Soap Lake: Water general facility charge",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Soap Lake",
+  "low": 1000,
+  "high": 1000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/SO4646/laws/LF2604244.pdf",
+   "title": "Soap Lake • Resolution 2026-1034, water and sewer appendices",
+   "checked": "2026-12-27"
+  },
+  "note": "One equivalent residential unit. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-soap-lake-sewer",
+  "region": "wa-grant",
+  "label": "Soap Lake: Sewer connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Soap Lake",
+  "low": 250,
+  "high": 250,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/SO4646/laws/LF2604244.pdf",
+   "title": "Soap Lake • Resolution 2026-1034, water and sewer appendices",
+   "checked": "2026-12-27"
+  },
+  "note": "Standard small service. Construction and repair costs may be extra. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-soap-lake-sewer-admin",
+  "region": "wa-grant",
+  "label": "Soap Lake: Sewer administration",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Soap Lake",
+  "low": 700,
+  "high": 700,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/SO4646/laws/LF2604244.pdf",
+   "title": "Soap Lake • Resolution 2026-1034, water and sewer appendices",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm separate administration for each connection. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-soap-lake-sewer-facility",
+  "region": "wa-grant",
+  "label": "Soap Lake: Sewer general facility charge",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Soap Lake",
+  "low": 1000,
+  "high": 1000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/SO4646/laws/LF2604244.pdf",
+   "title": "Soap Lake • Resolution 2026-1034, water and sewer appendices",
+   "checked": "2026-12-27"
+  },
+  "note": "One equivalent residential unit. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grant-wilson-creek-water",
+  "region": "wa-grant",
+  "label": "Wilson Creek: Water application minimum",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Wilson Creek",
+  "low": 600,
+  "high": 600,
+  "confidence": "medium",
+  "source": {
+   "url": "https://ecode360.com/52079648",
+   "title": "Wilson Creek • Municipal Code 13.04.070(A)",
+   "checked": "2026-12-27"
+  },
+  "note": "Minimum with application only. Confirm total charge and credit this payment when entering a full quote. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-island-coupeville-building",
+  "region": "wa-island",
+  "label": "Coupeville: Residential building permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Coupeville",
+  "low": 0,
+  "high": 0,
+  "confidence": "low",
+  "source": {
+   "url": "https://townofcoupeville.org/wp-content/uploads/2025/05/2025-Fee-Schedule.pdf",
+   "title": "Coupeville • Resolution 25-03 Exhibit A",
+   "checked": "2026-12-27"
+  },
+  "note": "2025 table, standard review, technology on both components and state fee. Use building official valuation. Verify schedule currency and historic or design review separately.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0.65,
+   "technology_ratio": 0.03,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 500,
+     "base": 32,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 500,
+     "up_to": 2000,
+     "base": 32,
+     "step": 100,
+     "rate": 4
+    },
+    {
+     "over": 2000,
+     "up_to": 25000,
+     "base": 92,
+     "step": 1000,
+     "rate": 24
+    },
+    {
+     "over": 25000,
+     "up_to": 50000,
+     "base": 644,
+     "step": 1000,
+     "rate": 5
+    },
+    {
+     "over": 50000,
+     "up_to": 100000,
+     "base": 769,
+     "step": 1000,
+     "rate": 12
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 1369,
+     "step": 1000,
+     "rate": 9.3
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 5089,
+     "step": 1000,
+     "rate": 6.75
+    },
+    {
+     "over": 1000000,
+     "up_to": 5000000,
+     "base": 8464,
+     "step": 1000,
+     "rate": 4
+    },
+    {
+     "over": 5000000,
+     "up_to": null,
+     "base": 24464,
+     "step": 1000,
+     "rate": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-island-coupeville-sepa",
+  "region": "wa-island",
+  "label": "Coupeville: Threshold determination",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Coupeville",
+  "low": 618,
+  "high": 618,
+  "confidence": "low",
+  "source": {
+   "url": "https://townofcoupeville.org/wp-content/uploads/2025/05/2025-Fee-Schedule.pdf",
+   "title": "Coupeville • Resolution 25-03 Exhibit A",
+   "checked": "2026-12-27"
+  },
+  "note": "Threshold review only if required. Includes technology on the published $600 base. Verify currency.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-island-coupeville-shoreline",
+  "region": "wa-island",
+  "label": "Coupeville: Shoreline exemption or substantial development",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Coupeville",
+  "low": 257.5,
+  "high": 1854,
+  "confidence": "low",
+  "source": {
+   "url": "https://townofcoupeville.org/wp-content/uploads/2025/05/2025-Fee-Schedule.pdf",
+   "title": "Coupeville • Resolution 25-03 Exhibit A",
+   "checked": "2026-12-27"
+  },
+  "note": "Alternative routes with technology. Confirm hearing and direct costs separately.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-island-coupeville-flood",
+  "region": "wa-island",
+  "label": "Coupeville: Special flood hazard area development",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Coupeville",
+  "low": 257.5,
+  "high": 257.5,
+  "confidence": "low",
+  "source": {
+   "url": "https://townofcoupeville.org/wp-content/uploads/2025/05/2025-Fee-Schedule.pdf",
+   "title": "Coupeville • Resolution 25-03 Exhibit A",
+   "checked": "2026-12-27"
+  },
+  "note": "2025 base fee of $250 plus technology. Verify site and rate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-lewis-morton-building",
+  "region": "wa-lewis",
+  "label": "Morton: Potential county permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lewis County",
+  "low": 0,
+  "high": 0,
+  "confidence": "low",
+  "source": {
+   "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf",
+   "title": "Lewis County • 2026 residential building table",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if Lewis County confirms its regular schedule for this city. 2026 Tables 1 and inspection fees item 8. Standard residential review. Master Site Review, utilities and trades separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 500,
+     "base": 30.85,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 500,
+     "up_to": 2000,
+     "base": 30.85,
+     "step": 100,
+     "rate": 4
+    },
+    {
+     "over": 2000,
+     "up_to": 25000,
+     "base": 90.85,
+     "step": 1000,
+     "rate": 18.38
+    },
+    {
+     "over": 25000,
+     "up_to": 50000,
+     "base": 513.59,
+     "step": 1000,
+     "rate": 13.25
+    },
+    {
+     "over": 50000,
+     "up_to": 100000,
+     "base": 844.84,
+     "step": 1000,
+     "rate": 9.19
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 1304.34,
+     "step": 1000,
+     "rate": 7.35
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 4244.34,
+     "step": 1000,
+     "rate": 6.24
+    },
+    {
+     "over": 1000000,
+     "up_to": null,
+     "base": 7364.34,
+     "step": 1000,
+     "rate": 4.79
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-lewis-mossyrock-building",
+  "region": "wa-lewis",
+  "label": "Mossyrock: Potential county permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lewis County",
+  "low": 0,
+  "high": 0,
+  "confidence": "low",
+  "source": {
+   "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf",
+   "title": "Lewis County • 2026 residential building table",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if Lewis County confirms its regular schedule for this city. 2026 Tables 1 and inspection fees item 8. Standard residential review. Master Site Review, utilities and trades separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 500,
+     "base": 30.85,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 500,
+     "up_to": 2000,
+     "base": 30.85,
+     "step": 100,
+     "rate": 4
+    },
+    {
+     "over": 2000,
+     "up_to": 25000,
+     "base": 90.85,
+     "step": 1000,
+     "rate": 18.38
+    },
+    {
+     "over": 25000,
+     "up_to": 50000,
+     "base": 513.59,
+     "step": 1000,
+     "rate": 13.25
+    },
+    {
+     "over": 50000,
+     "up_to": 100000,
+     "base": 844.84,
+     "step": 1000,
+     "rate": 9.19
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 1304.34,
+     "step": 1000,
+     "rate": 7.35
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 4244.34,
+     "step": 1000,
+     "rate": 6.24
+    },
+    {
+     "over": 1000000,
+     "up_to": null,
+     "base": 7364.34,
+     "step": 1000,
+     "rate": 4.79
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-lewis-mossyrock-city-application",
+  "region": "wa-lewis",
+  "label": "Mossyrock: Municipal pre-building application",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Mossyrock",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmossyrock.com/wp-content/uploads/2026/09/FEE-SCHEDULE-3.12.2026.docx",
+   "title": "Mossyrock • March 2026 city fee schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "Verify city charge and any credit. Confirm the gap at exactly $5,000 with city staff.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0,
+   "technology_ratio": 0,
+   "flat": 0,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 5000,
+     "base": 50,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 5000,
+     "up_to": 50000,
+     "base": 100,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 50000,
+     "up_to": null,
+     "base": 150,
+     "step": 1000,
+     "rate": 0
+    }
+   ],
+   "unpriced_values": [
+    5000
+   ]
+  }
+ },
+ {
+  "id": "wa-lewis-mossyrock-water",
+  "region": "wa-lewis",
+  "label": "Mossyrock: Water hookup",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Mossyrock",
+  "low": 3000,
+  "high": 3000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmossyrock.com/wp-content/uploads/2026/09/FEE-SCHEDULE-3.12.2026.docx",
+   "title": "Mossyrock • March 2026 city fee schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "In-city hookup only. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-lewis-mossyrock-sewer",
+  "region": "wa-lewis",
+  "label": "Mossyrock: Sewer hookup",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Mossyrock",
+  "low": 3000,
+  "high": 3000,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmossyrock.com/wp-content/uploads/2026/09/FEE-SCHEDULE-3.12.2026.docx",
+   "title": "Mossyrock • March 2026 city fee schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "In-city hookup only. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-lewis-pe-ell-building",
+  "region": "wa-lewis",
+  "label": "Pe Ell: Potential county permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Lewis County",
+  "low": 0,
+  "high": 0,
+  "confidence": "low",
+  "source": {
+   "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf",
+   "title": "Lewis County • 2026 residential building table",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if Lewis County confirms its regular schedule for this city. 2026 Tables 1 and inspection fees item 8. Standard residential review. Master Site Review, utilities and trades separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 500,
+     "base": 30.85,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 500,
+     "up_to": 2000,
+     "base": 30.85,
+     "step": 100,
+     "rate": 4
+    },
+    {
+     "over": 2000,
+     "up_to": 25000,
+     "base": 90.85,
+     "step": 1000,
+     "rate": 18.38
+    },
+    {
+     "over": 25000,
+     "up_to": 50000,
+     "base": 513.59,
+     "step": 1000,
+     "rate": 13.25
+    },
+    {
+     "over": 50000,
+     "up_to": 100000,
+     "base": 844.84,
+     "step": 1000,
+     "rate": 9.19
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 1304.34,
+     "step": 1000,
+     "rate": 7.35
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 4244.34,
+     "step": 1000,
+     "rate": 6.24
+    },
+    {
+     "over": 1000000,
+     "up_to": null,
+     "base": 7364.34,
+     "step": 1000,
+     "rate": 4.79
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-lewis-toledo-building",
+  "region": "wa-lewis",
+  "label": "Toledo: Residential building permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Toledo",
+  "low": 0,
+  "high": 0,
+  "confidence": "low",
+  "source": {
+   "url": "https://toledowa.us/wp-content/uploads/2023/12/2024_Fee_Schedule_ORD796_corrected.pdf",
+   "title": "Toledo • Ordinance 796, Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical 2024 schedule only. Assumes started increments and standard plan review. Confirm printed bracket jumps and any replacement schedule. The printed bands overlap at exactly $1,000,000. Request a quote there.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 500,
+     "base": 37,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 500,
+     "up_to": 2000,
+     "base": 37,
+     "step": 100,
+     "rate": 5
+    },
+    {
+     "over": 2000,
+     "up_to": 25000,
+     "base": 112,
+     "step": 1000,
+     "rate": 18.5
+    },
+    {
+     "over": 25000,
+     "up_to": 50000,
+     "base": 537.5,
+     "step": 1000,
+     "rate": 13.25
+    },
+    {
+     "over": 50000,
+     "up_to": 100000,
+     "base": 862.5,
+     "step": 1000,
+     "rate": 10.5
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 1387.5,
+     "step": 1000,
+     "rate": 8.1
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 4627.5,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "over": 1000000,
+     "up_to": null,
+     "base": 8127.5,
+     "step": 1000,
+     "rate": 5.5
+    }
+   ],
+   "unpriced_values": [
+    1000000
+   ]
+  }
+ },
+ {
+  "id": "wa-lewis-toledo-critical",
+  "region": "wa-lewis",
+  "label": "Toledo: Critical area determination",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Toledo",
+  "low": 100,
+  "high": 100,
+  "confidence": "low",
+  "source": {
+   "url": "https://toledowa.us/wp-content/uploads/2023/12/2024_Fee_Schedule_ORD796_corrected.pdf",
+   "title": "Toledo • Ordinance 796, Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical rate. Confirm current schedule and applicable reviews. A determination alone does not establish a permit requirement.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-lewis-toledo-critical-permit",
+  "region": "wa-lewis",
+  "label": "Toledo: Critical area permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Toledo",
+  "low": 1000,
+  "high": 1000,
+  "confidence": "low",
+  "source": {
+   "url": "https://toledowa.us/wp-content/uploads/2023/12/2024_Fee_Schedule_ORD796_corrected.pdf",
+   "title": "Toledo • Ordinance 796, Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical rate. Confirm current schedule and applicable reviews. A determination alone does not establish a permit requirement.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-lewis-toledo-sepa",
+  "region": "wa-lewis",
+  "label": "Toledo: SEPA review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Toledo",
+  "low": 1000,
+  "high": 1000,
+  "confidence": "low",
+  "source": {
+   "url": "https://toledowa.us/wp-content/uploads/2023/12/2024_Fee_Schedule_ORD796_corrected.pdf",
+   "title": "Toledo • Ordinance 796, Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical rate. Confirm current schedule and applicable reviews. A determination alone does not establish a permit requirement.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-lewis-winlock-home-base",
+  "region": "wa-lewis",
+  "label": "Winlock: Proposed new home base component",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Winlock",
+  "low": 3000,
+  "high": 3000,
+  "confidence": "low",
+  "source": {
+   "url": "https://www.cityofwinlock.com/DocumentCenter/View/340/July-28-2025-Fee-Schedule-Update-PDF",
+   "title": "Winlock • Resolution 2025-08 exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Attachment B. Base component only. Confirm the final schedule, valuation modifiers, trade scope and whether credited against a full permit bill.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-lewis-winlock-traffic",
+  "region": "wa-lewis",
+  "label": "Winlock: Detached dwelling traffic impact",
+  "kind": "impact_fee",
+  "basis": "published",
+  "payee": "Winlock",
+  "low": 1826,
+  "high": 1826,
+  "confidence": "low",
+  "source": {
+   "url": "https://www.cityofwinlock.com/DocumentCenter/View/340/July-28-2025-Fee-Schedule-Update-PDF",
+   "title": "Winlock • Resolution 2025-08 exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Proposed detached housing unit rate in the published update. Confirm applicability and credits.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-lewis-winlock-flood",
+  "region": "wa-lewis",
+  "label": "Winlock: Flood development permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Winlock",
+  "low": 45,
+  "high": 45,
+  "confidence": "low",
+  "source": {
+   "url": "https://www.cityofwinlock.com/DocumentCenter/View/340/July-28-2025-Fee-Schedule-Update-PDF",
+   "title": "Winlock • Resolution 2025-08 exhibits",
+   "checked": "2026-12-27"
+  },
+  "note": "Proposed rate. Confirm adoption and related fees.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-clallam-forks-building",
+  "region": "wa-clallam",
+  "label": "Forks: Building permit only",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Forks",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://forkswashington.org/city-government/departments/building-permits/",
+   "title": "Forks • Residential building permit fee schedule",
+   "checked": "2026-12-27"
+  },
+  "note": "Published permit and residential surcharge. Separate plan check requires a quote.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 500,
+     "base": 24,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 500,
+     "up_to": 2000,
+     "base": 24,
+     "step": 100,
+     "rate": 3
+    },
+    {
+     "over": 2000,
+     "up_to": 40000,
+     "base": 69,
+     "step": 1000,
+     "rate": 11
+    },
+    {
+     "over": 40000,
+     "up_to": 100000,
+     "base": 487,
+     "step": 1000,
+     "rate": 9
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 1027,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 3827,
+     "step": 1000,
+     "rate": 5
+    },
+    {
+     "over": 1000000,
+     "up_to": 5000000,
+     "base": 6327,
+     "step": 1000,
+     "rate": 3
+    },
+    {
+     "over": 5000000,
+     "up_to": null,
+     "base": 18327,
+     "step": 1000,
+     "rate": 1
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-grays-harbor-county-site",
+  "region": "wa-grays-harbor",
+  "label": "Grays Harbor County: Site plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Grays Harbor County",
+  "low": 268,
+  "high": 268,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+   "title": "Grays Harbor County • Fee brochure updated February 2026",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm site review applicability.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-county-road",
+  "region": "wa-grays-harbor",
+  "label": "Grays Harbor County: Single residential road access",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Grays Harbor County",
+  "low": 319,
+  "high": 319,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+   "title": "Grays Harbor County • Fee brochure updated February 2026",
+   "checked": "2026-12-27"
+  },
+  "note": "Only for new county road access.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-county-address",
+  "region": "wa-grays-harbor",
+  "label": "Grays Harbor County: New address assignment",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Grays Harbor County",
+  "low": 133,
+  "high": 133,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+   "title": "Grays Harbor County • Fee brochure updated February 2026",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if a new address must be assigned.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-county-flood",
+  "region": "wa-grays-harbor",
+  "label": "Grays Harbor County: Flood development permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Grays Harbor County",
+  "low": 208,
+  "high": 208,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+   "title": "Grays Harbor County • Fee brochure updated February 2026",
+   "checked": "2026-12-27"
+  },
+  "note": "Ordinary flood review only. Variance is separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-county-sepa",
+  "region": "wa-grays-harbor",
+  "label": "Grays Harbor County: Residential checklist",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Grays Harbor County",
+  "low": 755,
+  "high": 755,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+   "title": "Grays Harbor County • Fee brochure updated February 2026",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if a residential environmental checklist is required.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-county-critical",
+  "region": "wa-grays-harbor",
+  "label": "Grays Harbor County: Critical area report review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Grays Harbor County",
+  "low": 641,
+  "high": 641,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+   "title": "Grays Harbor County • Fee brochure updated February 2026",
+   "checked": "2026-12-27"
+  },
+  "note": "Special study review only. Consultant report preparation is separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-county-shoreline",
+  "region": "wa-grays-harbor",
+  "label": "Grays Harbor County: Shoreline exemption notice",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Grays Harbor County",
+  "low": 300,
+  "high": 300,
+  "confidence": "medium",
+  "source": {
+   "url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+   "title": "Grays Harbor County • Fee brochure updated February 2026",
+   "checked": "2026-12-27"
+  },
+  "note": "Only for the exemption route. Obtain a separate quote for a full permit or variance.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-elma-building",
+  "region": "wa-grays-harbor",
+  "label": "Elma: Residential building permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Elma",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Residential floor area at the published $169.09 per square foot, standard plan review and state fee. Confirm ICC edition and mixed garage or deck areas. Ask whether the separate technical fee applies.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "area",
+   "base": 6.5,
+   "per_sqft": 2.789985
+  }
+ },
+ {
+  "id": "wa-grays-harbor-elma-address",
+  "region": "wa-grays-harbor",
+  "label": "Elma: New address",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Elma",
+  "low": 240,
+  "high": 240,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if a new address is required.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-elma-trades",
+  "region": "wa-grays-harbor",
+  "label": "Elma: Associated plumbing and mechanical allowance",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Elma",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "One combined allowance at the associated residential rate. Confirm whether assessed per trade and whether already included.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "area",
+   "base": 0,
+   "per_sqft": 0.16909
+  }
+ },
+ {
+  "id": "wa-grays-harbor-elma-shoreline",
+  "region": "wa-grays-harbor",
+  "label": "Elma: Shoreline exemption or substantial development",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Elma",
+  "low": 320,
+  "high": 960,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Alternative review paths. Verify applicable category and actual costs.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-elma-site",
+  "region": "wa-grays-harbor",
+  "label": "Elma: Residential site plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Elma",
+  "low": 480,
+  "high": 480,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm whether separate review applies.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-elma-road",
+  "region": "wa-grays-harbor",
+  "label": "Elma: Residential road access",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Elma",
+  "low": 320,
+  "high": 320,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Only for new access.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-elma-storm",
+  "region": "wa-grays-harbor",
+  "label": "Elma: Geotechnical or stormwater review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Elma",
+  "low": 640,
+  "high": 640,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Agency review only. Consultant and additional review costs are separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-elma-sepa",
+  "region": "wa-grays-harbor",
+  "label": "Elma: Residential environmental checklist",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Elma",
+  "low": 640,
+  "high": 640,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if a checklist is required.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-elma-flood",
+  "region": "wa-grays-harbor",
+  "label": "Elma: Floodplain permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Elma",
+  "low": 320,
+  "high": 320,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofelma.com/media/2871",
+   "title": "Elma • Resolution 734 Attachment A",
+   "checked": "2026-12-27"
+  },
+  "note": "Verify floodplain jurisdiction. Excludes variances.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-mccleary-building",
+  "region": "wa-grays-harbor",
+  "label": "McCleary: Residential building permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "McCleary",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Enter current ICC valuation. Includes standard review and state fee. The city’s published square-foot value is an example. Ask whether the separate technical fee applies.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation_ratio",
+   "ratio": 0.0165,
+   "minimum": 0,
+   "technology_ratio": 0,
+   "flat": 6.5
+  }
+ },
+ {
+  "id": "wa-grays-harbor-mccleary-address",
+  "region": "wa-grays-harbor",
+  "label": "McCleary: New address",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "McCleary",
+  "low": 240,
+  "high": 240,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if a new address is required.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-mccleary-trades",
+  "region": "wa-grays-harbor",
+  "label": "McCleary: Associated plumbing and mechanical allowance",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "McCleary",
+  "low": 0,
+  "high": 0,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
+   "checked": "2026-12-27"
+  },
+  "note": "One combined allowance at the associated residential rate. Confirm whether assessed per trade and whether already included.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation_ratio",
+   "ratio": 0.001,
+   "minimum": 0,
+   "technology_ratio": 0,
+   "flat": 0
+  }
+ },
+ {
+  "id": "wa-grays-harbor-mccleary-shoreline",
+  "region": "wa-grays-harbor",
+  "label": "McCleary: Shoreline exemption or substantial development",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "McCleary",
+  "low": 320,
+  "high": 960,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Alternative review paths. Verify applicable category and actual costs.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-mccleary-site",
+  "region": "wa-grays-harbor",
+  "label": "McCleary: Residential site plan review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "McCleary",
+  "low": 480,
+  "high": 480,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Confirm whether separate review applies.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-mccleary-road",
+  "region": "wa-grays-harbor",
+  "label": "McCleary: Residential road access",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "McCleary",
+  "low": 320,
+  "high": 320,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Only for new access.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-mccleary-storm",
+  "region": "wa-grays-harbor",
+  "label": "McCleary: Geotechnical or stormwater review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "McCleary",
+  "low": 640,
+  "high": 640,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Agency review only. Consultant and additional review costs are separate.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-mccleary-sepa",
+  "region": "wa-grays-harbor",
+  "label": "McCleary: Residential environmental checklist",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "McCleary",
+  "low": 640,
+  "high": 640,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Only if a checklist is required.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-mccleary-flood",
+  "region": "wa-grays-harbor",
+  "label": "McCleary: Floodplain permit",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "McCleary",
+  "low": 320,
+  "high": 320,
+  "confidence": "medium",
+  "source": {
+   "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+   "title": "McCleary • 2026 building permit fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Verify floodplain jurisdiction. Excludes variances.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-westport-building",
+  "region": "wa-grays-harbor",
+  "label": "Westport: Residential building permit and review",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Westport",
+  "low": 0,
+  "high": 0,
+  "confidence": "low",
+  "source": {
+   "url": "https://www.ci.westport.wa.us/Westport%20Fee%20Schedule%20-2025%20with%20additions.pdf?t=202512021749400",
+   "title": "Westport • 2025 fee schedule, Table 1-A",
+   "checked": "2026-12-27"
+  },
+  "note": "2025 schedule with additions and residential surcharge. Check current rates and printed bracket discontinuities.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0.65,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 500,
+     "base": 50,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 500,
+     "up_to": 2000,
+     "base": 50,
+     "step": 100,
+     "rate": 7
+    },
+    {
+     "over": 2000,
+     "up_to": 25000,
+     "base": 150,
+     "step": 1000,
+     "rate": 25
+    },
+    {
+     "over": 25000,
+     "up_to": 50000,
+     "base": 720,
+     "step": 1000,
+     "rate": 18
+    },
+    {
+     "over": 50000,
+     "up_to": 100000,
+     "base": 1160,
+     "step": 1000,
+     "rate": 13
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 1780,
+     "step": 1000,
+     "rate": 11
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 5780,
+     "step": 1000,
+     "rate": 8.5
+    },
+    {
+     "over": 1000000,
+     "up_to": null,
+     "base": 9950,
+     "step": 1000,
+     "rate": 7
+    }
+   ]
+  }
+ },
+ {
+  "id": "wa-lewis-vader-water",
+  "region": "wa-lewis",
+  "label": "Vader: New water connection",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Lewis County",
+  "low": 3500,
+  "high": 4000,
+  "confidence": "low",
+  "source": {
+   "url": "https://lewiscountywa.gov/documents/2959/11.1.19_Utility_Fee__Rate_Schedule_approved_by_Resolution_No._19-289.pdf",
+   "title": "Lewis County • Resolution 19-289, Vader water system, page 2",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical three-quarter to one-inch service only. Confirm system, rate, credits and any separate meter cost. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-cosmopolis-water-account",
+  "region": "wa-grays-harbor",
+  "label": "Cosmopolis: New city utility account",
+  "kind": "utility",
+  "basis": "published",
+  "payee": "Cosmopolis",
+  "low": 30,
+  "high": 30,
+  "confidence": "low",
+  "source": {
+   "url": "https://www.cosmopoliswa.gov/assets/files/20/2023-13-utility-rates-and-fees.docx",
+   "title": "Cosmopolis • Resolution 2023-13 utility fees",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical administration only, once per new account. Verify current schedule. Check provider, capacity, prior payments and credits. Exclude existing service.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01"
+ },
+ {
+  "id": "wa-grays-harbor-ocean-shores-building",
+  "region": "wa-grays-harbor",
+  "label": "Ocean Shores: Historical residential permit benchmark",
+  "kind": "agency_fee",
+  "basis": "published",
+  "payee": "Ocean Shores",
+  "low": 0,
+  "high": 0,
+  "confidence": "low",
+  "source": {
+   "url": "https://ecode360.com/51232971",
+   "title": "Ocean Shores • Municipal Code §15.09.030",
+   "checked": "2026-12-27"
+  },
+  "note": "Historical model table and state surcharge only. Use current city ICC valuation. Verify annual updates and plan review separately.",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "review_due": "2027-01-01",
+  "method": {
+   "type": "valuation",
+   "plan_ratio": 0,
+   "technology_ratio": 0,
+   "flat": 6.5,
+   "brackets": [
+    {
+     "over": 0,
+     "up_to": 500,
+     "base": 23.5,
+     "step": 1000,
+     "rate": 0
+    },
+    {
+     "over": 500,
+     "up_to": 2000,
+     "base": 23.5,
+     "step": 100,
+     "rate": 3.05
+    },
+    {
+     "over": 2000,
+     "up_to": 25000,
+     "base": 69.25,
+     "step": 1000,
+     "rate": 14
+    },
+    {
+     "over": 25000,
+     "up_to": 50000,
+     "base": 391.25,
+     "step": 1000,
+     "rate": 10.1
+    },
+    {
+     "over": 50000,
+     "up_to": 100000,
+     "base": 643.75,
+     "step": 1000,
+     "rate": 7
+    },
+    {
+     "over": 100000,
+     "up_to": 500000,
+     "base": 993.75,
+     "step": 1000,
+     "rate": 5.6
+    },
+    {
+     "over": 500000,
+     "up_to": 1000000,
+     "base": 3233.75,
+     "step": 1000,
+     "rate": 4.75
+    },
+    {
+     "over": 1000000,
+     "up_to": null,
+     "base": 5608.75,
+     "step": 1000,
+     "rate": 3.65
+    }
+   ]
+  }
  }
 ]

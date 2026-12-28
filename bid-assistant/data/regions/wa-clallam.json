@@ -50,16 +50,21 @@
         "wa-clallam-parcels",
         "wa-clallam-hydro",
         "wa-clallam-slides",
-        "wa-clallam-forks-code"
+        "wa-clallam-forks-code",
+        "wa-clallam-forks-res-fees"
       ],
       "fees": [
+        {
+          "fee": "wa-clallam-forks-building",
+          "trigger": "home"
+        },
         {
           "fee": "wa-clallam-forks-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Building only",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://forkswashington.org/city-government/departments/building-permits/",

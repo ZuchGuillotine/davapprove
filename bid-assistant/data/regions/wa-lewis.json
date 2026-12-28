@@ -110,9 +110,15 @@
         "wa-lewis-parcels",
         "wa-lewis-hydro",
         "wa-lewis-slides",
-        "wa-lewis-morton-code"
+        "wa-lewis-morton-code",
+        "wa-lewis-morton-approval",
+        "wa-lewis-morton-building-schedule"
       ],
       "fees": [
+        {
+          "fee": "wa-lewis-morton-building",
+          "trigger": "conditional_new_home"
+        },
         {
           "fee": "wa-lewis-morton-remaining",
           "trigger": "development"
@@ -127,16 +133,18 @@
           "basis": "confirm",
           "why": "Lewis County directs applicants here to submit the City Approval Form in place of Master Site Review. Verify municipal approval and the county building review charge separately.",
           "citations": [
-            "wa-lewis-morton-contract"
+            "wa-lewis-morton-contract",
+            "wa-lewis-morton-approval",
+            "wa-lewis-morton-building-schedule"
           ],
           "costs": [],
           "agency": "wa-lewis"
         }
       ],
-      "coverage": "Quote required",
+      "coverage": "County building contingency",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
+      "reference_url": "https://lewiscountywa.gov/media/documents/City_Approval_Form_zqJ08GP.pdf",
       "siting": "Ask Morton planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
     },
     "Mossyrock": {
@@ -148,9 +156,28 @@
         "rcw-19.27.085",
         "wa-lewis-parcels",
         "wa-lewis-hydro",
-        "wa-lewis-slides"
+        "wa-lewis-slides",
+        "wa-lewis-mossyrock-approval",
+        "wa-lewis-mossyrock-building-schedule",
+        "wa-lewis-mossyrock-city-charges"
       ],
       "fees": [
+        {
+          "fee": "wa-lewis-mossyrock-building",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-lewis-mossyrock-city-application",
+          "trigger": "new_home"
+        },
+        {
+          "fee": "wa-lewis-mossyrock-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-lewis-mossyrock-sewer",
+          "trigger": "conditional_sewer_home"
+        },
         {
           "fee": "wa-lewis-mossyrock-remaining",
           "trigger": "development"
@@ -165,16 +192,18 @@
           "basis": "confirm",
           "why": "Lewis County directs applicants here to submit the City Approval Form in place of Master Site Review. Verify municipal approval and the county building review charge separately.",
           "citations": [
-            "wa-lewis-mossyrock-contract"
+            "wa-lewis-mossyrock-contract",
+            "wa-lewis-mossyrock-approval",
+            "wa-lewis-mossyrock-building-schedule"
           ],
           "costs": [],
           "agency": "wa-lewis"
         }
       ],
-      "coverage": "Quote required",
+      "coverage": "County building contingency and municipal charges",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
+      "reference_url": "https://lewiscountywa.gov/media/documents/City_Approval_Form_zqJ08GP.pdf",
       "siting": "Ask Mossyrock planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
     },
     "Napavine": {
@@ -217,9 +246,15 @@
         "wa-lewis-parcels",
         "wa-lewis-hydro",
         "wa-lewis-slides",
-        "wa-lewis-pe-ell-code"
+        "wa-lewis-pe-ell-code",
+        "wa-lewis-pe-ell-approval",
+        "wa-lewis-pe-ell-building-schedule"
       ],
       "fees": [
+        {
+          "fee": "wa-lewis-pe-ell-building",
+          "trigger": "conditional_new_home"
+        },
         {
           "fee": "wa-lewis-pe-ell-remaining",
           "trigger": "development"
@@ -234,16 +269,18 @@
           "basis": "confirm",
           "why": "Lewis County directs applicants here to submit the City Approval Form in place of Master Site Review. Verify municipal approval and the county building review charge separately.",
           "citations": [
-            "wa-lewis-pe-ell-contract"
+            "wa-lewis-pe-ell-contract",
+            "wa-lewis-pe-ell-approval",
+            "wa-lewis-pe-ell-building-schedule"
           ],
           "costs": [],
           "agency": "wa-lewis"
         }
       ],
-      "coverage": "Quote required",
+      "coverage": "County building contingency",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://lewiscountywa.gov/departments/community-development/how-to-training-and-resources/",
+      "reference_url": "https://lewiscountywa.gov/media/documents/City_Approval_Form_zqJ08GP.pdf",
       "siting": "Ask Pe Ell planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
     },
     "Toledo": {
@@ -255,19 +292,36 @@
         "rcw-19.27.085",
         "wa-lewis-parcels",
         "wa-lewis-hydro",
-        "wa-lewis-slides"
+        "wa-lewis-slides",
+        "wa-lewis-toledo-res-fees"
       ],
       "fees": [
+        {
+          "fee": "wa-lewis-toledo-building",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-lewis-toledo-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-lewis-toledo-critical-permit",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-lewis-toledo-sepa",
+          "trigger": "conditional_development"
+        },
         {
           "fee": "wa-lewis-toledo-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Historical building and review",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.toledowa.us/1382/Ordinances-Agreements",
+      "reference_url": "https://toledowa.us/wp-content/uploads/2023/12/2024_Fee_Schedule_ORD796_corrected.pdf",
       "siting": "Ask Toledo planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
     },
     "Vader": {
@@ -280,20 +334,36 @@
         "wa-lewis-parcels",
         "wa-lewis-hydro",
         "wa-lewis-slides",
-        "wa-lewis-vader-code"
+        "wa-lewis-vader-code",
+        "wa-lewis-vader-provider",
+        "wa-lewis-vader-county-water"
       ],
       "fees": [
+        {
+          "fee": "wa-lewis-vader-water",
+          "trigger": "conditional_public_water_home"
+        },
         {
           "fee": "wa-lewis-vader-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Vader–Enchanted Valley water connection",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.vaderwa.org/home/permit-application-forms",
-      "siting": "Ask Vader planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
+      "reference_url": "https://www.vaderwa.org/city-departments/wastewater-sewer-utility/utilities",
+      "siting": "Ask Vader planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-lewis-centralia-building",
+          "citation": "wa-lewis-centralia-schedule"
+        },
+        {
+          "fee": "wa-lewis-napavine-building",
+          "citation": "wa-lewis-napavine-schedule"
+        }
+      ]
     },
     "Winlock": {
       "id": "wa-lewis-winlock-profile",
@@ -305,19 +375,32 @@
         "wa-lewis-parcels",
         "wa-lewis-hydro",
         "wa-lewis-slides",
-        "wa-lewis-winlock-code"
+        "wa-lewis-winlock-code",
+        "wa-lewis-winlock-exhibit"
       ],
       "fees": [
+        {
+          "fee": "wa-lewis-winlock-home-base",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-lewis-winlock-traffic",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-lewis-winlock-flood",
+          "trigger": "conditional_flood"
+        },
         {
           "fee": "wa-lewis-winlock-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Provisional home base fee and impact",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.cityofwinlock.com/187/Permit-Checklist-FAQs",
+      "reference_url": "https://www.cityofwinlock.com/DocumentCenter/View/340/July-28-2025-Fee-Schedule-Update-PDF",
       "siting": "Ask Winlock planning to check floodway limits, compensatory storage, channel migration and agricultural buffers. Verify applicability at the actual building location."
     }
   },

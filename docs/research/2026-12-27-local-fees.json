@@ -1,0 +1,708 @@
+{
+  "researched_on": "2026-12-27",
+  "work_stage": "early_bid",
+  "approved_design_revision": null,
+  "profiles": [
+    {
+      "jurisdiction": "Airway Heights",
+      "profile": "wa-spokane-airway-heights-profile",
+      "coverage": "Detached home transportation impact",
+      "new_fees": [
+        "wa-spokane-airway-heights-traffic"
+      ],
+      "sources": [
+        {
+          "url": "https://mrsc.org/getmedia/7b937ea4-f666-4b86-b21d-fd21f43115e3/b45impactFeeCompare.pdf.aspx"
+        },
+        {
+          "url": "https://static.spokanecity.org/documents/opendata/interlocal-agreements/opr-2026-0124.pdf"
+        },
+        {
+          "url": "https://cawh.org/wp-content/uploads/2023/01/10-12-2022-City-of-Airway-Heights-Planning-Commission-Packet-sm.pdf"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Fairfield",
+      "profile": "wa-spokane-fairfield-profile",
+      "coverage": "Historical application, critical review and connections",
+      "new_fees": [
+        "wa-spokane-fairfield-application",
+        "wa-spokane-fairfield-critical",
+        "wa-spokane-fairfield-water",
+        "wa-spokane-fairfield-sewer"
+      ],
+      "sources": [
+        {
+          "url": "https://fairfieldwa.com/wp-content/uploads/2022/06/Fee-schedule_03142022134258-3.pdf",
+          "sha256": "f527fb86d688eaeef50d943d0fab2b4ad29357668ba60a58faca31315b0fcf8e",
+          "bytes": 79845
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Latah",
+      "profile": "wa-spokane-latah-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Medical Lake",
+      "profile": "wa-spokane-medical-lake-profile",
+      "coverage": "Planning review and utility contingencies",
+      "new_fees": [
+        "wa-spokane-medical-lake-water",
+        "wa-spokane-medical-lake-water-capital",
+        "wa-spokane-medical-lake-sewer",
+        "wa-spokane-medical-lake-sewer-capital",
+        "wa-spokane-medical-lake-sepa",
+        "wa-spokane-medical-lake-res-review",
+        "wa-spokane-medical-lake-addition-review",
+        "wa-spokane-medical-lake-shoreline"
+      ],
+      "sources": [
+        {
+          "url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+          "sha256": "2aa472a9ede0295415310837e60b44dbf5eb2c298148bd2c5ba453620fb4582d",
+          "bytes": 3889320
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Millwood",
+      "profile": "wa-spokane-millwood-profile",
+      "coverage": "Spokane Valley building and Millwood site review",
+      "new_fees": [
+        "wa-spokane-millwood-building",
+        "wa-spokane-millwood-site",
+        "wa-spokane-millwood-sepa",
+        "wa-spokane-millwood-shoreline",
+        "wa-spokane-millwood-adu"
+      ],
+      "sources": [
+        {
+          "url": "https://www.millwoodwa.us/applications/page/building-permits"
+        },
+        {
+          "url": "https://mrsc.org/getmedia/e58481c0-b5cb-4a3c-902d-e309fe92936c/m53-s72planningsvcs.pdf"
+        },
+        {
+          "url": "https://spokanevalleyed.org/DocumentCenter/View/448/Permits-Master-Fee-Schedule-PDF?bidId="
+        },
+        {
+          "url": "https://www.millwoodwa.us/media/466"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Rockford",
+      "profile": "wa-spokane-rockford-profile",
+      "coverage": "Historical town application contingency",
+      "new_fees": [
+        "wa-spokane-rockford-intake",
+        "wa-spokane-rockford-environmental",
+        "wa-spokane-rockford-approach"
+      ],
+      "sources": [
+        {
+          "url": "https://nebula.wsimg.com/324050957d9aa6fc4437e94ad79ade40?AccessKeyId=3D73FB9DE9BEF5D82B80&alloworigin=1&disposition=0",
+          "sha256": "81dfa039dbbf3b39462bf07178efdcc51cbf36be7398d0b704c7b52e2213046c",
+          "bytes": 374402
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Spangle",
+      "profile": "wa-spokane-spangle-profile",
+      "coverage": "County processing contingency and utility charges",
+      "new_fees": [
+        "wa-spokane-spangle-building",
+        "wa-spokane-spangle-water",
+        "wa-spokane-spangle-sewer"
+      ],
+      "sources": [
+        {
+          "url": "https://www.spokanecounty.gov/DocumentCenter/View/1219/Town-of-Spangle-Washington-Zoning-Ordinance-PDF?bidId="
+        },
+        {
+          "url": "https://mrsc.org/getmedia/01efca27-0085-4d0d-bfb5-9a38aaec3621/s72buildingPermitFee.pdf.aspx"
+        },
+        {
+          "url": "https://www.spanglewa.com/utilities/"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Waverly",
+      "profile": "wa-spokane-waverly-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "La Center",
+      "profile": "wa-clark-la-center-profile",
+      "coverage": "Critical areas, shoreline and SEPA review",
+      "new_fees": [
+        "wa-clark-la-center-critical",
+        "wa-clark-la-center-shoreline",
+        "wa-clark-la-center-sepa",
+        "wa-clark-la-center-traffic"
+      ],
+      "sources": [
+        {
+          "url": "https://ci.lacenter.wa.us/wp-content/uploads/Fee-Schedule-2022.pdf",
+          "sha256": "183e367820bd39743db67254900056dd86c4fda556ad535d81631e843d638dea",
+          "bytes": 158325
+        },
+        {
+          "url": "https://mrsc.org/getmedia/7b937ea4-f666-4b86-b21d-fd21f43115e3/b45impactFeeCompare.pdf.aspx"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Yacolt",
+      "profile": "wa-clark-yacolt-profile",
+      "coverage": "Historical impact contingencies",
+      "new_fees": [
+        "wa-clark-yacolt-traffic",
+        "wa-clark-yacolt-school",
+        "wa-clark-yacolt-park"
+      ],
+      "sources": [
+        {
+          "url": "https://www.townofyacolt.com/sites/default/files/fileattachments/ordinance/17471/resolution_594.pdf"
+        },
+        {
+          "url": "https://www.townofyacolt.com/sites/default/files/fileattachments/ordinance/18360/resolution_607_9-12-22.pdf"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Kalama",
+      "profile": "wa-cowlitz-kalama-profile",
+      "coverage": "Building, review, plumbing and connections",
+      "new_fees": [
+        "wa-cowlitz-kalama-building",
+        "wa-cowlitz-kalama-combination",
+        "wa-cowlitz-kalama-mechanical",
+        "wa-cowlitz-kalama-water",
+        "wa-cowlitz-kalama-sewer",
+        "wa-cowlitz-kalama-critical",
+        "wa-cowlitz-kalama-critical-permit",
+        "wa-cowlitz-kalama-sepa",
+        "wa-cowlitz-kalama-shoreline"
+      ],
+      "sources": [
+        {
+          "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/4bfa684b-f112-485a-8135-a8c03cdb98f0/Resolution-759---2026-Building-Permit-Fees.pdf?disposition=inline",
+          "sha256": "29a6ad3571716e918ac83af4382c5801f9f6f38bface4f474efae125f860fbd9",
+          "bytes": 1919037
+        },
+        {
+          "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4835/City_Of_Kalama/48d2cb6c-d007-4e73-a455-01a610c609b7/Resolution-760--2026-Fee-Resolution.pdf?disposition=inline",
+          "sha256": "e21321520ace2c470a5e4c4d13e2947b6cc64eff3d700250be8d167ebb35ea82",
+          "bytes": 1333188
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Coulee City",
+      "profile": "wa-grant-coulee-city-profile",
+      "coverage": "Water connection contingency",
+      "new_fees": [
+        "wa-grant-coulee-city-water"
+      ],
+      "sources": [
+        {
+          "url": "https://mrsc.org/getmedia/28710be8-1d4f-470d-98b5-45e370c4715e/c68municode2019.pdf",
+          "sha256": "2ea3a380b2e646be5099718cad5660fd4b8d137e64f220e3292947d577379fc6",
+          "bytes": 3982461
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Coulee Dam",
+      "profile": "wa-grant-coulee-dam-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://townofcouleedam.org/forms",
+          "sha256": "a27ee222591342a758aa20eb727cb2677020be67827fd9f4addfde8f0e2f6d83",
+          "bytes": 122783
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Electric City",
+      "profile": "wa-grant-electric-city-profile",
+      "coverage": "Review retainer and sewer connection",
+      "new_fees": [
+        "wa-grant-electric-city-sewer"
+      ],
+      "sources": [
+        {
+          "url": "https://www.electriccity.us/Sewer%20Connect%20Application%20form.pdf?t=202511041132590",
+          "sha256": "d8b3e2dc6e5f73fd99fce888765368f69927230ad7d6d923f716f7eb6f2a754f",
+          "bytes": 188092
+        },
+        {
+          "url": "https://cms3.revize.com/revize/electriccity/Building%20Permit%20042024.pdf",
+          "sha256": "13ef798704e84a9b7c605eac8f782442d9c8d7cbd04390ec08387046c639ed65",
+          "bytes": 49677
+        }
+      ]
+    },
+    {
+      "jurisdiction": "George",
+      "profile": "wa-grant-george-profile",
+      "coverage": "Water and sewer development charges",
+      "new_fees": [
+        "wa-grant-george-water",
+        "wa-grant-george-sewer"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cityofgeorge.org/wp-content/uploads/Water-Rates-2026-Resolution-2022-321-2.pdf",
+          "sha256": "7e3032ddc8c6fb31d894a095fb93e2aef6572fed772b27aeeaf5e67cb84ca7cb",
+          "bytes": 132678
+        },
+        {
+          "url": "https://www.cityofgeorge.org/wp-content/uploads/Sewer-Rates-2026-Resolution-2022-321-2.pdf",
+          "sha256": "22615b856828481558d13cb1a7eb45862d906f0a71f90b1df3ed6b29f65cfa71",
+          "bytes": 84788
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Grand Coulee",
+      "profile": "wa-grant-grand-coulee-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://gccitywa.org/wp-content/uploads/2026/05/Building-Permit-Application.pdf",
+          "sha256": "e676cd74d2c9d6d7ef3fe9bfc31ecf07afff69030f50076b26fe5aece8db4a85",
+          "bytes": 694752
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Hartline",
+      "profile": "wa-grant-hartline-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://www.grantcountywa.gov/1310/Hartline"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Krupp",
+      "profile": "wa-grant-krupp-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://mrsc.org/research-tools/washington-city-and-town-profiles"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Royal City",
+      "profile": "wa-grant-royal-city-profile",
+      "coverage": "Water and sewer development charges",
+      "new_fees": [
+        "wa-grant-royal-city-water",
+        "wa-grant-royal-city-sewer"
+      ],
+      "sources": [
+        {
+          "url": "https://royalcitywa.org/documents/186/25-03_Ordinance_5__Water_Rate_Increase.pdf"
+        },
+        {
+          "url": "https://royalcitywa.org/documents/186/25-04_Ordinance_5__Sewer_Rate_Increase.pdf"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Soap Lake",
+      "profile": "wa-grant-soap-lake-profile",
+      "coverage": "Water and sewer connections",
+      "new_fees": [
+        "wa-grant-soap-lake-water",
+        "wa-grant-soap-lake-water-admin",
+        "wa-grant-soap-lake-water-facility",
+        "wa-grant-soap-lake-sewer",
+        "wa-grant-soap-lake-sewer-admin",
+        "wa-grant-soap-lake-sewer-facility"
+      ],
+      "sources": [
+        {
+          "url": "https://ecode360.com/SO4646/laws/LF2604244.pdf"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Warden",
+      "profile": "wa-grant-warden-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://cityofwarden.org/building-permits-and-inspections"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Wilson Creek",
+      "profile": "wa-grant-wilson-creek-profile",
+      "coverage": "Water service application minimum",
+      "new_fees": [
+        "wa-grant-wilson-creek-water"
+      ],
+      "sources": [
+        {
+          "url": "https://ecode360.com/52079648"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Kahlotus",
+      "profile": "wa-franklin-kahlotus-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://content.franklincountywa.gov/commissioners/pdf/agenda/20260311/20260311%20Draft%20Agenda.pdf",
+          "sha256": "316ce37a77f77df698416c500f67f44bb04c88a081e738c3a7f2d02ae09ff926",
+          "bytes": 371166
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Mesa",
+      "profile": "wa-franklin-mesa-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://content.franklincountywa.gov/commissioners/pdf/agenda/20260218/20260218%20Draft%20Agenda.pdf",
+          "sha256": "956b92c259c1830bc556defc2189e9f0d6c151ae8c39d2fffc8e36e44ba49e10",
+          "bytes": 268103
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Coupeville",
+      "profile": "wa-island-coupeville-profile",
+      "coverage": "Building and review",
+      "new_fees": [
+        "wa-island-coupeville-building",
+        "wa-island-coupeville-sepa",
+        "wa-island-coupeville-shoreline",
+        "wa-island-coupeville-flood"
+      ],
+      "sources": [
+        {
+          "url": "https://townofcoupeville.org/wp-content/uploads/2025/05/2025-Fee-Schedule.pdf",
+          "sha256": "1c8959ff5ad296a0d3f641e3f49002df4e5e5e926c96a9df347c042600dec12c",
+          "bytes": 1278218
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Morton",
+      "profile": "wa-lewis-morton-profile",
+      "coverage": "County building contingency",
+      "new_fees": [
+        "wa-lewis-morton-building"
+      ],
+      "sources": [
+        {
+          "url": "https://lewiscountywa.gov/media/documents/City_Approval_Form_zqJ08GP.pdf"
+        },
+        {
+          "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Mossyrock",
+      "profile": "wa-lewis-mossyrock-profile",
+      "coverage": "County building contingency and municipal charges",
+      "new_fees": [
+        "wa-lewis-mossyrock-building",
+        "wa-lewis-mossyrock-city-application",
+        "wa-lewis-mossyrock-water",
+        "wa-lewis-mossyrock-sewer"
+      ],
+      "sources": [
+        {
+          "url": "https://lewiscountywa.gov/media/documents/City_Approval_Form_zqJ08GP.pdf"
+        },
+        {
+          "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf"
+        },
+        {
+          "url": "https://www.cityofmossyrock.com/wp-content/uploads/2026/09/FEE-SCHEDULE-3.12.2026.docx",
+          "sha256": "cf43a9c849e51c81c89bea891a6db184f9f221ebc0007cc33c17ab2778c3722e",
+          "bytes": 26112
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Pe Ell",
+      "profile": "wa-lewis-pe-ell-profile",
+      "coverage": "County building contingency",
+      "new_fees": [
+        "wa-lewis-pe-ell-building"
+      ],
+      "sources": [
+        {
+          "url": "https://lewiscountywa.gov/media/documents/City_Approval_Form_zqJ08GP.pdf"
+        },
+        {
+          "url": "https://lewiscountywa.gov/media/documents/Exhibit_A_-_2026_Fee_Schedule_Final_Version.pdf"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Toledo",
+      "profile": "wa-lewis-toledo-profile",
+      "coverage": "Historical building and review",
+      "new_fees": [
+        "wa-lewis-toledo-building",
+        "wa-lewis-toledo-critical",
+        "wa-lewis-toledo-critical-permit",
+        "wa-lewis-toledo-sepa"
+      ],
+      "sources": [
+        {
+          "url": "https://toledowa.us/wp-content/uploads/2023/12/2024_Fee_Schedule_ORD796_corrected.pdf"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Vader",
+      "profile": "wa-lewis-vader-profile",
+      "coverage": "Vader–Enchanted Valley water connection",
+      "new_fees": [
+        "wa-lewis-vader-water"
+      ],
+      "sources": [
+        {
+          "url": "https://www.vaderwa.org/city-departments/wastewater-sewer-utility/utilities",
+          "sha256": "14ea174eb4d575667781a88746abf590ac637b87cb72e16c9e305df3ebc1b648",
+          "bytes": 127429
+        },
+        {
+          "url": "https://lewiscountywa.gov/documents/2959/11.1.19_Utility_Fee__Rate_Schedule_approved_by_Resolution_No._19-289.pdf"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Winlock",
+      "profile": "wa-lewis-winlock-profile",
+      "coverage": "Provisional home base fee and impact",
+      "new_fees": [
+        "wa-lewis-winlock-home-base",
+        "wa-lewis-winlock-traffic",
+        "wa-lewis-winlock-flood"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cityofwinlock.com/DocumentCenter/View/340/July-28-2025-Fee-Schedule-Update-PDF",
+          "sha256": "4061fd901d5de87b1f58c887b38812317940e49f3037f5bb1e5350c208333c90",
+          "bytes": 4227605
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Cashmere",
+      "profile": "wa-chelan-cashmere-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://ecode360.com/47168701"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Forks",
+      "profile": "wa-clallam-forks-profile",
+      "coverage": "Building only",
+      "new_fees": [
+        "wa-clallam-forks-building"
+      ],
+      "sources": [
+        {
+          "url": "https://forkswashington.org/city-government/departments/building-permits/",
+          "sha256": "ba7a61c922f84352ac621f3841fca476fec2207507e722965f284ef9041fd96e",
+          "bytes": 240648
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Grays Harbor County",
+      "profile": "wa-grays-harbor-county-profile",
+      "coverage": "Site, road, flood and environmental review",
+      "new_fees": [
+        "wa-grays-harbor-county-site",
+        "wa-grays-harbor-county-road",
+        "wa-grays-harbor-county-address",
+        "wa-grays-harbor-county-flood",
+        "wa-grays-harbor-county-sepa",
+        "wa-grays-harbor-county-critical",
+        "wa-grays-harbor-county-shoreline"
+      ],
+      "sources": [
+        {
+          "url": "https://cms5.revize.com/revize/graysharborcounty/Public%20Services/Planning/Documents/2026%20Fee%20Brochure_Updated%2002-02-2026.pdf",
+          "sha256": "6659e8acc6aff8e073cfc3275743edb17e62a3e1b36ccc63d5cb178bd97ad2bb",
+          "bytes": 385322
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Cosmopolis",
+      "profile": "wa-grays-harbor-cosmopolis-profile",
+      "coverage": "Plan check terms and new utility account",
+      "new_fees": [
+        "wa-grays-harbor-cosmopolis-water-account"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cosmopoliswa.gov/assets/files/20/2023-13-utility-rates-and-fees.docx",
+          "sha256": "d231dcce2ef26cc1b784e586e24c5b8d52bf1a9a046d4ee5f1b9d92f74e7c7d8",
+          "bytes": 17566
+        },
+        {
+          "url": "https://www.cosmopoliswa.gov/assets/files/16/Handouts/Residential_Building_Permit_Guidelines.pdf",
+          "sha256": "06cbfe89a0a4ebe6b734086a1227af5247bd8a14fc032d002534eada661ea4da",
+          "bytes": 59652
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Elma",
+      "profile": "wa-grays-harbor-elma-profile",
+      "coverage": "Building, review and site components",
+      "new_fees": [
+        "wa-grays-harbor-elma-building",
+        "wa-grays-harbor-elma-address",
+        "wa-grays-harbor-elma-trades",
+        "wa-grays-harbor-elma-shoreline",
+        "wa-grays-harbor-elma-site",
+        "wa-grays-harbor-elma-road",
+        "wa-grays-harbor-elma-storm",
+        "wa-grays-harbor-elma-sepa",
+        "wa-grays-harbor-elma-flood"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cityofelma.com/media/2871"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Hoquiam",
+      "profile": "wa-grays-harbor-hoquiam-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://www.cityofhoquiam.com/page/building-planning"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "McCleary",
+      "profile": "wa-grays-harbor-mccleary-profile",
+      "coverage": "Building, review and site components",
+      "new_fees": [
+        "wa-grays-harbor-mccleary-building",
+        "wa-grays-harbor-mccleary-address",
+        "wa-grays-harbor-mccleary-trades",
+        "wa-grays-harbor-mccleary-shoreline",
+        "wa-grays-harbor-mccleary-site",
+        "wa-grays-harbor-mccleary-road",
+        "wa-grays-harbor-mccleary-storm",
+        "wa-grays-harbor-mccleary-sepa",
+        "wa-grays-harbor-mccleary-flood"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cityofmccleary.com/sites/default/files/fileattachments/community/page/9529/2026.fees_.pdf",
+          "sha256": "52ab9647551776a5f231519db35a9c722f62ee1aa108259389db55977de5574c",
+          "bytes": 61543
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Montesano",
+      "profile": "wa-grays-harbor-montesano-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://ecode360.com/MO4546"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Oakville",
+      "profile": "wa-grays-harbor-oakville-profile",
+      "coverage": "Quote required",
+      "new_fees": [],
+      "sources": [
+        {
+          "url": "https://www.oakvillecityhall.com/city-hall/page/residential-permit"
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Ocean Shores",
+      "profile": "wa-grays-harbor-ocean-shores-profile",
+      "coverage": "Residential Table 1-A contingency",
+      "new_fees": [
+        "wa-grays-harbor-ocean-shores-building"
+      ],
+      "sources": [
+        {
+          "url": "https://ecode360.com/51232971"
+        },
+        {
+          "url": "https://www.ottawaks.gov/DocumentCenter/View/208/Permit-Fees-PDF?bidId="
+        }
+      ]
+    },
+    {
+      "jurisdiction": "Westport",
+      "profile": "wa-grays-harbor-westport-profile",
+      "coverage": "Building and review",
+      "new_fees": [
+        "wa-grays-harbor-westport-building"
+      ],
+      "sources": [
+        {
+          "url": "https://www.ci.westport.wa.us/Westport%20Fee%20Schedule%20-2025%20with%20additions.pdf?t=202512021749400",
+          "sha256": "9b39ad1a57f3a4b155946e3f9f98b5b85bb3f8fbbf8fd9e8e31995610d040d81",
+          "bytes": 253906
+        }
+      ]
+    }
+  ]
+}

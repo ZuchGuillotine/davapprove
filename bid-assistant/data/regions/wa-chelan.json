@@ -58,7 +58,8 @@
         "wa-chelan-parcels",
         "wa-chelan-hydro",
         "wa-chelan-slides",
-        "wa-chelan-cashmere-code"
+        "wa-chelan-cashmere-code",
+        "wa-chelan-cashmere-development-charges"
       ],
       "fees": [
         {
@@ -70,8 +71,14 @@
       "coverage": "Quote required",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.cityofcashmere.org/services/building/faq-s",
-      "siting": "Ask Cashmere planning to check wildfire access, steep slopes, orchard conflicts and shoreline setbacks. Verify applicability at the actual building location."
+      "reference_url": "https://ecode360.com/47168701",
+      "siting": "Ask Cashmere planning to check wildfire access, steep slopes, orchard conflicts and shoreline setbacks. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-chelan-wenatchee-building",
+          "citation": "wa-chelan-wenatchee-schedule"
+        }
+      ]
     },
     "Chelan": {
       "id": "wa-chelan-chelan-profile",

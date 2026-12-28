@@ -79,7 +79,8 @@
         "rcw-19.27.085",
         "wa-franklin-parcels",
         "wa-franklin-hydro",
-        "wa-franklin-slides"
+        "wa-franklin-slides",
+        "wa-franklin-kahlotus-interlocal-agenda"
       ],
       "fees": [
         {
@@ -87,12 +88,36 @@
           "trigger": "development"
         }
       ],
-      "checks": [],
+      "checks": [
+        {
+          "id": "shared",
+          "title": "Confirm the permit processor and separate local fees",
+          "agency": "wa-franklin",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Ask Kahlotus and Franklin County whether the agreement listed under 2026-098 took effect. Verify who performs review, which schedule applies and who collects applicant payments.",
+          "citations": [
+            "wa-franklin-kahlotus-interlocal-agenda"
+          ],
+          "costs": []
+        }
+      ],
       "coverage": "Quote required",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
-      "siting": "Ask Kahlotus planning to check farm buffers, canal rights-of-way, airport restrictions and floodplain grading. Verify applicability at the actual building location."
+      "reference_url": "https://content.franklincountywa.gov/commissioners/pdf/agenda/20260311/20260311%20Draft%20Agenda.pdf",
+      "siting": "Ask Kahlotus planning to check farm buffers, canal rights-of-way, airport restrictions and floodplain grading. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-franklin-connell-building",
+          "citation": "wa-franklin-connell-schedule"
+        },
+        {
+          "fee": "wa-franklin-pasco-building",
+          "citation": "wa-franklin-pasco-schedule"
+        }
+      ]
     },
     "Mesa": {
       "id": "wa-franklin-mesa-profile",
@@ -103,7 +128,8 @@
         "rcw-19.27.085",
         "wa-franklin-parcels",
         "wa-franklin-hydro",
-        "wa-franklin-slides"
+        "wa-franklin-slides",
+        "wa-franklin-mesa-interlocal-agenda"
       ],
       "fees": [
         {
@@ -111,12 +137,36 @@
           "trigger": "development"
         }
       ],
-      "checks": [],
+      "checks": [
+        {
+          "id": "shared",
+          "title": "Confirm the permit processor and separate local fees",
+          "agency": "wa-franklin",
+          "trigger": "structure",
+          "level": "possible",
+          "basis": "confirm",
+          "why": "Ask Mesa and Franklin County whether the agreement listed under 2026-078 took effect. Verify who performs review, which schedule applies and who collects applicant payments.",
+          "citations": [
+            "wa-franklin-mesa-interlocal-agenda"
+          ],
+          "costs": []
+        }
+      ],
       "coverage": "Quote required",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
-      "siting": "Ask Mesa planning to check farm buffers, canal rights-of-way, airport restrictions and floodplain grading. Verify applicability at the actual building location."
+      "reference_url": "https://content.franklincountywa.gov/commissioners/pdf/agenda/20260218/20260218%20Draft%20Agenda.pdf",
+      "siting": "Ask Mesa planning to check farm buffers, canal rights-of-way, airport restrictions and floodplain grading. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-franklin-connell-building",
+          "citation": "wa-franklin-connell-schedule"
+        },
+        {
+          "fee": "wa-franklin-pasco-building",
+          "citation": "wa-franklin-pasco-schedule"
+        }
+      ]
     },
     "Pasco": {
       "id": "wa-franklin-pasco-profile",

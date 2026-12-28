@@ -50,20 +50,37 @@
         "wa-spokane-parcels",
         "wa-spokane-hydro",
         "wa-spokane-slides",
-        "wa-spokane-airway-heights-code"
+        "wa-spokane-airway-heights-code",
+        "wa-spokane-airway-heights-traffic-study",
+        "wa-spokane-airway-heights-interlocal",
+        "wa-spokane-airway-heights-impacts"
       ],
       "fees": [
+        {
+          "fee": "wa-spokane-airway-heights-traffic",
+          "trigger": "conditional_new_home"
+        },
         {
           "fee": "wa-spokane-airway-heights-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Detached home transportation impact",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://cawh.org/building-department-information/",
-      "siting": "Ask Airway Heights planning to check airfield compatibility and any sound attenuation standards. Verify applicability at the actual building location."
+      "reference_url": "https://mrsc.org/getmedia/7b937ea4-f666-4b86-b21d-fd21f43115e3/b45impactFeeCompare.pdf.aspx",
+      "siting": "Ask Airway Heights planning to check airfield compatibility and any sound attenuation standards. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-spokane-cheney-building",
+          "citation": "wa-spokane-cheney-schedule"
+        },
+        {
+          "fee": "wa-spokane-liberty-lake-building",
+          "citation": "wa-spokane-liberty-lake-schedule"
+        }
+      ]
     },
     "Cheney": {
       "id": "wa-spokane-cheney-profile",
@@ -138,20 +155,47 @@
         "rcw-19.27.085",
         "wa-spokane-parcels",
         "wa-spokane-hydro",
-        "wa-spokane-slides"
+        "wa-spokane-slides",
+        "wa-spokane-fairfield-res-fees"
       ],
       "fees": [
+        {
+          "fee": "wa-spokane-fairfield-application",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-spokane-fairfield-critical",
+          "trigger": "conditional_critical"
+        },
+        {
+          "fee": "wa-spokane-fairfield-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-spokane-fairfield-sewer",
+          "trigger": "conditional_sewer_home"
+        },
         {
           "fee": "wa-spokane-fairfield-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Historical application, critical review and connections",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://fairfieldwa.com/contact-us/",
-      "siting": "Ask Fairfield planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+      "reference_url": "https://fairfieldwa.com/wp-content/uploads/2022/06/Fee-schedule_03142022134258-3.pdf",
+      "siting": "Ask Fairfield planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-spokane-cheney-building",
+          "citation": "wa-spokane-cheney-schedule"
+        },
+        {
+          "fee": "wa-spokane-liberty-lake-building",
+          "citation": "wa-spokane-liberty-lake-schedule"
+        }
+      ]
     },
     "Latah": {
       "id": "wa-spokane-latah-profile",
@@ -175,7 +219,17 @@
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
-      "siting": "Ask Latah planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+      "siting": "Ask Latah planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-spokane-cheney-building",
+          "citation": "wa-spokane-cheney-schedule"
+        },
+        {
+          "fee": "wa-spokane-liberty-lake-building",
+          "citation": "wa-spokane-liberty-lake-schedule"
+        }
+      ]
     },
     "Liberty Lake": {
       "id": "wa-spokane-liberty-lake-profile",
@@ -217,20 +271,63 @@
         "wa-spokane-parcels",
         "wa-spokane-hydro",
         "wa-spokane-slides",
-        "wa-spokane-medical-lake-code"
+        "wa-spokane-medical-lake-code",
+        "wa-spokane-medical-lake-packet"
       ],
       "fees": [
+        {
+          "fee": "wa-spokane-medical-lake-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-spokane-medical-lake-water-capital",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-spokane-medical-lake-sewer",
+          "trigger": "conditional_sewer_home"
+        },
+        {
+          "fee": "wa-spokane-medical-lake-sewer-capital",
+          "trigger": "conditional_sewer_home"
+        },
+        {
+          "fee": "wa-spokane-medical-lake-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-spokane-medical-lake-res-review",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-spokane-medical-lake-addition-review",
+          "trigger": "conditional_addition"
+        },
+        {
+          "fee": "wa-spokane-medical-lake-shoreline",
+          "trigger": "conditional_shoreline"
+        },
         {
           "fee": "wa-spokane-medical-lake-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Planning review and utility contingencies",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://medical-lake.org/city-government/building-department/",
-      "siting": "Ask Medical Lake planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+      "reference_url": "https://medical-lake.org/wp-content/uploads/2025/10/November-4-2025-Agenda-Packet.pdf",
+      "siting": "Ask Medical Lake planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-spokane-cheney-building",
+          "citation": "wa-spokane-cheney-schedule"
+        },
+        {
+          "fee": "wa-spokane-liberty-lake-building",
+          "citation": "wa-spokane-liberty-lake-schedule"
+        }
+      ]
     },
     "Millwood": {
       "id": "wa-spokane-millwood-profile",
@@ -242,9 +339,33 @@
         "wa-spokane-parcels",
         "wa-spokane-hydro",
         "wa-spokane-slides",
-        "wa-spokane-millwood-code"
+        "wa-spokane-millwood-code",
+        "wa-spokane-millwood-contract",
+        "wa-spokane-millwood-routing",
+        "wa-spokane-millwood-schedule",
+        "wa-spokane-millwood-local-review"
       ],
       "fees": [
+        {
+          "fee": "wa-spokane-millwood-building",
+          "trigger": "home"
+        },
+        {
+          "fee": "wa-spokane-millwood-site",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-spokane-millwood-sepa",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-spokane-millwood-shoreline",
+          "trigger": "conditional_shoreline"
+        },
+        {
+          "fee": "wa-spokane-millwood-adu",
+          "trigger": "conditional_adu"
+        },
         {
           "fee": "wa-spokane-millwood-remaining",
           "trigger": "development"
@@ -253,19 +374,21 @@
       "checks": [
         {
           "id": "shared",
-          "title": "Town clearance and county building intake",
+          "title": "Confirm the permit processor and separate local fees",
+          "agency": "wa-spokane-spokane-valley",
           "trigger": "structure",
           "level": "possible",
           "basis": "confirm",
-          "why": "Verify which permits Millwood delegates to Spokane County before applying.",
+          "why": "Spokane Valley processes building permits and inspections. Verify Millwood site clearance and pay the partner building fee only once.",
           "citations": [
-            "wa-spokane-millwood-contract"
+            "wa-spokane-millwood-routing",
+            "wa-spokane-millwood-contract",
+            "wa-spokane-millwood-schedule"
           ],
-          "costs": [],
-          "agency": "wa-spokane"
+          "costs": []
         }
       ],
-      "coverage": "Quote required",
+      "coverage": "Spokane Valley building and Millwood site review",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://www.millwoodwa.us/applications/page/building-permits",
@@ -280,9 +403,22 @@
         "rcw-19.27.085",
         "wa-spokane-parcels",
         "wa-spokane-hydro",
-        "wa-spokane-slides"
+        "wa-spokane-slides",
+        "wa-spokane-rockford-town-resolution"
       ],
       "fees": [
+        {
+          "fee": "wa-spokane-rockford-intake",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-spokane-rockford-environmental",
+          "trigger": "conditional_development"
+        },
+        {
+          "fee": "wa-spokane-rockford-approach",
+          "trigger": "conditional_new_home"
+        },
         {
           "fee": "wa-spokane-rockford-remaining",
           "trigger": "development"
@@ -303,11 +439,21 @@
           "agency": "wa-spokane"
         }
       ],
-      "coverage": "Quote required",
+      "coverage": "Historical town application contingency",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.spokanecounty.gov/3201/Apply-for-a-Permit",
-      "siting": "Ask Rockford planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+      "reference_url": "https://nebula.wsimg.com/324050957d9aa6fc4437e94ad79ade40?AccessKeyId=3D73FB9DE9BEF5D82B80&alloworigin=1&disposition=0",
+      "siting": "Ask Rockford planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-spokane-cheney-building",
+          "citation": "wa-spokane-cheney-schedule"
+        },
+        {
+          "fee": "wa-spokane-liberty-lake-building",
+          "citation": "wa-spokane-liberty-lake-schedule"
+        }
+      ]
     },
     "Spangle": {
       "id": "wa-spokane-spangle-profile",
@@ -318,9 +464,24 @@
         "rcw-19.27.085",
         "wa-spokane-parcels",
         "wa-spokane-hydro",
-        "wa-spokane-slides"
+        "wa-spokane-slides",
+        "wa-spokane-spangle-agreement",
+        "wa-spokane-spangle-area-table",
+        "wa-spokane-spangle-connections"
       ],
       "fees": [
+        {
+          "fee": "wa-spokane-spangle-building",
+          "trigger": "conditional_new_home"
+        },
+        {
+          "fee": "wa-spokane-spangle-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-spokane-spangle-sewer",
+          "trigger": "conditional_sewer_home"
+        },
         {
           "fee": "wa-spokane-spangle-remaining",
           "trigger": "development"
@@ -335,16 +496,17 @@
           "basis": "confirm",
           "why": "Spokane County accepts listed permit types for this town. Confirm eligibility and town approvals separately.",
           "citations": [
-            "wa-spokane-spangle-contract"
+            "wa-spokane-spangle-contract",
+            "wa-spokane-spangle-agreement"
           ],
           "costs": [],
           "agency": "wa-spokane"
         }
       ],
-      "coverage": "Quote required",
+      "coverage": "County processing contingency and utility charges",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.spanglewa.com/",
+      "reference_url": "https://www.spokanecounty.gov/DocumentCenter/View/1219/Town-of-Spangle-Washington-Zoning-Ordinance-PDF?bidId=",
       "siting": "Ask Spangle planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
     },
     "Spokane": {
@@ -439,7 +601,17 @@
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
-      "siting": "Ask Waverly planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location."
+      "siting": "Ask Waverly planning to check airport compatibility, aquifer protection and agricultural setbacks. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-spokane-cheney-building",
+          "citation": "wa-spokane-cheney-schedule"
+        },
+        {
+          "fee": "wa-spokane-liberty-lake-building",
+          "citation": "wa-spokane-liberty-lake-schedule"
+        }
+      ]
     }
   },
   "electrical_cities": [

@@ -50,20 +50,35 @@
         "wa-grant-parcels",
         "wa-grant-hydro",
         "wa-grant-slides",
-        "wa-grant-coulee-city-code"
+        "wa-grant-coulee-city-code",
+        "wa-grant-coulee-city-water-connection"
       ],
       "fees": [
+        {
+          "fee": "wa-grant-coulee-city-water",
+          "trigger": "conditional_public_water_home"
+        },
         {
           "fee": "wa-grant-coulee-city-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Water connection contingency",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://couleecitywa.org/building-permits-and-inspections",
-      "siting": "Ask Coulee City planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "reference_url": "https://mrsc.org/getmedia/28710be8-1d4f-470d-98b5-45e370c4715e/c68municode2019.pdf",
+      "siting": "Ask Coulee City planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Coulee Dam": {
       "id": "wa-grant-coulee-dam-profile",
@@ -75,7 +90,8 @@
         "wa-grant-parcels",
         "wa-grant-hydro",
         "wa-grant-slides",
-        "wa-grant-coulee-dam-code"
+        "wa-grant-coulee-dam-code",
+        "wa-grant-coulee-dam-route"
       ],
       "fees": [
         {
@@ -88,7 +104,17 @@
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://townofcouleedam.org/forms",
-      "siting": "Ask Coulee Dam planning to check county line, federal project lands and tribal jurisdiction. Verify applicability at the actual building location."
+      "siting": "Ask Coulee Dam planning to check county line, federal project lands and tribal jurisdiction. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Electric City": {
       "id": "wa-grant-electric-city-profile",
@@ -100,20 +126,36 @@
         "wa-grant-parcels",
         "wa-grant-hydro",
         "wa-grant-slides",
-        "wa-grant-electric-city-code"
+        "wa-grant-electric-city-code",
+        "wa-grant-electric-city-sewer-application",
+        "wa-grant-electric-city-retainer"
       ],
       "fees": [
+        {
+          "fee": "wa-grant-electric-city-sewer",
+          "trigger": "conditional_sewer_home"
+        },
         {
           "fee": "wa-grant-electric-city-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Review retainer and sewer connection",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://cms3.revize.com/revize/electriccity/Building%20Permit%20042024.pdf",
-      "siting": "Ask Electric City planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "reference_url": "https://www.electriccity.us/Sewer%20Connect%20Application%20form.pdf?t=202511041132590",
+      "siting": "Ask Electric City planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Ephrata": {
       "id": "wa-grant-ephrata-profile",
@@ -159,20 +201,40 @@
         "wa-grant-parcels",
         "wa-grant-hydro",
         "wa-grant-slides",
-        "wa-grant-george-code"
+        "wa-grant-george-code",
+        "wa-grant-george-water-code",
+        "wa-grant-george-sewer-code"
       ],
       "fees": [
+        {
+          "fee": "wa-grant-george-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-grant-george-sewer",
+          "trigger": "conditional_sewer_home"
+        },
         {
           "fee": "wa-grant-george-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Water and sewer development charges",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.cityofgeorge.org/wp-content/uploads/Bldg-Permit-application.pdf",
-      "siting": "Ask George planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "reference_url": "https://www.cityofgeorge.org/wp-content/uploads/Water-Rates-2026-Resolution-2022-321-2.pdf",
+      "siting": "Ask George planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Grand Coulee": {
       "id": "wa-grant-grand-coulee-profile",
@@ -184,7 +246,8 @@
         "wa-grant-parcels",
         "wa-grant-hydro",
         "wa-grant-slides",
-        "wa-grant-grand-coulee-code"
+        "wa-grant-grand-coulee-code",
+        "wa-grant-grand-coulee-processor"
       ],
       "fees": [
         {
@@ -196,8 +259,18 @@
       "coverage": "Quote required",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://gccitywa.org/",
-      "siting": "Ask Grand Coulee planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "reference_url": "https://gccitywa.org/wp-content/uploads/2026/05/Building-Permit-Application.pdf",
+      "siting": "Ask Grand Coulee planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Hartline": {
       "id": "wa-grant-hartline-profile",
@@ -221,7 +294,17 @@
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://www.grantcountywa.gov/1310/Hartline",
-      "siting": "Ask Hartline planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "siting": "Ask Hartline planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Krupp": {
       "id": "wa-grant-krupp-profile",
@@ -245,7 +328,17 @@
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://mrsc.org/research-tools/washington-city-and-town-profiles",
-      "siting": "Ask Krupp planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "siting": "Ask Krupp planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Mattawa": {
       "id": "wa-grant-mattawa-profile",
@@ -351,20 +444,40 @@
         "wa-grant-parcels",
         "wa-grant-hydro",
         "wa-grant-slides",
-        "wa-grant-royal-city-code"
+        "wa-grant-royal-city-code",
+        "wa-grant-royal-city-water-code",
+        "wa-grant-royal-city-sewer-code"
       ],
       "fees": [
+        {
+          "fee": "wa-grant-royal-city-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-grant-royal-city-sewer",
+          "trigger": "conditional_sewer_home"
+        },
         {
           "fee": "wa-grant-royal-city-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Water and sewer development charges",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://royalcitywa.org/contact-us",
-      "siting": "Ask Royal City planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "reference_url": "https://royalcitywa.org/documents/186/25-03_Ordinance_5__Water_Rate_Increase.pdf",
+      "siting": "Ask Royal City planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Soap Lake": {
       "id": "wa-grant-soap-lake-profile",
@@ -376,20 +489,55 @@
         "wa-grant-parcels",
         "wa-grant-hydro",
         "wa-grant-slides",
-        "wa-grant-soap-lake-code"
+        "wa-grant-soap-lake-code",
+        "wa-grant-soap-lake-connections"
       ],
       "fees": [
+        {
+          "fee": "wa-grant-soap-lake-water",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-grant-soap-lake-water-admin",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-grant-soap-lake-water-facility",
+          "trigger": "conditional_public_water_home"
+        },
+        {
+          "fee": "wa-grant-soap-lake-sewer",
+          "trigger": "conditional_sewer_home"
+        },
+        {
+          "fee": "wa-grant-soap-lake-sewer-admin",
+          "trigger": "conditional_sewer_home"
+        },
+        {
+          "fee": "wa-grant-soap-lake-sewer-facility",
+          "trigger": "conditional_sewer_home"
+        },
         {
           "fee": "wa-grant-soap-lake-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Water and sewer connections",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://www.soaplakewa.gov/planning",
-      "siting": "Ask Soap Lake planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "reference_url": "https://ecode360.com/SO4646/laws/LF2604244.pdf",
+      "siting": "Ask Soap Lake planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Warden": {
       "id": "wa-grant-warden-profile",
@@ -414,7 +562,17 @@
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
       "reference_url": "https://cityofwarden.org/building-permits-and-inspections",
-      "siting": "Ask Warden planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "siting": "Ask Warden planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     },
     "Wilson Creek": {
       "id": "wa-grant-wilson-creek-profile",
@@ -426,20 +584,35 @@
         "wa-grant-parcels",
         "wa-grant-hydro",
         "wa-grant-slides",
-        "wa-grant-wilson-creek-code"
+        "wa-grant-wilson-creek-code",
+        "wa-grant-wilson-creek-water-code"
       ],
       "fees": [
+        {
+          "fee": "wa-grant-wilson-creek-water",
+          "trigger": "conditional_public_water_home"
+        },
         {
           "fee": "wa-grant-wilson-creek-remaining",
           "trigger": "development"
         }
       ],
       "checks": [],
-      "coverage": "Quote required",
+      "coverage": "Water service application minimum",
       "reviewed_on": "2026-12-27",
       "review_due": "2027-01-01",
-      "reference_url": "https://ecode360.com/52080163",
-      "siting": "Ask Wilson Creek planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location."
+      "reference_url": "https://ecode360.com/52079648",
+      "siting": "Ask Wilson Creek planning to check irrigation easements, resource lands, canal setbacks and shoreline access. Verify applicability at the actual building location.",
+      "comparison_fees": [
+        {
+          "fee": "wa-grant-quincy-building",
+          "citation": "wa-grant-quincy-schedule"
+        },
+        {
+          "fee": "wa-grant-moses-lake-building",
+          "citation": "wa-grant-moses-lake-schedule"
+        }
+      ]
     }
   },
   "electrical_cities": [],
