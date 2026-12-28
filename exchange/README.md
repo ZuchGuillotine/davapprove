@@ -9,3 +9,5 @@ The Exchange reserves a specific purchase and calls issue with order, kind and i
 Each section has a separate output projection. Fees require a priced item. Site constraints require a readable map layer. The full report includes explanations, the memo and a generated PDF. Output includes source gaps and unassessed scope. Failed assessments return null and must not settle the purchase. Never broaden the projection without updating the Exchange validator and testing the affected sections.
 
 The tests use a local snapshot to check filtering, section boundaries, fees, missing data and PDF parsing. For a real county lookup and a test Connect transfer, see docs/DAVAPPROVE.md in the Exchange package of haidaa-server.
+
+The private searchParcels method reuses county search with a query, optional county and a maximum of ten results. Confirm the parcel before placing an order. An incomplete lookup without hits is unavailable.

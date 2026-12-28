@@ -32,3 +32,16 @@ test("cited assessment, PDF, independent paid sections and coverage gaps",async(
  assert.throws(()=>projectResult({...x,screening:{...x.screening,layers:{}}},"site",input));
  assert.throws(()=>projectResult({...x,report:{...x.report,costs:{items:[]}}},"fees",input));
 });
+
+import {findParcels} from "./parcels.mjs";
+test("parcel RPC bounds matches, suppresses private fields and fails on incomplete search",async()=>{
+ const county="wa-kitsap", query="123456", request={query,county,limit:1};
+ const hit={county,parcel_key:query,label:"sample"};
+ const result=await findParcels({...request,extra:true},async input=>{
+   assert.deepEqual(input,{query,county});
+   return {failed:[],hits:[{...hit,county:"wa-king"},{...hit,private:"hidden"},hit]};
+ });
+ assert.deepEqual(result,[{county,parcel_key:query,address:"sample"}]);
+ await assert.rejects(findParcels(request,async()=>({hits:[],failed:[county]})),/Incomplete/);
+ await assert.rejects(findParcels({...request,limit:11}),/Invalid/);
+});
