@@ -3,7 +3,7 @@ import Stripe from 'stripe';
 import { ClientError } from './assessment.mjs';
 
 function api(env) {
-  if (!env.STRIPE_API_KEY) throw new ClientError('Checkout is temporarily unavailable.', 503);
+  if (!env.STRIPE_API_KEY || (env.STRIPE_REQUIRE_LIVE && !/^[rs]k_live_/.test(env.STRIPE_API_KEY))) throw new ClientError('Checkout is temporarily unavailable.', 503);
   return new Stripe(env.STRIPE_API_KEY, { httpClient: Stripe.createFetchHttpClient(), maxNetworkRetries: 2 });
 }
 
@@ -24,6 +24,14 @@ async function customer(env, stripe, user) {
   return row.customer;
 }
 
+export function checkoutPrice(monthly) {
+  return {
+    currency:'usd', unit_amount:monthly ? 4900 : 1900,
+    product:monthly ? 'prod_davapprove_monthly' : 'prod_davapprove_full_report',
+    ...(monthly && {recurring:{interval:'month'}})
+  };
+}
+
 export async function checkout(env, user, input, origin) {
   const ref = await reportReference(user,input);
   const monthly = input.plan === 'monthly';
@@ -31,7 +39,8 @@ export async function checkout(env, user, input, origin) {
   if (await reportAccess(env,user,ref)) throw new ClientError('You already have access. Open your report.',409);
   const stripe = api(env);
   const id = await customer(env,stripe,user);
-  const price = monthly ? env.STRIPE_MONTHLY_PRICE_ID : env.STRIPE_REPORT_PRICE_ID;
+  const price = monthly ? 'monthly_4900' : 'report_1900';
+  const price_data = checkoutPrice(monthly);
   const active = monthly && await stripe.subscriptions.list({customer:id,status:'all',limit:100});
   if (active && active.data.some(s => !['canceled','incomplete_expired'].includes(s.status)))
     throw new ClientError('An existing subscription is available in account settings.',409);
@@ -39,7 +48,7 @@ export async function checkout(env, user, input, origin) {
     // A buyer can return before the webhook or retry in a second tab.
     const recent = await stripe.checkout.sessions.list({customer:id,status:'complete',limit:100});
     const paid = recent.data.find(s => s.mode==='payment' && s.payment_status==='paid' &&
-      s.metadata?.report_key===ref && s.metadata?.davapprove_user===user.id && s.amount_total===3900 && s.currency==='usd');
+      s.metadata?.report_key===ref && s.metadata?.davapprove_user===user.id && [1900,3900].includes(s.amount_total) && s.currency==='usd');
     if (paid) {
       await applyEvent(env,{type:'checkout.session.completed',data:{object:paid}});
       return {url:origin+'/?report=pending&paid=1'};
@@ -47,11 +56,11 @@ export async function checkout(env, user, input, origin) {
   }
   const open = await stripe.checkout.sessions.list({customer:id,status:'open',limit:100});
   const mode = monthly ? 'subscription' : 'payment';
-  const previous = open.data.find(s => s.mode===mode && (monthly || s.metadata?.report_key===ref));
+  const previous = open.data.find(s => s.mode===mode && s.metadata?.davapprove_price===price && s.amount_total===price_data.unit_amount && s.currency==='usd' && (monthly || s.metadata?.report_key===ref));
   if (previous) return {url:previous.url};
-  const metadata = {davapprove_user:user.id};
+  const metadata = {davapprove_user:user.id,davapprove_price:price};
   const session = await stripe.checkout.sessions.create({
-    mode, customer:id, line_items:[{price,quantity:1}], integration_identifier:'davapprove_reports_kqzbtvnm',
+    mode, customer:id, line_items:[{price_data,quantity:1}], integration_identifier:'davapprove_reports_kqzbtvnm',
     metadata:monthly ? metadata : {...metadata,report_key:ref}, ...(monthly && {subscription_data:{metadata}}),
     success_url:origin+'/?report=pending&paid=1',cancel_url:origin+'/?report=pending',
   }, {idempotencyKey:[id,price,monthly?'monthly':ref,origin,Math.floor(Date.now()/300000)].join('/')});
@@ -73,6 +82,7 @@ export async function webhook(request,env) {
     event = await Stripe.webhooks.constructEventAsync(await request.text(),request.headers.get('stripe-signature'),
       env.STRIPE_WEBHOOK_SECRET,undefined,Stripe.createSubtleCryptoProvider());
   } catch { throw new ClientError('Invalid Stripe signature.',400); }
+  if (env.STRIPE_REQUIRE_LIVE && event.livemode !== true) throw new ClientError('Live payment event required.',400);
   return applyEvent(env,event);
 }
 
@@ -85,12 +95,15 @@ export async function applyEvent(env,event) {
   const update = {uid,paid:0,ends:0,changed:0,cancelled:null};
   if (['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(event.type)) {
     if (o.mode==='payment' && o.payment_status==='paid' && o.metadata?.davapprove_user===uid &&
-        o.metadata.report_key && o.amount_total===3900 && o.currency==='usd')
+        o.metadata.report_key && [1900,3900].includes(o.amount_total) && o.currency==='usd')
       await admin(env,'/rest/v1/report_purchases','POST',{user_id:uid,report_key:o.metadata.report_key},'resolution=ignore-duplicates');
     return;
   }
   if (event.type==='invoice.paid') {
-    const lines = o.lines.data.filter(l => l.pricing?.price_details?.price===env.STRIPE_MONTHLY_PRICE_ID);
+    const lines = o.lines.data.filter(l => (env.STRIPE_MONTHLY_PRICE_ID && l.pricing?.price_details?.price===env.STRIPE_MONTHLY_PRICE_ID) ||
+      (l.pricing?.price_details?.product==='prod_davapprove_monthly' && l.amount===4900 &&
+       o.currency==='usd' && o.parent?.subscription_details?.metadata?.davapprove_user===uid &&
+       o.parent.subscription_details.metadata.davapprove_price==='monthly_4900'));
     const sub = o.parent?.subscription_details?.subscription;
     if (!lines.length || !sub || !(o.amount_paid>0)) return;
     Object.assign(update,{sub,paid:o.status_transitions.paid_at,ends:Math.max(...lines.map(l=>l.period.end))});

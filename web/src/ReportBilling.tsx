@@ -5,13 +5,11 @@ import type { ReportRequest } from "./bidEngine";
 import { Modal } from "./estimate/Dialogs";
 import { savePendingReport } from "./reportAccess";
 
-export function PurchaseDialog({request, authOrigin, onClose, onRetry}: {
-  request: ReportRequest; authOrigin: string; onClose: () => void; onRetry: () => void;
+export function PurchaseDialog({request, onClose, onRetry}: {
+  request: ReportRequest; onClose: () => void; onRetry: () => void;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [beta, setBeta] = useState(false);
-  const [link, setLink] = useState("");
   async function buy(plan: string) {
     setBusy(true); setError("");
     try {
@@ -20,26 +18,12 @@ export function PurchaseDialog({request, authOrigin, onClose, onRetry}: {
       window.location.assign(url);
     } catch (e) { setBusy(false); setError(e instanceof Error ? e.message : "Could not open checkout."); }
   }
-  function useInvite() {
-    try {
-      const url = new URL(link);
-      if (url.origin !== new URL(authOrigin).origin || url.pathname !== "/auth/v1/verify" ||
-          url.searchParams.get("type") !== "magiclink" || !url.searchParams.has("token")) throw Error();
-      url.searchParams.set("redirect_to", window.location.origin + "/");
-      savePendingReport(request);
-      window.location.assign(url.href);
-    } catch { setError("Paste the private sign-in link from your Davapprove beta invitation."); }
-  }
   return <Modal title="Get the full report" onClose={onClose}>
     <p>{request.label}</p>
     {new URLSearchParams(location.search).has("paid") && <p role="status">Your payment is being confirmed. <button onClick={onRetry}>Check report access</button></p>}
-    <button disabled={busy} className="primary full" onClick={() => buy("report")}>Buy this report · $39</button>
-    <button disabled={busy} className="secondary full" onClick={() => buy("monthly")}>Subscribe · $79 per month</button>
+    <button disabled={busy} className="primary full" onClick={() => buy("report")}>Buy this report · $19</button>
+    <button disabled={busy} className="secondary full" onClick={() => buy("monthly")}>Subscribe · $49 per month</button>
     <p>Monthly access includes unlimited reports. If you cancel, subscription access ends 30 days after your last subscription payment.</p>
-    <button className="text-button" onClick={() => setBeta(true)}>Sign up with a free beta link</button>
-    {beta && <form onSubmit={e => {e.preventDefault(); useInvite();}}><label>Private beta invitation link
-      <input type="url" required value={link} onChange={e => setLink(e.target.value)} /></label>
-      <button>Use invitation</button></form>}
     {error && <p role="alert">{error}</p>}
   </Modal>;
 }

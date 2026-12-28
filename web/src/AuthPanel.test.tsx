@@ -48,7 +48,7 @@ it("registers a real account through Supabase and explains confirmation without 
     screen.getByLabelText("Confirm password"),
     "a-test-passphrase",
   );
-  await user.click(screen.getByRole("button", { name: "Create beta account" }));
+  await user.click(screen.getByRole("button", { name: "Create my account" }));
   expect(auth.signUp).toHaveBeenCalledWith({
     email: "beta@example.com",
     password: "a-test-passphrase",
@@ -68,14 +68,14 @@ it("does not submit mismatched passwords or claim email delivery when disabled",
     screen.getByLabelText("Confirm password"),
     "different-passphrase",
   );
-  await user.click(screen.getByRole("button", { name: "Create beta account" }));
+  await user.click(screen.getByRole("button", { name: "Create my account" }));
   expect(await screen.findByRole("alert")).toHaveTextContent(
     "Passwords do not match",
   );
   expect(auth.signUp).not.toHaveBeenCalled();
   rerender(<AuthPanel available emailEnabled={false} />);
   expect(
-    screen.getByRole("button", { name: "Create beta account" }),
+    screen.getByRole("button", { name: "Create my account" }),
   ).toBeDisabled();
   await user.click(screen.getByRole("button", { name: "Forgot password?" }));
   expect(
@@ -201,7 +201,7 @@ it("stores optional business branding as signup metadata without changing creden
     screen.getByLabelText("Business / agency name (optional)"),
     "Davin Designs LLC",
   );
-  await user.click(screen.getByRole("button", { name: "Create beta account" }));
+  await user.click(screen.getByRole("button", { name: "Create my account" }));
   expect(auth.signUp).toHaveBeenCalledWith(
     expect.objectContaining({
       options: {

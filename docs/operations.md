@@ -347,3 +347,9 @@ Validation: 86 application tests, 46 hosted-engine tests, nine Worker tests, all
 Production and preview expose nine county records without private fees or citations. Direct private bundle URLs return 404, anonymous detailed-report access remains denied, and API/MCP health checks pass. `scripts/check_public_discovery.mjs` verified public routes, account gates, the registry record, MCP 1.2.0, nine counties and nine project types. No tester account, saved bid, purchase or email was changed.
 
 Rollback targets preceding this work: Worker `ae28b2e4-b818-4a5f-86ae-72fc012eaf6b`; engine tag `davapprove-engine:before-three-counties-33c3e3d`, image `sha256:3541903fc093868eee1414aaa207e88b2f85fcb15686a667c0face0830ab81ae`. The final release directory contains `previous-runtime.tar.gz`, previous image/container records, build log, and pre/post deployment verification output. Restore the retained image and source together, preserving environment and account/quota volumes. Check for subsequent releases before rollback.
+
+## December 27, 2026 — first report and live pricing
+
+Worker 99437dde-74ca-40da-a1f6-605d60536f58 uses Stripe Checkout inline USD prices on the existing Davapprove products. The report is $19 and unlimited monthly access is $49. The monthly price ID in Wrangler is retained for legacy invoices only. Existing signed $39 purchases are still honored. Two live Checkout sessions verified the amounts and were expired without payment. Fulfillment was tested with fixtures.
+
+The first_report migration records one free scope per confirmed account in private.first_reports when the saved report is issued under the account lock. Reopening that scope is free. Deletion does not reset the allowance. Prior purchases, paid subscriptions and operator-issued invitations retain their own access rules.

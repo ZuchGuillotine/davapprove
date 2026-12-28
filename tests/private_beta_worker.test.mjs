@@ -238,15 +238,15 @@ test('only signed, paid report events grant a purchase to the matching account',
   const { createHmac } = await import('node:crypto');
   const original = globalThis.fetch;
   const writes = [];
-  const env = {SUPABASE_URL:'https://example.test',BETA_EVENTS_SERVICE_KEY:'test',STRIPE_WEBHOOK_SECRET:'whsec_fixture'};
+  const env = {SUPABASE_URL:'https://example.test',BETA_EVENTS_SERVICE_KEY:'test',STRIPE_WEBHOOK_SECRET:'whsec_fixture',STRIPE_REQUIRE_LIVE:true};
   globalThis.fetch = async (url, options) => {
     if (url.includes('/billing_accounts?')) return Response.json([{user_id:'buyer'}]);
     writes.push([url,JSON.parse(options.body)]);
     return new Response(null,{status:201});
   };
-  async function deliver(status, uid, signed) {
-    const body = JSON.stringify({id:'evt_test',object:'event',type:'checkout.session.completed',data:{object:{
-      customer:'cus_example',mode:'payment',payment_status:status,amount_total:3900,currency:'usd',
+  async function deliver(status, uid, signed, livemode=true) {
+    const body = JSON.stringify({id:'evt_test',livemode,object:'event',type:'checkout.session.completed',data:{object:{
+      customer:'cus_example',mode:'payment',payment_status:status,amount_total:1900,currency:'usd',
       metadata:{davapprove_user:uid,report_key:'scope'}}}});
     const t = Math.floor(Date.now()/1000);
     const sig = createHmac('sha256',signed ? env.STRIPE_WEBHOOK_SECRET : 'wrong').update(t+'.'+body).digest('hex');
@@ -255,10 +255,41 @@ test('only signed, paid report events grant a purchase to the matching account',
   }
   try {
     assert.equal((await deliver('paid','buyer',false)).status,400);
+    assert.equal((await deliver('paid','buyer',true,false)).status,400);
     assert.equal((await deliver('unpaid','buyer',true)).status,200);
     assert.equal((await deliver('paid','other',true)).status,200);
     assert.equal(writes.length,0);
     assert.equal((await deliver('paid','buyer',true)).status,200);
     assert.deepEqual(writes[0][1],{user_id:'buyer',report_key:'scope'});
   } finally {globalThis.fetch=original;}
+});
+
+test('report and monthly Checkout prices use the Davapprove products', async () => {
+  const {checkoutPrice} = await import('../web/worker/billing.mjs');
+  assert.deepEqual(checkoutPrice(false), {currency:'usd',unit_amount:1900,product:'prod_davapprove_full_report'});
+  assert.deepEqual(checkoutPrice(true), {currency:'usd',unit_amount:4900,product:'prod_davapprove_monthly',recurring:{interval:'month'}});
+});
+
+test('monthly invoice grants access for the new recurring plan only for the matching user', async () => {
+  const {applyEvent} = await import('../web/worker/billing.mjs');
+  const before = globalThis.fetch;
+  const writes = [];
+  globalThis.fetch = async (url, opts) => {
+    if (url.includes('/billing_accounts?')) return Response.json([{user_id:'buyer'}]);
+    writes.push(JSON.parse(opts.body));
+    return new Response(null,{status:204});
+  };
+  try {
+    const metadata={davapprove_price:'monthly_4900',davapprove_user:'other'};
+    const invoice={customer:'cus_test',currency:'usd',amount_paid:4900,status_transitions:{paid_at:100},
+      parent:{subscription_details:{subscription:'sub_test',metadata}},
+      lines:{data:[{amount:4900,pricing:{price_details:{product:'prod_davapprove_monthly'}},period:{end:200}}]}};
+    const pay=()=>applyEvent({SUPABASE_URL:'https://example.test'}, {type:'invoice.paid',data:{object:invoice}});
+    await pay();
+    assert.equal(writes.length,0);
+    metadata.davapprove_user='buyer';
+    await pay();
+    assert.equal(writes.length,1);
+    assert.equal(writes[0].ends,200);
+  } finally {globalThis.fetch=before;}
 });

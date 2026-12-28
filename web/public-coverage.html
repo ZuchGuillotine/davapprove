@@ -22,10 +22,24 @@
       section p { grid-column: 2; line-height: 1.65; color: var(--muted); max-width: 72ch; margin: 22px 0 0; }
       ul { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px 28px; padding: 0; margin: 0; list-style: none; }
       li { padding: 5px 0 14px; border-bottom: 1px solid var(--line); line-height: 1.45; font-weight: 500; }
+      .directory { display: block; padding-bottom: 0; }
+      .directory > p { margin: 12px 0 28px; max-width: 78ch; font-size: 17px; }
+      .directory article { display: grid; grid-template-columns: 25% 1fr 26%; gap: 3%; padding: 26px 0; border-top: 1px solid var(--line); }
+      .directory h3 { font: 500 clamp(24px, 2.1vw, 30px)/1.2 var(--display); letter-spacing: -.025em; margin: 0; }
+      .directory h4 { color: var(--copper); font-size: 15px; line-height: 1.45; margin: 0 0 5px; font-weight: 650; }
+      .directory article p { margin: 0; font-size: clamp(16px, 1.24vw, 18px); line-height: 1.6; color: var(--ink); }
       footer { margin: 0 var(--gutter); }
       @media (max-width: 900px) {
+        .directory article { grid-template-columns: 1.5fr 1fr; gap: 14px 24px; }
+        .directory h3 { grid-column: 1 / -1; }
         section { display: block; padding: 26px 0; }
-        ul { margin-top: 18px; grid-template-columns: repeat(2,1fr); gap: 8px 16px; font-size: 14px; }
+        ul { margin-top: 18px; grid-template-columns: repeat(2,1fr); gap: 8px 16px; font-size: 16px; }
+      }
+      @media (max-width: 620px) {
+        .directory article, ul { grid-template-columns: 1fr; }
+        .directory article { padding: 22px 0; }
+        .directory h4 { margin-bottom: 2px; }
+        .directory > p { font-size: 16px; margin-bottom: 20px; }
       }
       @media (max-width: 360px) { .landing-header .sign-in { padding-inline: 8px; } }
     </style>
@@ -42,10 +56,10 @@
         <h1>Where can I get a <em>permit estimate?</em></h1>
         <p>Search by street address or parcel number in a supported Washington county to see which agencies, permits and studies your project may need.</p>
       </div>
-      <section>
+      <section class="directory">
         <h2>Supported counties</h2>
-        <ul><!--county-rows--></ul>
-        <p>City boundaries, utility providers and the work you plan determine which reviews apply. Each estimate flags unavailable map layers and items that still need a quote.</p>
+        <p>Davapprove checks local requirements in the cities and towns listed below and county requirements on unincorporated land. If your city isn’t listed, check with its permit office.</p>
+        <!--county-rows-->
       </section>
       <section>
         <h2>Supported projects</h2>

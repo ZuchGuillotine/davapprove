@@ -20,18 +20,18 @@ async function tester(request, env, bearerOnly, inviteOnly = true) {
   const token = authorization
     ? /^Bearer ([\w.-]+)$/i.exec(authorization)?.[1]
     : !bearerOnly && cookies.split(';').map(part => part.trim()).find(part => part.startsWith(cookie + '='))?.slice(cookie.length + 1);
-  if (!token) throw new ClientError(inviteOnly ? 'Sign in with your beta invitation to continue.' : 'Sign in with a confirmed account to continue.', 401);
+  if (!token) throw new ClientError(inviteOnly ? 'Sign in with your invitation to continue.' : 'Sign in with a confirmed account to continue.', 401);
   const response = await fetch(env.SUPABASE_URL + '/auth/v1/user', {
     headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY, Authorization: 'Bearer ' + token },
     signal: AbortSignal.timeout(8000),
   });
-  if (response.status === 401 || response.status === 403) throw new ClientError('Your beta sign-in has expired. Sign in again.', 401);
-  if (!response.ok) throw new ClientError('Beta sign-in is temporarily unavailable.', 503);
+  if (response.status === 401 || response.status === 403) throw new ClientError('Your sign-in has expired. Sign in again.', 401);
+  if (!response.ok) throw new ClientError('Sign-in is temporarily unavailable.', 503);
   const user = await response.json();
   if (!user.id || user.is_anonymous || !user.email_confirmed_at)
     throw new ClientError('Sign in with a confirmed account to continue.', 401);
   const invited = user.app_metadata?.davapprove_beta === true;
-  if (inviteOnly && !invited) throw new ClientError('This account needs a beta invitation.', 403);
+  if (inviteOnly && !invited) throw new ClientError('This account needs an invitation.', 403);
   return { id: user.id, email:user.email, token, invited };
 }
 

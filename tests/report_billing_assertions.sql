@@ -3,7 +3,7 @@ insert into auth.users(id,email_confirmed_at) values ('eeeeeeee-aaaa-4000-a000-1
 do $$
 declare uid uuid := 'eeeeeeee-aaaa-4000-a000-111111111111'; t bigint:=floor(extract(epoch from now())); ref text:='paid scope';
 begin
- if public.check_report_access(uid,ref) then raise exception 'Unpaid access'; end if;
+ if not public.check_report_access(uid,ref) then raise exception 'Missing free access'; end if;
  perform public.record_report_subscription(uid,'sub_test',t-2592000,t+86400,null,0);
  if not public.check_report_access(uid,ref) then raise exception '31-day active cycle cut short'; end if;
  perform public.record_report_subscription(uid,'sub_test',0,0,true,t);

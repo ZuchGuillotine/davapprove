@@ -438,6 +438,7 @@
     name: 'Kitsap County, Washington',
     state: 'WA',
     county: 'Kitsap',
+    municipalities: Object.values(CITY_NAMES),
     center: [47.64, -122.65],
     zoom: 10,
     rule_sets: ['federal', 'wa-state', 'wa-kitsap'],

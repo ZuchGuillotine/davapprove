@@ -167,7 +167,7 @@ it("opens the pending report after the email link, in a workspace without projec
   expect(mocks.request).not.toHaveBeenCalled();
 });
 
-it("shows both purchase choices and the private beta option after email confirmation", async () => {
+it("shows both purchase choices without a beta prompt after email confirmation", async () => {
   const user = userEvent.setup();
   mocks.estimator = fakeEstimator(summary());
   mocks.betaApi.mockRejectedValue(new BetaApiError("Choose report access",402));
@@ -176,10 +176,9 @@ it("shows both purchase choices and the private beta option after email confirma
   await estimate(user);
   await user.click(screen.getByRole("button", {name:/Open the full report/}));
   const dialog = await screen.findByRole("dialog",{name:"Get the full report"});
-  expect(within(dialog).getByRole("button",{name:/Buy this report · \$39/})).toBeInTheDocument();
-  expect(within(dialog).getByRole("button",{name:/Subscribe · \$79/})).toBeInTheDocument();
-  await user.click(within(dialog).getByRole("button",{name:/free beta link/}));
-  expect(within(dialog).getByLabelText("Private beta invitation link")).toBeInTheDocument();
+  expect(within(dialog).getByRole("button",{name:/Buy this report · \$19/})).toBeInTheDocument();
+  expect(within(dialog).getByRole("button",{name:/Subscribe · \$49/})).toBeInTheDocument();
+  expect(within(dialog).queryByText(/beta|invitation/i)).toBeNull();
 });
 
 it("keeps the first report free", async () => {
